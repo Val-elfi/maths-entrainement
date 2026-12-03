@@ -1,0 +1,23 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Superhuman::Constantes et logarithmes
+#columns:Front	Back
+√2	1,4142
+√3	1,7321
+√5	2,2361
+√6	2,4495
+√7	2,6458
+π	3,14159
+e	2,71828
+1/π	0,3183
+π²	9,870
+log10(2)	0,301
+log10(3)	0,477
+log10(7)	0,845
+ln 2	0,693
+ln 3	1,099
+ln 10	2,303
+2^10 ≈ ?	1 024 ≈ 10³
+Règle de 72	temps de doublement ≈ 72 / taux (%)
+Règle de 110	temps de triplement ≈ 110 / taux (%)

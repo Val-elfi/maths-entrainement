@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entrainement-maths"
+version = "0.1.0"
+description = "Générateur d'exercices de calcul mental et de maths, avec decks de révision espacée."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+packages = ["entrainement_maths"]

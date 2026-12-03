@@ -1,0 +1,19 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Superhuman::Doomsday et calendrier
+#columns:Front	Back
+Doomsday : ancres des siècles	1700 dimanche · 1800 vendredi · 1900 mercredi · 2000 mardi · 2100 dimanche
+Doomsday de l'année (yy = 12a + b)	ancre du siècle + a + b + ⌊b/4⌋ (modulo 7)
+Doomsday : jours repères pairs	4/4, 6/6, 8/8, 10/10, 12/12
+Doomsday : jours repères impairs	5/9, 9/5, 7/11, 11/7
+Doomsday : mars	14 mars (et le dernier jour de février)
+Doomsday : janvier	3 janvier (4 si année bissextile)
+Doomsday : février	28 février (29 si année bissextile)
+Numéro du jour « dimanche » (Doomsday)	0 (0 = dimanche)
+Numéro du jour « lundi » (Doomsday)	1 (0 = dimanche)
+Numéro du jour « mardi » (Doomsday)	2 (0 = dimanche)
+Numéro du jour « mercredi » (Doomsday)	3 (0 = dimanche)
+Numéro du jour « jeudi » (Doomsday)	4 (0 = dimanche)
+Numéro du jour « vendredi » (Doomsday)	5 (0 = dimanche)
+Numéro du jour « samedi » (Doomsday)	6 (0 = dimanche)
