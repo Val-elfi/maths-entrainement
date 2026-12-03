@@ -22,4 +22,4 @@ Le rappel actif espacé est l'une des méthodes les mieux étayées pour apprend
 
 ## Licence
 
-À définir par l'auteur.
+License MIT.
