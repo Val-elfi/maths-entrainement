@@ -1,0 +1,49 @@
+{
+  "format": "histoire/1",
+  "titre": "Dans ce monde, le partiel porte sur le chapitre que tu as le moins révisé",
+  "langue": "fr",
+  "regle": "Dans ce monde, la seule question du partiel porte sur le chapitre que tu as le moins révisé.",
+  "resume": "Inès croit avoir trouvé la faille : tout réviser sauf la moyenne, qu'elle connaît déjà, pour tomber dessus. Elle tombe bien dessus, mais la note est multipliée par le temps passé sur le chapitre : zéro minute, zéro.",
+  "tropes": ["regle_etrange", "faille", "fenetre_systeme", "chute", "arroseur_arrose"],
+  "source": {"type": "originale"},
+  "audience": {"enfants": false},
+  "voix": {"moteur": "auto", "voix": "ff_siwis", "vitesse": 1.0},
+  "style": {"accent": "#ff8fab", "sous_titres": "mot", "bandeau": "debut", "rendu": "vif"},
+  "graine": 303,
+  "personnages": {
+    "ines": {"nom": "Inès", "peau": "mat", "cheveux": "chignon", "couleur_cheveux": "#1a1a1a", "haut": "#ff8fab", "bas": "#22223b", "accessoire": "sac", "couleur_accessoire": "#4a4e69"},
+    "lucas": {"nom": "Lucas", "peau": "clair", "cheveux": "court", "couleur_cheveux": "#e9c46a", "haut": "#2a9d8f", "bas": "#264653", "tenue": "capuche"},
+    "roux": {"nom": "Mme Roux", "peau": "clair", "cheveux": "carre", "couleur_cheveux": "#b5651d", "haut": "#6d597a", "bas": "#22223b", "accessoire": "lunettes", "couleur_accessoire": "#111111"}
+  },
+  "plans": [
+    {"texte": "Dans ce monde, le partiel porte sur le chapitre que tu as le *moins* révisé.", "camera": "drone", "decor": "ecole", "ambiance": "jour", "acteurs": [{"id": "ines", "x": -2.4, "z": 0.6, "action": "marche", "vers": [0.4, 0.6]}]},
+    {"texte": "Une seule question. Le système compte chaque minute passée sur chaque chapitre.", "camera": "moyen", "acteurs": [{"id": "roux", "x": 0, "z": 0.4, "expression": "suspicieux"}], "systeme": {"titre": "SYSTÈME", "lignes": ["Chap. 1 Moyenne : 0 min", "Chap. 4 Valeurs propres : 6 h", "Chap. 7 Khi-deux : 3 h"]}, "son": "notification"},
+    {"texte": "Alors tout le monde révise tout. Et tombe quand même sur son point faible.", "camera": "large", "acteurs": [{"id": "lucas", "x": 0, "z": 0.6, "action": "pleure", "expression": "pleure"}], "foule": {"n": 10, "action": "triste", "expression": "triste"}},
+    {"texte": "Lucas a révisé quarante heures. Il est tombé sur le seul chapitre qu'il avait survolé.", "camera": "moyen", "acteurs": [{"id": "lucas", "x": 0, "z": 0.4, "action": "triste", "expression": "triste", "etiquette": "40 H"}], "foule": 0},
+    {"texte": "Moi, c'est Inès. Et j'ai trouvé la *faille*.", "camera": "gros_plan", "decor": "chambre", "ambiance": "nuit", "acteurs": [{"id": "ines", "x": 0, "z": 0.6, "expression": "clin", "regard": "camera"}], "son": "pop"},
+    {"texte": "Si la question tombe sur mon chapitre le moins révisé, alors je peux *choisir* lequel.", "camera": "moyen", "acteurs": [{"id": "ines", "x": 0, "z": 0.4, "action": "pense", "expression": "determine"}]},
+    {"texte": "J'ai tout révisé. Tout. Sauf le chapitre un : la moyenne.", "camera": "large", "acteurs": [{"id": "ines", "x": -0.8, "z": 0.4, "action": "assis", "expression": "determine"}], "objets": [{"type": "livre", "main": "ines"}, {"type": "horloge", "x": 1.6, "z": -1.6}]},
+    {"texte": "La moyenne, je la connais depuis la sixième. Zéro minute dessus. Exprès.", "camera": "gros_plan", "acteurs": [{"id": "ines", "x": -0.8, "z": 0.4, "expression": "fier", "etiquette": {"texte": "CHAP. 1 : 0 MIN", "couleur": "#ff8fab"}}]},
+    {"texte": "Le jour du partiel, les questions tombent une par une.", "camera": "large", "decor": "ecole", "ambiance": "jour", "acteurs": [{"id": "ines", "x": -1.4, "z": 0.6, "expression": "neutre"}, {"id": "lucas", "x": 1.4, "z": 0.6, "expression": "peur"}], "foule": {"n": 14, "action": "attend", "expression": "peur"}},
+    {"texte": "Valeurs propres. Khi-deux. Intégrales doubles. Des cris partout.", "camera": "orbite", "foule": {"n": 14, "action": "choc", "expression": "peur"}, "effets": ["tremblement"], "son": "boom"},
+    {"texte": "Mon tour.", "camera": "zoom", "acteurs": [{"id": "ines", "x": -1.4, "z": 0.6, "expression": "neutre", "regard": "camera"}], "son": "heartbeat"},
+    {"texte": "Chapitre un. La moyenne.", "camera": "moyen", "acteurs": [{"id": "ines", "x": -1.4, "z": 0.6, "expression": "sourire"}], "systeme": {"titre": "QUESTION", "lignes": ["Inès : chapitre 1", "Définir la moyenne de x1, ..., xn"], "rarete": "legendaire"}, "son": "sparkle"},
+    {"texte": "La somme des valeurs, divisée par leur nombre. Dix secondes.", "camera": "contre_plongee", "acteurs": [{"id": "ines", "x": -1.4, "z": 0.6, "action": "celebre", "expression": "rire"}], "effets": ["confettis"]},
+    {"texte": "Lucas me regardait comme si j'avais triché. Je n'avais rien triché. J'avais lu la règle.", "camera": "deux", "acteurs": [{"id": "ines", "x": -1.2, "z": 0.6, "expression": "clin", "regard": "lucas"}, {"id": "lucas", "x": 1.2, "z": 0.6, "expression": "choc", "regard": "ines"}]},
+    {"texte": "En sortant, Mme Roux m'a arrêtée.", "camera": "travelling", "decor": "rue", "acteurs": [{"id": "ines", "x": -2.2, "z": 0.6, "action": "marche", "vers": [-1.1, 0.4]}, {"id": "roux", "x": 1.1, "z": 0.4, "regard": "ines", "expression": "suspicieux"}]},
+    {"texte": "« Joli. Mais tu as oublié l'article deux du règlement. »", "camera": {"type": "epaule", "cible": "roux", "autre": "ines"}, "acteurs": [{"id": "ines", "x": -1.1, "z": 0.4, "regard": "roux", "expression": "sourire"}, {"id": "roux", "x": 1.1, "z": 0.4, "regard": "ines", "expression": "suspicieux"}], "parle": "roux"},
+    {"texte": "« Ta note est multipliée par le temps passé sur ce chapitre. »", "camera": {"type": "epaule", "cible": "roux", "autre": "ines"}, "parle": "roux", "systeme": {"titre": "ARTICLE 2", "lignes": ["Note = réponse × temps de révision"]}, "son": "notification"},
+    {"texte": "J'ai regardé mon compteur.", "camera": "gros_plan", "acteurs": [{"id": "ines", "x": -1.1, "z": 0.4, "expression": "peur", "etiquette": {"texte": "CHAP. 1 : 0 MIN", "couleur": "#ff6b6b"}}], "son": "heartbeat"},
+    {"texte": "Zéro minute.", "camera": "zoom", "acteurs": [{"id": "ines", "x": -1.1, "z": 0.4, "action": "choc", "expression": "choc", "etiquette": {"texte": "NOTE : 0", "couleur": "#ff6b6b"}}], "effets": ["flash", "tremblement"], "son": "glitch"},
+    {"texte": "Lucas, lui, avait passé une heure sur son chapitre raté. Il a eu plus que moi.", "camera": "moyen", "acteurs": [{"id": "lucas", "x": 0, "z": 0.4, "expression": "sourire", "regard": "camera", "etiquette": {"texte": "1 H", "couleur": "#7cf0ff"}}]},
+    {"texte": "Depuis, je révise *tout*. Même la moyenne.", "camera": "moyen", "decor": "chambre", "ambiance": "nuit", "acteurs": [{"id": "ines", "x": 0, "z": 0.4, "action": "assis", "expression": "gene", "etiquette": {"texte": "CHAP. 1 : 5 MIN", "couleur": "#7cf0ff"}}], "objets": [{"type": "livre", "main": "ines"}]}
+  ],
+  "fin": {"type": "suite", "texte": "Partie 2 ?"},
+  "publication": {
+    "titre": "Dans ce monde, le partiel porte sur le chapitre que tu as le moins révisé #shorts",
+    "accroche": "Elle a trouvé la faille du partiel. Presque.",
+    "description": "Inès a tout révisé sauf la moyenne, pour être sûre de tomber dessus. Elle avait oublié l'article 2.",
+    "question": "Toi, tu aurais laissé quel chapitre ?",
+    "hashtags": ["#danscemonde", "#partiels", "#etudiant", "#animation", "#shorts"]
+  }
+}

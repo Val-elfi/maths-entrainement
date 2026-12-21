@@ -1,0 +1,474 @@
+{
+  "format": "histoire/1",
+  "titre": "Dans ce monde, à minuit, tu oublies les formules que tu n'as pas comprises",
+  "langue": "fr",
+  "regle": "Dans ce monde, à minuit, tu oublies toutes les formules apprises sans les comprendre.",
+  "resume": "Malik connaît 212 formules par cœur, sa colocataire Jade seulement trois qu'elle comprend. À minuit avant le partiel de probas, Malik perd presque tout ; Jade lui apprend à reconstruire les formules, et la première question demande justement une démonstration.",
+  "tropes": [
+    "regle_etrange",
+    "compteur",
+    "minuit",
+    "mentor",
+    "retournement"
+  ],
+  "source": {
+    "type": "originale"
+  },
+  "audience": {
+    "enfants": false
+  },
+  "voix": {
+    "moteur": "auto",
+    "voix": "ff_siwis",
+    "vitesse": 1.0
+  },
+  "style": {
+    "accent": "#ffd166",
+    "sous_titres": "mot",
+    "bandeau": "debut",
+    "rendu": "vif"
+  },
+  "graine": 202,
+  "personnages": {
+    "malik": {
+      "nom": "Malik",
+      "peau": "moyen",
+      "cheveux": "pics",
+      "couleur_cheveux": "#1b1b1b",
+      "haut": "#264653",
+      "bas": "#1b1b1b",
+      "accessoire": "ecouteurs",
+      "couleur_accessoire": "#ffffff"
+    },
+    "jade": {
+      "nom": "Jade",
+      "peau": "clair",
+      "cheveux": "long",
+      "couleur_cheveux": "#8d5524",
+      "haut": "#ffd166",
+      "bas": "#3a3a3a",
+      "tenue": "veste",
+      "couleur_tenue": "#ffffff"
+    }
+  },
+  "plans": [
+    {
+      "texte": "Dans ce monde, à minuit, tu oublies les formules que tu n'as pas *comprises*.",
+      "camera": "drone",
+      "decor": "ville",
+      "ambiance": "nuit",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -2.4,
+          "z": 0.6,
+          "action": "marche",
+          "vers": [
+            0.4,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "texte": "Ici, personne n'apprend par cœur la veille. Trop risqué.",
+      "camera": "moyen",
+      "decor": "rue",
+      "acteurs": [
+        {
+          "id": "jade",
+          "x": 0,
+          "z": 0.4,
+          "expression": "clin"
+        }
+      ]
+    },
+    {
+      "texte": "Moi, c'est Malik. Deux cent douze formules par cœur.",
+      "camera": "gros_plan",
+      "decor": "chambre",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 0,
+          "z": 0.6,
+          "expression": "fier",
+          "etiquette": {
+            "texte": "212 FORMULES",
+            "couleur": "#ffd166"
+          }
+        }
+      ]
+    },
+    {
+      "texte": "Ma coloc Jade en connaît trois. Seulement *trois*.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "jade",
+          "x": 0,
+          "z": 0.4,
+          "expression": "sourire",
+          "etiquette": "3 FORMULES"
+        }
+      ]
+    },
+    {
+      "texte": "Elle dit qu'avec ces trois-là, elle retrouve toutes les autres.",
+      "camera": "deux",
+      "acteurs": [
+        {
+          "id": "jade",
+          "x": -1.1,
+          "z": 0.4,
+          "action": "pointe",
+          "regard": "malik"
+        },
+        {
+          "id": "malik",
+          "x": 1.1,
+          "z": 0.4,
+          "action": "rit",
+          "regard": "jade"
+        }
+      ]
+    },
+    {
+      "texte": "Je pensais qu'elle bluffait.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 1.1,
+          "z": 0.4,
+          "expression": "suspicieux",
+          "regard": "camera"
+        }
+      ]
+    },
+    {
+      "texte": "Veille du partiel de probas. Vingt-trois heures cinquante-neuf.",
+      "camera": "large",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.2,
+          "z": 0.4,
+          "action": "assis",
+          "expression": "neutre"
+        },
+        {
+          "id": "jade",
+          "x": 1.4,
+          "z": -0.2,
+          "action": "dort",
+          "expression": "endormi"
+        }
+      ],
+      "objets": [
+        {
+          "type": "horloge",
+          "x": 0,
+          "z": -2
+        }
+      ],
+      "son": "heartbeat"
+    },
+    {
+      "texte": "Minuit. Les formules sont parties une par une.",
+      "camera": "zoom",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.2,
+          "z": 0.4,
+          "action": "choc",
+          "expression": "choc",
+          "etiquette": {
+            "texte": "{n} FORMULES",
+            "de": 212,
+            "a": 9,
+            "couleur": "#ff6b6b"
+          }
+        }
+      ],
+      "effets": [
+        "tremblement",
+        "eclats"
+      ],
+      "effet_couleur": "#ffd166",
+      "son": "glitch"
+    },
+    {
+      "texte": "La variance. La loi binomiale. Bayes. Disparues.",
+      "camera": "contre_plongee",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.2,
+          "z": 0.4,
+          "action": "pleure",
+          "expression": "peur",
+          "etiquette": {
+            "texte": "9 FORMULES",
+            "couleur": "#ff6b6b"
+          }
+        }
+      ],
+      "son": "error"
+    },
+    {
+      "texte": "Il m'en restait neuf. Les seules que j'avais vraiment comprises.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.2,
+          "z": 0.4,
+          "expression": "triste"
+        }
+      ],
+      "systeme": {
+        "titre": "MALIK",
+        "lignes": [
+          "Formules par cœur : 212",
+          "Formules comprises : 9",
+          "Partiel : dans 8 heures"
+        ]
+      },
+      "son": "notification"
+    },
+    {
+      "texte": "Jade, elle, n'avait rien perdu.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "jade",
+          "x": 1.4,
+          "z": 0.2,
+          "expression": "sourire",
+          "etiquette": "3 FORMULES"
+        }
+      ]
+    },
+    {
+      "texte": "« Donne-moi la variance. » Elle a pris un stylo.",
+      "camera": {
+        "type": "epaule",
+        "cible": "malik",
+        "autre": "jade"
+      },
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.2,
+          "z": 0.4,
+          "regard": "jade",
+          "expression": "peur"
+        },
+        {
+          "id": "jade",
+          "x": 1.2,
+          "z": 0.4,
+          "regard": "malik",
+          "expression": "determine"
+        }
+      ],
+      "parle": "malik"
+    },
+    {
+      "texte": "« La variance, c'est l'espérance du carré, moins le carré de l'espérance. »",
+      "camera": {
+        "type": "epaule",
+        "cible": "jade",
+        "autre": "malik"
+      },
+      "parle": "jade",
+      "systeme": {
+        "titre": "V(X)",
+        "lignes": [
+          "V(X) = E[(X - E[X])²]",
+          "     = E[X²] - E[X]²"
+        ]
+      }
+    },
+    {
+      "texte": "« Et ça, je ne l'apprends pas. Je développe le carré, et je le *retrouve*. »",
+      "camera": {
+        "type": "epaule",
+        "cible": "jade",
+        "autre": "malik"
+      },
+      "parle": "jade"
+    },
+    {
+      "texte": "Jusqu'à trois heures du matin, elle m'a appris à reconstruire chaque formule.",
+      "camera": "large",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.1,
+          "z": 0.4,
+          "action": "pense",
+          "expression": "determine"
+        },
+        {
+          "id": "jade",
+          "x": 1.1,
+          "z": 0.4,
+          "action": "pointe",
+          "regard": "malik"
+        }
+      ],
+      "objets": [
+        {
+          "type": "livre",
+          "main": "malik"
+        }
+      ],
+      "effets": [
+        "lucioles"
+      ]
+    },
+    {
+      "texte": "Et celles-là, minuit ne pouvait plus me les prendre.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": -1.1,
+          "z": 0.4,
+          "expression": "sourire",
+          "etiquette": {
+            "texte": "{n} FORMULES",
+            "de": 9,
+            "a": 40,
+            "couleur": "#ffd166"
+          }
+        }
+      ],
+      "effets": [
+        "etincelles"
+      ],
+      "son": "sparkle"
+    },
+    {
+      "texte": "Huit heures. Partiel. Première question.",
+      "camera": "large",
+      "decor": "ecole",
+      "ambiance": "jour",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 0,
+          "z": 0.6,
+          "expression": "neutre",
+          "regard": "dos"
+        }
+      ],
+      "foule": 14,
+      "objets": [
+        {
+          "type": "panneau",
+          "x": 0,
+          "z": -2.2,
+          "texte": "DÉMONTRER V(X) = E[X²] - E[X]²"
+        }
+      ]
+    },
+    {
+      "texte": "Démontrer la formule de la variance.",
+      "camera": "zoom",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 0,
+          "z": 0.6,
+          "expression": "choc",
+          "regard": "camera"
+        }
+      ],
+      "son": "impact"
+    },
+    {
+      "texte": "Toute la promo a paniqué. Ils l'avaient apprise par cœur. Jamais démontrée.",
+      "camera": "large",
+      "foule": {
+        "n": 14,
+        "action": "choc",
+        "expression": "peur"
+      },
+      "son": "boom"
+    },
+    {
+      "texte": "Moi, je l'avais *reconstruite* à trois heures du matin.",
+      "camera": "contre_plongee",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 0,
+          "z": 0.6,
+          "action": "celebre",
+          "expression": "fier"
+        }
+      ],
+      "effets": [
+        "rayon"
+      ],
+      "effet_couleur": "#ffd166",
+      "son": "riser"
+    },
+    {
+      "texte": "Ce soir-là, minuit a sonné.",
+      "camera": "drone",
+      "decor": "ville",
+      "ambiance": "nuit",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 0,
+          "z": 0.6,
+          "action": "attend",
+          "regard": "camera"
+        }
+      ]
+    },
+    {
+      "texte": "Et pour la première fois, je n'ai rien oublié.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "malik",
+          "x": 0,
+          "z": 0.6,
+          "expression": "sourire",
+          "regard": "camera",
+          "etiquette": {
+            "texte": "40 FORMULES",
+            "couleur": "#ffd166"
+          }
+        }
+      ],
+      "effets": [
+        "neige"
+      ]
+    }
+  ],
+  "fin": {
+    "type": "suite",
+    "texte": "Partie 2 ?"
+  },
+  "publication": {
+    "titre": "Dans ce monde, à minuit, tu oublies les formules que tu n'as pas comprises #shorts",
+    "accroche": "212 formules par cœur. À minuit, il lui en restait 9.",
+    "description": "Malik apprenait tout par cœur. Jade comprenait trois formules et retrouvait les autres. Bonus : V(X) = E[X²] − E[X]², ça se démontre en 2 lignes.",
+    "question": "Tu apprends par cœur ou tu reconstruis ?",
+    "hashtags": [
+      "#danscemonde",
+      "#partiels",
+      "#maths",
+      "#animation",
+      "#shorts"
+    ]
+  }
+}

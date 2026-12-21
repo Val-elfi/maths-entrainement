@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partiel Prêt — ta page de révision faite à partir de ton cours</title>
+  <meta name="description" content="Envoie ton cours, reçois ta page de révision en 24 h : fiche résumé et QCM corrigé de 100 questions, niveaux de difficulté, explications liées à tes diapos.">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Partiel Prêt — ta page de révision faite à partir de ton cours">
+  <meta property="og:description" content="Fiche résumé + QCM corrigé de 100 questions, à partir de TON cours. Livraison en 24 h.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='1' transform='rotate(45 8 8)' fill='%23b3261e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem("pp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="index.html"><span class="pastille" aria-hidden="true"></span>Partiel Prêt</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="masque-mobile" href="#offres">Ton cours</a>
+      <a class="masque-mobile" href="#packs">Packs par niveau</a>
+      <a class="masque-mobile" href="#faq">FAQ</a>
+      <a href="#commande">Commander</a>
+      <button class="bouton-theme" type="button" data-bouton-theme aria-label="Changer de thème">
+        <svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- HÉROS -->
+  <section class="heros">
+    <div class="conteneur grille">
+      <div>
+        <p class="surtitre">Maths · collège, lycée, supérieur</p>
+        <h1>Réviser les maths avec une page qui <em>corrige et explique</em>.</h1>
+        <p class="intro">Une fiche résumé et un QCM corrigé, classé par niveau de difficulté, qui s'ouvre dans le navigateur. Deux façons de l'obtenir, au choix ci-dessous.</p>
+        <ul class="points">
+          <li>Un seul fichier, qui s'ouvre sur ordinateur ou téléphone, même hors connexion. <a href="demo.html">Voir une démo</a>.</li>
+          <li>Préparé avec une IA, puis relu par une personne avant l'envoi.</li>
+          <li>Un outil pour s'entraîner. Aucune promesse de note.</li>
+        </ul>
+      </div>
+
+      <figure class="apercu" aria-label="Aperçu du format d'une question">
+        <div class="barre">
+          <span>Question 37 / 100</span>
+          <span><span class="etiquette rouge">Niveau 3 · intermédiaire</span></span>
+        </div>
+        <p class="question">Une matrice carrée A est inversible si et seulement si…</p>
+        <ul class="choix">
+          <li><b>A</b> sa trace est non nulle</li>
+          <li class="juste"><b>B</b> son déterminant est non nul</li>
+          <li><b>C</b> tous ses coefficients sont non nuls</li>
+          <li><b>D</b> elle est symétrique</li>
+        </ul>
+        <p class="explication"><strong>Réponse B.</strong> det(A) ≠ 0 équivaut à l'inversibilité. La trace ne suffit pas : la matrice diag(1, −1) a une trace nulle et elle est inversible. <strong>Voir diapo 18.</strong></p>
+        <figcaption class="legende">Illustration du format (niveau supérieur). Le contenu réel dépend du cours ou du pack.</figcaption>
+      </figure>
+
+      <div class="portes">
+          <a class="porte" href="#offres">
+            <span class="porte-public">Licence, master, BUT, écoles</span>
+            <span class="porte-titre">Ton cours → ta page en 24&nbsp;h</span>
+            <span class="porte-texte">Tu envoies le PDF de ton cours. Tu reçois une fiche et un QCM de 100 questions, avec le numéro de la diapo pour chaque correction.</span>
+            <span class="porte-lien">Voir les offres →</span>
+          </a>
+          <a class="porte" href="#packs">
+            <span class="porte-public">Collège, lycée, L1 · élèves et parents</span>
+            <span class="porte-titre">Packs par niveau</span>
+            <span class="porte-texte">Brevet, spécialité maths au bac, L1 : un contenu original, écrit par nous et aligné sur les programmes officiels.</span>
+            <span class="porte-lien">Voir les packs →</span>
+          </a>
+        </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section id="comment">
+    <div class="conteneur">
+      <p class="surtitre">Ton cours → ta page · comment ça marche</p>
+      <h2>Trois étapes, pas de compte à créer.</h2>
+      <ol class="etapes">
+        <li>
+          <h3>Tu choisis une offre et tu paies</h3>
+          <p>Paiement sécurisé par carte, sur une page externe. Tu reçois un reçu par e-mail.</p>
+        </li>
+        <li>
+          <h3>Tu déposes ton cours</h3>
+          <p>Un formulaire simple : ton PDF (diapos ou polycopié), la matière, ton niveau et la date de ton partiel.</p>
+        </li>
+        <li>
+          <h3>Tu reçois ta page en 24&nbsp;h</h3>
+          <p>Par e-mail, un fichier HTML à ouvrir sur ordinateur ou téléphone. Ton PDF est ensuite supprimé.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CE QUE TU REÇOIS + DÉMO -->
+  <section id="demo">
+    <div class="conteneur">
+      <p class="surtitre">Ce que tu reçois</p>
+      <h2>Une page pour réviser, pas un PDF de plus.</h2>
+      <p class="intro">Le même format que la page que nous avons d'abord faite pour nos propres partiels de maths.</p>
+      <div class="livrable">
+        <div class="case">
+          <h3>Fiche résumé</h3>
+          <p>Les définitions, théorèmes et méthodes de ton cours, dans l'ordre du cours. Les formules sont écrites proprement.</p>
+        </div>
+        <div class="case">
+          <h3>QCM de 100 questions</h3>
+          <p>Classées en 4 niveaux, de la définition à l'exercice. Tu peux faire un niveau à la fois.</p>
+        </div>
+        <div class="case">
+          <h3>Corrections expliquées</h3>
+          <p>Pour chaque question : la bonne réponse, pourquoi les autres sont fausses, et le numéro de la diapo à relire.</p>
+        </div>
+        <div class="case">
+          <h3>Revoir mes erreurs</h3>
+          <p>La page retient tes réponses sur ton appareil. Un mode te repropose seulement les questions ratées.</p>
+        </div>
+      </div>
+      <div class="encadre-demo">
+        <p><strong>Essaie avant d'acheter.</strong> La démo est une vraie page de révision, faite sur un cours d'exemple écrit par nous (régression linéaire et ACP, niveau L2-L3). Elle compte 40 questions ; une commande en contient 100.</p>
+        <a class="bouton secondaire" href="demo.html">Ouvrir la démo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRES -->
+  <section id="offres">
+    <div class="conteneur">
+      <p class="surtitre">Ton cours → ta page · offres</p>
+      <h2>Un prix par cours, payé une fois.</h2>
+      <p class="intro">Pas d'abonnement. Un « cours », c'est un PDF de diapos ou de polycopié d'une matière, jusqu'à 80 pages. Au-delà, on te prévient avant de commencer.</p>
+
+      <div class="offres">
+        <article class="offre">
+          <h3 data-nom-offre="un">1 cours</h3>
+          <div>
+            <p class="prix" data-prix="un">—</p>
+            <p class="mention-lancement" data-lancement>Prix de lancement</p>
+          </div>
+          <ul>
+            <li>1 page de révision</li>
+            <li>Fiche résumé + QCM de 100 questions</li>
+            <li>Livraison en 24 h</li>
+          </ul>
+          <a class="bouton plein" data-payer="un" href="#commande">Commander 1 cours</a>
+        </article>
+
+        <article class="offre mise-en-avant">
+          <span class="etiquette rouge badge">Conseillé pour un semestre</span>
+          <h3 data-nom-offre="trois">3 cours</h3>
+          <div>
+            <p class="prix"><span data-prix="trois">—</span> <small>soit <span data-prix-unitaire="trois" data-nb="3">—</span> par cours</small></p>
+            <p class="mention-lancement" data-lancement>Prix de lancement</p>
+          </div>
+          <ul>
+            <li>3 pages de révision, 3 matières au choix</li>
+            <li>Tu déposes les 3 cours d'un coup ou au fil de l'eau</li>
+            <li>Valable 6 mois</li>
+          </ul>
+          <a class="bouton plein" data-payer="trois" href="#commande">Commander 3 cours</a>
+        </article>
+
+        <article class="offre">
+          <h3 data-nom-offre="pack">Semestre — 6 cours</h3>
+          <div>
+            <p class="prix"><span data-prix="pack">—</span> <small>soit <span data-prix-unitaire="pack" data-nb="6">—</span> par cours</small></p>
+            <p class="mention-lancement" data-lancement>Prix de lancement</p>
+          </div>
+          <ul>
+            <li>6 pages de révision : tout un bloc de partiels</li>
+            <li>Livraison échelonnée, la matière la plus urgente d'abord</li>
+            <li>Valable 6 mois</li>
+          </ul>
+          <a class="bouton plein" data-payer="pack" href="#commande">Commander 6 cours</a>
+        </article>
+      </div>
+      <p class="note" style="margin-top:1.25rem">Prix TTC. En commandant, tu acceptes les <a href="cgv.html">conditions générales de vente</a>. Remboursement si on ne livre pas dans le délai annoncé.</p>
+      <p class="alerte-config" data-alerte-config role="status"></p>
+    </div>
+  </section>
+
+  <!-- COMMANDE -->
+  <section id="commande">
+    <div class="conteneur">
+      <p class="surtitre">Commander</p>
+      <h2>Après le paiement, dépose ton cours.</h2>
+      <div class="commande">
+        <div>
+          <h3>1. Payer</h3>
+          <p class="note">Choisis ton offre plus haut. Le paiement se fait sur une page sécurisée externe. Après le paiement, tu reviens ici pour déposer ton cours.</p>
+          <h3 style="margin-top:1.5rem">2. Ce qu'on te demandera dans le formulaire</h3>
+          <ul class="liste-champs">
+            <li>Ton prénom et l'e-mail utilisé pour le paiement</li>
+            <li>La matière et ton niveau (L1 à M2, BUT, école…)</li>
+            <li>La date de ton partiel</li>
+            <li>Ton cours en PDF (10 Mo maximum par fichier)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>3. Déposer mon cours</h3>
+          <label class="consentement">
+            <input type="checkbox" data-consentement>
+            <span>Je confirme que ce cours m'a été fourni dans le cadre de mes études et que la page de révision est pour mon usage personnel.</span>
+          </label>
+          <label class="consentement">
+            <input type="checkbox" data-consentement>
+            <span>J'ai lu les <a href="cgv.html">CGV</a> et la <a href="confidentialite.html">politique de confidentialité</a>. J'accepte que mon PDF soit traité pour fabriquer ma page.</span>
+          </label>
+          <label class="consentement">
+            <input type="checkbox" data-consentement>
+            <span>Je suis majeur, ou un parent est d'accord et a lui-même fait le paiement.</span>
+          </label>
+          <a class="bouton plein" data-formulaire href="#commande">Déposer mon cours</a>
+          <p class="note" data-aide-depot style="margin-top:.6rem">Coche les trois cases pour activer le bouton.</p>
+          <p class="rgpd"><strong>Tes données.</strong> Ton PDF sert uniquement à fabriquer ta page. Il est supprimé 30 jours après la livraison au plus tard. Ton e-mail sert à la livraison et au service après-vente. Aucune revente, aucune publication de ton cours. Tu peux demander la suppression à tout moment : <a data-contact href="mailto:CONTACT_EMAIL@exemple.fr">CONTACT_EMAIL@exemple.fr</a>. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKS PAR NIVEAU -->
+  <section id="packs">
+    <div class="conteneur">
+      <p class="surtitre">Packs par niveau · collège, lycée, L1</p>
+      <h2>Réviser sans envoyer de cours.</h2>
+      <p class="intro">Chaque pack suit le programme officiel du niveau (Bulletin officiel, Éduscol). Le contenu est écrit par nous : ce n'est la copie d'aucun manuel ni du cours d'un enseignant. Même format : fiches par chapitre, QCM corrigé par niveau de difficulté, mode « revoir mes erreurs ».</p>
+
+      <div class="packs">
+        <article class="pack" data-pack="brevet">
+          <p class="pack-niveau">Collège</p>
+          <h3>Brevet — maths 3e</h3>
+          <p class="note">Programme du cycle 4. Nombres, calcul littéral, fonctions, géométrie, statistiques et probabilités.</p>
+          <p class="pack-prix"><span data-prix-pack="brevet">—</span> <span class="etiquette" data-statut-pack="brevet">—</span></p>
+          <a class="bouton secondaire plein" data-acheter-pack="brevet" href="#packs">—</a>
+        </article>
+        <article class="pack" data-pack="spe1">
+          <p class="pack-niveau">Lycée</p>
+          <h3>Spécialité maths — 1re</h3>
+          <p class="note">Suites, dérivation, fonction exponentielle, trigonométrie, produit scalaire, probabilités conditionnelles.</p>
+          <p class="pack-prix"><span data-prix-pack="spe1">—</span> <span class="etiquette" data-statut-pack="spe1">—</span></p>
+          <a class="bouton secondaire plein" data-acheter-pack="spe1" href="#packs">—</a>
+        </article>
+        <article class="pack" data-pack="speT">
+          <p class="pack-niveau">Lycée · bac</p>
+          <h3>Spécialité maths — Terminale</h3>
+          <p class="note">Suites et limites, continuité, logarithme, intégration, géométrie dans l'espace, loi binomiale.</p>
+          <p class="pack-prix"><span data-prix-pack="speT">—</span> <span class="etiquette" data-statut-pack="speT">—</span></p>
+          <a class="bouton secondaire plein" data-acheter-pack="speT" href="#packs">—</a>
+        </article>
+        <article class="pack" data-pack="l1">
+          <p class="pack-niveau">Supérieur</p>
+          <h3>Maths L1 — analyse et algèbre</h3>
+          <p class="note">Logique et ensembles, suites et fonctions réelles, polynômes, systèmes linéaires, matrices.</p>
+          <p class="pack-prix"><span data-prix-pack="l1">—</span> <span class="etiquette" data-statut-pack="l1">—</span></p>
+          <a class="bouton secondaire plein" data-acheter-pack="l1" href="#packs">—</a>
+        </article>
+      </div>
+      <p class="note" style="margin-top:1rem">D'autres niveaux suivront (6e à 4e, maths complémentaires, L2…). Les chapitres listés sont indicatifs ; le sommaire exact est donné avant l'achat.</p>
+
+      <div class="parents">
+        <h3>Pour les parents</h3>
+        <p>Un collégien ou un lycéen ne commande pas seul : <strong>le paiement est fait par un adulte</strong>. Nous ne demandons aucune information sur l'enfant, seulement l'e-mail de la personne qui achète, pour envoyer le fichier. Le pack sert à s'entraîner à la maison. Il ne remplace ni le professeur ni le travail régulier, et ne garantit aucune note.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="conteneur etroit">
+      <p class="surtitre">Questions fréquentes</p>
+      <h2>Avant de commander</h2>
+      <div class="faq">
+        <details>
+          <summary>Est-ce que j'ai le droit d'envoyer le cours de mon prof ?</summary>
+          <div class="reponse">
+            <p>Le cours appartient à ton enseignant. Tu nous l'envoies pour qu'on fabrique une aide de révision <strong>pour toi seul</strong>, comme si tu faisais tes fiches toi-même. On ne publie pas ton cours, on ne le revend pas et on ne réutilise pas son contenu pour d'autres clients.</p>
+            <p>Ne partage pas ta page de révision en dehors de ton usage personnel : elle reprend le contenu du cours.</p>
+          </div>
+        </details>
+        <details>
+          <summary>C'est de la triche ?</summary>
+          <div class="reponse">
+            <p>Non. C'est un outil pour réviser <strong>avant</strong> l'examen, comme des fiches ou des annales. Il ne sert à rien pendant l'épreuve et on ne fait pas de devoirs à ta place. Si ton établissement interdit d'utiliser des outils d'IA pour réviser, respecte son règlement.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Est-ce que ça garantit une bonne note ?</summary>
+          <div class="reponse">
+            <p>Non, et personne ne peut le garantir. La page t'aide à vérifier ce que tu sais et à retravailler ce que tu ne sais pas. Le travail reste le tien.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Et si une réponse du QCM est fausse ?</summary>
+          <div class="reponse">
+            <p>Chaque page est relue avant l'envoi, mais une erreur reste possible. Chaque correction indique la diapo source : tu peux vérifier. Si tu trouves une erreur, écris-nous : on corrige et on te renvoie la page, gratuitement.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Que devient mon cours après la livraison ?</summary>
+          <div class="reponse">
+            <p>Ton PDF est supprimé au plus tard 30 jours après la livraison. Ce délai sert seulement à corriger une erreur si tu en signales une. Tu peux demander une suppression immédiate. Ton cours est traité par un outil d'IA pour préparer la page : le détail est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Quels sont les délais ?</summary>
+          <div class="reponse">
+            <p>24 h à partir du moment où on a reçu ton paiement <strong>et</strong> ton cours complet. Pour les offres de plusieurs cours, les cours sont livrés l'un après l'autre, en commençant par ton partiel le plus proche. Si le délai ne peut pas être tenu (cours très long, forte demande), on te le dit avant de commencer et tu peux annuler.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Je peux être remboursé ?</summary>
+          <div class="reponse">
+            <p>Oui, intégralement, si on ne livre pas dans le délai annoncé, ou si on ne peut pas traiter ton cours (fichier illisible, matière non couverte). Une fois la page livrée, le contenu numérique est personnalisé et tu as renoncé au droit de rétractation lors de la commande : on corrige les erreurs, mais on ne rembourse pas. Les détails sont dans les <a href="cgv.html">CGV</a>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Les packs par niveau suivent-ils le programme ?</summary>
+          <div class="reponse">
+            <p>Oui : chaque pack est construit à partir du programme officiel publié au Bulletin officiel de l'Éducation nationale (repris sur Éduscol), et le sommaire est affiché avant l'achat. Le contenu est écrit par nous. Un enseignant peut traiter les chapitres dans un autre ordre ou insister sur d'autres points : le pack complète le cours de la classe, il ne le remplace pas.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mon enfant est au collège. Comment acheter ?</summary>
+          <div class="reponse">
+            <p>C'est vous qui payez, avec votre e-mail ; le fichier arrive dans votre boîte. Aucun compte à créer pour l'enfant, aucune donnée sur lui. Avant 15 ans, un enfant ne peut pas commander seul ni envoyer de document : c'est à un parent de le faire.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Quelles matières pour « ton cours → ta page » ?</summary>
+          <div class="reponse">
+            <p>Ça marche le mieux pour les matières à notions précises et à exercices : <strong>maths, statistiques, informatique, économie, gestion, finance</strong>. Ça marche mal pour les matières de dissertation, de langue orale ou de pratique (sport, arts). En cas de doute, écris-nous avant de payer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mon cours est manuscrit, ou en photo ?</summary>
+          <div class="reponse">
+            <p>On accepte les PDF lisibles. Des photos nettes réunies dans un PDF peuvent marcher. Si ce n'est pas lisible, on te prévient et on te rembourse.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sur quel appareil s'ouvre la page ?</summary>
+          <div class="reponse">
+            <p>Sur n'importe quel navigateur récent : ordinateur, tablette, téléphone. Pas d'application ni de compte. Ta progression est enregistrée sur l'appareil où tu révises.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <span>© 2026 Partiel Prêt · <a data-contact href="mailto:CONTACT_EMAIL@exemple.fr">CONTACT_EMAIL@exemple.fr</a></span>
+    <nav aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

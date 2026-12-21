@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "partiel-pret"
+version = "1.0.0"
+description = "Transforme un cours en page de révision autonome : résumé + QCM corrigé (sans backend)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["pypdf>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4"]
+
+[project.scripts]
+partiel-pret = "partiel_pret.cli:main"
+
+[tool.setuptools]
+packages = ["partiel_pret"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+partiel_pret = ["gabarit/*.html", "vendor/katex-0.16.9/*", "vendor/katex-0.16.9/contrib/*", "vendor/katex-0.16.9/fonts/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

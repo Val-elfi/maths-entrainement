@@ -1,0 +1,6 @@
+KaTeX 0.16.9 (licence MIT, voir LICENSE), copié tel quel depuis le paquet npm « katex@0.16.9 » (dossier dist/).
+Seules les polices .woff2 sont gardées (tous les navigateurs actuels les lisent).
+Empreintes SHA-384 (identiques aux fichiers du CDN cdnjs) :
+  katex.min.js               sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8
+  contrib/auto-render.min.js sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05
+  katex.min.css              sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV

@@ -1,0 +1,160 @@
+"""pack.json → une page HTML en un seul fichier (même design et mêmes fonctions que la page de référence).
+
+Le gabarit (gabarit/page.html) est la page de référence dont on a retiré le contenu :
+CSS et JavaScript identiques, données injectées à la place de {{DONNEES}}.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+from importlib import resources
+from pathlib import Path
+from typing import Any
+
+from . import __version__, katex
+from . import pack as P
+from .markdown import vers_html
+from .texte import proteger_formules, slug
+from .valider import Options, Rapport, valider
+
+
+class PackInvalide(Exception):
+    def __init__(self, rapport: Rapport):
+        super().__init__(rapport.texte())
+        self.rapport = rapport
+
+
+def _gabarit() -> str:
+    return resources.files("partiel_pret").joinpath("gabarit/page.html").read_text(encoding="utf-8")
+
+
+def _json_pour_script(donnees: Any) -> str:
+    """JSON sûr à l'intérieur d'une balise <script> (aucun « </script> » possible)."""
+    texte = json.dumps(donnees, ensure_ascii=False, separators=(",", ":"))
+    return (texte.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
+def cle_stockage(pack: dict[str, Any]) -> str:
+    """Clé localStorage propre au pack : change si les questions changent (progression remise à zéro)."""
+    empreinte = hashlib.sha256(
+        json.dumps([pack["questions"], pack["meta"].get("version")], sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()[:10]
+    return f"partiel-pret:{slug(pack['titre'])}:{empreinte}"
+
+
+def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
+    """Format compact attendu par le JavaScript de la page (identique à la référence)."""
+    return {
+        "levels": [f"Niveau {k + 1} · {n}" for k, n in enumerate(pack["niveaux"])],
+        "qs": [
+            {
+                "l": q["niveau"],
+                "m": q["multi"],
+                "q": proteger_formules(q["enonce"]),
+                "o": [proteger_formules(o) for o in q["options"]],
+                "a": q["reponses"],
+                "e": proteger_formules(q["explication"]),
+                "s": html.escape(q["source"]),
+            }
+            for q in pack["questions"]
+        ],
+        "key": cle_stockage(pack),
+        "src": P.TYPES_SOURCE[pack.get("type_source", "page")],
+    }
+
+
+def html_resume(pack: dict[str, Any]) -> str:
+    sections = pack["resume"]["sections"]
+    ids = [s.get("id", f"r-{k + 1}") for k, s in enumerate(sections)]
+    nav = "".join(
+        f'<a href="#resume" data-go="{sid}">{proteger_formules(s.get("nav", s["titre"]))}</a>'
+        for sid, s in zip(ids, sections)
+    )
+    corps = []
+    for sid, s in zip(ids, sections):
+        contenu = vers_html(s["contenu"]) if s.get("format") == "markdown" else proteger_formules(s["contenu"])
+        corps.append(f'<section id="{sid}">\n<h2>{proteger_formules(s["titre"])}</h2>\n{contenu}\n</section>')
+    return f'<div class="secnav scroll">{nav}</div>\n' + "\n\n".join(corps)
+
+
+_RENVOIS = {
+    "page": "Les numéros de page renvoient au PDF du cours.",
+    "diapo": "Les numéros de diapo renvoient au PDF du cours.",
+    "section": "Les numéros renvoient aux sections de l'onglet Résumé.",
+    "programme": "Les références renvoient au programme officiel de mathématiques.",
+}
+_URL_SURE = re.compile(r"^(https?://|/|\./|\.\./|#)[^\s\"'<>]*$|^[\w.-]+\.html?(#[\w-]*)?$")
+
+
+class LienInvalide(ValueError):
+    pass
+
+
+def lien_retour(texte: str, url: str) -> str:
+    """Lien « ← … » du pied de page. Seuls http(s), chemins relatifs et ancres sont acceptés."""
+    if not _URL_SURE.match(url):
+        raise LienInvalide(f"lien de retour refusé : « {url} » (http(s)://…, chemin relatif ou #ancre seulement)")
+    return f'<a href="{html.escape(url)}">{html.escape(texte)}</a>'
+
+
+def html_pied(pack: dict[str, Any], pour: str | None, retour: tuple[str, str] | None = None) -> str:
+    meta = pack["meta"]
+    type_source = pack.get("type_source", "page")
+    lignes = []
+    if retour:
+        lignes.append(lien_retour(*retour))
+    doc = meta.get("document_source")
+    if doc:
+        pages = f" ({meta['nb_pages']} pages)" if meta.get("nb_pages") else ""
+        origine = "d'après" if type_source == "programme" else "tirés uniquement de"
+        lignes.append(f"Résumé et questions {origine} « {html.escape(doc)} »{pages}. {_RENVOIS[type_source]}")
+    lignes.append('<span class="verif">Vérifie toujours avec ton cours :</span> cette page aide à réviser, '
+                  "elle ne remplace ni le cours ni l'enseignant, et une erreur reste possible.")
+    client = (pour if pour is not None else meta.get("client", "")).strip()
+    if client:
+        lignes.append(f"Fait pour {html.escape(client)} — usage personnel.")
+    lignes.append(f"Version {html.escape(meta['version'])} · {html.escape(meta['date'])}.")
+    return "\n".join(f"<p>{l}</p>" for l in lignes)
+
+
+def generer_html(pack: dict[str, Any], *, pour: str | None = None, forcer: bool = False,
+                 options: Options | None = None, autonome: bool = True,
+                 retour: tuple[str, str] | None = None) -> str:
+    """Valide puis fabrique la page. Lève PackInvalide si le pack a des erreurs (sauf forcer=True).
+
+    autonome=True : KaTeX et polices embarqués, aucun appel réseau (voir katex.py).
+    retour=(texte, url) : lien facultatif en pied de page, ex. ("← Partiel Prêt", "../index.html").
+    """
+    rapport = valider(pack, options)
+    if rapport.erreurs and not forcer:
+        raise PackInvalide(rapport)
+    pack = P.normaliser(pack)
+    etiquette = pack.get("etiquette") or f"{pack['niveau_etudes']} · {pack['matiere']}"
+    sous_titre = pack.get("sous_titre", "")
+    valeurs = {
+        "TITRE_PAGE": html.escape(re.sub(r"<[^>]+>", "", pack["titre"])),
+        "DESCRIPTION": html.escape(f"Page de révision : {pack['titre']}. Résumé du cours et QCM corrigé."),
+        "VERSION_MOTEUR": __version__,
+        "TETE": katex.tete(autonome),
+        "SCRIPTS_KATEX": katex.scripts(autonome),
+        "ETIQUETTE": proteger_formules(etiquette),
+        "TITRE": proteger_formules(pack["titre"]),
+        "SOUS_TITRE": proteger_formules(sous_titre),
+        "RESUME": html_resume(pack),
+        "PIED": html_pied(pack, pour, retour),
+        "DONNEES": _json_pour_script(donnees_qcm(pack)),
+    }
+    # Remplacement en une passe : un {{NOM}} écrit dans le contenu n’est jamais réinterprété.
+    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valeurs[m.group(1)], _gabarit())
+
+
+def generer_fichier(entree: str | Path, sortie: str | Path, **kwargs: Any) -> Path:
+    page = generer_html(P.charger(entree), **kwargs)
+    sortie = Path(sortie)
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(page, encoding="utf-8")
+    return sortie

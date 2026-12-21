@@ -1,0 +1,518 @@
+{
+  "format": "histoire/1",
+  "titre": "Dans ce monde, chaque erreur corrigée devient un bouclier",
+  "langue": "fr",
+  "regle": "Dans ce monde, chaque erreur corrigée en révisant devient un bouclier le jour du partiel.",
+  "resume": "Nora ne fait jamais d'exercice pour ne jamais se tromper, son colocataire Sami se trompe sans arrêt et corrige tout. Au partiel, elle a zéro bouclier ; Sami lui donne ses erreurs corrigées et elle apprend à se tromper pendant la pause.",
+  "tropes": [
+    "regle_etrange",
+    "compteur",
+    "fenetre_systeme",
+    "retournement",
+    "mentor"
+  ],
+  "source": {
+    "type": "originale"
+  },
+  "audience": {
+    "enfants": false
+  },
+  "voix": {
+    "moteur": "auto",
+    "voix": "ff_siwis",
+    "vitesse": 1.0
+  },
+  "style": {
+    "accent": "#7cf0ff",
+    "sous_titres": "mot",
+    "bandeau": "debut",
+    "rendu": "vif"
+  },
+  "graine": 101,
+  "personnages": {
+    "nora": {
+      "nom": "Nora",
+      "peau": "mat",
+      "cheveux": "queue",
+      "couleur_cheveux": "#2b1b12",
+      "haut": "#f1faee",
+      "bas": "#1d3557",
+      "accessoire": "lunettes",
+      "couleur_accessoire": "#222222"
+    },
+    "sami": {
+      "nom": "Sami",
+      "peau": "fonce",
+      "cheveux": "boucles",
+      "couleur_cheveux": "#111111",
+      "haut": "#e63946",
+      "bas": "#2b2d42",
+      "tenue": "capuche"
+    },
+    "diallo": {
+      "nom": "M. Diallo",
+      "peau": "tres_fonce",
+      "cheveux": "court",
+      "couleur_cheveux": "#9e9e9e",
+      "haut": "#457b9d",
+      "bas": "#1d3557",
+      "tenue": "costume",
+      "taille": 1.1
+    }
+  },
+  "plans": [
+    {
+      "texte": "Dans ce monde, chaque erreur corrigée en révisant devient un *bouclier*.",
+      "camera": "drone",
+      "decor": "ecole",
+      "ambiance": "jour",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -2.5,
+          "z": 0.6,
+          "action": "marche",
+          "vers": [
+            0.5,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "texte": "Le jour du partiel, chaque mauvaise réponse coûte un point. Sauf si un bouclier l'arrête.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "diallo",
+          "x": 0,
+          "z": 0.4,
+          "expression": "suspicieux"
+        }
+      ],
+      "systeme": {
+        "titre": "RÈGLEMENT",
+        "lignes": [
+          "Erreur au partiel : -1 point",
+          "Erreur corrigée avant : +1 bouclier"
+        ]
+      },
+      "son": "notification"
+    },
+    {
+      "texte": "Moi, c'est Nora. Je ne fais *jamais* d'erreur.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": 0,
+          "z": 0.6,
+          "expression": "fier",
+          "etiquette": "0 ERREUR"
+        }
+      ]
+    },
+    {
+      "texte": "Parce que je ne fais jamais d'exercice. Je relis. Je surligne.",
+      "camera": "moyen",
+      "decor": "chambre",
+      "ambiance": "nuit",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": 0,
+          "z": 0.4,
+          "action": "assis",
+          "expression": "neutre"
+        }
+      ],
+      "objets": [
+        {
+          "type": "livre",
+          "main": "nora"
+        }
+      ]
+    },
+    {
+      "texte": "Mon coloc Sami, lui, rate tout. Tout le temps.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "sami",
+          "x": 0,
+          "z": 0.4,
+          "action": "rit",
+          "etiquette": {
+            "texte": "ERREURS {n}",
+            "de": 0,
+            "a": 147,
+            "couleur": "#ff6b6b"
+          }
+        }
+      ]
+    },
+    {
+      "texte": "Trois heures du matin. Il rate encore une question sur la loi normale. Et il rit.",
+      "camera": "large",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.4,
+          "z": 0.4,
+          "action": "assis",
+          "regard": "sami",
+          "expression": "suspicieux"
+        },
+        {
+          "id": "sami",
+          "x": 1.4,
+          "z": 0.2,
+          "action": "ecran",
+          "expression": "rire"
+        }
+      ],
+      "objets": [
+        {
+          "type": "horloge",
+          "x": 0,
+          "z": -2
+        }
+      ]
+    },
+    {
+      "texte": "« Pourquoi tu te fais du mal ? »",
+      "camera": {
+        "type": "epaule",
+        "cible": "nora",
+        "autre": "sami"
+      },
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.2,
+          "z": 0.4,
+          "regard": "sami",
+          "expression": "suspicieux"
+        },
+        {
+          "id": "sami",
+          "x": 1.2,
+          "z": 0.4,
+          "regard": "nora",
+          "expression": "sourire"
+        }
+      ],
+      "parle": "nora"
+    },
+    {
+      "texte": "« Je ne me fais pas du mal. Je fais mes erreurs *maintenant*. »",
+      "camera": {
+        "type": "epaule",
+        "cible": "sami",
+        "autre": "nora"
+      },
+      "parle": "sami",
+      "voix": {
+        "voix": "grave"
+      }
+    },
+    {
+      "texte": "Je l'ai trouvé ridicule.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.2,
+          "z": 0.4,
+          "expression": "clin",
+          "regard": "camera"
+        }
+      ]
+    },
+    {
+      "texte": "Le jour du partiel, l'amphi s'est rempli de fenêtres bleues.",
+      "camera": "large",
+      "decor": "ecole",
+      "ambiance": "jour",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.6,
+          "z": 0.6,
+          "expression": "neutre"
+        },
+        {
+          "id": "sami",
+          "x": 1.6,
+          "z": 0.6,
+          "expression": "sourire"
+        }
+      ],
+      "foule": 14,
+      "effets": [
+        "lucioles"
+      ],
+      "son": "whoosh"
+    },
+    {
+      "texte": "Sami : cent quarante-sept boucliers. Le record de la promo.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "sami",
+          "x": 1.6,
+          "z": 0.6,
+          "expression": "fier",
+          "etiquette": {
+            "texte": "147 BOUCLIERS",
+            "couleur": "#7cf0ff"
+          }
+        }
+      ],
+      "effets": [
+        "aura"
+      ],
+      "effet_couleur": "#7cf0ff",
+      "son": "sparkle"
+    },
+    {
+      "texte": "Moi : *zéro*.",
+      "camera": "zoom",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.6,
+          "z": 0.6,
+          "expression": "choc",
+          "etiquette": {
+            "texte": "0 BOUCLIER",
+            "couleur": "#ff6b6b"
+          }
+        }
+      ],
+      "son": "impact"
+    },
+    {
+      "texte": "Question un. Je suis sûre de moi. Faux. Moins un point.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.6,
+          "z": 0.6,
+          "expression": "peur",
+          "etiquette": {
+            "texte": "-1 POINT",
+            "couleur": "#ff6b6b"
+          }
+        }
+      ],
+      "effets": [
+        "tremblement"
+      ],
+      "son": "glitch"
+    },
+    {
+      "texte": "Question deux. Faux aussi. Une erreur que je n'avais jamais faite. Parce que je n'avais jamais *essayé*.",
+      "camera": "contre_plongee",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.6,
+          "z": 0.6,
+          "expression": "triste",
+          "etiquette": {
+            "texte": "-2 POINTS",
+            "couleur": "#ff6b6b"
+          }
+        }
+      ],
+      "son": "error"
+    },
+    {
+      "texte": "À côté, Sami se trompe aussi. Mais un bouclier s'allume, et l'erreur rebondit.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "sami",
+          "x": 1.6,
+          "z": 0.6,
+          "action": "magie",
+          "expression": "determine",
+          "etiquette": {
+            "texte": "146 BOUCLIERS",
+            "couleur": "#7cf0ff"
+          }
+        }
+      ],
+      "effets": [
+        "onde"
+      ],
+      "effet_couleur": "#7cf0ff",
+      "son": "sparkle"
+    },
+    {
+      "texte": "J'ai compris. Ses erreurs, il les avait déjà payées. En révisant.",
+      "camera": "gros_plan",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": -1.6,
+          "z": 0.6,
+          "action": "pense",
+          "expression": "neutre",
+          "regard": "droite"
+        }
+      ]
+    },
+    {
+      "texte": "À la pause, il m'a tendu un cahier.",
+      "camera": "deux",
+      "decor": "rue",
+      "acteurs": [
+        {
+          "id": "sami",
+          "x": 1.1,
+          "z": 0.4,
+          "regard": "nora",
+          "expression": "sourire"
+        },
+        {
+          "id": "nora",
+          "x": -1.1,
+          "z": 0.4,
+          "regard": "sami",
+          "expression": "triste"
+        }
+      ],
+      "objets": [
+        {
+          "type": "livre",
+          "main": "sami"
+        }
+      ]
+    },
+    {
+      "texte": "« Toutes mes erreurs. Avec les corrections. Refais-les, tu en auras à toi. »",
+      "camera": {
+        "type": "epaule",
+        "cible": "sami",
+        "autre": "nora"
+      },
+      "parle": "sami",
+      "voix": {
+        "voix": "grave"
+      }
+    },
+    {
+      "texte": "J'avais quarante minutes. J'ai fait trente-deux erreurs.",
+      "camera": "moyen",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": 0,
+          "z": 0.4,
+          "action": "assis",
+          "expression": "determine",
+          "etiquette": {
+            "texte": "ERREURS {n}",
+            "de": 0,
+            "a": 32,
+            "couleur": "#ff6b6b"
+          }
+        }
+      ],
+      "objets": [
+        {
+          "type": "livre",
+          "main": "nora"
+        },
+        {
+          "type": "horloge",
+          "x": 1.8,
+          "z": -1.5
+        }
+      ],
+      "son": "typing"
+    },
+    {
+      "texte": "Et je les ai *toutes* corrigées.",
+      "camera": "contre_plongee",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": 0,
+          "z": 0.4,
+          "action": "celebre",
+          "expression": "fier",
+          "etiquette": {
+            "texte": "32 BOUCLIERS",
+            "couleur": "#7cf0ff"
+          }
+        }
+      ],
+      "effets": [
+        "rayon"
+      ],
+      "effet_couleur": "#7cf0ff",
+      "son": "riser"
+    },
+    {
+      "texte": "Deuxième épreuve. Question un. Faux.",
+      "camera": "gros_plan",
+      "decor": "ecole",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": 0,
+          "z": 0.6,
+          "expression": "peur",
+          "etiquette": {
+            "texte": "32 BOUCLIERS",
+            "couleur": "#7cf0ff"
+          }
+        }
+      ],
+      "son": "glitch"
+    },
+    {
+      "texte": "Mais cette fois, quelque chose s'est allumé devant moi.",
+      "camera": "zoom",
+      "acteurs": [
+        {
+          "id": "nora",
+          "x": 0,
+          "z": 0.6,
+          "expression": "sourire",
+          "etiquette": {
+            "texte": "31 BOUCLIERS",
+            "couleur": "#7cf0ff"
+          }
+        }
+      ],
+      "effets": [
+        "onde",
+        "etincelles"
+      ],
+      "effet_couleur": "#7cf0ff",
+      "son": "sparkle"
+    }
+  ],
+  "fin": {
+    "type": "suite",
+    "texte": "Partie 2 ?"
+  },
+  "publication": {
+    "titre": "Dans ce monde, chaque erreur corrigée devient un bouclier #shorts",
+    "accroche": "Elle ne se trompait jamais. C'était son problème.",
+    "description": "Nora ne faisait jamais d'erreur… parce qu'elle ne faisait jamais d'exercice. Les erreurs, c'est en révisant qu'il faut les faire.",
+    "question": "Tu es plutôt Nora ou Sami ?",
+    "hashtags": [
+      "#danscemonde",
+      "#partiels",
+      "#etudiant",
+      "#animation",
+      "#shorts"
+    ]
+  }
+}

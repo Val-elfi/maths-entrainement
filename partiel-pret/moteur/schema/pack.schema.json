@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://partiel-pret.local/schema/pack.schema.json",
+  "title": "Pack Partiel Prêt",
+  "description": "Données d'une page de révision : résumé du cours + QCM corrigé. Les textes sont du HTML léger ; formules entre $…$ (en ligne) ou $$…$$ (centrées). Les contrôles de fond (réponses, LaTeX, longueurs…) sont faits par `python -m partiel_pret valider`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "titre", "matiere", "niveau_etudes", "resume", "niveaux", "questions", "meta"],
+  "properties": {
+    "format": { "const": "partiel-pret/pack@1" },
+    "titre": { "type": "string", "minLength": 1, "description": "Titre de la page (h1)." },
+    "sous_titre": { "type": "string", "description": "Une phrase sous le titre." },
+    "matiere": { "type": "string", "minLength": 1, "examples": ["Maths", "Statistiques"] },
+    "niveau_etudes": { "type": "string", "minLength": 1, "description": "Texte libre affiché.", "examples": ["M1 MIAGE", "L2 – L3"] },
+    "niveau_scolaire": {
+      "description": "Niveau normalisé, de la 6e au master. Au collège (6e–3e), le validateur signale le LaTeX trop lourd.",
+      "enum": ["6e", "5e", "4e", "3e", "2nde", "1re", "Tle", "L1", "L2", "L3", "M1", "M2"]
+    },
+    "etiquette": { "type": "string", "description": "Pastille rouge au-dessus du titre. Par défaut : « niveau_etudes · matiere »." },
+    "type_source": {
+      "description": "Nature des sources citées : page ou diapo d'un cours, section du résumé (packs de démo), ou partie du programme officiel (packs originaux).",
+      "enum": ["page", "diapo", "section", "programme"],
+      "default": "page"
+    },
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sections"],
+      "properties": {
+        "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/section" } }
+      }
+    },
+    "niveaux": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Noms des niveaux, du plus simple au plus difficile. La page affiche « Niveau k · nom ».",
+      "examples": [["Limpide", "Propriétés", "Formules", "Calculs et pièges"]]
+    },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "version"],
+      "properties": {
+        "client": { "type": "string", "description": "Prénom affiché : « Fait pour … — usage personnel ». Vide = pas de mention." },
+        "date": { "type": "string", "format": "date" },
+        "version": { "type": "string", "minLength": 1 },
+        "document_source": { "type": "string", "description": "Nom du cours d'origine, cité en pied de page." },
+        "nb_pages": { "type": "integer", "minimum": 1 },
+        "auteur": { "type": "string" },
+        "licence": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titre", "contenu"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z][\\w-]*$", "description": "Ancre ; par défaut r-1, r-2…" },
+        "nav": { "type": "string", "description": "Libellé court dans le menu du résumé." },
+        "titre": { "type": "string", "minLength": 1 },
+        "format": { "enum": ["html", "markdown"], "default": "html" },
+        "contenu": {
+          "type": "string",
+          "minLength": 1,
+          "description": "HTML (classes utiles : lead, steps, formulas, scroll) ou Markdown simple (##, -, 1., tableaux, >, **gras**)."
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["niveau", "multi", "enonce", "options", "reponses", "explication", "source"],
+      "properties": {
+        "id": { "type": "string" },
+        "niveau": { "type": "integer", "minimum": 0, "description": "Indice dans « niveaux » (0 = le plus simple)." },
+        "multi": { "type": "boolean", "description": "true = trèfle ☘, plusieurs réponses possibles." },
+        "enonce": { "type": "string", "minLength": 1 },
+        "options": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string", "minLength": 1 } },
+        "reponses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "type": "integer", "minimum": 0, "description": "Indice de l'option (0 = première)." },
+              { "type": "string", "description": "Texte exact de l'option (plus sûr quand un modèle écrit le pack)." }
+            ]
+          }
+        },
+        "explication": { "type": "string", "minLength": 1 },
+        "source": {
+          "type": ["string", "integer"],
+          "description": "Page(s) ou diapo(s) : « 12 », « 12-13 », « 5, 9 ». Avec type_source « programme » : référence libre (« BO 2019, 1re spé, Second degré »)."
+        }
+      }
+    }
+  }
+}
