@@ -361,8 +361,8 @@ Q("s2-02", 2, "sta2", "Une série a pour minimum 5, Q1 = 12, médiane 15, Q3 = 2
   "9", ["25", "6", "3"],
   r"Écart interquartile = Q3 − Q1 = 21 − 12 = 9 : c'est la longueur de la « boîte » du diagramme en boîte. « 25 » est l'étendue (30 − 5) ; « 6 » est Q3 − médiane.")
 Q("s2-03", 2, "sta", "Dans un diagramme circulaire, un secteur a un angle de 72°. Quelle part du total représente-t-il ?",
-  "20 %", ["72 %", "7,2 %", "36 %"],
-  r"Le disque entier (360°) représente 100 % : $\frac{72}{360} = \frac{1}{5} = 20\,\%$. « 72 % » lit l'angle comme un pourcentage ; « 36 % » rapporte l'angle à 200°.")
+  "20 %", ["72 %", "7,2 %", "0,2 %"],
+  r"Le disque entier (360°) représente 100 % : $\frac{72}{360} = \frac{1}{5} = 20\,\%$. « 72 % » lit l'angle comme un pourcentage ; « 0,2 % » trouve bien $\frac{72}{360} = 0{,}2$ mais oublie de multiplier par 100 ; « 7,2 % » divise l'angle par 10 au lieu de le rapporter aux 360° du disque.")
 
 Q("p2-01", 2, "pro", "Le tableau donne la répartition des 200 élèves d'un niveau." + TAB_ELEVES +
   "On choisit une fille au hasard. Quelle est la probabilité qu'elle soit demi-pensionnaire ?",
@@ -458,8 +458,8 @@ Q("f3-03", 3, "fon2", r"On a $f(x) = -x^2 + 4$. Quelles affirmations sont vraies
   r"$f(-3) = -(-3)^2 + 4 = -9 + 4 = -5$ (le carré d'abord, puis le signe moins). $f(0) = 4$ et $f(2) = 0$. 4 n'a qu'un antécédent, 0, car $-x^2 + 4 = 4 \iff x = 0$. « 13 » traite $-x^2$ comme $(-x)^2$ : $9 + 4$.")
 
 Q("s3-01", 3, "sta", "La moyenne de 5 notes vaut 12. On ajoute une 6e note : 18. Quelle est la nouvelle moyenne ?",
-  "13", ["15", "12,5", "13,5"],
-  r"Somme des 5 notes : $5 \times 12 = 60$. Nouvelle somme : $60 + 18 = 78$, et $78 \div 6 = 13$. « 15 » fait la moyenne de 12 et 18 comme si 12 était une seule note.")
+  "13", ["15", "5", "15,6"],
+  r"Somme des 5 notes : $5 \times 12 = 60$. Nouvelle somme : $60 + 18 = 78$, et $78 \div 6 = 13$. « 15 » fait la moyenne de 12 et 18 comme si 12 était une seule note ; « 15,6 » $= 78 \div 5$ divise par l'ancien nombre de notes ; « 5 » $= (12 + 18) \div 6$ prend la moyenne 12 pour la somme des 5 notes.")
 Q("s3-02", 3, "sta", "Durées d'attente regroupées par classes :" + TAB_CLASSES +
   "En prenant le centre de chaque classe, quelle est la durée moyenne ?",
   "11 min", ["10 min", "15 min", "7,5 min"],

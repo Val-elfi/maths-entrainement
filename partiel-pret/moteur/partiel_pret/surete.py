@@ -22,7 +22,7 @@ import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
-from .texte import decouper, formule_html
+from .texte import decouper, formule_collee, ouverture_collee, ponctuation_collee
 
 # Balises permises (sans aucun attribut, sauf « class »).
 BALISES = frozenset({
@@ -132,12 +132,19 @@ class _Nettoyeur(HTMLParser):
         if self.jete:
             return
         pos = 0
-        for m in _MARQUE.finditer(donnees):
-            self._texte(donnees[pos:m.start()])
+        marques = list(_MARQUE.finditer(donnees))
+        for k, m in enumerate(marques):
             seg = self.formules[int(m.group(1))]
-            self.sortie.append(formule_html(seg))
-            self.brut.append(("$$" if seg.affiche else "$") + seg.texte + ("$$" if seg.affiche else "$"))
+            avant = donnees[pos:m.start()]
+            ouv, n_ouv = ("", 0) if seg.affiche else ouverture_collee(avant)
+            self._texte(avant[:len(avant) - n_ouv])
             pos = m.end()
+            fin = marques[k + 1].start() if k + 1 < len(marques) else len(donnees)
+            colle, n = ponctuation_collee(donnees[pos:fin])
+            self.sortie.append(formule_collee(seg, html.escape(colle, quote=False), html.escape(ouv, quote=False)))
+            self.brut.append(avant[len(avant) - n_ouv:] + ("$$" if seg.affiche else "$") + seg.texte
+                             + ("$$" if seg.affiche else "$") + donnees[pos:pos + n])
+            pos += n
         self._texte(donnees[pos:])
 
     def _texte(self, t: str) -> None:

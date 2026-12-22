@@ -95,14 +95,14 @@
    "enonce": "Une clé de chiffrement fait 8 bits ; on la tire au hasard, toutes les clés étant équiprobables. Quelle est la probabilité de tomber sur une clé donnée ?",
    "options": [
     "$\\dfrac{1}{8}$",
-    "$\\dfrac{8}{256}$",
+    "$\\dfrac{1}{64}$",
     "$\\dfrac{1}{256}$",
     "$\\dfrac{1}{16}$"
    ],
    "reponses": [
     "$\\dfrac{1}{256}$"
    ],
-   "explication": "Chaque bit vaut 0 ou 1 : il y a $2^8 = 256$ clés équiprobables, d'où $\\frac{1}{256}$. « $\\frac{1}{8}$ » compte les bits au lieu des clés ; « $\\frac{1}{16}$ » vaut $2^{-4}$ (clé de 4 bits) ; « $\\frac{8}{256}$ » multiplie par le nombre de bits sans raison.",
+   "explication": "Chaque bit vaut 0 ou 1 : il y a $2^8 = 256$ clés équiprobables, d'où $\\frac{1}{256}$. « $\\frac{1}{8}$ » compte les bits au lieu des clés ; « $\\frac{1}{16}$ » vaut $2^{-4}$ (clé de 4 bits) ; « $\\frac{1}{64}$ » calcule $8^2 = 64$ au lieu de $2^8 = 256$ (confusion entre base et exposant).",
    "source": "[S14] UGA, licence info L1 « analyse élémentaire et intro stats-probas » ; [S14] UGA, licence info L2 « statistique et calcul des probabilités » — dénombrement, probabilités discrètes"
   },
   {
@@ -418,7 +418,7 @@
    "id": "k0-04",
    "niveau": 0,
    "multi": false,
-   "enonce": "Pour quelle valeur de $c$ la fonction $f$ définie par $f(x) = cx$ sur $[0 ; 2]$ et $f(x) = 0$ ailleurs est-elle une densité de probabilité ?",
+   "enonce": "Pour quelle valeur de $c$ la fonction $f$ définie par $f(x) = cx$ sur $[0 ; 2]$ et $f(x) = 0$ ailleurs est-elle une densité de probabilité ? (On donne $\\int_0^2 x\\,dx = 2$.)",
    "options": [
     "$c = \\dfrac{1}{2}$",
     "$c = 2$",
@@ -428,7 +428,7 @@
    "reponses": [
     "$c = \\dfrac{1}{2}$"
    ],
-   "explication": "Il faut $f \\geq 0$ et $\\int_0^2 cx\\,dx = c \\times \\frac{2^2}{2} = 2c = 1$, donc $c = \\frac{1}{2}$. Avec « $c = 1$ » l'aire vaut 2 ; avec « $c = 2$ » elle vaut 4 ; « $c = \\frac{1}{4}$ » oublie le $\\frac{1}{2}$ de la primitive $\\frac{x^2}{2}$.",
+   "explication": "Il faut $f \\geq 0$ et $\\int_0^2 cx\\,dx = c \\times \\frac{2^2}{2} = 2c = 1$, donc $c = \\frac{1}{2}$. Avec « $c = 1$ » l'aire vaut 2 ; avec « $c = 2$ » elle vaut 4 ; « $c = \\frac{1}{4}$ » donne une aire de $\\frac{1}{2}$ : il divise deux fois par 2 (le $\\frac{1}{2}$ de la primitive $\\frac{x^2}{2}$ est déjà compté dans $\\int_0^2 x\\,dx = 2$).",
    "source": "[S16] Dauphine, L3 MIAGE S5 « probabilités et statistiques » ; [S15] Paris Nanterre, MIAGE L2 « analyse et probabilités S3, S4 » — lois continues, loi normale"
   },
   {

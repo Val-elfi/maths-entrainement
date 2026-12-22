@@ -14,7 +14,7 @@
     "nav": "1. Suites",
     "titre": "1. Suites : récurrence, limites, convergence",
     "format": "markdown",
-    "contenu": "- **Récurrence** : pour montrer $P(n)$ pour tout $n \\geq n_0$ : **initialisation** ($P(n_0)$ vraie), **hérédité** (si $P(n)$ est vraie, alors $P(n + 1)$ l'est), puis conclusion. Sert à prouver une formule ($u_n = 2^n - 1$), un encadrement ($1 \\leq u_n \\leq 2$), une monotonie ($u_n \\leq u_{n+1}$).\n- **Suites géométriques** $q^n$ : si $q > 1$, $q^n \\to +\\infty$ ; si $-1 < q < 1$, $q^n \\to 0$ ; si $q = 1$, constante ; si $q \\leq -1$, pas de limite.\n- **Lever une indétermination** : factoriser par le terme prépondérant ($\\frac{3n + 1}{n + 2} = \\frac{3 + 1/n}{1 + 2/n}$) ; croissances comparées ($\\frac{n^k}{q^n} \\to 0$ pour $q > 1$).\n- **Comparaison** : si $u_n \\geq v_n$ et $v_n \\to +\\infty$, alors $u_n \\to +\\infty$. **Gendarmes** : si $v_n \\leq u_n \\leq w_n$ et $v_n, w_n \\to \\ell$, alors $u_n \\to \\ell$.\n- **Convergence monotone** : croissante et majorée ⇒ converge (limite $\\leq$ tout majorant) ; croissante non majorée ⇒ $+\\infty$. Un majorant n'est **pas** forcément la limite.\n- **Suite récurrente** $u_{n+1} = f(u_n)$, avec $f$ continue : si $u_n \\to \\ell$, alors $\\ell = f(\\ell)$ (point fixe). Pour $u_{n+1} = au_n + b$ avec $a \\neq 1$, la suite $v_n = u_n - \\ell$ est géométrique de raison $a$.\n- **Seuil** : $q^n < s$ se résout avec $\\ln$ ; si $\\ln q < 0$, **le sens de l'inégalité change** quand on divise."
+    "contenu": "- **Récurrence** : pour montrer $P(n)$ pour tout $n \\geq n_0$ : **initialisation** ($P(n_0)$ vraie), **hérédité** (si $P(n)$ est vraie, alors $P(n + 1)$ l'est), puis conclusion. Sert à prouver une formule ($u_n = 2^n - 1$), un encadrement ($1 \\leq u_n \\leq 2$), une monotonie ($u_n \\leq u_{n+1}$).\n- **Suites géométriques** $q^n$ : si $q > 1$, $q^n \\to +\\infty$ ; si $-1 < q < 1$, $q^n \\to 0$ ; si $q = 1$, constante ; si $q \\leq -1$, pas de limite.\n- **Lever une indétermination** : factoriser par le terme prépondérant ($\\frac{3n + 1}{n + 2} = \\frac{3 + 1/n}{1 + 2/n}$) ; croissances comparées ($\\frac{n^k}{q^n} \\to 0$ pour $q > 1$).\n- **Comparaison** : si $u_n \\geq v_n$ et $v_n \\to +\\infty$, alors $u_n \\to +\\infty$. **Gendarmes** : si $v_n \\leq u_n \\leq w_n$ et $v_n, w_n \\to \\ell$, alors $u_n \\to \\ell$.\n- **Convergence monotone** : croissante et majorée ⇒ converge (limite $\\leq$ tout majorant) ; croissante non majorée ⇒ $+\\infty$. Un majorant n'est **pas** forcément la limite.\n- **Suite récurrente** $u_{n+1} = f(u_n)$, avec $f$ continue : si $u_n \\to \\ell$, alors $\\ell = f(\\ell)$ (point fixe). Pour $u_{n+1} = au_n + b$ avec $a \\neq 1$, on pose $\\ell = \\frac{b}{1 - a}$ (le point fixe : $\\ell = a\\ell + b$) ; la suite $v_n = u_n - \\ell$ est géométrique de raison $a$.\n- **Seuil** : $q^n < s$ se résout avec $\\ln$ ; si $\\ln q < 0$, **le sens de l'inégalité change** quand on divise."
    },
    {
     "id": "r-limites",
@@ -28,7 +28,7 @@
     "nav": "3. Dérivation, convexité",
     "titre": "3. Dérivation et convexité",
     "format": "markdown",
-    "contenu": "| Fonction | Dérivée |\n|---|---|\n| $u^n$ | $n\\,u'\\,u^{n-1}$ |\n| $\\sqrt{u}$ | $\\frac{u'}{2\\sqrt{u}}$ |\n| $e^u$ | $u'e^u$ |\n| $\\ln u$ ($u > 0$) | $\\frac{u'}{u}$ |\n| $\\cos u$ ; $\\sin u$ | $-u'\\sin u$ ; $u'\\cos u$ |\n| $v \\circ u$ | $(v' \\circ u) \\times u'$ |\n\n- **Convexe** sur $I$ : courbe au-dessus de ses tangentes, sous ses cordes ; équivaut à $f'$ croissante, à $f'' \\geq 0$. **Concave** : l'inverse.\n- **Point d'inflexion** : la courbe traverse sa tangente ; $f''$ s'annule **en changeant de signe**. Ne pas confondre avec $f'(x) = 0$ (extremum).\n- **Inégalités par convexité** : $e^x \\geq x + 1$ (tangente en 0) ; $\\ln x \\leq x - 1$ (tangente en 1).\n- **Extremum** : étudier le signe de $f'$, puis **calculer la valeur** $f(x_0)$ (ne pas répondre par l'abscisse)."
+    "contenu": "| Fonction | Dérivée |\n|---|---|\n| $u^n$ | $n\\,u'\\,u^{n-1}$ |\n| $\\sqrt{u}$ | $\\frac{u'}{2\\sqrt{u}}$ |\n| $e^u$ | $u'e^u$ |\n| $\\ln u$ ($u > 0$) | $\\frac{u'}{u}$ |\n| $\\cos u$ ; $\\sin u$ | $-u'\\sin u$ ; $u'\\cos u$ |\n| $v \\circ u$ | $(v' \\circ u) \\times u'$ |\n\n- **Convexe** sur $I$ : courbe sous ses cordes (définition) ; pour $f$ deux fois dérivable, cela équivaut à : courbe au-dessus de ses tangentes, $f'$ croissante, $f'' \\geq 0$. **Concave** : l'inverse.\n- **Point d'inflexion** : la courbe traverse sa tangente ; $f''$ s'annule **en changeant de signe**. Ne pas confondre avec $f'(x) = 0$ (extremum).\n- **Inégalités par convexité** : $e^x \\geq x + 1$ (tangente en 0) ; $\\ln x \\leq x - 1$ (tangente en 1).\n- **Extremum** : étudier le signe de $f'$, puis **calculer la valeur** $f(x_0)$ (ne pas répondre par l'abscisse)."
    },
    {
     "id": "r-ln",
@@ -42,14 +42,14 @@
     "nav": "5. Primitives, éq. diff.",
     "titre": "5. Primitives et équations différentielles",
     "format": "markdown",
-    "contenu": "- $F$ est une primitive de $f$ sur $I$ si $F' = f$. Deux primitives diffèrent d'une **constante**. Vérifier une primitive : la dériver.\n\n| $f$ | Primitive |\n|---|---|\n| $x^n$ ($n \\neq -1$) | $\\frac{x^{n+1}}{n + 1}$ |\n| $\\frac{1}{x}$ ($x > 0$) | $\\ln x$ |\n| $e^{ax}$ | $\\frac{1}{a}e^{ax}$ |\n| $u'e^u$ ; $\\frac{u'}{u}$ ($u > 0$) | $e^u$ ; $\\ln u$ |\n| $u'u^n$ | $\\frac{u^{n+1}}{n + 1}$ |\n| $\\sin$ ; $\\cos$ | $-\\cos$ ; $\\sin$ |\n\n- **Équation sans second membre** $y' = ay$ : solutions $x \\mapsto Ce^{ax}$, $C \\in \\mathbb{R}$.\n- **Équation** $y' = ay + b$, avec $a \\neq 0$ : solution constante $-\\frac{b}{a}$, puis $y = Ce^{ax} - \\frac{b}{a}$. Une condition initiale $y(0) = y_0$ fixe $C$.\n- **Équation** $y' = ay + f$ : toutes les solutions = **une** solution particulière **+** $Ce^{ax}$.\n- Piège : la constante d'une primitive s'**ajoute** ; celle de $y' = ay$ **multiplie** $e^{ax}$."
+    "contenu": "- $F$ est une primitive de $f$ sur $I$ si $F' = f$. Deux primitives diffèrent d'une **constante**. Vérifier une primitive : la dériver.\n\n| $f$ | Primitive |\n|---|---|\n| $x^n$ ($n \\neq -1$) | $\\frac{x^{n+1}}{n + 1}$ |\n| $\\frac{1}{x}$ ($x > 0$) | $\\ln x$ |\n| $e^{ax}$ ($a \\neq 0$) | $\\frac{1}{a}e^{ax}$ |\n| $u'e^u$ ; $\\frac{u'}{u}$ ($u > 0$) | $e^u$ ; $\\ln u$ |\n| $u'u^n$ ($n \\neq -1$) | $\\frac{u^{n+1}}{n + 1}$ |\n| $\\sin$ ; $\\cos$ | $-\\cos$ ; $\\sin$ |\n\n- **Équation sans second membre** $y' = ay$ : solutions $x \\mapsto Ce^{ax}$, $C \\in \\mathbb{R}$.\n- **Équation** $y' = ay + b$, avec $a \\neq 0$ : solution constante $-\\frac{b}{a}$, puis $y = Ce^{ax} - \\frac{b}{a}$. Une condition initiale $y(0) = y_0$ fixe $C$.\n- **Équation** $y' = ay + f$ : toutes les solutions = **une** solution particulière **+** $Ce^{ax}$.\n- Piège : la constante d'une primitive s'**ajoute** ; celle de $y' = ay$ **multiplie** $e^{ax}$."
    },
    {
     "id": "r-integrales",
     "nav": "6. Intégrales",
     "titre": "6. Calcul intégral",
     "format": "markdown",
-    "contenu": "- $\\int_a^b f(x)\\,dx = F(b) - F(a)$ pour toute primitive $F$. Pour $f \\geq 0$ : aire sous la courbe (en unités d'aire).\n- **Linéarité**, **Chasles** ($\\int_a^b + \\int_b^c = \\int_a^c$), **positivité** ($f \\geq 0$ et $a \\leq b$ ⇒ $\\int_a^b f \\geq 0$), **intégration des inégalités** ($f \\leq g$ ⇒ $\\int_a^b f \\leq \\int_a^b g$).\n- **Valeur moyenne** : $\\mu = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$. Si $m \\leq f \\leq M$, alors $m(b - a) \\leq \\int_a^b f \\leq M(b - a)$.\n- **Aire entre deux courbes** ($g \\leq f$ sur $[a ; b]$) : $\\int_a^b (f - g)$, la courbe du haut moins celle du bas.\n- **Intégration par parties** : $\\int_a^b u v' = [uv]_a^b - \\int_a^b u'v$. On dérive le facteur qui se simplifie ($x$, $\\ln x$), on intègre l'autre ($e^x$, $\\sin x$, $1$).\n- **Suites d'intégrales** : $I_n + I_{n+1}$ se simplifie souvent ; encadrer l'intégrande pour trouver la limite."
+    "contenu": "- Pour $f$ continue : $\\int_a^b f(x)\\,dx = F(b) - F(a)$ pour toute primitive $F$. Pour $f \\geq 0$ : aire sous la courbe (en unités d'aire).\n- **Linéarité**, **Chasles** ($\\int_a^b + \\int_b^c = \\int_a^c$), **positivité** ($f \\geq 0$ et $a \\leq b$ ⇒ $\\int_a^b f \\geq 0$), **intégration des inégalités** ($f \\leq g$ et $a \\leq b$ ⇒ $\\int_a^b f \\leq \\int_a^b g$).\n- **Valeur moyenne** : $\\mu = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$. Si $m \\leq f \\leq M$, alors $m(b - a) \\leq \\int_a^b f \\leq M(b - a)$.\n- **Aire entre deux courbes** ($g \\leq f$ sur $[a ; b]$) : $\\int_a^b (f - g)$, la courbe du haut moins celle du bas.\n- **Intégration par parties** : $\\int_a^b u v' = [uv]_a^b - \\int_a^b u'v$. On dérive le facteur qui se simplifie ($x$, $\\ln x$), on intègre l'autre ($e^x$, $\\sin x$, $1$).\n- **Suites d'intégrales** : $I_n + I_{n+1}$ se simplifie souvent ; encadrer l'intégrande pour trouver la limite."
    },
    {
     "id": "r-denombrement",
@@ -70,14 +70,14 @@
     "nav": "9. Géométrie dans l'espace",
     "titre": "9. Vecteurs, droites, plans, produit scalaire",
     "format": "markdown",
-    "contenu": "- **Vecteurs** : $\\overrightarrow{AB}(x_B - x_A ; y_B - y_A ; z_B - z_A)$. **Colinéaires** : coordonnées proportionnelles. **Alignés** : $\\overrightarrow{AC} = k\\overrightarrow{AB}$.\n- **Base** : trois vecteurs non coplanaires (aucun n'est combinaison linéaire des deux autres). « Deux à deux non colinéaires » **ne suffit pas**.\n- **Droite** par $A$, dirigée par $\\vec{u}$ : $x = x_A + at$, $y = y_A + bt$, $z = z_A + ct$ ($t \\in \\mathbb{R}$). Une droite a une infinité de représentations (autre point, vecteur colinéaire).\n- **Positions de deux droites** : parallèles (vecteurs colinéaires), sécantes (un point commun), **non coplanaires** (ni l'un ni l'autre).\n- **Produit scalaire** (repère orthonormé) : $\\vec{u} \\cdot \\vec{v} = xx' + yy' + zz'$ ; $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2 + z^2}$ ; $\\cos\\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|}$ ; orthogonaux ⇔ $\\vec{u} \\cdot \\vec{v} = 0$.\n- **Plan** de vecteur normal $\\vec{n}(a ; b ; c)$ : $ax + by + cz + d = 0$ ; $d$ se trouve avec un point du plan. $\\vec{n}$ est orthogonal à deux vecteurs non colinéaires du plan.\n- **Plans** : normaux colinéaires ⇒ parallèles (ou confondus) ; normaux orthogonaux ⇒ perpendiculaires.\n- **Projeté orthogonal** de $M$ sur un plan : $H = M + t\\vec{n}$, avec $t$ trouvé en écrivant que $H$ est dans le plan ; la distance de $M$ au plan est $MH$.\n- **Intersection droite-plan** : remplacer $x, y, z$ par la représentation paramétrique, trouver $t$."
+    "contenu": "- **Vecteurs** : $\\overrightarrow{AB}(x_B - x_A ; y_B - y_A ; z_B - z_A)$. **Colinéaires** : coordonnées proportionnelles. **Alignés** : $\\overrightarrow{AC} = k\\overrightarrow{AB}$.\n- **Base** : trois vecteurs non coplanaires (aucun n'est combinaison linéaire des deux autres). « Deux à deux non colinéaires » **ne suffit pas**.\n- **Droite** par $A$, dirigée par $\\vec{u}$ : $x = x_A + at$, $y = y_A + bt$, $z = z_A + ct$ ($t \\in \\mathbb{R}$). Une droite a une infinité de représentations (autre point, vecteur colinéaire).\n- **Positions de deux droites** : parallèles (vecteurs colinéaires), sécantes (un seul point commun), **non coplanaires** (ni l'un ni l'autre).\n- **Produit scalaire** (repère orthonormé) : $\\vec{u} \\cdot \\vec{v} = xx' + yy' + zz'$ ; $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2 + z^2}$ ; $\\cos\\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|}$ ; orthogonaux ⇔ $\\vec{u} \\cdot \\vec{v} = 0$.\n- **Plan** de vecteur normal $\\vec{n}(a ; b ; c)$ : $ax + by + cz + d = 0$ ; $d$ se trouve avec un point du plan. $\\vec{n}$ est orthogonal à deux vecteurs non colinéaires du plan.\n- **Plans** : normaux colinéaires ⇒ parallèles (ou confondus) ; normaux orthogonaux ⇒ perpendiculaires.\n- **Projeté orthogonal** de $M$ sur un plan : $H = M + t\\vec{n}$, avec $t$ trouvé en écrivant que $H$ est dans le plan ; la distance de $M$ au plan est $MH$.\n- **Intersection droite-plan** : remplacer $x, y, z$ par la représentation paramétrique, trouver $t$."
    },
    {
     "id": "r-pieges",
     "nav": "À retenir",
     "titre": "À retenir : pièges et périmètre",
     "format": "markdown",
-    "contenu": "| Piège classique | Bonne règle |\n|---|---|\n| « $\\frac{\\infty}{\\infty} = 1$ », « $\\infty - \\infty = 0$ » | formes indéterminées : factoriser, conjuguer |\n| croissante majorée par 5 ⇒ limite 5 | limite $\\leq 5$, pas forcément 5 |\n| TVI ⇒ « exactement une solution » | il faut en plus la **stricte monotonie** |\n| point d'inflexion là où $f' = 0$ | là où $f''$ change de signe |\n| $\\ln(a + b) = \\ln a \\times \\ln b$ | $\\ln(ab) = \\ln a + \\ln b$ |\n| oublier le domaine de $\\ln$ | poser $u > 0$ avant de résoudre |\n| $y' = ay$ : $e^{ax} + C$ | $Ce^{ax}$ |\n| $\\int_a^b f = f(b) - f(a)$ | $F(b) - F(a)$ avec $F' = f$ |\n| $\\sigma(X + Y) = \\sigma(X) + \\sigma(Y)$ | $V(X + Y) = V(X) + V(Y)$ (indépendantes) |\n| $V(M_n) = \\frac{V}{n^2}$ ou $V$ | $V(M_n) = \\frac{V}{n}$ |\n| trois vecteurs 2 à 2 non colinéaires = base | vérifier qu'ils ne sont pas coplanaires |\n\n**Réflexes de QCM** : une probabilité est entre 0 et 1, une variance et une aire sont positives ; tester une option sur une valeur simple, comme $x = 0$ ou $n = 0$ ; vérifier une primitive en la dérivant, une solution d'équation différentielle en la remplaçant ; répondre par une **valeur** quand on demande un maximum.\n\n**Périmètre de ce pack** : programme de l'enseignement de spécialité de mathématiques de terminale générale publié au BO spécial n° 8 du 25 juillet 2019, en vigueur pour le bac 2027 : suites ; limites des fonctions ; compléments sur la dérivation ; continuité ; fonction logarithme ; fonctions sinus et cosinus ; primitives, équations différentielles ; calcul intégral ; combinatoire et dénombrement ; vecteurs, droites et plans de l'espace ; orthogonalité et distances ; représentations paramétriques et équations cartésiennes ; schéma de Bernoulli ; sommes de variables aléatoires ; concentration, loi des grands nombres. Les questions et les exemples sont écrits par nous : ce ne sont pas des sujets de bac. **Vérifie toujours avec ton cours et ton professeur** (notations et méthodes attendues peuvent varier)."
+    "contenu": "| Piège classique | Bonne règle |\n|---|---|\n| « $\\frac{\\infty}{\\infty} = 1$ », « $\\infty - \\infty = 0$ » | formes indéterminées : factoriser, conjuguer |\n| croissante majorée par 5 ⇒ limite 5 | limite $\\leq 5$, pas forcément 5 |\n| TVI ⇒ « exactement une solution » | il faut en plus la **stricte monotonie** |\n| point d'inflexion là où $f' = 0$ | là où $f''$ change de signe |\n| $\\ln(a + b) = \\ln a \\times \\ln b$ | $\\ln(ab) = \\ln a + \\ln b$ |\n| oublier le domaine de $\\ln$ | poser $u > 0$ avant de résoudre |\n| $y' = ay$ : $e^{ax} + C$ | $Ce^{ax}$ |\n| $\\int_a^b f = f(b) - f(a)$ | $F(b) - F(a)$ avec $F' = f$ |\n| $\\sigma(X + Y) = \\sigma(X) + \\sigma(Y)$ | $V(X + Y) = V(X) + V(Y)$ (indépendantes) |\n| $V(M_n) = \\frac{V}{n^2}$ ou $V$ | $V(M_n) = \\frac{V}{n}$ |\n| trois vecteurs 2 à 2 non colinéaires = base | vérifier qu'ils ne sont pas coplanaires |\n\n**Le jour du bac (session 2027)** : épreuve écrite de 4 h, 4 exercices indépendants notés chacun sur 4 à 8 points ; la note sur 20 compte 2 points de maîtrise de la langue (raisonnement rédigé, vocabulaire juste) ; le sujet dit si la calculatrice est autorisée (note de service du 11/09/2026, BO spécial n° 4 du 17/09/2026). Les QCM y sont limités : pour chaque question de ce pack, entraîne-toi à **écrire la justification** en une ou deux phrases, pas seulement à choisir une option.\n\n**Réflexes** : une probabilité est entre 0 et 1, une variance et une aire sont positives ; tester une option sur une valeur simple, comme $x = 0$ ou $n = 0$ ; vérifier une primitive en la dérivant, une solution d'équation différentielle en la remplaçant ; répondre par une **valeur** quand on demande un maximum.\n\n**Périmètre de ce pack** : programme de l'enseignement de spécialité de mathématiques de terminale générale publié au BO spécial n° 8 du 25 juillet 2019, en vigueur pour le bac 2027 : suites ; limites des fonctions ; compléments sur la dérivation ; continuité ; fonction logarithme ; fonctions sinus et cosinus ; primitives, équations différentielles ; calcul intégral ; combinatoire et dénombrement ; vecteurs, droites et plans de l'espace ; orthogonalité et distances ; représentations paramétriques et équations cartésiennes ; schéma de Bernoulli ; sommes de variables aléatoires ; concentration, loi des grands nombres. Les questions et les exemples sont écrits par nous : ce ne sont pas des sujets de bac. **Vérifie toujours avec ton cours et ton professeur** (notations et méthodes attendues peuvent varier)."
    }
   ]
  },
@@ -170,7 +170,7 @@
    "reponses": [
     "$-\\infty$"
    ],
-   "explication": "En $-\\infty$ : $x^3 \\to -\\infty$ et $-5x^2 \\to -\\infty$. La somme de deux termes qui tendent vers $-\\infty$ tend vers $-\\infty$ : ce n'est pas une forme indéterminée (seule « $+\\infty - \\infty$ » en est une). « $+\\infty$ » oublie que $x^3$ est négatif pour $x < 0$ ; « 0 » n'a aucune justification ; « forme indéterminée » se trompe de cas.",
+   "explication": "En $-\\infty$ : $x^3 \\to -\\infty$ et $-5x^2 \\to -\\infty$. La somme de deux termes qui tendent vers $-\\infty$ tend vers $-\\infty$ : ce n'est pas une forme indéterminée (pour une somme, seule « $+\\infty - \\infty$ » en est une). « $+\\infty$ » oublie que $x^3$ est négatif pour $x < 0$ ; « 0 » est la valeur de l'expression en $x = 0$, pas sa limite en $-\\infty$ ; « forme indéterminée » se trompe de cas.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Analyse : Limites des fonctions"
   },
   {
@@ -827,7 +827,7 @@
    "reponses": [
     "0"
    ],
-   "explication": "Croissance comparée en 0 : $x$ « l'emporte » sur $\\ln x$, et $x\\ln x \\to 0$ (par exemple $0{,}001 \\times \\ln 0{,}001 \\approx -0{,}007$). « $-\\infty$ » ne regarde que $\\ln x \\to -\\infty$ ; « 1 » et « $+\\infty$ » n'ont pas de justification : le produit est même négatif pour $0 < x < 1$.",
+   "explication": "Croissance comparée en 0 : $x$ « l'emporte » sur $\\ln x$, et $x\\ln x \\to 0$ (par exemple $0{,}001 \\times \\ln 0{,}001 \\approx -0{,}007$). « $-\\infty$ » ne regarde que $\\ln x \\to -\\infty$ ; « 1 » traite « $0 \\times \\infty$ » comme s'il valait 1, alors que c'est une forme indéterminée ; « $+\\infty$ » oublie le signe : le produit est même négatif pour $0 < x < 1$.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Analyse : Fonction logarithme"
   },
   {
@@ -904,7 +904,7 @@
    "multi": false,
    "enonce": "$f$ est continue sur $[0 ; 3]$, avec $\\int_0^3 f(x)\\,dx = 5$ et $\\int_0^1 f(x)\\,dx = 2$. Que vaut $\\int_1^3 f(x)\\,dx$ ?",
    "options": [
-    "$\\dfrac{5}{2}$",
+    "$\\dfrac{10}{3}$",
     "7",
     "$-3$",
     "3"
@@ -912,7 +912,7 @@
    "reponses": [
     "3"
    ],
-   "explication": "Relation de Chasles : $\\int_0^3 f = \\int_0^1 f + \\int_1^3 f$, donc $\\int_1^3 f = 5 - 2 = 3$. « 7 » additionne au lieu de soustraire ; « $-3$ » se trompe de sens ; « $\\frac{5}{2}$ » partage 5 proportionnellement à rien de justifié.",
+   "explication": "Relation de Chasles : $\\int_0^3 f = \\int_0^1 f + \\int_1^3 f$, donc $\\int_1^3 f = 5 - 2 = 3$. « 7 » additionne au lieu de soustraire ; « $-3$ » se trompe de sens ; « $\\frac{10}{3}$ » répartit 5 au prorata des longueurs (2 sur 3), ce qui ne vaut que si $f$ est constante : ici, la moyenne de $f$ vaut 2 sur $[0 ; 1]$ et $\\frac{3}{2}$ sur $[1 ; 3]$.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Analyse : Calcul intégral"
   },
   {
@@ -1079,11 +1079,11 @@
    "options": [
     "non, car $\\vec{u}$ et $\\vec{v}$ sont colinéaires",
     "oui, car aucun des trois n'est nul",
-    "non, car $\\vec{w} = \\vec{u} + \\vec{v}$ : les trois vecteurs sont coplanaires",
+    "non, car $\\vec{w} = \\vec{u} + \\vec{v}$",
     "oui, car aucun des trois n'est colinéaire à un autre"
    ],
    "reponses": [
-    "non, car $\\vec{w} = \\vec{u} + \\vec{v}$ : les trois vecteurs sont coplanaires"
+    "non, car $\\vec{w} = \\vec{u} + \\vec{v}$"
    ],
    "explication": "$\\vec{u} + \\vec{v} = (1 ; 1 ; 2) = \\vec{w}$ : $\\vec{w}$ est combinaison linéaire des deux autres, les trois vecteurs sont coplanaires et ne forment pas une base. « aucun n'est colinéaire à un autre » ne suffit pas en dimension 3 : il faut qu'aucun ne soit combinaison des deux autres ; « $\\vec{u}$ et $\\vec{v}$ colinéaires » est faux (ils n'ont pas des coordonnées proportionnelles) ; « aucun n'est nul » est loin de suffire.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Algèbre et géométrie : Manipulation des vecteurs, des droites et des plans de l'espace"
@@ -1528,7 +1528,7 @@
    "reponses": [
     "$16{,}5$"
    ],
-   "explication": "Chaque tirage, pris seul, donne un numéro uniforme sur $\\{1, \\dots, 10\\}$, d'espérance 5,5. La linéarité de l'espérance ne demande pas l'indépendance : $E(S) = 3 \\times 5{,}5 = 16{,}5$. « 5,5 » est l'espérance d'un seul numéro ; « 15 » est $3 \\times 5$, avec une fausse moyenne ; l'indépendance n'est nécessaire que pour additionner les variances, pas les espérances.",
+   "explication": "Par symétrie (aucune boule n'est favorisée, à aucun rang), chaque tirage, pris seul, donne un numéro uniforme sur $\\{1, \\dots, 10\\}$, d'espérance 5,5. La linéarité de l'espérance ne demande pas l'indépendance : $E(S) = 3 \\times 5{,}5 = 16{,}5$. « 5,5 » est l'espérance d'un seul numéro ; « 15 » est $3 \\times 5$, avec une fausse moyenne ; l'indépendance n'est nécessaire que pour additionner les variances, pas les espérances.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Probabilités : Sommes de variables aléatoires"
   },
   {
@@ -1956,13 +1956,13 @@
    "options": [
     "$0{,}010$",
     "$0{,}500$",
-    "$0{,}050$",
+    "$0{,}000$",
     "$0{,}080$"
    ],
    "reponses": [
     "$0{,}080$"
    ],
-   "explication": "$P(X = 50) = \\binom{100}{50} \\times 0{,}5^{100} \\approx 0{,}0796$, soit 0,080 : la valeur la plus probable reste peu probable. « 0,500 » confond « 50 % des lancers » et « probabilité 0,5 » ; « 0,010 » $= \\frac{1}{100}$ suppose les 101 valeurs à peu près équiprobables ; « 0,050 » n'a pas de justification.",
+   "explication": "$P(X = 50) = \\binom{100}{50} \\times 0{,}5^{100} \\approx 0{,}0796$, soit 0,080 : la valeur la plus probable reste peu probable. « 0,500 » confond « 50 % des lancers » et « probabilité 0,5 » ; « 0,010 » $= \\frac{1}{100}$ suppose les 101 valeurs à peu près équiprobables ; « 0,000 » calcule seulement $0{,}5^{100}$ (une seule liste de 100 résultats) et oublie le coefficient $\\binom{100}{50}$, le nombre de façons de placer les 50 succès.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Probabilités : Succession d'épreuves indépendantes, schéma de Bernoulli"
   },
   {
@@ -2079,7 +2079,7 @@
    "multi": false,
    "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(100 ; 0{,}5)$. L'inégalité de Bienaymé-Tchebychev donne $P(|X - 50| \\geq 10) \\leq 0{,}25$. Quelle est la valeur exacte de $P(|X - 50| \\geq 10)$, arrondie au centième ?",
    "options": [
-    "$0{,}5$",
+    "$0{,}94$",
     "$0{,}25$",
     "$0{,}03$",
     "$0{,}06$"
@@ -2087,7 +2087,7 @@
    "reponses": [
     "$0{,}06$"
    ],
-   "explication": "$P(X \\leq 40) + P(X \\geq 60) \\approx 0{,}028\\,4 + 0{,}028\\,4 \\approx 0{,}057$, soit 0,06 : l'inégalité est vraie mais loin d'être optimale. « 0,25 » est la majoration, pas la probabilité ; « 0,03 » ne compte qu'une des deux queues ; « 0,5 » n'a pas de justification.",
+   "explication": "$P(X \\leq 40) + P(X \\geq 60) \\approx 0{,}028\\,4 + 0{,}028\\,4 \\approx 0{,}057$, soit 0,06 : l'inégalité est vraie mais loin d'être optimale. « 0,25 » est la majoration, pas la probabilité ; « 0,03 » ne compte qu'une des deux queues ; « 0,94 » est la probabilité de l'événement contraire, $P(|X - 50| < 10)$.",
    "source": "BO spécial n° 8 du 25/07/2019, programme de spécialité de mathématiques de Tle générale, Probabilités : Concentration, loi des grands nombres"
   },
   {
@@ -2166,7 +2166,7 @@
   "client": "",
   "date": "2026-12-22",
   "version": "1",
-  "document_source": "programme de l'enseignement de spécialité de mathématiques de terminale générale (BO spécial n° 8 du 25/07/2019) : périmètre seulement, contenu original",
+  "document_source": "programme de l'enseignement de spécialité de mathématiques de terminale générale (BO spécial n° 8 du 25/07/2019) : périmètre seulement, contenu original ; format de l'épreuve écrite 2027 : note de service du 11/09/2026 (BO spécial n° 4 du 17/09/2026)",
   "licence": "Usage personnel et familial. Reproduction et revente interdites."
  }
 }

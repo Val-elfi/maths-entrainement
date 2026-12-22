@@ -243,6 +243,37 @@ try {
   }
   const dq = (await pm.click('#nav-qcm'), await debordements(pm));
   ok(dq.length === 0, 'mobile 390 px, vue qcm : rien ne déborde' + (dq.length ? ' : ' + dq.join(' | ') : ''));
+  // Ponctuation (? ! ; : , . ) » %) jamais seule en début de ligne juste après une formule, ni « ou ( seul en fin
+  // de ligne juste avant (1.3.1, span.pp-nb).
+  const seules = [];
+  for (const vue of ['resume', 'qcm']) {
+    await pm.click('#nav-' + vue);
+    seules.push(...await pm.evaluate(() => {
+      const r = [];
+      for (const k of document.querySelectorAll('.katex')) {
+        if (!k.offsetParent || k.closest('.katex-display')) continue;
+        let a = k; while (!a.nextSibling && a.parentNode && a.parentNode.childNodes.length === 1) a = a.parentNode;
+        const n = a.nextSibling, m = n && n.nodeType === 3 && n.textContent.match(/^[ \u00a0\u202f]?[?!;:.,)\]»%]/);
+        const bases = k.querySelectorAll('.katex-html>.base');
+        if (!m || !bases.length) continue;
+        const rg = document.createRange(); rg.setStart(n, m[0].length - 1); rg.setEnd(n, m[0].length);
+        const r2 = rg.getBoundingClientRect();
+        if (r2.height && (() => { const rb = bases[bases.length - 1].getBoundingClientRect(); return r2.top > (rb.top + rb.bottom) / 2; })()) r.push(n.textContent.slice(0, 20));
+      }
+      for (const k of document.querySelectorAll('.katex')) {  // « ou ( seul en fin de ligne avant une formule
+        if (!k.offsetParent || k.closest('.katex-display')) continue;
+        let a = k; while (!a.previousSibling && a.parentNode && a.parentNode.childNodes.length === 1) a = a.parentNode;
+        const n = a.previousSibling, m = n && n.nodeType === 3 && n.textContent.match(/[«(][ \u00a0\u202f]?$/);
+        const base = k.querySelector('.katex-html>.base');
+        if (!m || !base) continue;
+        const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + 1);
+        const r1 = rg.getBoundingClientRect();
+        if (r1.height && (() => { const rb = base.getBoundingClientRect(); return r1.bottom < (rb.top + rb.bottom) / 2; })()) r.push(n.textContent.slice(-20));
+      }
+      return r;
+    }));
+  }
+  ok(seules.length === 0, 'mobile 390 px, résumé et question : aucune ponctuation seule en début ou fin de ligne contre une formule' + (seules.length ? ' : ' + seules.slice(0, 5).join(' | ') : ''));
 
   // ===== Partiel blanc, horloge accélérée =====
   const ctxC = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: horsLigne });

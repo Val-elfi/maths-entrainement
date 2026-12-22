@@ -108,6 +108,48 @@ def formule_html(seg: Segment) -> str:
     return d + html.escape(seg.texte, quote=False) + d
 
 
+# Ponctuation autour d'une formule en ligne : collée à la formule pour qu'un « ? », un « ; » ou un « » » ne passe
+# jamais seul au début d'une ligne, ni un « « » ou une « ( » seul à la fin (sur mobile, Chromium coupe avant et
+# après chaque bloc KaTeX, même contre une espace insécable).
+_PONCT_APRES = re.compile(r"([ \u00a0\u202f]?)([?!;:.,)\]»%…]+)")
+_OUVRANT_AVANT = re.compile(r"([«(\[])([ \u00a0\u202f]?)$")
+CLASSE_COLLEE = "pp-nb"  # CSS du gabarit : nowrap autour, normal dans .katex, dernier .base en inline
+CLASSE_OUVRANT = "pp-ouv"  # en plus quand un « ou une ( précède : premier .base en inline
+
+
+def ponctuation_collee(t: str) -> tuple[str, int]:
+    """Ponctuation au début de `t` (texte qui suit une formule) : (texte à coller, nb de caractères pris).
+
+    Une espace ordinaire devant devient insécable (fine devant ? ! ; , normale devant : » %).
+    ("", 0) si `t` ne commence pas par une ponctuation."""
+    m = _PONCT_APRES.match(t)
+    if not m:
+        return "", 0
+    espace, ponct = m.groups()
+    if espace == " ":
+        espace = "\u202f" if ponct[0] in "?!;" else "\u00a0"
+    return espace + ponct, m.end()
+
+
+def ouverture_collee(t: str) -> tuple[str, int]:
+    """« ou ( à la fin de `t` (texte qui précède une formule) : (texte à coller, nb de caractères pris)."""
+    m = _OUVRANT_AVANT.search(t)
+    if not m:
+        return "", 0
+    ouvrant, espace = m.groups()
+    if espace == " ":
+        espace = "\u00a0"
+    return ouvrant + espace, len(m.group(0))
+
+
+def formule_collee(seg: Segment, ponct_html: str, ouv_html: str = "") -> str:
+    """Formule + ponctuation qui l'entoure, dans un <span class="pp-nb"> (formule en ligne seulement)."""
+    if seg.affiche or not (ponct_html or ouv_html):
+        return ouv_html + formule_html(seg) + ponct_html
+    classe = CLASSE_COLLEE + (" " + CLASSE_OUVRANT if ouv_html else "")
+    return f'<span class="{classe}">{ouv_html}{formule_html(seg)}{ponct_html}</span>'
+
+
 def hors_formules(s: str) -> str:
     """Le texte sans ses formules (pour chercher des balises HTML)."""
     return " ".join(seg.texte for seg in decouper(s) if not seg.maths)

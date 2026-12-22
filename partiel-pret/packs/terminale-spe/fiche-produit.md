@@ -33,7 +33,7 @@ La partie « Algorithmique et programmation » (listes en Python) n'est pas couv
 7. Combinatoire et dénombrement (tableau « ordre / répétition », Pascal, chemins, lettres répétées)
 8. Bernoulli, loi binomiale, sommes de variables, Bienaymé-Tchebychev, loi des grands nombres
 9. Géométrie dans l'espace (vecteurs, bases, droites, plans, produit scalaire, projeté orthogonal)
-10. À retenir (11 pièges classiques et leur bonne règle, réflexes de QCM, périmètre)
+10. À retenir (11 pièges classiques et leur bonne règle, format de l'épreuve écrite 2027, réflexes, périmètre)
 
 **Onglet QCM : 120 questions en 4 niveaux de 30**
 | Niveau | Nom | Ce qu'on travaille |
@@ -54,7 +54,7 @@ La partie « Algorithmique et programmation » (listes en Python) n'est pas couv
 - Énoncés autonomes : chaque question redonne ses données (aucun renvoi à une autre question).
 
 **Fonctions de la page** (moteur commun) : score, carte des 120 questions, mode « revoir mes erreurs »,
-onglet « À revoir aujourd'hui », partiel blanc chronométré, impression / PDF (40 pages avec corrigé),
+onglet « À revoir aujourd'hui », partiel blanc chronométré, impression / PDF (41 pages avec corrigé),
 sauvegarde dans le navigateur, clavier, téléphone, formules KaTeX, fonctionne hors ligne.
 
 ## Qualité et limites (à dire honnêtement)
@@ -68,6 +68,9 @@ sauvegarde dans le navigateur, clavier, téléphone, formules KaTeX, fonctionne 
 - Les explications (texte) ne sont pas vérifiées par script : relecture humaine à faire.
 - Pas encore relu par un enseignant ni testé par des élèves.
 - Le format est un QCM : il entraîne aux réflexes et aux pièges, pas à la rédaction des exercices du bac.
+  Or l'épreuve écrite 2027 (note de service du 11/09/2026, BO spécial n° 4 du 17/09/2026) compte 4 exercices
+  rédigés, 2 points sur 20 de maîtrise de la langue, et le même BO demande de limiter les QCM : la fiche
+  « À retenir » le dit et conseille d'écrire la justification de chaque réponse.
 - Pas de figure (courbes, solides) : la géométrie et les lectures se font par le calcul.
 - Aucune promesse de note : c'est un outil d'entraînement.
 

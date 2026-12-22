@@ -83,8 +83,8 @@ SERIE10 = "3 ; 4 ; 4 ; 5 ; 6 ; 7 ; 9 ; 12 ; 20 ; 55"
 # NIVEAU 0 — Je reconnais (30)
 # ---------------------------------------------------------------------------
 Q("d0-01", 0, "den", "Une clé de chiffrement fait 8 bits ; on la tire au hasard, toutes les clés étant équiprobables. Quelle est la probabilité de tomber sur une clé donnée ?",
-  r"$\frac{1}{256}$", [r"$\frac{1}{8}$", r"$\frac{1}{16}$", r"$\frac{8}{256}$"],
-  r"Chaque bit vaut 0 ou 1 : il y a $2^8 = 256$ clés équiprobables, d'où $\frac{1}{256}$. « $\frac{1}{8}$ » compte les bits au lieu des clés ; « $\frac{1}{16}$ » vaut $2^{-4}$ (clé de 4 bits) ; « $\frac{8}{256}$ » multiplie par le nombre de bits sans raison.")
+  r"$\frac{1}{256}$", [r"$\frac{1}{8}$", r"$\frac{1}{16}$", r"$\frac{1}{64}$"],
+  r"Chaque bit vaut 0 ou 1 : il y a $2^8 = 256$ clés équiprobables, d'où $\frac{1}{256}$. « $\frac{1}{8}$ » compte les bits au lieu des clés ; « $\frac{1}{16}$ » vaut $2^{-4}$ (clé de 4 bits) ; « $\frac{1}{64}$ » calcule $8^2 = 64$ au lieu de $2^8 = 256$ (confusion entre base et exposant).")
 Q("d0-02", 0, "den", "On choisit 3 serveurs parmi 10 pour former un groupe (l'ordre ne compte pas). Combien de groupes différents ?",
   "120", ["720", "30", "1 000"],
   r"$\binom{10}{3} = \frac{10 \times 9 \times 8}{3 \times 2 \times 1} = 120$. « 720 » compte les listes ordonnées $10 \times 9 \times 8$ : chaque groupe y figure $3! = 6$ fois. « 1 000 » $= 10^3$ autorise à choisir deux fois le même serveur ; « 30 » multiplie $10 \times 3$.")
@@ -144,9 +144,9 @@ Q("k0-02", 0, "loic", r"La durée entre deux pannes suit la loi exponentielle de
 Q("k0-03", 0, "loic", r"$Z$ suit la loi normale centrée réduite $\mathcal{N}(0 ; 1)$. Que vaut $P(Z \leq 0)$ ?",
   r"$\frac{1}{2}$", ["0", "1", "0,68"],
   r"La densité est symétrique par rapport à 0, donc $\Phi(0) = \frac{1}{2}$. « 0 » confond avec $P(Z = 0)$, nulle pour une loi continue ; « 1 » voudrait dire que $Z$ n'est jamais positive ; « 0,68 » est $P(-1 \leq Z \leq 1)$.")
-Q("k0-04", 0, "loic", r"Pour quelle valeur de $c$ la fonction $f$ définie par $f(x) = cx$ sur $[0 ; 2]$ et $f(x) = 0$ ailleurs est-elle une densité de probabilité ?",
+Q("k0-04", 0, "loic", r"Pour quelle valeur de $c$ la fonction $f$ définie par $f(x) = cx$ sur $[0 ; 2]$ et $f(x) = 0$ ailleurs est-elle une densité de probabilité ? (On donne $\int_0^2 x\,dx = 2$.)",
   r"$c = \frac{1}{2}$", [r"$c = 2$", r"$c = 1$", r"$c = \frac{1}{4}$"],
-  r"Il faut $f \geq 0$ et $\int_0^2 cx\,dx = c \times \frac{2^2}{2} = 2c = 1$, donc $c = \frac{1}{2}$. Avec « $c = 1$ » l'aire vaut 2 ; avec « $c = 2$ » elle vaut 4 ; « $c = \frac{1}{4}$ » oublie le $\frac{1}{2}$ de la primitive $\frac{x^2}{2}$.")
+  r"Il faut $f \geq 0$ et $\int_0^2 cx\,dx = c \times \frac{2^2}{2} = 2c = 1$, donc $c = \frac{1}{2}$. Avec « $c = 1$ » l'aire vaut 2 ; avec « $c = 2$ » elle vaut 4 ; « $c = \frac{1}{4}$ » donne une aire de $\frac{1}{2}$ : il divise deux fois par 2 (le $\frac{1}{2}$ de la primitive $\frac{x^2}{2}$ est déjà compté dans $\int_0^2 x\,dx = 2$).")
 Q("k0-05", 0, "loic", r"$X$ suit une loi normale d'espérance 100 et d'écart-type 15. Quelle variable suit la loi $\mathcal{N}(0 ; 1)$ ?",
   r"$\frac{X - 100}{15}$", [r"$\frac{X - 15}{100}$", r"$\frac{X - 100}{225}$", r"$X - 100$"],
   r"On centre (on retire l'espérance) puis on réduit (on divise par l'écart-type). « $\frac{X - 15}{100}$ » échange $\mu$ et $\sigma$ ; « $\frac{X - 100}{225}$ » divise par la variance $15^2$ ; « $X - 100$ » est centrée mais garde un écart-type de 15.")

@@ -14,3 +14,6 @@
 **Laissé de côté (vente)** : les points 1 à 4 de RELECTURE-CROISEE.md : case de renonciation et e-mail de confirmation, modèle de facture, médiateur, grille de prix (config.js montre encore 15 / 39 / 69 €).
 **Laissé de côté (hors vente, à relancer si besoin)** : « sous 48 h » et « environ 100 questions » partout ; vidéos collège sans #6eme ni #5eme ; renvois vers des pages qui existent ; Brevet Automatismes « bientôt disponible » ; bloc IA de confidentialite.html.
 **Constat** : packs/brevet-automatismes/ n'existe pas encore. Aucune démo brevet n'a été faite.
+
+## Agent VITRINE (22/12/2026)
+**Changé** : note « en pause : pas de vente » en tête de `MISE-EN-LIGNE.md` ; la porte « Packs par niveau » de `index.html` mène à `../packs/index.html` (une ligne) ; `demo.html` régénérée (moteur 1.3.1, autonome hors ligne, plus de CDN). **Pas touché** : prix 15/39/69 € et packs 7-9 € de `index.html`/`config.js`, sections offres, commande, FAQ remboursement, CGV : à retirer ou masquer avant toute publication du site.

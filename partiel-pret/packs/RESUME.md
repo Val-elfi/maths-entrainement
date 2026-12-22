@@ -1,0 +1,8 @@
+# RÉSUMÉ — vitrine publique des packs (22/12/2026)
+**Fait** : `index.html` (page d'accueil publique) construite par `construire_index.py` à partir des 4 `pack.json` et de `../moteur/exemples/demo-pack.json` (titre, étiquette, niveau, nb de questions et de ☘, fiches, 4 niveaux ; tout passe par `html.escape`). Liste : Brevet, 1re, Tle spé, Probas-stats L2-L3 (480 questions), puis la démo (`../site/demo.html`).
+**Règles** : aucun prix, aucun achat, aucun formulaire ni champ, aucun script, aucun lien social, aucune ressource externe ; CSP `default-src 'none'`, feuille de style autorisée par son empreinte sha256 (pas de `unsafe-inline`). Mention : « contenu original, relu par une IA, pas encore relu par un enseignant ».
+**Fait** : les 4 packs régénérés avec le moteur 1.3.1 (ponctuation collée aux formules), `--retour-url ../index.html --retour-texte "← Accueil"`, sans `--pour` ; captures refaites par `verifier_page.mjs` (84/84 hors ligne chacun).
+**Vérifié (Chromium, 1280 et 390 px, hors ligne)** : 0 erreur ni avertissement console, 0 requête réseau, style appliqué malgré la CSP, pas de défilement horizontal ; chaque lien mène à une page existante qui s'ouvre avec ses formules ; « ← Accueil » de chaque pack revient à `index.html`.
+**Pas vérifié** : Firefox, Safari ; lecteur d'écran réel.
+**Limite** : le retour de `../site/demo.html` mène à `site/index.html`, qui montre encore l'ancienne offre payante (en pause). Captures `12-*`/`13-*` de terminale-spe datent de l'agent du pack (rendu d'avant 1.3.1).
+**À décider** : publier `packs/` seul (la démo est hors du dossier) ou copier la démo dans `packs/` ; retour de la démo vers `../packs/index.html` plutôt que `site/index.html`.

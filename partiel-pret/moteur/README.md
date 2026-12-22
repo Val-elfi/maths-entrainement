@@ -86,6 +86,8 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
 ## Bon à savoir
 
 - Les questions citent leur page : l'élève vérifie dans son cours.
+- Mise en page : une ponctuation (« ? », « ; », « : », « » »…) n'est jamais rejetée seule à la ligne après une
+  formule, ni un « « » seul en fin de ligne avant (espaces insécables posées à la génération, version 1.3.1).
 - Chaque page dit « Vérifie toujours avec ton cours » : une erreur reste possible.
 - Niveaux acceptés : 6e, 5e, 4e, 3e, 2nde, 1re, Tle, L1, L2, L3, M1, M2.
 - Packs `type_source: "programme"` : la source de chaque correction est précédée de « Programme officiel : »

@@ -105,7 +105,7 @@ def test_json_du_qcm_sans_chevron(pack_valide):
     page = generer_html(pack_valide, forcer=True)
     bloc = re.search(r"const D=(\{.*?\});\n", page, re.S).group(1)
     assert "<" not in bloc and ">" not in bloc
-    assert donnees(page)["qs"][0]["q"] == "<b>gras</b> et $a&lt;b$ ?"
+    assert donnees(page)["qs"][0]["q"] == '<b>gras</b> et <span class="pp-nb">$a&lt;b$\u202f?</span>'
 
 
 @pytest.mark.parametrize("champ,valeur,interdit", [

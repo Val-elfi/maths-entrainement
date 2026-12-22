@@ -160,12 +160,12 @@ def test_injection_script_impossible(pack_valide):
 
 def test_comparaison_dans_formule_echappee(pack_valide):
     pack_valide["questions"][0]["enonce"] = "Si $a<b$ et $b>c$, alors ?"
-    assert donnees(generer_html(pack_valide))["qs"][0]["q"] == "Si $a&lt;b$ et $b&gt;c$, alors ?"
+    assert donnees(generer_html(pack_valide))["qs"][0]["q"] == 'Si $a&lt;b$ et <span class="pp-nb">$b&gt;c$,</span> alors ?'
 
 
 def test_resume_html_et_markdown(pack_valide):
     page = generer_html(pack_valide)
-    assert '<section id="r-1">\n<h2>Partie 1</h2>\n<p>Texte avec $a^2+b^2$.</p>' in page
+    assert '<section id="r-1">\n<h2>Partie 1</h2>\n<p>Texte avec <span class="pp-nb">$a^2+b^2$.</span></p>' in page
     assert "<li>point <b>important</b></li>" in page
     assert 'data-go="r-2"' in page
 

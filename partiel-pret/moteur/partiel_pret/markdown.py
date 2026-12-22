@@ -16,7 +16,7 @@ from __future__ import annotations
 import html
 import re
 
-from .texte import decouper, formule_html
+from .texte import decouper, formule_collee, ouverture_collee, ponctuation_collee
 
 _GRAS = re.compile(r"\*\*(.+?)\*\*")
 _ITALIQUE = re.compile(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")
@@ -30,11 +30,22 @@ _SEP_TABLEAU = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 def en_ligne(texte: str) -> str:
     """Mise en forme d'une ligne : échappement + gras/italique/code, formules intactes."""
     morceaux = []
-    for seg in decouper(texte):
+    segments = decouper(texte)
+    reste = 0  # caractères du segment texte déjà collés à la formule qui le précède
+    ouv = ""   # « ou ( de la fin du segment texte, collé à la formule qui le suit
+    for k, seg in enumerate(segments):
         if seg.maths:
-            morceaux.append(formule_html(seg))
+            suite = segments[k + 1] if k + 1 < len(segments) and not segments[k + 1].maths else None
+            colle, reste = ponctuation_collee(suite.texte) if suite else ("", 0)
+            morceaux.append(formule_collee(seg, html.escape(colle, quote=False), html.escape(ouv, quote=False)))
+            ouv = ""
             continue
-        t = html.escape(seg.texte, quote=False)
+        brut = seg.texte[reste:]
+        reste = 0
+        if k + 1 < len(segments) and not segments[k + 1].affiche:
+            ouv, n_ouv = ouverture_collee(brut)
+            brut = brut[:len(brut) - n_ouv]
+        t = html.escape(brut, quote=False)
         codes: list[str] = []
 
         def _garder(m: re.Match) -> str:

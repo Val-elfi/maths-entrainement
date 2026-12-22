@@ -620,7 +620,7 @@
    "reponses": [
     "$0{,}65 < 0{,}7 < 0{,}8$"
    ],
-   "explication": "Compare chiffre par chiffre : $0{,}65 = 0{,}650$ et $0{,}7 = 0{,}700$, donc $0{,}65 < 0{,}7$. Croire que 0,65 est plus grand « parce que 65 > 7 » est l'erreur classique.",
+   "explication": "Compare chiffre par chiffre : $0{,}65 = 0{,}650$ et $0{,}7 = 0{,}700$, donc $0{,}65 < 0{,}7 < 0{,}8$. « $0{,}7 < 0{,}8 < 0{,}65$ » compare les parties décimales comme des entiers (7 < 8 < 65) : c'est l'erreur classique ; « $0{,}7 < 0{,}65 < 0{,}8$ » fait la même erreur entre 0,65 et 0,7 seulement ; « $0{,}8 < 0{,}7 < 0{,}65$ » range dans l'ordre décroissant.",
    "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, décimaux et relatifs ; liste d'automatismes DNB d'oct. 2025"
   },
   {

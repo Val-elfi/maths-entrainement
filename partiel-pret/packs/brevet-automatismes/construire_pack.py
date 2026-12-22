@@ -175,7 +175,7 @@ Q("n1-01", 1, "frac", r"Quelle est la forme irréductible de $\frac{12}{18}$ ?",
   r"On divise le haut et le bas par 6 (le plus grand diviseur commun) : $\frac{2}{3}$. $\frac{6}{9}$ et $\frac{4}{6}$ sont égales mais on peut encore simplifier : elles ne sont pas irréductibles.")
 Q("n1-02", 1, "dec", "Range dans l'ordre croissant : 0,7 ; 0,65 ; 0,8.",
   r"$0{,}65 < 0{,}7 < 0{,}8$", [r"$0{,}7 < 0{,}8 < 0{,}65$", r"$0{,}8 < 0{,}7 < 0{,}65$", r"$0{,}7 < 0{,}65 < 0{,}8$"],
-  r"Compare chiffre par chiffre : $0{,}65 = 0{,}650$ et $0{,}7 = 0{,}700$, donc $0{,}65 < 0{,}7$. Croire que 0,65 est plus grand « parce que 65 > 7 » est l'erreur classique.")
+  r"Compare chiffre par chiffre : $0{,}65 = 0{,}650$ et $0{,}7 = 0{,}700$, donc $0{,}65 < 0{,}7 < 0{,}8$. « $0{,}7 < 0{,}8 < 0{,}65$ » compare les parties décimales comme des entiers (7 < 8 < 65) : c'est l'erreur classique ; « $0{,}7 < 0{,}65 < 0{,}8$ » fait la même erreur entre 0,65 et 0,7 seulement ; « $0{,}8 < 0{,}7 < 0{,}65$ » range dans l'ordre décroissant.")
 Q("n1-03", 1, "frac", r"Quelles écritures sont égales à $\frac{1}{2}$ ?",
   ["0,5", r"$\frac{5}{10}$", "50 %"], ["1,2", "0,2"],
   r"$\frac{1}{2} = 0{,}5 = \frac{5}{10} = 50\,\%$. « 1,2 » colle le numérateur et le dénominateur ; « 0,2 » est $\frac{1}{5}$.")

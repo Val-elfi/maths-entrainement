@@ -88,7 +88,7 @@ Q("li0-01", 0, "li", r"Que vaut $\lim\limits_{x \to +\infty} \frac{2x^2 - x}{x^2
   r"Terme prépondérant : $\frac{2x^2 - x}{x^2 + 3} = \frac{2 - \frac{1}{x}}{1 + \frac{3}{x^2}} \to 2$. « $+\infty$ » ne regarde que le numérateur ; « 1 » croit que « $\frac{\infty}{\infty}$ » vaut 1 ; « 0 » est la valeur de la fraction en $x = 0$, pas sa limite en $+\infty$.")
 Q("li0-02", 0, "li", r"Que vaut $\lim\limits_{x \to -\infty} (x^3 - 5x^2)$ ?",
   r"$-\infty$", [r"$+\infty$", "0", "on ne peut pas conclure : forme indéterminée"],
-  r"En $-\infty$ : $x^3 \to -\infty$ et $-5x^2 \to -\infty$. La somme de deux termes qui tendent vers $-\infty$ tend vers $-\infty$ : ce n'est pas une forme indéterminée (seule « $+\infty - \infty$ » en est une). « $+\infty$ » oublie que $x^3$ est négatif pour $x < 0$ ; « 0 » n'a aucune justification ; « forme indéterminée » se trompe de cas.")
+  r"En $-\infty$ : $x^3 \to -\infty$ et $-5x^2 \to -\infty$. La somme de deux termes qui tendent vers $-\infty$ tend vers $-\infty$ : ce n'est pas une forme indéterminée (pour une somme, seule « $+\infty - \infty$ » en est une). « $+\infty$ » oublie que $x^3$ est négatif pour $x < 0$ ; « 0 » est la valeur de l'expression en $x = 0$, pas sa limite en $-\infty$ ; « forme indéterminée » se trompe de cas.")
 Q("li0-03", 0, "li", r"Soit $f(x) = 3 + \frac{1}{x - 2}$ pour $x \neq 2$. Quelles droites sont asymptotes à la courbe de $f$ ?",
   [r"la droite d'équation $x = 2$", r"la droite d'équation $y = 3$"],
   [r"la droite d'équation $x = 3$", r"la droite d'équation $y = 2$", r"la droite d'équation $y = 0$"],
@@ -226,7 +226,7 @@ Q("ln1-02", 1, "ln", r"Que vaut $\ln(e^3) + \ln\left(\frac{1}{e}\right)$ ?",
   r"$\ln(e^3) = 3$ et $\ln\left(\frac{1}{e}\right) = -\ln e = -1$, d'où $3 - 1 = 2$. « 4 » prend $\ln\frac{1}{e} = +1$ ; « 3 » oublie le second terme ; « $-3$ » multiplie les deux logarithmes au lieu de les additionner.")
 Q("ln1-03", 1, "ln", r"Que vaut $\lim\limits_{x \to 0,\, x > 0} x \ln x$ ?",
   "0", [r"$-\infty$", "1", r"$+\infty$"],
-  r"Croissance comparée en 0 : $x$ « l'emporte » sur $\ln x$, et $x\ln x \to 0$ (par exemple $0{,}001 \times \ln 0{,}001 \approx -0{,}007$). « $-\infty$ » ne regarde que $\ln x \to -\infty$ ; « 1 » et « $+\infty$ » n'ont pas de justification : le produit est même négatif pour $0 < x < 1$.")
+  r"Croissance comparée en 0 : $x$ « l'emporte » sur $\ln x$, et $x\ln x \to 0$ (par exemple $0{,}001 \times \ln 0{,}001 \approx -0{,}007$). « $-\infty$ » ne regarde que $\ln x \to -\infty$ ; « 1 » traite « $0 \times \infty$ » comme s'il valait 1, alors que c'est une forme indéterminée ; « $+\infty$ » oublie le signe : le produit est même négatif pour $0 < x < 1$.")
 
 Q("tr1-01", 1, "tr", r"Quelles sont les solutions dans $[-\pi ; \pi]$ de l'équation $\cos x = \frac{1}{2}$ ?",
   r"$-\frac{\pi}{3}$ et $\frac{\pi}{3}$", [r"$\frac{\pi}{3}$ seulement", r"$\frac{\pi}{6}$ et $\frac{5\pi}{6}$", r"$\frac{\pi}{3}$ et $\frac{2\pi}{3}$"],
@@ -243,8 +243,8 @@ Q("in1-01", 1, "in", r"Que vaut $\int_0^1 x e^x\,dx$ (intégration par parties) 
   "1", [r"$e$", r"$e - 1$", r"$\frac{e}{2}$"],
   r"Avec $u = x$, $v' = e^x$ : $\int_0^1 xe^x\,dx = [xe^x]_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1$. « $e$ » oublie de retrancher la seconde intégrale ; « $e - 1$ » est seulement $\int_0^1 e^x\,dx$ ; « $\frac{e}{2}$ » intègre chaque facteur séparément, $\left[\frac{x^2}{2}e^x\right]_0^1$, ce qui est faux.")
 Q("in1-02", 1, "in", r"$f$ est continue sur $[0 ; 3]$, avec $\int_0^3 f(x)\,dx = 5$ et $\int_0^1 f(x)\,dx = 2$. Que vaut $\int_1^3 f(x)\,dx$ ?",
-  "3", ["7", r"$-3$", r"$\frac{5}{2}$"],
-  r"Relation de Chasles : $\int_0^3 f = \int_0^1 f + \int_1^3 f$, donc $\int_1^3 f = 5 - 2 = 3$. « 7 » additionne au lieu de soustraire ; « $-3$ » se trompe de sens ; « $\frac{5}{2}$ » partage 5 proportionnellement à rien de justifié.")
+  "3", ["7", r"$-3$", r"$\frac{10}{3}$"],
+  r"Relation de Chasles : $\int_0^3 f = \int_0^1 f + \int_1^3 f$, donc $\int_1^3 f = 5 - 2 = 3$. « 7 » additionne au lieu de soustraire ; « $-3$ » se trompe de sens ; « $\frac{10}{3}$ » répartit 5 au prorata des longueurs (2 sur 3), ce qui ne vaut que si $f$ est constante : ici, la moyenne de $f$ vaut 2 sur $[0 ; 1]$ et $\frac{3}{2}$ sur $[1 ; 3]$.")
 Q("in1-03", 1, "in", r"Quelle est l'aire du domaine compris entre les courbes de $y = x$ et $y = x^2$ pour $x$ entre 0 et 1 ?",
   r"$\frac{1}{6}$", [r"$-\frac{1}{6}$", r"$\frac{1}{2}$", r"$\frac{5}{6}$"],
   r"Sur $[0 ; 1]$, $x^2 \leq x$ : aire $= \int_0^1 (x - x^2)\,dx = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}$. « $-\frac{1}{6}$ » intègre $x^2 - x$ (la courbe du bas moins celle du haut) : une aire est positive ; « $\frac{1}{2}$ » est l'aire sous $y = x$ seule ; « $\frac{5}{6}$ » additionne les deux aires.")
@@ -279,7 +279,7 @@ Q("ve1-01", 1, "ve", r"Pour quelle valeur de $a$ les vecteurs $\vec{u}(2 ; -4 ; 
   "2", [r"$-2$", r"$-8$", r"$\frac{1}{2}$"],
   r"$\vec{v} = -\frac{1}{2}\vec{u}$ d'après les coordonnées $x$ et $z$ ($-1 = -\frac{1}{2} \times 2$, $-3 = -\frac{1}{2} \times 6$), donc $a = -\frac{1}{2} \times (-4) = 2$. « $-2$ » oublie le signe du coefficient ; « $-8$ » multiplie par 2 au lieu de diviser ; « $\frac{1}{2}$ » prend le coefficient lui-même (sans son signe) pour $a$.")
 Q("ve1-02", 1, "ve", r"Les vecteurs $\vec{u}(1 ; 0 ; 1)$, $\vec{v}(0 ; 1 ; 1)$ et $\vec{w}(1 ; 1 ; 2)$ forment-ils une base de l'espace ?",
-  r"non, car $\vec{w} = \vec{u} + \vec{v}$ : les trois vecteurs sont coplanaires",
+  r"non, car $\vec{w} = \vec{u} + \vec{v}$",
   [r"oui, car aucun des trois n'est colinéaire à un autre", r"non, car $\vec{u}$ et $\vec{v}$ sont colinéaires", r"oui, car aucun des trois n'est nul"],
   r"$\vec{u} + \vec{v} = (1 ; 1 ; 2) = \vec{w}$ : $\vec{w}$ est combinaison linéaire des deux autres, les trois vecteurs sont coplanaires et ne forment pas une base. « aucun n'est colinéaire à un autre » ne suffit pas en dimension 3 : il faut qu'aucun ne soit combinaison des deux autres ; « $\vec{u}$ et $\vec{v}$ colinéaires » est faux (ils n'ont pas des coordonnées proportionnelles) ; « aucun n'est nul » est loin de suffire.")
 Q("or1-01", 1, "or", r"Dans un repère orthonormé, quelle est la norme du vecteur $\vec{u}(2 ; -1 ; 2)$ ?",
@@ -374,7 +374,7 @@ Q("bi2-02", 2, "bi", r"Chaque essai réussit avec la probabilité 0,1, indépend
 
 Q("so2-01", 2, "so", "Une urne contient 10 boules numérotées de 1 à 10. On tire successivement 3 boules, sans remise ; $S$ est la somme des 3 numéros. Que vaut $E(S)$ ?",
   r"$16{,}5$", [r"$5{,}5$", "15", "on ne peut pas la calculer, car les tirages ne sont pas indépendants"],
-  r"Chaque tirage, pris seul, donne un numéro uniforme sur $\{1, \dots, 10\}$, d'espérance 5,5. La linéarité de l'espérance ne demande pas l'indépendance : $E(S) = 3 \times 5{,}5 = 16{,}5$. « 5,5 » est l'espérance d'un seul numéro ; « 15 » est $3 \times 5$, avec une fausse moyenne ; l'indépendance n'est nécessaire que pour additionner les variances, pas les espérances.")
+  r"Par symétrie (aucune boule n'est favorisée, à aucun rang), chaque tirage, pris seul, donne un numéro uniforme sur $\{1, \dots, 10\}$, d'espérance 5,5. La linéarité de l'espérance ne demande pas l'indépendance : $E(S) = 3 \times 5{,}5 = 16{,}5$. « 5,5 » est l'espérance d'un seul numéro ; « 15 » est $3 \times 5$, avec une fausse moyenne ; l'indépendance n'est nécessaire que pour additionner les variances, pas les espérances.")
 
 Q("lg2-01", 2, "lg", r"Une variable aléatoire a pour espérance $\mu$ et pour variance 1. Quelle est la plus petite taille $n$ d'échantillon pour laquelle l'inégalité de concentration garantit $P(|M_n - \mu| \geq 0{,}1) \leq 0{,}05$ ?",
   "2 000", ["200", "100", "40 000"],
@@ -466,8 +466,8 @@ Q("dn3-02", 3, "dn", r"Combien de parties à 4 éléments de $\{1, 2, \dots, 10\
   r"Le 1 est imposé ; on choisit les 3 autres éléments parmi les 9 restants : $\binom{9}{3} = 84$. « 210 » $= \binom{10}{4}$ compte toutes les parties ; « 126 » $= \binom{9}{4}$ compte celles qui ne contiennent pas 1 (et $84 + 126 = 210$) ; « 504 » $= 9 \times 8 \times 7$ tient compte de l'ordre.")
 
 Q("bi3-01", 3, "bi", r"$X$ suit la loi binomiale $\mathcal{B}(100 ; 0{,}5)$. Que vaut $P(X = 50)$, arrondi au millième ?",
-  r"$0{,}080$", [r"$0{,}500$", r"$0{,}010$", r"$0{,}050$"],
-  r"$P(X = 50) = \binom{100}{50} \times 0{,}5^{100} \approx 0{,}0796$, soit 0,080 : la valeur la plus probable reste peu probable. « 0,500 » confond « 50 % des lancers » et « probabilité 0,5 » ; « 0,010 » $= \frac{1}{100}$ suppose les 101 valeurs à peu près équiprobables ; « 0,050 » n'a pas de justification.")
+  r"$0{,}080$", [r"$0{,}500$", r"$0{,}010$", r"$0{,}000$"],
+  r"$P(X = 50) = \binom{100}{50} \times 0{,}5^{100} \approx 0{,}0796$, soit 0,080 : la valeur la plus probable reste peu probable. « 0,500 » confond « 50 % des lancers » et « probabilité 0,5 » ; « 0,010 » $= \frac{1}{100}$ suppose les 101 valeurs à peu près équiprobables ; « 0,000 » calcule seulement $0{,}5^{100}$ (une seule liste de 100 résultats) et oublie le coefficient $\binom{100}{50}$, le nombre de façons de placer les 50 succès.")
 Q("bi3-02", 3, "bi", r"$X$ suit la loi binomiale $\mathcal{B}(10 ; 0{,}35)$. Quelle est la valeur de $k$ pour laquelle $P(X = k)$ est la plus grande ?",
   "3", ["4", r"$3{,}5$", "10"],
   r"Le rapport $\frac{P(X = k + 1)}{P(X = k)} = \frac{(10 - k) \times 0{,}35}{(k + 1) \times 0{,}65}$ dépasse 1 seulement pour $k \leq 2$ : la probabilité croît jusqu'à $k = 3$ puis décroît ($P(X = 3) \approx 0{,}252$, $P(X = 4) \approx 0{,}238$). « 4 » arrondit l'espérance 3,5 vers le haut, sans calcul ; « 3,5 » est l'espérance, qui n'est pas une valeur prise par $X$ ; « 10 » est le nombre d'épreuves.")
@@ -491,8 +491,8 @@ Q("lg3-01", 3, "lg", r"$X_1, \dots, X_n$ sont indépendantes, de même loi, d'es
   [r"$V(M_n) = 2$", r"$M_n = 3$ dès que $n$ est assez grand"],
   r"$E(M_n) = \frac{n \times 3}{n} = 3$ ; $V(M_n) = \frac{n \times 2}{n^2} = \frac{2}{n}$ ; l'inégalité de concentration donne $P(|M_n - 3| \geq \delta) \leq \frac{2}{n\delta^2} \to 0$ : c'est la loi des grands nombres. « $V(M_n) = 2$ » oublie la division par $n^2$ ; « $M_n = 3$ » confond « proche de 3 avec une forte probabilité » et « égal à 3 » : par exemple si $X$ vaut $3 - \sqrt{2}$ ou $3 + \sqrt{2}$ avec probabilité $\frac{1}{2}$, $M_n$ n'est jamais égal à 3 quand $n$ est impair.")
 Q("lg3-02", 3, "lg", r"$X$ suit la loi binomiale $\mathcal{B}(100 ; 0{,}5)$. L'inégalité de Bienaymé-Tchebychev donne $P(|X - 50| \geq 10) \leq 0{,}25$. Quelle est la valeur exacte de $P(|X - 50| \geq 10)$, arrondie au centième ?",
-  r"$0{,}06$", [r"$0{,}25$", r"$0{,}03$", r"$0{,}5$"],
-  r"$P(X \leq 40) + P(X \geq 60) \approx 0{,}028\,4 + 0{,}028\,4 \approx 0{,}057$, soit 0,06 : l'inégalité est vraie mais loin d'être optimale. « 0,25 » est la majoration, pas la probabilité ; « 0,03 » ne compte qu'une des deux queues ; « 0,5 » n'a pas de justification.")
+  r"$0{,}06$", [r"$0{,}25$", r"$0{,}03$", r"$0{,}94$"],
+  r"$P(X \leq 40) + P(X \geq 60) \approx 0{,}028\,4 + 0{,}028\,4 \approx 0{,}057$, soit 0,06 : l'inégalité est vraie mais loin d'être optimale. « 0,25 » est la majoration, pas la probabilité ; « 0,03 » ne compte qu'une des deux queues ; « 0,94 » est la probabilité de l'événement contraire, $P(|X - 50| < 10)$.")
 
 Q("ve3-01", 3, "ve", r"Pour quelle valeur de $m$ les points $A(1 ; 2 ; 3)$, $B(2 ; 4 ; 5)$ et $C(4 ; 8 ; m)$ sont-ils alignés ?",
   "9", ["6", "15", "5"],
@@ -518,7 +518,7 @@ SECTIONS = [
 - **Lever une indétermination** : factoriser par le terme prépondérant ($\frac{3n + 1}{n + 2} = \frac{3 + 1/n}{1 + 2/n}$) ; croissances comparées ($\frac{n^k}{q^n} \to 0$ pour $q > 1$).
 - **Comparaison** : si $u_n \geq v_n$ et $v_n \to +\infty$, alors $u_n \to +\infty$. **Gendarmes** : si $v_n \leq u_n \leq w_n$ et $v_n, w_n \to \ell$, alors $u_n \to \ell$.
 - **Convergence monotone** : croissante et majorée ⇒ converge (limite $\leq$ tout majorant) ; croissante non majorée ⇒ $+\infty$. Un majorant n'est **pas** forcément la limite.
-- **Suite récurrente** $u_{n+1} = f(u_n)$, avec $f$ continue : si $u_n \to \ell$, alors $\ell = f(\ell)$ (point fixe). Pour $u_{n+1} = au_n + b$ avec $a \neq 1$, la suite $v_n = u_n - \ell$ est géométrique de raison $a$.
+- **Suite récurrente** $u_{n+1} = f(u_n)$, avec $f$ continue : si $u_n \to \ell$, alors $\ell = f(\ell)$ (point fixe). Pour $u_{n+1} = au_n + b$ avec $a \neq 1$, on pose $\ell = \frac{b}{1 - a}$ (le point fixe : $\ell = a\ell + b$) ; la suite $v_n = u_n - \ell$ est géométrique de raison $a$.
 - **Seuil** : $q^n < s$ se résout avec $\ln$ ; si $\ln q < 0$, **le sens de l'inégalité change** quand on divise.
 """),
     ("r-limites", "2. Limites, continuité", "2. Limites de fonctions et continuité", r"""
@@ -541,7 +541,7 @@ SECTIONS = [
 | $\cos u$ ; $\sin u$ | $-u'\sin u$ ; $u'\cos u$ |
 | $v \circ u$ | $(v' \circ u) \times u'$ |
 
-- **Convexe** sur $I$ : courbe au-dessus de ses tangentes, sous ses cordes ; équivaut à $f'$ croissante, à $f'' \geq 0$. **Concave** : l'inverse.
+- **Convexe** sur $I$ : courbe sous ses cordes (définition) ; pour $f$ deux fois dérivable, cela équivaut à : courbe au-dessus de ses tangentes, $f'$ croissante, $f'' \geq 0$. **Concave** : l'inverse.
 - **Point d'inflexion** : la courbe traverse sa tangente ; $f''$ s'annule **en changeant de signe**. Ne pas confondre avec $f'(x) = 0$ (extremum).
 - **Inégalités par convexité** : $e^x \geq x + 1$ (tangente en 0) ; $\ln x \leq x - 1$ (tangente en 1).
 - **Extremum** : étudier le signe de $f'$, puis **calculer la valeur** $f(x_0)$ (ne pas répondre par l'abscisse).
@@ -561,9 +561,9 @@ SECTIONS = [
 |---|---|
 | $x^n$ ($n \neq -1$) | $\frac{x^{n+1}}{n + 1}$ |
 | $\frac{1}{x}$ ($x > 0$) | $\ln x$ |
-| $e^{ax}$ | $\frac{1}{a}e^{ax}$ |
+| $e^{ax}$ ($a \neq 0$) | $\frac{1}{a}e^{ax}$ |
 | $u'e^u$ ; $\frac{u'}{u}$ ($u > 0$) | $e^u$ ; $\ln u$ |
-| $u'u^n$ | $\frac{u^{n+1}}{n + 1}$ |
+| $u'u^n$ ($n \neq -1$) | $\frac{u^{n+1}}{n + 1}$ |
 | $\sin$ ; $\cos$ | $-\cos$ ; $\sin$ |
 
 - **Équation sans second membre** $y' = ay$ : solutions $x \mapsto Ce^{ax}$, $C \in \mathbb{R}$.
@@ -572,8 +572,8 @@ SECTIONS = [
 - Piège : la constante d'une primitive s'**ajoute** ; celle de $y' = ay$ **multiplie** $e^{ax}$.
 """),
     ("r-integrales", "6. Intégrales", "6. Calcul intégral", r"""
-- $\int_a^b f(x)\,dx = F(b) - F(a)$ pour toute primitive $F$. Pour $f \geq 0$ : aire sous la courbe (en unités d'aire).
-- **Linéarité**, **Chasles** ($\int_a^b + \int_b^c = \int_a^c$), **positivité** ($f \geq 0$ et $a \leq b$ ⇒ $\int_a^b f \geq 0$), **intégration des inégalités** ($f \leq g$ ⇒ $\int_a^b f \leq \int_a^b g$).
+- Pour $f$ continue : $\int_a^b f(x)\,dx = F(b) - F(a)$ pour toute primitive $F$. Pour $f \geq 0$ : aire sous la courbe (en unités d'aire).
+- **Linéarité**, **Chasles** ($\int_a^b + \int_b^c = \int_a^c$), **positivité** ($f \geq 0$ et $a \leq b$ ⇒ $\int_a^b f \geq 0$), **intégration des inégalités** ($f \leq g$ et $a \leq b$ ⇒ $\int_a^b f \leq \int_a^b g$).
 - **Valeur moyenne** : $\mu = \frac{1}{b - a}\int_a^b f(x)\,dx$. Si $m \leq f \leq M$, alors $m(b - a) \leq \int_a^b f \leq M(b - a)$.
 - **Aire entre deux courbes** ($g \leq f$ sur $[a ; b]$) : $\int_a^b (f - g)$, la courbe du haut moins celle du bas.
 - **Intégration par parties** : $\int_a^b u v' = [uv]_a^b - \int_a^b u'v$. On dérive le facteur qui se simplifie ($x$, $\ln x$), on intègre l'autre ($e^x$, $\sin x$, $1$).
@@ -607,7 +607,7 @@ SECTIONS = [
 - **Vecteurs** : $\overrightarrow{AB}(x_B - x_A ; y_B - y_A ; z_B - z_A)$. **Colinéaires** : coordonnées proportionnelles. **Alignés** : $\overrightarrow{AC} = k\overrightarrow{AB}$.
 - **Base** : trois vecteurs non coplanaires (aucun n'est combinaison linéaire des deux autres). « Deux à deux non colinéaires » **ne suffit pas**.
 - **Droite** par $A$, dirigée par $\vec{u}$ : $x = x_A + at$, $y = y_A + bt$, $z = z_A + ct$ ($t \in \mathbb{R}$). Une droite a une infinité de représentations (autre point, vecteur colinéaire).
-- **Positions de deux droites** : parallèles (vecteurs colinéaires), sécantes (un point commun), **non coplanaires** (ni l'un ni l'autre).
+- **Positions de deux droites** : parallèles (vecteurs colinéaires), sécantes (un seul point commun), **non coplanaires** (ni l'un ni l'autre).
 - **Produit scalaire** (repère orthonormé) : $\vec{u} \cdot \vec{v} = xx' + yy' + zz'$ ; $\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$ ; $\cos\theta = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\|\,\|\vec{v}\|}$ ; orthogonaux ⇔ $\vec{u} \cdot \vec{v} = 0$.
 - **Plan** de vecteur normal $\vec{n}(a ; b ; c)$ : $ax + by + cz + d = 0$ ; $d$ se trouve avec un point du plan. $\vec{n}$ est orthogonal à deux vecteurs non colinéaires du plan.
 - **Plans** : normaux colinéaires ⇒ parallèles (ou confondus) ; normaux orthogonaux ⇒ perpendiculaires.
@@ -629,7 +629,9 @@ SECTIONS = [
 | $V(M_n) = \frac{V}{n^2}$ ou $V$ | $V(M_n) = \frac{V}{n}$ |
 | trois vecteurs 2 à 2 non colinéaires = base | vérifier qu'ils ne sont pas coplanaires |
 
-**Réflexes de QCM** : une probabilité est entre 0 et 1, une variance et une aire sont positives ; tester une option sur une valeur simple, comme $x = 0$ ou $n = 0$ ; vérifier une primitive en la dérivant, une solution d'équation différentielle en la remplaçant ; répondre par une **valeur** quand on demande un maximum.
+**Le jour du bac (session 2027)** : épreuve écrite de 4 h, 4 exercices indépendants notés chacun sur 4 à 8 points ; la note sur 20 compte 2 points de maîtrise de la langue (raisonnement rédigé, vocabulaire juste) ; le sujet dit si la calculatrice est autorisée (note de service du 11/09/2026, BO spécial n° 4 du 17/09/2026). Les QCM y sont limités : pour chaque question de ce pack, entraîne-toi à **écrire la justification** en une ou deux phrases, pas seulement à choisir une option.
+
+**Réflexes** : une probabilité est entre 0 et 1, une variance et une aire sont positives ; tester une option sur une valeur simple, comme $x = 0$ ou $n = 0$ ; vérifier une primitive en la dérivant, une solution d'équation différentielle en la remplaçant ; répondre par une **valeur** quand on demande un maximum.
 
 **Périmètre de ce pack** : programme de l'enseignement de spécialité de mathématiques de terminale générale publié au BO spécial n° 8 du 25 juillet 2019, en vigueur pour le bac 2027 : suites ; limites des fonctions ; compléments sur la dérivation ; continuité ; fonction logarithme ; fonctions sinus et cosinus ; primitives, équations différentielles ; calcul intégral ; combinatoire et dénombrement ; vecteurs, droites et plans de l'espace ; orthogonalité et distances ; représentations paramétriques et équations cartésiennes ; schéma de Bernoulli ; sommes de variables aléatoires ; concentration, loi des grands nombres. Les questions et les exemples sont écrits par nous : ce ne sont pas des sujets de bac. **Vérifie toujours avec ton cours et ton professeur** (notations et méthodes attendues peuvent varier).
 """),
@@ -657,7 +659,8 @@ def construire() -> dict:
             "date": "2026-12-22",
             "version": "1",
             "document_source": "programme de l'enseignement de spécialité de mathématiques de terminale générale "
-                               "(BO spécial n° 8 du 25/07/2019) : périmètre seulement, contenu original",
+                               "(BO spécial n° 8 du 25/07/2019) : périmètre seulement, contenu original ; format de l'épreuve "
+                               "écrite 2027 : note de service du 11/09/2026 (BO spécial n° 4 du 17/09/2026)",
             "licence": "Usage personnel et familial. Reproduction et revente interdites.",
         },
     }

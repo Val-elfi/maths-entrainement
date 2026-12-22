@@ -1,3 +1,9 @@
+> **EN PAUSE (22/12/2026) : pas de vente pour l'instant.** Décision de l'utilisateur : on construit le produit
+> d'abord, la monétisation viendra après. Ne crée ni formulaire de commande, ni lien de paiement, ni compte Stripe/Tally
+> en suivant ce guide. `index.html` et `config.js` montrent encore une offre payante (15 / 39 / 69 €, packs 7-9 €) :
+> ils sont gardés tels quels pour plus tard, mais **ne doivent pas être publiés en l'état**. La vitrine publique
+> actuelle, sans prix ni collecte, est `../packs/index.html` (générée par `../packs/construire_index.py`).
+
 # Mettre le site en ligne — pas à pas
 
 Tout est gratuit sauf le nom de domaine (optionnel). Compte environ 1 h 30 la première fois.
