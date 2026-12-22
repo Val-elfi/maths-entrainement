@@ -87,6 +87,13 @@ footer p{margin:4px 0;max-width:90ch}footer .verif{color:var(--ink);font-weight:
 
 /* Ajouts moteur : partiel blanc, impression, accessibilité (les lignes d'origine ci-dessus restent intactes) */
 a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+/* Tout élément focalisé (y compris un conteneur qui défile, que Chromium rend focalisable) : contour de 3 px.
+   Options : une formule seule (x_1, racine, \dfrac) débordait de 1 à 5 px de .t (overflow-x:auto), ce qui en
+   faisait une zone de défilement focalisable au contour du navigateur (1 px) ; le rembourrage absorbe ce débord
+   et la marge négative garde la même mise en page ; le débord vertical restant (boîtes des glyphes, pas leur
+   encre : les « struts » de KaTeX tiennent la hauteur) est masqué, pour ne jamais défiler en hauteur. */
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.opt .t{padding:6px 3px 6px 0;margin-block:-4px;overflow-y:hidden}
 nav{flex-wrap:wrap;align-items:center}
 nav .imp{margin-left:auto;font-size:14px;min-height:40px;padding:8px 14px}
 @media(max-width:560px){nav a{padding:12px 10px}nav .imp{margin-left:0}}
@@ -138,7 +145,7 @@ footer{font-size:10pt;break-before:avoid}
 <section class="view band" id="v-qcm"><div class="wrap">
 <div class="qtop">
 <div><div class="score" id="score">0<small>/ 0 justes</small></div><div class="bar" id="bar"></div></div>
-<div class="legend" style="text-align:right"><span class="clover">☘</span>= plusieurs réponses possibles<br>pas de trèfle = une seule réponse</div>
+<div class="legend" style="text-align:right"><span class="clover">☘</span>= plusieurs réponses possibles{{BAREME_COURT}}<br>pas de trèfle = une seule réponse</div>
 </div>
 <div class="lvls" id="lvls"></div>
 <div class="grid">
@@ -147,6 +154,7 @@ footer{font-size:10pt;break-before:avoid}
 <h3>Toutes les questions</h3>
 <div class="map" id="map"></div>
 <p class="legend">Clavier : 1 à 6 pour cocher, Entrée pour valider puis passer, flèches pour naviguer.</p>
+<p class="legend" id="bareme">{{BAREME}}</p>
 <details class="aide"><summary>Raccourcis clavier</summary><ul>
 <li><kbd>1</kbd> à <kbd>6</kbd> : cocher / décocher une réponse (QCM et partiel blanc)</li>
 <li><kbd>Entrée</kbd> : valider, puis question suivante (partiel blanc : suivante)</li>
@@ -181,21 +189,27 @@ footer{font-size:10pt;break-before:avoid}
 <script>
 {
 const D={{DONNEES}};
-const Q=D.qs, KEY=D.key;
+const Q=D.qs, KEY=D.key, BM=D.bm||'partiel';
 /*pur:debut*/
 const PP=(()=>{
 const melanger=(a,alea=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(alea()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // n questions prises à tour de rôle dans chaque niveau (tous représentés), puis mélangées.
 const tirer=(niveaux,n,alea=Math.random)=>{const par=new Map();niveaux.forEach((l,i)=>{if(!par.has(l))par.set(l,[]);par.get(l).push(i)});const files=[...par.keys()].sort((a,b)=>a-b).map(l=>melanger(par.get(l),alea));const out=[];const m=Math.min(Math.max(0,Math.floor(n)||0),niveaux.length);while(out.length<m)for(const f of files)if(f.length&&out.length<m)out.push(f.pop());return melanger(out,alea)};
 const memes=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
-// Note sur 20, au dixième : une question compte si toutes ses bonnes réponses, et elles seules, sont cochées.
-const noter=(bonnes,rep)=>{let ok=0;const err=[];bonnes.forEach((a,p)=>{const s=(rep&&rep[p])||[];if(s.length&&memes(s,a))ok++;else err.push(p)});const n=bonnes.length;return{ok,n,note:n?Math.round(ok/n*200)/10:0,err}};
+// Points d'une question, de 0 à 1 : 1 si toutes les bonnes cases, et elles seules, sont cochées.
+// ☘ au barème « partiel » (meta.bareme_multi) : k bonnes options, f fausses → +1/k par bonne case cochée,
+// −1/f par fausse case cochée, plancher 0 (tout cocher rapporte 0). Sinon (« tout_ou_rien ») : 0.
+const points=(bonnes,sel,n,multi,bareme)=>{const s=[...new Set(sel||[])];if(!s.length)return 0;if(memes(s,bonnes))return 1;if(!multi||bareme!=='partiel')return 0;const k=bonnes.length,f=Math.max(0,(+n||0)-k);let p=0;for(const o of s)p+=bonnes.includes(o)?1/k:f?-1/f:0;return Math.round(Math.max(0,Math.min(1,p))*1000)/1000};
+// Note sur 20, au dixième, à partir des points ; info[p]={n:nombre d'options,m:☘} (absent : tout ou rien).
+const noter=(bonnes,rep,info,bareme)=>{let ok=0,pts=0;const err=[],part={};bonnes.forEach((a,p)=>{const x=(info&&info[p])||{},v=points(a,rep&&rep[p],x.n,x.m,bareme);pts+=v;if(v===1)ok++;else{err.push(p);if(v>0)part[p]=v}});const n=bonnes.length;pts=Math.round(pts*1000)/1000;return{ok,n,pts,note:n?Math.round(pts/n*200)/10:0,err,part}};
 const fmtNote=x=>String(x).replace('.',',');
+const fmtPts=x=>String(Math.round((+x||0)*100)/100).replace('.',',');
 const horloge=ms=>{const s=Math.max(0,Math.ceil((+ms||0)/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const duree=ms=>{const s=Math.max(0,Math.round((+ms||0)/1000)),m=Math.floor(s/60);return m?m+' min '+String(s%60).padStart(2,'0')+' s':s+' s'};
 const tailles=total=>{const t=[10,20,40].filter(n=>n<=total);return t.length?t:[total]};
 const parDefaut=total=>{const t=tailles(total);return t.includes(20)?20:t[t.length-1]};
-const histo=v=>(Array.isArray(v)?v:[]).filter(e=>e&&typeof e==='object'&&[e.n,e.ok,e.note,e.t,e.max].every(Number.isFinite)).slice(0,10);
+// Essais d'avant les points partiels (sans « bareme ») : notés tout ou rien, lus et convertis tels quels.
+const histo=v=>(Array.isArray(v)?v:[]).filter(e=>e&&typeof e==='object'&&[e.n,e.ok,e.note,e.t,e.max].every(Number.isFinite)).slice(0,10).map(e=>e.bareme==='partiel'||e.bareme==='tout_ou_rien'?{...e,pts:Number.isFinite(e.pts)?e.pts:e.ok}:{...e,bareme:'tout_ou_rien',pts:e.ok});
 const ajouter=(h,essai,max=10)=>[essai,...histo(h)].slice(0,max);
 // Ne jamais écraser une valeur étrangère : on n'écrit l'historique que si la clé est vide ou déjà un tableau.
 const libre=v=>v===null||Array.isArray(v);
@@ -203,7 +217,7 @@ const lire=(k,sto)=>{try{return JSON.parse((sto||localStorage).getItem(k))}catch
 const ecrire=(k,v,sto)=>{try{(sto||localStorage).setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const effacer=(k,sto)=>{try{(sto||localStorage).removeItem(k)}catch(e){}};
 const essaiValide=(e,nq,lg)=>!!(e&&e.etat==='encours'&&Array.isArray(e.t)&&Array.isArray(e.perm)&&e.t.length===e.perm.length&&e.t.length>0&&e.t.every((i,p)=>Number.isInteger(i)&&i>=0&&i<nq&&e.perm[p].length===lg(i))&&Number.isFinite(e.debut)&&Number.isFinite(e.fin)&&e.rep&&typeof e.rep==='object');
-return{melanger,tirer,memes,noter,fmtNote,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide};
+return{melanger,tirer,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide};
 })();
 /*pur:fin*/
 const $=id=>document.getElementById(id);
@@ -215,13 +229,15 @@ const load=d=>{S=d&&d.perm&&d.perm.length===Q.length&&d.perm.every((p,i)=>p.leng
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
 const garder=fn=>{const a=document.activeElement;let sel='';if(a&&a!==document.body){if(a.id)sel='#'+a.id;else if(a.dataset)sel=['o','q','lvl','xo','xp','n','t','voir'].filter(k=>a.dataset[k]!==undefined).map(k=>`[data-${k}="${a.dataset[k]}"]`).join('')}fn();if(sel){const b=document.querySelector(sel);if(b&&b!==document.activeElement&&!b.disabled)b.focus({preventScroll:true})}};
+const pts=i=>{const a=S.ans[i];return a?PP.points(Q[i].a,a.sel,Q[i].o.length,Q[i].m,BM):0};
+const somme=ids=>Math.round(ids.reduce((t,i)=>t+pts(i),0)*1000)/1000;
 const list=()=>S.errMode?Q.map((q,i)=>i).filter(i=>S.ans[i]&&!S.ans[i].ok):Q.map((q,i)=>i);
 
 function top(){
-  const done=Object.keys(S.ans).length, ok=Object.values(S.ans).filter(a=>a.ok).length;
-  $('score').innerHTML=`${ok}<small>/ ${done} justes · ${Q.length-done} restantes</small>`;
+  const done=Object.keys(S.ans).length, ok=somme(Q.map((q,i)=>i));
+  $('score').innerHTML=`${PP.fmtPts(ok)}<small>/ ${done} point${done>1?'s':''} · ${Q.length-done} restantes</small>`;
   $('bar').innerHTML=`<i style="width:${ok/Q.length*100}%;background:var(--ok)"></i><i style="width:${(done-ok)/Q.length*100}%;background:var(--ko)"></i>`;
-  $('lvls').innerHTML=D.levels.map((l,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i].l===k);const g=ids.filter(i=>S.ans[i]?.ok).length;return `<button type="button" data-lvl="${k}">${l} · ${g}/${ids.length}</button>`}).join('');
+  $('lvls').innerHTML=D.levels.map((l,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i].l===k);return `<button type="button" data-lvl="${k}">${l} · ${PP.fmtPts(somme(ids))}/${ids.length}</button>`}).join('');
 }
 function map(){
   let last=-1;
@@ -237,7 +253,7 @@ function card(){
     if(a){const right=q.a.includes(o),picked=a.sel.includes(o);cls+=right&&picked?' good':!right&&picked?' bad':right?' miss':''}
     const mark=a?(q.a.includes(o)?'✓':(a.sel.includes(o)?'✗':'')):(sel.includes(o)?'✓':'');
     return `<button type="button" class="${cls}" data-o="${o}" aria-pressed="${sel.includes(o)}" ${a?'disabled':''}><span class="box">${mark}</span><span class="t">${q.o[o]}</span><span class="k">${k+1}</span></button>`}).join('');
-  const v=a?`<div class="verdict ${a.ok?'ok':'ko'}"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait':'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
+  const v=a?`<div class="verdict ${a.ok?'ok':'ko'}"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:''):'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
   $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
   <p class="qtext">${q.m?'<span class="clover" title="Plusieurs réponses possibles">☘</span>':''}${q.q}</p>
   <div class="opts ${q.m?'multi':'single'}">${opts}</div>${v}
@@ -246,8 +262,8 @@ function card(){
   tex($('card'));
 }
 function bilan(){
-  const ok=Object.values(S.ans).filter(a=>a.ok).length;
-  return `<div class="done"><h3>Bilan : ${ok} / ${Q.length} (${Math.round(ok/Q.length*100)} %)</h3>${D.levels.map((l,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i].l===k);const g=ids.filter(i=>S.ans[i].ok).length;return `<div class="row"><span>${l}</span><div><i style="width:${g/ids.length*100}%"></i></div><span>${g}/${ids.length}</span></div>`}).join('')}</div>`;
+  const ok=somme(Q.map((q,i)=>i));
+  return `<div class="done"><h3>Bilan : ${PP.fmtPts(ok)} / ${Q.length} points (${Math.round(ok/Q.length*100)} %)</h3>${D.levels.map((l,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i].l===k);const g=somme(ids);return `<div class="row"><span>${l}</span><div><i style="width:${g/ids.length*100}%"></i></div><span>${PP.fmtPts(g)}/${ids.length}</span></div>`}).join('')}</div>`;
 }
 function draw(){garder(()=>{top();map();card();$('errs').classList.toggle('on',S.errMode);$('errs').textContent=S.errMode?'Toutes les questions':'Revoir mes erreurs'});save()}
 function toggle(o){const i=S.cur,q=Q[i];if(S.ans[i])return;let s=S.sel[i]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];S.sel[i]=s;draw()}
@@ -270,12 +286,14 @@ const KX=KEY+':chrono',KH=KEY+':partiels';
 const X={n:PP.parDefaut(Q.length),mpq:1};
 let E=null,tic=null,xa=0;
 const trefle=q=>q.m?'<span class="clover" title="Plusieurs réponses possibles">☘</span>':'';
+const bareme=()=>`<p class="legend">${$('bareme').innerHTML}</p>`;
 const fmtDate=d=>{const x=new Date(d);return isNaN(x)?'—':x.toLocaleDateString('fr-FR')+' '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 function xhisto(){const h=PP.histo(PP.lire(KH));if(!h.length)return '<p class="legend">Aucun essai enregistré pour l’instant (les 10 derniers sont gardés sur cet appareil).</p>';
-  return `<h3>Derniers essais (${h.length} sur 10 gardés)</h3><div class="scroll"><table class="xhist"><thead><tr><th>Date</th><th>Questions</th><th>Note</th><th>Temps passé</th></tr></thead><tbody>${h.map(e=>`<tr><td>${fmtDate(e.d)}</td><td>${e.n}</td><td>${PP.fmtNote(e.note)} / 20</td><td>${PP.duree(e.t)} sur ${PP.duree(e.max)}${e.cause==='temps'?' (temps écoulé)':''}</td></tr>`).join('')}</tbody></table></div>`}
+  return `<h3>Derniers essais (${h.length} sur 10 gardés)</h3><div class="scroll"><table class="xhist"><thead><tr><th>Date</th><th>Questions</th><th>Note</th><th>Temps passé</th></tr></thead><tbody>${h.map(e=>`<tr><td>${fmtDate(e.d)}</td><td>${e.n}</td><td>${PP.fmtNote(e.note)} / 20${e.bareme!==BM?(e.bareme==='partiel'?' (☘ points partiels)':' (☘ tout ou rien)'):''}</td><td>${PP.duree(e.t)} sur ${PP.duree(e.max)}${e.cause==='temps'?' (temps écoulé)':''}</td></tr>`).join('')}</tbody></table></div>`}
 function xreglage(){const tl=PP.tailles(Q.length);if(!tl.includes(X.n))X.n=PP.parDefaut(Q.length);
   return `<h2 tabindex="-1" id="x-titre">Partiel blanc</h2>
 <p class="lead">Des questions tirées au hasard dans tous les niveaux, dans le désordre, avec un compte à rebours. Rien n’est corrigé avant la fin. Quand le temps est écoulé, les réponses sont verrouillées et la copie est ramassée.</p>
+${bareme()}
 <div class="xreg"><div role="group" aria-labelledby="x-l-n"><p class="xlab" id="x-l-n">Nombre de questions</p>${tl.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===X.n}">${n}</button>`).join('')}</div>
 <div role="group" aria-labelledby="x-l-t"><p class="xlab" id="x-l-t">Temps par question</p>${[[0.5,'30 s'],[1,'1 min'],[2,'2 min']].map(([v,l])=>`<button type="button" data-t="${v}" aria-pressed="${v===X.mpq}">${l}</button>`).join('')}</div></div>
 <div class="actions"><button type="button" class="main" id="x-go">Commencer : ${X.n} questions en ${PP.duree(X.n*X.mpq*60000)}</button></div>
@@ -289,14 +307,15 @@ function xcopie(){const p=E.cur,i=E.t[p],q=Q[i],sel=E.rep[p]||[],N=E.t.length,nr
 <aside><h3>Ta copie</h3><div class="map" id="x-map">${E.t.map((x,k)=>{const f=(E.rep[k]||[]).length;return `<button type="button" class="${f?'fait':''} ${k===p?'cur':''}" data-xp="${k}" aria-label="Question ${k+1}${f?', répondue':''}">${k+1}</button>`}).join('')}</div>
 <p class="legend">Cases cerclées : questions répondues. Tu peux changer d’avis jusqu’à la fin du temps.<br>Clavier : 1 à 6 pour cocher, Entrée ou → pour la suivante, ← pour la précédente.</p></aside></div>`}
 function xresultat(){const r=E.res,N=E.t.length;
-  const lv=D.levels.map((l,k)=>{const ps=E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].l===k);if(!ps.length)return '';const g=ps.filter(p=>!r.err.includes(p)).length;return `<div class="row"><span>${l}</span><div><i style="width:${g/ps.length*100}%"></i></div><span>${g}/${ps.length}</span></div>`}).join('');
+  const vp=p=>r.err.includes(p)?(r.part&&r.part[p])||0:1;
+  const lv=D.levels.map((l,k)=>{const ps=E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].l===k);if(!ps.length)return '';const g=Math.round(ps.reduce((t,p)=>t+vp(p),0)*1000)/1000;return `<div class="row"><span>${l}</span><div><i style="width:${g/ps.length*100}%"></i></div><span>${PP.fmtPts(g)}/${ps.length}</span></div>`}).join('');
   const errs=r.err.map(p=>{const i=E.t[p],q=Q[i],s=E.rep[p]||[];
     const opts=E.perm[p].map(o=>{const right=q.a.includes(o),picked=s.includes(o);return `<button type="button" class="opt${right&&picked?' good':!right&&picked?' bad':right?' miss':''}" disabled><span class="box">${right?'✓':picked?'✗':''}</span><span class="t">${q.o[o]}</span></button>`}).join('');
-    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span><span>${s.length?'Réponse fausse':'Sans réponse'}</span></div><p class="qtext">${trefle(q)}${q.q}</p><div class="opts ${q.m?'multi':'single'}">${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
+    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span><span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><p class="qtext">${trefle(q)}${q.q}</p><div class="opts ${q.m?'multi':'single'}">${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
   return `<h2 tabindex="-1" id="x-titre">Résultat du partiel blanc</h2>
 <div class="xres"><div class="score" id="x-note">${PP.fmtNote(r.note)}<small>/ 20</small></div>
-<p>${r.ok} / ${N} justes · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>
-${E.cause==='temps'?'<p><b>Temps écoulé : copie ramassée, réponses verrouillées.</b></p>':''}</div>
+<p>${PP.fmtPts(Number.isFinite(r.pts)?r.pts:r.ok)} point${N>1?'s':''} sur ${N} (${r.ok} entièrement juste${r.ok>1?'s':''}) · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>
+${E.cause==='temps'?'<p><b>Temps écoulé : copie ramassée, réponses verrouillées.</b></p>':''}${bareme()}</div>
 <div class="done">${lv}</div>
 <div class="actions"><button type="button" class="main" id="x-new">Nouveau partiel blanc</button></div>
 <h3 id="x-h-err">${r.err.length?`Erreurs et questions sans réponse (${r.err.length})`:'Aucune erreur : bravo.'}</h3>
@@ -309,9 +328,9 @@ function xtic(){clearInterval(tic);xa=0;tic=setInterval(()=>{if(!E||E.etat!=='en
   const c=$('x-reste');if(c){c.textContent=PP.horloge(r);c.classList.toggle('urgent',r<=60000)}xnav();
   const seuil=r<=60000?1:r<=300000?5:0;if(seuil&&seuil!==xa){xa=seuil;$('x-annonce').textContent=`Partiel blanc : plus que ${seuil} minute${seuil>1?'s':''}.`}},250)}
 function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000)};xsave();xtic();xdraw();$('x-annonce').textContent=`Partiel blanc commencé : ${t.length} questions, ${PP.duree(E.fin-now)}.`;$('x-reste')?.scrollIntoView({block:'nearest'})}
-function xfin(cause){if(!E||E.etat!=='encours')return;clearInterval(tic);const now=Math.min(Date.now(),E.fin),res=PP.noter(E.t.map(i=>Q[i].a),E.rep);
+function xfin(cause){if(!E||E.etat!=='encours')return;clearInterval(tic);const now=Math.min(Date.now(),E.fin),res=PP.noter(E.t.map(i=>Q[i].a),E.rep,E.t.map(i=>({n:Q[i].o.length,m:Q[i].m})),BM);
   E={...E,etat:'fini',cause,rendu:now,res};PP.effacer(KX);const old=PP.lire(KH);
-  if(PP.libre(old))PP.ecrire(KH,PP.ajouter(old,{d:new Date(now).toISOString(),n:E.t.length,ok:res.ok,note:res.note,t:now-E.debut,max:E.fin-E.debut,cause}));
+  if(PP.libre(old))PP.ecrire(KH,PP.ajouter(old,{d:new Date(now).toISOString(),n:E.t.length,ok:res.ok,pts:res.pts,note:res.note,bareme:BM,t:now-E.debut,max:E.fin-E.debut,cause}));
   $('x-annonce').textContent=cause==='temps'?'Temps écoulé : copie ramassée.':'Copie rendue.';if(location.hash==='#examen'){xdraw();$('x-titre')?.focus()}else xnav()}
 function xtoggle(o){if(!E||E.etat!=='encours')return;if(Date.now()>=E.fin){xfin('temps');return}const p=E.cur,q=Q[E.t[p]];let s=E.rep[p]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];E.rep[p]=s;xsave();xdraw()}
 function xgo(d){if(!E||E.etat!=='encours')return;const p=E.cur+d;if(p>=0&&p<E.t.length){E.cur=p;xsave();xdraw()}}

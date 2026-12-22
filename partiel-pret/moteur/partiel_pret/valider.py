@@ -178,6 +178,10 @@ def controle_entete(ctx: Contexte) -> Iterator[Probleme]:
     if ns is not None and ns not in P.NIVEAUX_SCOLAIRES:
         yield Probleme("NIVEAU_SCOLAIRE_INCONNU", ERREUR,
                        f"« niveau_scolaire » vaut « {ns} » ; valeurs permises : {', '.join(P.NIVEAUX_SCOLAIRES)}.")
+    b = p["meta"].get("bareme_multi", P.BAREME_DEFAUT)
+    if b not in P.BAREMES:
+        yield Probleme("BAREME_INCONNU", ERREUR,
+                       f"« meta.bareme_multi » vaut « {b} » ; valeurs permises : {', '.join(P.BAREMES)}.", "meta")
     d = p["meta"].get("date", "")
     try:
         date.fromisoformat(d)
@@ -533,7 +537,8 @@ _DEBUT_QUESTION = re.compile(
     r"|peut-on|parmi|calculer|donner|déterminer|indiquer|trouver)(?!\w)", re.I)
 _SEPARATEUR = re.compile(r"(?<!\d)[.:;](?!\d)")
 _ETIQUETTE = re.compile(r"(?i)\b(exemple|exercice|figure|graphe|tableau|question|cas|partie|matrice|automate"
-                        r"|arbre|grammaire|système|réseau)\s+(?:n°\s*)?\d+\b")  # « Exemple 1 » n'est pas une donnée
+                        r"|arbre|grammaire|système|réseau|diapos?|pages?|p\.|td|tp|chapitre|section|définition"
+                        r"|théorème|propriété|remarque)\s+(?:n°\s*)?\d+\b")  # « Exemple 1 », « diapo 18 » : pas des données
 _TABLEAU = re.compile(r"<(?:table|ul|ol|pre)\b", re.I)
 _NOMBRE_TEXTE = re.compile(r"\d+(?:[.,]\d+)?")
 _DECOR = re.compile(r"\\(?:math[a-z]+|bm|boldsymbol|hat|bar|tilde|vec|overline|operatorname|text)(?![A-Za-z])|[{}\s]")
@@ -580,6 +585,53 @@ def enonce_dependant(enonce: str) -> str | None:
     return None if _a_des_donnees(contexte) else m.group(0).strip()
 
 
+# Renvoi à un objet du cours (relecture n°2 : 11 des 12 défauts importants) : « l'exemple 12 », « l'Exemple 1 »,
+# « l'automate du cours », « la grammaire du français du cours », « vue en cours », « exercice 3 du TD »,
+# « plus haut ». Signalé seulement si l'énoncé ne redonne pas les données (même règle que « Même … »).
+# (« fonction de coût du cours », « grammaire rationnelle au sens du cours » : définitions, pas des données.)
+_OBJETS = (r"exemples?|exercices?|automates?|AF[ND]D?|AFND|grammaires?|graphes?|arbres?|matrices?|codes?|programmes?"
+           r"|algorithmes?|tableaux?|figures?|réseaux?|systèmes?|schémas?|machines?|circuits?")
+_RENVOI_COURS = re.compile("|".join([
+    r"(?<![\w-])(?:exemple|exercice|ex\.)s?\s+(?:n°\s*)?\d+[a-z]?(?!\w)",                # Exemple 12, exercice 3
+    r"(?<![\w-])(?:l'|cet\s+)(?:exemple|exercice)(?:\s+(?:n°\s*)?\d+)?(?!\w)(?!\s+(?:suivant|ci-dessous))",       # l'exemple, cet exercice
+    rf"(?<![\w-])(?:{_OBJETS})(?:\s+(?!au\s+sens)[\w'§-]+){{0,4}}?\s+(?:du|des|de\s+la|en)\s+(?:cours|td|tp|diapos?|poly)(?!\w)",
+    r"(?<![\w-])vue?s?\s+(?:en|au|dans\s+le)\s+(?:cours|td|tp)(?!\w)",
+    r"(?<![\w-])(?:(?:vue?s?|donnée?s?|que|comme|cités?)\s+plus\s+haut|ci-dessus)(?!\w)",
+]), re.I)
+
+
+_PARENTHESES = re.compile(r"\([^()]*\)")
+
+
+def _donnees_recopiees(s: str) -> bool:
+    """Exemple du cours recopié : un tableau, au moins 3 formules ou au moins 3 nombres (« Exemple 12 », « diapo 18 »
+    ne comptent pas). Plus exigeant que pour « Même … » : l'énoncé contient aussi la question ($01c10$, $N(M)$)."""
+    if _TABLEAU.search(s):
+        return True
+    segs = decouper(_ETIQUETTE.sub(r"\1", s))
+    texte = html.unescape(_BALISE.sub(" ", "".join(" " if seg.maths else seg.texte for seg in segs)))
+    nombres = len(_NOMBRE_TEXTE.findall(texte)) + sum(len(_NOMBRE_TEXTE.findall(seg.texte)) for seg in segs if seg.maths)
+    return sum(seg.maths for seg in segs) >= 3 or nombres >= 3
+
+
+# Objet nommé par son contenu juste après le renvoi : « l'automate du cours qui reconnaît $…$ »,
+# « l'automate $\omega c\omega^R$ du cours », « l'exemple « exactement trois $a$ » » : décrit, pas un renvoi.
+_DECRIT = re.compile(r"^\s*(?:§|«|qui\b|pour\b|reconnaissant\b|de\s+§|sur\s+§)", re.I)
+
+
+def renvoi_au_cours(enonce: str) -> str | None:
+    """Extrait fautif si l'énoncé renvoie à un exemple, exercice, automate, grammaire… du cours (ou « plus
+    haut ») sans recopier ses données, sinon None. Ne comptent pas : « par exemple », une simple référence entre
+    parenthèses (« (exemple 9) », « (TD1, exercice 4) ») et « au sens du cours »."""
+    t = _PARENTHESES.sub(lambda m: " " if _RENVOI_COURS.search(m.group(0)) and not re.search(
+        r"(?i)\b(?:du|en)\s+cours\b", m.group(0)) else m.group(0), _texte_visible(enonce))
+    for m in _RENVOI_COURS.finditer(t):
+        if "§" in m.group(0) or _DECRIT.match(t[m.end():]):
+            continue
+        return None if _donnees_recopiees(enonce) else m.group(0).strip()
+    return None
+
+
 def controle_enonce_autonome(ctx: Contexte) -> Iterator[Probleme]:
     for i, q in _questions(ctx):
         if amorce := enonce_dependant(q["enonce"]):
@@ -587,6 +639,11 @@ def controle_enonce_autonome(ctx: Contexte) -> Iterator[Probleme]:
                            f"l'énoncé commence par « {amorce} » sans redonner les données : insoluble en partiel "
                            "blanc et dans « revoir mes erreurs » (questions tirées au hasard). Redonner les données "
                            "(graphe, matrice, valeurs…) dans l'énoncé.", _q_ou(i, q))
+        elif renvoi := renvoi_au_cours(q["enonce"]):
+            yield Probleme("ENONCE_DEPENDANT", ATTENTION,
+                           f"l'énoncé renvoie à « {renvoi} » sans en redonner les données : l'élève n'a pas le cours "
+                           "sous les yeux en partiel blanc. Recopier l'exemple dans l'énoncé (données, règles, "
+                           "transitions, code).", _q_ou(i, q))
 
 
 CONTROLES: list[Callable[[Contexte], Iterable[Probleme]]] = [

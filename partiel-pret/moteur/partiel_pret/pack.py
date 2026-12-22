@@ -45,9 +45,21 @@ OBLIGATOIRES_QUESTION = ("niveau", "multi", "enonce", "options", "reponses", "ex
 
 CHAMPS_META = {
     "client": str, "date": str, "version": str, "document_source": str,
-    "nb_pages": int, "auteur": str, "licence": str,
+    "nb_pages": int, "auteur": str, "licence": str, "bareme_multi": str,
 }
 OBLIGATOIRES_META = ("date", "version")
+
+# Notation des questions ☘ (plusieurs bonnes réponses), dans le score du QCM et au partiel blanc.
+# « partiel » : k bonnes options et f fausses → +1/k par bonne case cochée, −1/f par fausse case cochée,
+# plancher 0 (tout cocher rapporte 0). « tout_ou_rien » : 1 point seulement si exactement les bonnes cases.
+BAREMES = ("partiel", "tout_ou_rien")
+BAREME_DEFAUT = "partiel"
+
+
+def bareme(pack: dict[str, Any]) -> str:
+    """Barème des questions ☘ du pack (valeur inconnue → défaut ; le validateur la signale)."""
+    b = pack.get("meta", {}).get("bareme_multi", BAREME_DEFAUT)
+    return b if b in BAREMES else BAREME_DEFAUT
 
 
 # Nature d'un champ affiché : « libelle » (texte simple, échappé), « html » (liste blanche, surete.py),

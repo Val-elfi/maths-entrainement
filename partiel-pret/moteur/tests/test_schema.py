@@ -22,6 +22,8 @@ def test_memes_champs_que_le_code():
     assert SCHEMA["properties"]["type_source"]["enum"] == list(P.TYPES_SOURCE)
     assert SCHEMA["properties"]["niveau_scolaire"]["enum"] == list(P.NIVEAUX_SCOLAIRES)
     assert q["properties"]["options"]["maxItems"] == P.MAX_OPTIONS
+    assert m["properties"]["bareme_multi"]["enum"] == list(P.BAREMES)
+    assert m["properties"]["bareme_multi"]["default"] == P.BAREME_DEFAUT
 
 
 def test_demo_et_fixture_conformes(demo, pack_valide):
@@ -33,5 +35,15 @@ def test_demo_et_fixture_conformes(demo, pack_valide):
 def test_schema_refuse_faute_de_frappe(pack_valide):
     jsonschema = pytest.importorskip("jsonschema")
     pack_valide["questions"][0]["reponse"] = [0]
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(pack_valide, SCHEMA)
+
+
+def test_schema_bareme(pack_valide):
+    jsonschema = pytest.importorskip("jsonschema")
+    for b in P.BAREMES:
+        pack_valide["meta"]["bareme_multi"] = b
+        jsonschema.validate(pack_valide, SCHEMA)
+    pack_valide["meta"]["bareme_multi"] = "moitié"
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(pack_valide, SCHEMA)

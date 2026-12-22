@@ -121,13 +121,48 @@ def longueur_visible(s: str) -> int:
     return len(_ESPACES.sub(" ", sans_sym).strip())
 
 
-def normaliser(s: str) -> str:
-    """Forme canonique pour détecter les doublons (casse, espaces, accents)."""
-    s = re.sub(r"<[^>]+>", "", s)
-    s = unicodedata.normalize("NFKD", s)
+_TAILLES = re.compile(r"\\(?:left|right|[bB]igg?[lrm]?)(?![A-Za-z])(?:\s*\.)?")
+_ALIAS = {"dfrac": "\\frac", "tfrac": "\\frac", "leq": "\\le", "geq": "\\ge", "neq": "\\ne",
+          "leqslant": "\\le", "geqslant": "\\ge", "rightarrow": "\\to", "lbrace": "\\{", "rbrace": "\\}",
+          "vert": "|", "lvert": "|", "rvert": "|"}
+# Jetons LaTeX : commande (\frac), symbole échappé (\{, \,), ou un caractère.
+_JETON = re.compile(r"\\[A-Za-z]+|\\.|.", re.S)
+_BLANCS = {"\\,", "\\;", "\\:", "\\!", "\\ ", "\\quad", "\\qquad", "~", "\\displaystyle", "\\textstyle"}
+
+
+def normaliser_formule(f: str) -> str:
+    """Forme canonique d'une formule, pour chercher les doublons (jamais affichée) :
+    $x^{2}$ = $x^2$, $\\frac12$ = $\\frac{1}{2}$ = $\\dfrac{1}{2}$, $\\left( a \\right)$ = $(a)$,
+    $a\\,b$ = $a b$ = $ab$, $\\leq$ = $\\le$, $\\sqrt{x}$ = $\\sqrt x$."""
+    f = _TAILLES.sub("", f)
+    jetons = [_ALIAS.get(j[1:], j) if j[:1] == "\\" else j for j in _JETON.findall(f)]
+    jetons = [j for j in jetons if not j.isspace() and j not in _BLANCS]
+    change = True
+    while change:  # accolades autour d'un seul jeton : x^{2} → x^2, {{x}} → x
+        change, sortie, k = False, [], 0
+        while k < len(jetons):
+            if jetons[k] == "{" and k + 2 < len(jetons) and jetons[k + 2] == "}" and jetons[k + 1] not in "{}":
+                sortie.append(jetons[k + 1])
+                k, change = k + 3, True
+            else:
+                sortie.append(jetons[k])
+                k += 1
+        jetons = sortie
+    return "".join(jetons)
+
+
+def _normaliser_texte(s: str) -> str:
+    s = unicodedata.normalize("NFKD", re.sub(r"<[^>]+>", "", s))
     s = "".join(c for c in s if not unicodedata.combining(c))
-    s = re.sub(r"\\[,;:! ]", "", s)  # petites espaces LaTeX
-    return _ESPACES.sub("", s).casefold()
+    return re.sub(r"\\[,;:! ]", "", s).casefold()  # petites espaces LaTeX
+
+
+def normaliser(s: str) -> str:
+    """Forme canonique pour détecter les doublons : texte sans casse, accents, balises ni espaces ;
+    formules par normaliser_formule (la casse y compte : $X$ ≠ $x$, $\\Delta$ ≠ $\\delta$) ;
+    les $ sont transparents (« $2$ » = « 2 »)."""
+    s = "".join(normaliser_formule(seg.texte) if seg.maths else _normaliser_texte(seg.texte) for seg in decouper(s))
+    return _ESPACES.sub("", s)
 
 
 def slug(s: str) -> str:

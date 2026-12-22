@@ -77,11 +77,64 @@ def test_noter_sur_20():
            "PP.noter(b,{0:[0],1:[2],2:[0],3:[]}),"        # faux, multi incomplet, vide
            "PP.noter(b,{}),PP.noter([],{}),"
            "PP.noter([[0],[0],[0]],{0:[0]})]")
-    assert r[0] == {"ok": 4, "n": 4, "note": 20, "err": []}
-    assert r[1] == {"ok": 1, "n": 4, "note": 5, "err": [1, 2, 3]}
+    assert r[0] == {"ok": 4, "n": 4, "pts": 4, "note": 20, "err": [], "part": {}}
+    assert r[1] == {"ok": 1, "n": 4, "pts": 1, "note": 5, "err": [1, 2, 3], "part": {}}  # sans info : tout ou rien
     assert r[2]["note"] == 0 and r[2]["err"] == [0, 1, 2, 3]
     assert r[3]["note"] == 0
     assert r[4]["note"] == 6.7  # 1/3 → 6,7 / 20
+
+
+# ---------- Points partiels des questions ☘ (meta.bareme_multi) ----------
+
+def test_points_bareme_partiel():
+    """k bonnes, f fausses : +1/k par bonne case, −1/f par fausse case, plancher 0, tout cocher = 0."""
+    r = js("const P=(b,s,n,m=true,bm='partiel')=>PP.points(b,s,n,m,bm);return ["
+           "P([0,2],[0,2],4),P([0,2],[2,0],4),P([0,2],[0],4),P([0,2],[0,1],4),P([0,2],[1],4),P([0,2],[0,1,2,3],4),"
+           "P([0,1,2],[0,1],4),P([0,1,2],[0,1,2,3],4),P([0,1,2],[0,3],4),P([0],[0,1],4),P([0,2],[],4),P([0,2],undefined,4),"
+           "P([0,2],[0,0],4),P([0,1,2,3],[0,1],4)]")
+    assert r == [1, 1, 0.5, 0, 0, 0, 0.667, 0, 0, 0.667, 0, 0, 0.5, 0.5]
+
+
+def test_points_tout_ou_rien_et_choix_unique():
+    r = js("return [PP.points([0,2],[0],4,true,'tout_ou_rien'),PP.points([0,2],[0,2],4,true,'tout_ou_rien'),"
+           "PP.points([1],[1],4,false,'partiel'),PP.points([1],[0],4,false,'partiel'),PP.points([0,2],[0],4,false,'partiel')]")
+    assert r == [0, 1, 1, 0, 0]
+
+
+def test_noter_points_partiels():
+    r = js("const b=[[0,2],[1],[0,1,2],[3]],info=[{n:4,m:true},{n:4,m:false},{n:5,m:true},{n:4,m:false}];"
+           "const rep={0:[0],1:[1],2:[0,1,4],3:[0]};"
+           "return [PP.noter(b,rep,info,'partiel'),PP.noter(b,rep,info,'tout_ou_rien')]")
+    partiel, tor = r
+    # q0 : 1/2 ; q1 : 1 ; q2 : 1/3+1/3−1/2 = 1/6 ; q3 : 0 → 1,667 / 4 → 8,3 / 20
+    assert partiel["ok"] == 1 and partiel["pts"] == 1.667 and partiel["note"] == 8.3
+    assert partiel["err"] == [0, 2, 3] and partiel["part"] == {"0": 0.5, "2": 0.167}
+    assert tor["pts"] == 1 and tor["note"] == 5 and tor["part"] == {}
+    assert js("return PP.fmtPts(1.667)+'|'+PP.fmtPts(0.5)+'|'+PP.fmtPts(2)") == "1,67|0,5|2"
+
+
+def test_historique_ancien_format_converti():
+    """Essais enregistrés avant les points partiels : toujours lus, marqués « tout_ou_rien », pts = ok."""
+    r = js("const ancien={d:'2026-12-20T10:00:00Z',n:10,ok:6,note:12,t:1000,max:600000,cause:'rendu'};"
+           "const neuf={d:'2026-12-22T10:00:00Z',n:10,ok:6,pts:6.5,note:13,bareme:'partiel',t:1000,max:600000,cause:'temps'};"
+           "const h=PP.ajouter([ancien,{...ancien,bareme:'bizarre'}],neuf);return [PP.histo([ancien]),h]")
+    lu, h = r
+    assert lu == [{"d": "2026-12-20T10:00:00Z", "n": 10, "ok": 6, "note": 12, "t": 1000, "max": 600000,
+                   "cause": "rendu", "bareme": "tout_ou_rien", "pts": 6}]
+    assert [e["bareme"] for e in h] == ["partiel", "tout_ou_rien", "tout_ou_rien"] and h[0]["pts"] == 6.5
+
+
+def test_bareme_dans_la_page(pack_valide):
+    from partiel_pret.generer import TEXTES_BAREME
+    page = generer_html(pack_valide)
+    d = json.loads(re.search(r"const D=(\{.*?\});\n", page, re.S).group(1))
+    assert d["bm"] == "partiel" and TEXTES_BAREME["partiel"][1] in page
+    assert page.count("Barème des questions ☘") == 2  # aide du QCM + consigne imprimée
+    pack_valide["meta"]["bareme_multi"] = "tout_ou_rien"
+    page = generer_html(pack_valide)
+    assert '"bm":"tout_ou_rien"' in page and "☘ notées tout ou rien" in page
+    assert "points partiels" not in page.split("<script")[0]
+    assert "{{BAREME" not in page
 
 
 def test_formats_note_horloge_duree():
@@ -205,6 +258,15 @@ def test_impression_echappee(pack_valide):
 
 
 # ---------- Accessibilité (CSS) ----------
+
+def test_focus_visible_sur_tout_element_focalisable():
+    """Chromium rend focalisable au clavier tout conteneur qui défile (ex. une option faite d'une formule) :
+    tout élément focalisé a un contour de 3 px ; les options n'ont plus de faux défilement de 1 à 5 px
+    (indices, racines, \\dfrac de KaTeX), vérifié dans Chromium par outils/verifier_page.mjs."""
+    css = GABARIT[GABARIT.index("<style>"):GABARIT.index("</style>")]
+    assert ":focus-visible{outline:3px solid var(--slate);outline-offset:2px}" in css
+    assert ".opt .t{padding:6px 3px 6px 0;margin-block:-4px;overflow-y:hidden}" in css
+
 
 def test_focus_visible_et_taille_minimale():
     css = GABARIT[GABARIT.index("<style>"):GABARIT.index("</style>")]

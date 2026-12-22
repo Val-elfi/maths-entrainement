@@ -30,7 +30,8 @@ python -m partiel_pret extraire cours.pdf -o texte.json
 
 **3. Contrôler le pack** — dit en français ce qui est faux (réponse impossible, formule mal fermée,
 page qui n'existe pas, explication qui cite « la dernière option » alors que les options sont mélangées,
-énoncé « Même graphe : … » sans ses données…) :
+énoncé « Même graphe : … » ou « l'exemple 12 du cours » sans ses données, options en double même écrites
+autrement comme $x^2$ et $x^{2}$…) :
 
 ```bash
 python -m partiel_pret valider pack.json --texte texte.json
@@ -65,6 +66,10 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
   temps passé, réussite par niveau, chaque erreur avec son explication et un bouton « Revoir dans le QCM ».
   Les 10 derniers essais restent sur l'appareil (localStorage, rien n'est envoyé). Un rechargement de la
   page en pleine épreuve la reprend avec le même temps limite.
+- **Barème des ☘** (plusieurs bonnes réponses), dans le score du QCM et au partiel blanc, affiché dans la page :
+  par défaut « points partiels » : avec k bonnes réponses et f fausses, +1/k par bonne case cochée, −1/f par
+  fausse case cochée, jamais moins de 0 (tout cocher rapporte 0). Pour noter tout ou rien : dans le pack,
+  `"meta": {"bareme_multi": "tout_ou_rien", …}`. Les essais déjà enregistrés restent lisibles.
 - **Imprimer / PDF** (bouton, ou Ctrl+P depuis n'importe quel onglet) : le résumé, puis les questions
   numérotées avec leurs options A, B, C… sans réponse, puis une page « Corrigé » (lettres, réponses,
   explications, source). Les formules s'impriment. Pour un PDF : choisir « Enregistrer au format PDF ».

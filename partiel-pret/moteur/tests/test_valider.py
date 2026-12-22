@@ -3,7 +3,8 @@
 import pytest
 
 from partiel_pret import latex
-from partiel_pret.valider import ATTENTION, ERREUR, Options, enonce_dependant, renvois_de_place, valider
+from partiel_pret.valider import (ATTENTION, ERREUR, Options, enonce_dependant, renvoi_au_cours, renvois_de_place,
+                                  valider)
 
 
 def test_pack_valide_sans_probleme(pack_valide):
@@ -48,6 +49,13 @@ CAS = [
     ("sept options", lambda p: _q(p).update(options=[f"opt {k}" for k in range(7)]), "OPTIONS_NOMBRE", ERREUR),
     ("option vide", lambda p: _q(p)["options"].__setitem__(1, " "), "OPTION_VIDE", ERREUR),
     ("options en double", lambda p: _q(p)["options"].__setitem__(1, "  Valeur numéro A0 "), "OPTIONS_EN_DOUBLE", ERREUR),
+    ("options en double (accolades LaTeX)", lambda p: _q(p).update(options=["$x^2$", "$x^{2}$", "$x$", "$2x$"]),
+     "OPTIONS_EN_DOUBLE", ERREUR),
+    ("options en double (\\frac12)", lambda p: _q(p).update(options=["$\\frac12$", "$\\dfrac{1}{2}$", "$2$", "$1$"]),
+     "OPTIONS_EN_DOUBLE", ERREUR),
+    ("options en double (\\left( et espaces)",
+     lambda p: _q(p).update(options=["$\\left( a + b \\right)^2$", "$(a+b)^2$", "$a^2$", "$b^2$"]), "OPTIONS_EN_DOUBLE", ERREUR),
+    ("barème inconnu", lambda p: p["meta"].update(bareme_multi="moitié"), "BAREME_INCONNU", ERREUR),
     ("aucune réponse", lambda p: _q(p).update(reponses=[]), "REPONSE_ABSENTE", ERREUR),
     ("indice hors limites", lambda p: _q(p).update(reponses=[4]), "REPONSE_HORS_LIMITES", ERREUR),
     ("indice négatif", lambda p: _q(p).update(reponses=[-1]), "REPONSE_HORS_LIMITES", ERREUR),
@@ -356,3 +364,78 @@ def test_commandes_katex_lues_dans_le_kaTeX_embarque():
     c = latex.commandes_katex()
     assert len(c) > 800 and {"frac", "mathbb", "operatorname", "left", "right", "text"} <= c
     assert "fracc" not in c and "ce" not in c  # \ce (mhchem) n'est pas dans KaTeX de base
+
+
+# ---------- Doublons : même formule écrite autrement ----------
+
+@pytest.mark.parametrize("a, b", [
+    ("$x^2$", "$x^{2}$"), ("$\\frac12$", "$\\frac{1}{2}$"), ("$\\dfrac{1}{2}$", "$\\frac 1 2$"),
+    ("$\\left( a+b \\right)$", "$(a+b)$"), ("$a + b$", "$a+b$"), ("$a\\,b$", "$ab$"), ("$\\leq 3$", "$\\le3$"),
+    ("$\\sqrt{x}$", "$\\sqrt x$"), ("$2$", "2"), ("$\\left\\{ x \\right\\}$", "$\\{x\\}$"),
+    ("$\\Big( x \\Big)$", "$(x)$"), ("$x_{1}$ et <b>$y$</b>", "$x_1$ et $y$"), ("$\\displaystyle\\sum_{i}x_i$", "$\\sum_i x_i$"),
+])
+def test_normaliser_memes_formules(a, b):
+    from partiel_pret.texte import normaliser
+    assert normaliser(a) == normaliser(b)
+
+
+@pytest.mark.parametrize("a, b", [
+    ("$X$", "$x$"), ("$\\Delta$", "$\\delta$"), ("$x^{23}$", "$x^23$"), ("$\\frac{12}{5}$", "$\\frac125$"),
+    ("$x_1$", "$x^1$"), ("$\\{x\\}$", "$x$"), ("$a-b$", "$b-a$"), ("$\\sqrt{xy}$", "$\\sqrt xy$"),
+])
+def test_normaliser_formules_differentes(a, b):
+    from partiel_pret.texte import normaliser
+    assert normaliser(a) != normaliser(b)
+
+
+# ---------- Renvoi à un exemple du cours sans ses données (relecture n°2 : 11 des 12 défauts importants) ----------
+
+RENVOI_OUI = [
+    "Que renvoient les fonctions A, B, D de l'exemple 12 ?",
+    "Combien de phrases engendre la grammaire du français du cours ?",
+    "Quelle est la matrice d'adjacence de l'Exemple 1 ?",
+    "Que vaut $A^2$ pour l'Exemple 1 ?",
+    "L'Exemple 1 a-t-il des circuits ?",
+    "Quel AFD obtient-on en déterminisant l'AFN du cours (états 0 et 1) ?",
+    "Dans l'exercice 3 du TD, que vaut la limite ?",
+    "Pour l'automate du cours, quel est le langage $N(M)$ accepté par pile vide ?",
+    "Combien de mouvements faut-il pour accepter $01c10$ par pile vide avec l'automate du cours ?",
+    "Avec la grammaire vue en cours, quel mot est engendré ?",
+    "Dans le tableau donné plus haut, quelle est la médiane ?",
+    "Cet exemple est-il un groupe ?",
+    "Quel est le noyau du graphe de la diapo 18 ?",
+]
+RENVOI_NON = [
+    "Par exemple, que vaut $2+3$ ?",
+    "Quelle est la formule de la somme des carrés (exemple 9) ?",
+    "À chaque étape de la dichotomie pour $\\sqrt a$ (TD1, exercice 4), que fait-on ?",
+    "Laquelle de ces grammaires est rationnelle au sens du cours ?",
+    "Fonction de coût Ridge du cours :",
+    "Combien d'états a l'automate déterministe du cours qui reconnaît $\\{HELLO\\}$, puits compris ?",
+    "Avec l'automate $\\omega c\\omega^R$ du cours, quels mots sont acceptés par pile vide ?",
+    "Quelle expression décrit le langage de l'exemple « exactement trois $a$ » sur $\\{a,b,c\\}$ ?",
+    "Exemple 1 du cours (arêtes $s_1s_2$, $s_1s_3$, $s_2s_3$, $s_2s_4$) : quelle est la somme des degrés ?",
+    "Exemple du cours : arcs $1\\to4,1\\to6,2\\to5,3\\to2$. Quel est le niveau $N_1$ ?",
+    "Dans l'exemple 6 ($u_{n+1}=1+\\frac2{1+u_n}$), pourquoi l'ordre s'inverse-t-il ?",
+    "Histogramme : classe A d'amplitude 5 et de fréquence $0{,}2$. Quel rectangle est le plus haut ?",
+    "Dans l'exemple du cours, $(A^2)_{11}=5$. Qu'est-ce que cela signifie ?",
+    "Parmi ces exemples, lesquels sont des groupes ?",
+    "Le tableau ci-dessus <table><tr><td>2</td><td>3</td></tr></table> : quelle est la somme ?",
+]
+
+
+@pytest.mark.parametrize("enonce", RENVOI_OUI)
+def test_renvoi_au_cours_detecte(enonce):
+    assert renvoi_au_cours(enonce), enonce
+
+
+@pytest.mark.parametrize("enonce", RENVOI_NON)
+def test_renvoi_au_cours_sans_faux_positif(enonce):
+    assert renvoi_au_cours(enonce) is None, renvoi_au_cours(enonce)
+
+
+def test_renvoi_au_cours_bloque_en_strict(pack_valide):
+    _q(pack_valide).update(enonce="Quelle est la matrice d'adjacence de l'Exemple 1 ?")
+    r = valider(pack_valide)
+    assert r.codes() == {"ENONCE_DEPENDANT"} and not r.bloquant() and r.bloquant(strict=True), r.texte()
+    assert "« l'Exemple 1 »" in r.texte()

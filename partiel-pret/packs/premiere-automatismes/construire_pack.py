@@ -361,7 +361,7 @@ Q("s2-03", 2, "sta", "Dans un diagramme circulaire, un secteur a un angle de 72�
   "20 %", ["72 %", "7,2 %", "36 %"],
   r"Le disque entier (360°) représente 100 % : $\frac{72}{360} = \frac{1}{5} = 20\,\%$. « 72 % » lit l'angle comme un pourcentage ; « 36 % » rapporte l'angle à 200°.")
 
-Q("p2-01", 2, "pro", "Même tableau que plus haut :" + TAB_ELEVES +
+Q("p2-01", 2, "pro", "Le tableau donne la répartition des 200 élèves d'un niveau." + TAB_ELEVES +
   "On choisit une fille au hasard. Quelle est la probabilité qu'elle soit demi-pensionnaire ?",
   r"$\frac{3}{5}$", [r"$\frac{3}{10}$", r"$\frac{4}{9}$", r"$\frac{27}{40}$"],
   r"On se limite aux 100 filles : $P_F(D) = \frac{60}{100} = \frac{3}{5}$. « $\frac{3}{10}$ » divise par les 200 élèves : c'est $P(F \cap D)$ ; « $\frac{4}{9}$ » est $P_D(F)$ ; « $\frac{27}{40}$ » est $P(D)$.")

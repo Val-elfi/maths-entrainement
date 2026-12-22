@@ -73,6 +73,13 @@ CHAQUE QUESTION
 - Chaque question se suffit à elle-même : en partiel blanc et dans « revoir mes erreurs », les questions
   sont tirées au hasard. Pas de « Même graphe : … », « Avec la même matrice… », « Reprendre l'exemple… »
   sans redonner les données (arcs, matrice, valeurs) dans l'énoncé. Contrôle « à vérifier », bloquant en --strict.
+- Un exemple, exercice, automate, grammaire, graphe, code… DU COURS cité dans un énoncé est RECOPIÉ dans
+  l'énoncé (données, règles, transitions, code) : pas de « l'exemple 12 », « l'automate du cours », « la grammaire
+  vue en cours », « l'exercice 3 du TD », « le tableau donné plus haut » seuls. L'élève n'a pas le cours sous les
+  yeux en partiel blanc. Une référence entre parenthèses (« (exemple 9) ») ou un objet nommé par son contenu
+  (« l'automate du cours qui reconnaît $\{HELLO\}$ ») est permis. Même contrôle (« à vérifier », bloquant en --strict).
+- Barème des ☘ : `meta.bareme_multi` = "partiel" (défaut : +1/k par bonne case cochée, −1/f par fausse case
+  cochée, minimum 0, k bonnes et f fausses options) ou "tout_ou_rien". Le barème est affiché dans la page.
 - "source" : mode cours = numéro(s) de page ou diapo où l'élève vérifie (« 12 », « 12-13 », « 5, 9 ») ;
   mode programme = partie du programme (« BO 2019, 1re spé, Second degré »).
 - Ne pas répéter une même question avec d'autres mots. Couvrir tout le cours, pas seulement le début.

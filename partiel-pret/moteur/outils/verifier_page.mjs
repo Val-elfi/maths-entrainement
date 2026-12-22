@@ -56,6 +56,40 @@ async function repondre(page, juste) {
 }
 
 const score = page => page.$eval('#score', e => e.textContent.trim());
+// Score « x/ n points » (1.2, points partiels des ☘) ou « x/ n justes » (pages d'avant).
+const scoreEst = (s, x, n) => new RegExp(`^${x}\\/ ${n} (justes|points?)\\b`).test(s);
+
+// Tab sur toute la vue (au plus max arrêts) : chaque élément focalisé doit avoir un contour ≥ 2 px et un
+// contraste ≥ 3:1 avec le fond sur lequel le contour est dessiné (WCAG 1.4.11). Renvoie les fautifs.
+async function parcoursFocus(page, max = 150) {
+  await page.evaluate(() => { document.activeElement?.blur(); window.__vus = new WeakSet(); });
+  const mauvais = [];
+  let n = 0, corps = 0;
+  for (; n < max; n++) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(() => {
+      const a = document.activeElement;
+      // <body> : le focus est sorti de la page (barre du navigateur), ignoré ; élément déjà vu : tour complet.
+      if (!a || a === document.body) return { etape: 'corps' };
+      if (window.__vus.has(a)) return { etape: 'fin' };
+      window.__vus.add(a);
+      const s = getComputedStyle(a), rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+      const lum = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+        .reduce((t, v, k) => t + v * [0.2126, 0.7152, 0.0722][k], 0);
+      let e = parseFloat(s.outlineOffset) < 0 ? a : a.parentElement, fond = null;
+      for (; e && !fond; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || c[3] > 0.5) fond = c; }
+      if (!fond) { const c = rgb(getComputedStyle(document.documentElement).backgroundColor); fond = c.length === 3 || c[3] > 0 ? c : [255, 255, 255]; }
+      const l1 = lum(rgb(s.outlineColor)), l2 = lum(fond), contraste = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      return { etape: 'ok', nom: (a.id ? '#' + a.id : a.tagName.toLowerCase() + '.' + a.className) + ' « ' + a.textContent.trim().slice(0, 12) + ' »',
+               ok: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 && contraste >= 3,
+               detail: `${s.outlineWidth}, contraste ${Math.round(contraste * 10) / 10}` };
+    });
+    if (f.etape === 'fin') break;
+    if (f.etape === 'corps') { if (++corps > 2) break; n--; continue; }
+    if (!f.ok) mauvais.push(`${f.nom} (${f.detail})`);
+  }
+  return { n, mauvais };
+}
 
 // Éléments qui dépassent à droite de l'écran (hors conteneurs défilants et formules).
 const debordements = page => page.evaluate(() => {
@@ -99,7 +133,7 @@ try {
 
   await repondre(page, true);
   ok(await page.locator('.verdict.ok').count() === 1, 'Q1 juste → verdict « Bonne réponse »');
-  ok((await score(page)).startsWith('1/ 1 justes'), 'score 1/1 après Q1 : ' + await score(page));
+  ok(scoreEst(await score(page), 1, 1), 'score 1/1 après Q1 : ' + await score(page));
   await page.click('#next');
   await repondre(page, false);
   ok(await page.locator('.verdict.ko').count() === 1, 'Q2 fausse → verdict « Mauvaise réponse »');
@@ -108,7 +142,7 @@ try {
   await page.click('#next');
   await repondre(page, true);
   const s3 = await score(page);
-  ok(s3.startsWith('2/ 3 justes'), 'score 2/3 après 3 réponses : ' + s3);
+  ok(scoreEst(s3, 2, 3), 'score 2/3 après 3 réponses : ' + s3);
   ok((await page.locator('.map button.ok').count()) === 2 && (await page.locator('.map button.ko').count()) === 1,
      'carte : 2 vertes, 1 rouge');
 
@@ -124,7 +158,7 @@ try {
   const cles = await page.evaluate(() => Object.keys(localStorage));
   ok(cles.includes(D.key), 'localStorage utilise la clé propre au pack : ' + D.key);
   await page.reload({ waitUntil: 'networkidle' });
-  ok((await score(page)).startsWith('2/ 3 justes'), 'progression conservée après rechargement');
+  ok(scoreEst(await score(page), 2, 3), 'progression conservée après rechargement');
 
   // Clavier : touche 1 puis Entrée sur une question non répondue.
   const repondues = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k)).ans).map(Number), D.key);
@@ -134,8 +168,24 @@ try {
     await page.evaluate(() => document.activeElement?.blur());
     await page.keyboard.press('1');
     await page.keyboard.press('Enter');
-    ok((await score(page)).includes('/ 4 justes'), 'clavier : 1 puis Entrée valide une 4e réponse');
+    ok(/\/ 4 (justes|points)/.test(await score(page)), 'clavier : 1 puis Entrée valide une 4e réponse');
   }
+
+  // Points partiels (☘, barème « partiel ») : une seule des k bonnes cases cochée → 1/k point.
+  const repondues2 = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k)).ans).map(Number), D.key);
+  const qp = D.qs.findIndex((q, i) => q.m && q.a.length >= 2 && q.a.length < q.o.length && !repondues2.includes(i));
+  if ((D.bm || 'partiel') === 'partiel' && qp >= 0) {
+    const avantPts = parseFloat((await score(page)).replace(',', '.'));
+    await page.click(`.map button[data-q="${qp}"]`);
+    await page.click(`#card .opt[data-o="${D.qs[qp].a[0]}"]`);
+    await page.click('#check');
+    const k = D.qs[qp].a.length, attendu = String(Math.round(100 / k) / 100).replace('.', ',');
+    ok((await page.textContent('#card .verdict strong')).includes(`${attendu} point sur 1`), `☘ points partiels : 1 bonne case sur ${k} → ${attendu} point (verdict)`);
+    const apresPts = parseFloat((await score(page)).replace(',', '.'));
+    ok(Math.abs(apresPts - avantPts - 1 / k) < 0.011, `☘ points partiels comptés dans le score (${avantPts} → ${apresPts})`);
+    ok((await page.textContent('#bareme')).includes('1/k'), 'barème des ☘ affiché sous la carte');
+  } else if ((D.bm || 'partiel') === 'partiel') ok(true, 'points partiels : aucune ☘ à plusieurs réponses dans ce pack');
+  else ok((await page.textContent('#bareme')).includes('tout ou rien') || (await page.textContent('#bareme')).includes('elles seules'), 'barème « tout ou rien » affiché');
 
   // Onglet Résumé + KaTeX
   await page.click('#nav-resume');
@@ -170,10 +220,17 @@ try {
   for (let k = 0; k < 8; k++) {
     await page.keyboard.press('Tab');
     const f = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a);
-      return { nom: a.id || a.textContent.trim().slice(0, 15), ok: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; });
+      // <body> : le focus a quitté la page (petit pack, tour complet) ; ce n'est pas un élément de la page.
+      return { nom: a.id || a.textContent.trim().slice(0, 15), ok: a === document.body || s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; });
     if (!f.ok) sansContour.push(f.nom);
   }
   ok(sansContour.length === 0, 'focus clavier visible sur 8 éléments successifs' + (sansContour.length ? ' : ' + sansContour.join(', ') : ''));
+  // Toute la vue QCM (question déjà corrigée : options désactivées) puis le résumé, au clavier.
+  for (const vue of ['qcm', 'resume']) {
+    await page.click('#nav-' + vue);
+    const { n, mauvais } = await parcoursFocus(page);
+    ok(n > 4 && mauvais.length === 0, `vue ${vue} : focus visible (≥ 2 px, contraste ≥ 3:1) sur les ${n} arrêts de tabulation` + (mauvais.length ? ' : ' + mauvais.slice(0, 6).join(' | ') : ''));
+  }
   for (const vue of ['qcm', 'resume', 'examen']) {
     await page.click('#nav-' + vue);
     const petits = await petitsTextes(page);

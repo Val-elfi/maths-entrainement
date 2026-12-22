@@ -50,7 +50,12 @@
         "document_source": { "type": "string", "description": "Nom du cours d'origine, cité en pied de page." },
         "nb_pages": { "type": "integer", "minimum": 1 },
         "auteur": { "type": "string" },
-        "licence": { "type": "string" }
+        "licence": { "type": "string" },
+        "bareme_multi": {
+          "enum": ["partiel", "tout_ou_rien"],
+          "default": "partiel",
+          "description": "Notation des questions ☘ (plusieurs bonnes réponses), score du QCM et partiel blanc. « partiel » : avec k bonnes options et f fausses, +1/k par bonne case cochée, −1/f par fausse case cochée, minimum 0 (tout cocher rapporte 0). « tout_ou_rien » : 1 point seulement si toutes les bonnes cases, et elles seules, sont cochées."
+        }
       }
     }
   },

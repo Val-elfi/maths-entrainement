@@ -68,7 +68,21 @@ def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
         ],
         "key": cle_stockage(pack),
         "src": P.TYPES_SOURCE[pack.get("type_source", "page")],
+        "bm": P.bareme(pack),
     }
+
+
+# Barème des questions ☘ affiché dans la page (textes fixes : aucun texte du pack). (court, complet)
+TEXTES_BAREME = {
+    "partiel": ("<br>☘ notées en points partiels",
+                "Barème des questions ☘ : avec k bonnes réponses et f fausses, chaque bonne case cochée "
+                "rapporte 1/k point et chaque fausse case cochée en retire 1/f, sans descendre sous 0 "
+                "(tout cocher rapporte 0). Exemple : 2 bonnes réponses sur 4, une seule bonne cochée → 0,5 point. "
+                "Autres questions : 1 point si juste, 0 sinon."),
+    "tout_ou_rien": ("<br>☘ notées tout ou rien",
+                     "Barème des questions ☘ : 1 point seulement si toutes les bonnes cases, et elles seules, "
+                     "sont cochées ; sinon 0. Autres questions : 1 point si juste, 0 sinon."),
+}
 
 
 LETTRES = "ABCDEFGHIJ"
@@ -84,7 +98,8 @@ def html_impression(donnees: dict[str, Any]) -> str:
     trefle = '<span class="clover" title="Plusieurs réponses possibles">☘</span>'
     parties = [f"<h2>Questions d'entraînement ({len(qs)})</h2>",
                '<p class="imp-consigne">Entoure la ou les bonnes réponses. '
-               f'{trefle}= plusieurs réponses possibles ; pas de trèfle = une seule. Le corrigé est à la fin.</p>']
+               f'{trefle}= plusieurs réponses possibles ; pas de trèfle = une seule. Le corrigé est à la fin.</p>',
+               f'<p class="imp-consigne">{TEXTES_BAREME[donnees.get("bm", P.BAREME_DEFAUT)][1]}</p>']
     niveau = None
     for k, q in enumerate(qs, 1):
         if q["l"] != niveau:
@@ -195,6 +210,8 @@ def generer_html(pack: dict[str, Any], *, pour: str | None = None, forcer: bool 
         "PIED": html_pied(pack, pour, retour, autonome),
         "IMPRESSION": html_impression(qcm),
         "DONNEES": donnees,
+        "BAREME_COURT": TEXTES_BAREME[qcm["bm"]][0],
+        "BAREME": TEXTES_BAREME[qcm["bm"]][1],
     }
     # Remplacement en une passe : un {{NOM}} écrit dans le contenu n’est jamais réinterprété.
     page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valeurs[m.group(1)], gabarit)
