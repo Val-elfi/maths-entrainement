@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "partiel-pret"
-version = "1.2.0"
+version = "1.3.0"
 description = "Transforme un cours en page de révision autonome : résumé + QCM corrigé (sans backend)."
 readme = "README.md"
 requires-python = ">=3.11"

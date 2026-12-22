@@ -6,6 +6,9 @@ Périmètre : partie « Automatismes » du programme de spécialité mathématiq
 de 2nde (même BO), plus quelques réflexes sur les notions nouvelles de 1re (le programme précise que
 « les nouvelles notions du programme peuvent donner lieu également à un travail d'automatisation »).
 Référence lue dans l'annexe PDF officielle (education.gouv.fr) le 22/12/2026 ; voir RESUME.md.
+Épreuve visée : épreuve anticipée de juin 2027 (note de service du 11/09/2026, BO spécial n° 4 du 17/09/2026) :
+1re partie = questions à réponses courtes, plus de QCM (relu via l'académie de Toulouse le 22/12/2026,
+le BO lui-même refuse les robots). Les 32 « notions de 1re à automatiser » dépassent la liste d'automatismes.
 
 Usage : python construire_pack.py   (écrit pack.json à côté)
 La bonne réponse est écrite en premier, puis les options sont mélangées de façon reproductible.
@@ -98,23 +101,23 @@ TAB_CLASSES = ("<table><tr><th>Temps (min)</th><td>[0 ; 10[</td><td>[10 ; 20[</t
 # ---------------------------------------------------------------------------
 Q("v0-01", 0, "evo2", "Augmenter une quantité de 5 %, c'est la multiplier par :",
   "1,05", ["0,05", "1,5", "5"],
-  r"Hausse de 5 % : on garde 100 % et on ajoute 5 %, soit $1 + \frac{5}{100} = 1{,}05$. « 0,05 » donne seulement la hausse ; « 1,5 » correspond à +50 %.")
+  r"Hausse de 5 % : on garde 100 % et on ajoute 5 %, soit $1 + \frac{5}{100} = 1{,}05$. « 0,05 » donne seulement la hausse ; « 1,5 » correspond à +50 %. « 5 » prend le pourcentage pour le coefficient.")
 Q("v0-02", 0, "evo2", "Diminuer une quantité de 20 %, c'est la multiplier par :",
   "0,8", ["1,2", "0,2", "0,98"],
-  r"Baisse de 20 % : il reste 80 %, soit $1 - \frac{20}{100} = 0{,}8$. « 0,2 » est la part retirée ; « 0,98 » correspond à −2 %.")
+  r"Baisse de 20 % : il reste 80 %, soit $1 - \frac{20}{100} = 0{,}8$. « 0,2 » est la part retirée ; « 0,98 » correspond à −2 %. « 1,2 » correspond à une hausse de 20 %.")
 Q("v0-03", 0, "evo2", "Une quantité est multipliée par 1,3. Elle :",
   "augmente de 30 %", ["augmente de 13 %", "augmente de 3 %", "baisse de 30 %"],
   r"$1{,}3 = 1 + 0{,}3 = 1 + \frac{30}{100}$ : c'est une hausse de 30 %. Lire « 13 % » dans 1,3 est l'erreur classique ; +3 % s'écrirait $\times 1{,}03$.")
 Q("v0-04", 0, "evo2", "Combien font 15 % de 200 ?",
   "30", ["15", "20", "185"],
-  r"$200 \times \frac{15}{100} = 2 \times 15 = 30$. Astuce : 10 % de 200 = 20 et 5 % = 10. « 185 » retire 15 au lieu de prendre 15 %.")
+  r"$200 \times \frac{15}{100} = 2 \times 15 = 30$. Astuce : 10 % de 200 = 20 et 5 % = 10. « 185 » retire 15 au lieu de prendre 15 %. « 15 » recopie le pourcentage ; « 20 » n'est que 10 %.")
 
 Q("n0-01", 0, "num", r"Quelle est l'écriture décimale de $\frac{3}{8}$ ?",
   "0,375", ["0,38", "3,8", "2,67"],
   r"$\frac{1}{8} = 0{,}125$, donc $\frac{3}{8} = 3 \times 0{,}125 = 0{,}375$. « 3,8 » colle le numérateur et le dénominateur ; « 2,67 » vient de $8 \div 3$.")
 Q("n0-02", 0, "num", r"$2^{3} \times 2^{4}$ est égal à :",
   r"$2^{7}$", [r"$2^{12}$", r"$4^{7}$", r"$4^{12}$"],
-  r"Même base : on <b>ajoute</b> les exposants, $2^{3+4} = 2^7 = 128$. « $2^{12}$ » multiplie les exposants ; « $4^{7}$ » multiplie aussi les bases, ce qui est faux.")
+  r"Même base : on <b>ajoute</b> les exposants, $2^{3+4} = 2^7 = 128$. « $2^{12}$ » multiplie les exposants ; « $4^{7}$ » multiplie aussi les bases, ce qui est faux. « $4^{12}$ » multiplie les bases et les exposants.")
 Q("n0-03", 0, "num", "Quelle fraction est égale à 0,4 ?",
   r"$\frac{2}{5}$", [r"$\frac{1}{4}$", r"$\frac{4}{100}$", r"$\frac{5}{2}$"],
   r"$0{,}4 = \frac{4}{10} = \frac{2}{5}$. « $\frac{4}{100}$ » vaut 0,04 (mauvais rang) ; « $\frac{1}{4}$ » vaut 0,25 ; « $\frac{5}{2}$ » est l'inverse.")
@@ -137,13 +140,13 @@ Q("l0-04", 0, "lit2", r"Quelle est la solution de $5x - 3 = 12$ ?",
 
 Q("f0-01", 0, "fon2", r"On a $f(x) = x^2 - 4x$. Que vaut $f(3)$ ?",
   r"$-3$", [r"$21$", r"$-6$", r"$3$"],
-  r"$f(3) = 3^2 - 4 \times 3 = 9 - 12 = -3$. « 21 » ajoute 12 au lieu de le retirer ; « $-6$ » calcule $3^2$ comme $3 \times 2$.")
+  r"$f(3) = 3^2 - 4 \times 3 = 9 - 12 = -3$. « 21 » ajoute 12 au lieu de le retirer ; « $-6$ » calcule $3^2$ comme $3 \times 2$. « 3 » se trompe de signe : $9 - 12$ est négatif.")
 Q("f0-02", 0, "fon", r"Quel est le coefficient directeur de la droite d'équation $y = -2x + 5$ ?",
   r"$-2$", [r"$5$", r"$2$", r"$\frac{5}{2}$"],
-  r"Dans $y = mx + p$, le coefficient directeur est $m$, le nombre devant $x$ : ici $-2$. « 5 » est l'ordonnée à l'origine $p$.")
+  r"Dans $y = mx + p$, le coefficient directeur est $m$, le nombre devant $x$ : ici $-2$. « 5 » est l'ordonnée à l'origine $p$. « 2 » perd le signe moins ; « $\frac{5}{2}$ » est l'abscisse du point où la droite coupe l'axe des abscisses.")
 Q("f0-03", 0, "fon2", r"Lequel de ces points est sur la droite d'équation $y = 3x - 1$ ?",
   "(2 ; 5)", ["(5 ; 2)", "(0 ; 1)", "(1 ; 3)"],
-  r"Pour $x = 2$ : $3 \times 2 - 1 = 5$, donc (2 ; 5) convient. (5 ; 2) inverse abscisse et ordonnée ; pour (0 ; 1), on aurait $y = -1$.")
+  r"Pour $x = 2$ : $3 \times 2 - 1 = 5$, donc (2 ; 5) convient. (5 ; 2) inverse abscisse et ordonnée ; pour (0 ; 1), on aurait $y = -1$. Pour (1 ; 3), on aurait $y = 2$.")
 Q("f0-04", 0, "fon", r"Quelle est l'ordonnée à l'origine de la droite $y = 4x - 7$ ?",
   r"$-7$", [r"$4$", r"$7$", r"$\frac{7}{4}$"],
   r"C'est la valeur de $y$ pour $x = 0$ : $4 \times 0 - 7 = -7$. « 4 » est le coefficient directeur ; « $\frac{7}{4}$ » est l'abscisse du point où la droite coupe l'axe des abscisses.")
@@ -174,7 +177,7 @@ Q("g0-01", 0, "geo", "Un triangle rectangle a des côtés de l'angle droit de 5 
 
 Q("u0-01", 0, "suite", r"Une suite arithmétique a pour premier terme $u_0 = 4$ et pour raison 3. Que vaut $u_3$ ?",
   "13", ["12", "108", "16"],
-  r"On ajoute 3 à chaque rang : $u_3 = u_0 + 3 \times 3 = 4 + 9 = 13$. « 108 » multiplie par 3 (suite géométrique) ; « 16 » est $u_4$.")
+  r"On ajoute 3 à chaque rang : $u_3 = u_0 + 3 \times 3 = 4 + 9 = 13$. « 108 » multiplie par 3 (suite géométrique) ; « 16 » est $u_4$. « 12 » multiplie $u_0$ par la raison au lieu d'ajouter 3 fois la raison.")
 Q("u0-02", 0, "suite", r"Une suite géométrique a pour premier terme $v_0 = 5$ et pour raison 2. Que vaut $v_3$ ?",
   "40", ["11", "30", "80"],
   r"On multiplie par 2 à chaque rang : $v_3 = 5 \times 2^3 = 5 \times 8 = 40$. « 11 » ajoute 2 (suite arithmétique) ; « 30 » calcule $5 \times 2 \times 3$ ; « 80 » est $v_4$.")
@@ -186,13 +189,13 @@ Q("r0-01", 0, "der", r"Quelle est la dérivée de $f(x) = x^3$ ?",
   r"$(x^n)' = n x^{n-1}$ : $(x^3)' = 3x^2$. On descend l'exposant devant <b>et</b> on le diminue de 1.")
 Q("r0-02", 0, "der", r"Quelle est la dérivée de $f(x) = 5x - 2$ ?",
   r"$5$", [r"$5x$", r"$-2$", r"$3$"],
-  r"$(5x)' = 5$ et la dérivée d'une constante est 0 : $f'(x) = 5$. Une fonction affine a pour dérivée son coefficient directeur.")
+  r"$(5x)' = 5$ et la dérivée d'une constante est 0 : $f'(x) = 5$. Une fonction affine a pour dérivée son coefficient directeur. « $5x$ » recopie le terme sans le dériver ; « $-2$ » garde la constante, dont la dérivée est 0 ; « 3 » calcule $5 - 2$.")
 Q("x0-01", 0, "exp", r"$e^{3} \times e^{4}$ est égal à :",
   r"$e^{7}$", [r"$e^{12}$", r"$2e^{7}$", r"$e^{-1}$"],
-  r"$e^{a} \times e^{b} = e^{a + b}$, donc $e^{3} \times e^{4} = e^{7}$. Même règle que pour les puissances : on ajoute les exposants, on ne les multiplie pas.")
+  r"$e^{a} \times e^{b} = e^{a + b}$, donc $e^{3} \times e^{4} = e^{7}$. Même règle que pour les puissances : on ajoute les exposants, on ne les multiplie pas. « $2e^{7}$ » ajoute un facteur 2 sans raison ; « $e^{-1}$ » soustrait les exposants.")
 Q("t0-01", 0, "trig", r"Que vaut $\cos(\pi)$ ?",
   r"$-1$", [r"$1$", r"$0$", r"$\frac{1}{2}$"],
-  r"Le réel $\pi$ correspond au point $(-1 ; 0)$ du cercle trigonométrique (demi-tour). Son abscisse est $\cos(\pi) = -1$ et son ordonnée $\sin(\pi) = 0$.")
+  r"Le réel $\pi$ correspond au point $(-1 ; 0)$ du cercle trigonométrique (demi-tour). Son abscisse est $\cos(\pi) = -1$ et son ordonnée $\sin(\pi) = 0$. « 1 » est $\cos 0$ ; « 0 » est $\sin \pi$ ; « $\frac{1}{2}$ » est $\cos\frac{\pi}{3}$.")
 
 # ---------------------------------------------------------------------------
 # NIVEAU 1 — Je comprends (30)
@@ -235,7 +238,7 @@ Q("l1-03", 1, "lit2", r"Quelles sont les solutions de $x^2 = 49$ ?",
   r"$7^2 = 49$ et $(-7)^2 = 49$ : deux solutions. Oublier $-7$ est l'erreur la plus fréquente ; « 24,5 » divise 49 par 2 au lieu de prendre la racine.")
 Q("l1-04", 1, "lit", r"Pour quelles valeurs de $x$ a-t-on $3x - 6 \geq 0$ ?",
   r"$x \geq 2$", [r"$x \leq 2$", r"$x \geq -2$", r"$x \geq 6$"],
-  r"$3x - 6 \geq 0 \iff 3x \geq 6 \iff x \geq 2$ (on divise par 3, positif : le sens ne change pas). Une fonction affine de coefficient positif est négative avant sa racine, positive après.")
+  r"$3x - 6 \geq 0 \iff 3x \geq 6 \iff x \geq 2$ (on divise par 3, positif : le sens ne change pas). Une fonction affine de coefficient positif est négative avant sa racine, positive après. « $x \geq -2$ » se trompe de signe en passant le 6 ; « $x \geq 6$ » oublie de diviser par 3 ; « $x \leq 2$ » inverse le sens sans raison.")
 Q("l1-05", 1, "lit2", r"Le volume d'un cylindre est $V = \pi r^2 h$. On isole $h$ :",
   r"$h = \frac{V}{\pi r^2}$", [r"$h = V \pi r^2$", r"$h = V - \pi r^2$", r"$h = \frac{\pi r^2}{V}$"],
   r"$h$ est multiplié par $\pi r^2$ ; pour l'isoler, on divise les deux membres par $\pi r^2$. « $V - \pi r^2$ » soustrait au lieu de diviser ; « $\frac{\pi r^2}{V}$ » renverse la fraction.")
@@ -245,7 +248,7 @@ Q("f1-01", 1, "fon", "Quel est le coefficient directeur de la droite qui passe p
   r"$m = \frac{y_B - y_A}{x_B - x_A} = \frac{12 - 3}{4 - 1} = \frac{9}{3} = 3$. « $\frac{1}{3}$ » divise les écarts dans le mauvais ordre ($x$ en haut) ; « 9 » oublie de diviser par l'écart des abscisses.")
 Q("f1-02", 1, "fon", r"Quelle est l'équation réduite de la droite de coefficient directeur 2 qui passe par le point (0 ; −1) ?",
   r"$y = 2x - 1$", [r"$y = -x + 2$", r"$y = 2x + 1$", r"$y = x - 2$"],
-  r"$y = mx + p$ avec $m = 2$, et $p = -1$ car la droite passe par (0 ; −1). « $y = -x + 2$ » échange $m$ et $p$.")
+  r"$y = mx + p$ avec $m = 2$, et $p = -1$ car la droite passe par (0 ; −1). « $y = -x + 2$ » échange $m$ et $p$. « $y = 2x + 1$ » se trompe de signe pour $p$ ; « $y = x - 2$ » place le 2 en ordonnée à l'origine.")
 Q("f1-03", 1, "fon",
   r"$f$ est définie sur $[-3 ; 5]$, croissante sur $[-3 ; 1]$ puis décroissante sur $[1 ; 5]$, avec $f(-3) = -2$, $f(1) = 4$ et $f(5) = 0$. Le maximum de $f$ est :",
   r"$4$, atteint en $x = 1$", [r"$1$, atteint en $x = 4$", r"$0$, atteint en $x = 5$", r"$-2$, atteint en $x = -3$"],
@@ -267,11 +270,11 @@ Q("p1-01", 1, "pro", "Le tableau donne la répartition des 200 élèves d'un niv
   r"C'est $P(F \cap D)$ : 60 filles demi-pensionnaires sur <b>200</b> élèves, $\frac{60}{200} = \frac{3}{10}$. « $\frac{3}{5}$ » divise par 100 filles : c'est $P_F(D)$ ; « $\frac{4}{9}$ » divise par 135 : c'est $P_D(F)$.")
 Q("p1-02", 1, "pro", r"On sait que $P(A) = 0{,}4$ et $P_A(B) = 0{,}5$. Que vaut $P(A \cap B)$ ?",
   "0,2", ["0,9", "0,1", "0,8"],
-  r"$P(A \cap B) = P(A) \times P_A(B) = 0{,}4 \times 0{,}5 = 0{,}2$ (on multiplie le long d'une branche de l'arbre). « 0,9 » additionne ; « 0,8 » divise $0{,}4$ par $0{,}5$.")
+  r"$P(A \cap B) = P(A) \times P_A(B) = 0{,}4 \times 0{,}5 = 0{,}2$ (on multiplie le long d'une branche de l'arbre). « 0,9 » additionne ; « 0,8 » divise $0{,}4$ par $0{,}5$. « 0,1 » soustrait.")
 
 Q("g1-01", 1, "geo", r"ABC est rectangle en A avec AB = 4 et BC = 8. Que vaut $\cos \widehat{ABC}$ ?",
   r"$\frac{1}{2}$", [r"$2$", r"$\frac{\sqrt{3}}{2}$", r"$\frac{\sqrt{3}}{3}$"],
-  r"$\cos \widehat{B} = \frac{\text{côté adjacent}}{\text{hypoténuse}} = \frac{AB}{BC} = \frac{4}{8} = \frac{1}{2}$. « 2 » renverse le quotient (un cosinus ne dépasse jamais 1) ; « $\frac{\sqrt{3}}{2}$ » est le sinus de $\widehat{B}$ ($AC = \sqrt{48} = 4\sqrt{3}$).")
+  r"$\cos \widehat{B} = \frac{\text{côté adjacent}}{\text{hypoténuse}} = \frac{AB}{BC} = \frac{4}{8} = \frac{1}{2}$. « 2 » renverse le quotient (un cosinus ne dépasse jamais 1) ; « $\frac{\sqrt{3}}{2}$ » est le sinus de $\widehat{B}$ ($AC = \sqrt{48} = 4\sqrt{3}$). « $\frac{\sqrt{3}}{3}$ » est $\frac{AB}{AC}$ : un quotient de deux côtés de l'angle droit, pas un cosinus.")
 
 Q("u1-01", 1, "suite", r"La suite définie par $u_n = 7 - 2n$ est arithmétique. Quelle est sa raison ?",
   r"$-2$", [r"$7$", r"$2$", r"$5$"],
@@ -281,22 +284,22 @@ Q("u1-02", 1, "suite", r"On a $u_0 = 2$ et $u_{n+1} = 3u_n - 1$. Que vaut $u_2$ 
   r"$u_1 = 3 \times 2 - 1 = 5$, puis $u_2 = 3 \times 5 - 1 = 14$. « 5 » s'arrête à $u_1$ ; « 15 » oublie le $-1$ ; « 12 » calcule $3 \times (5 - 1)$.")
 Q("d1-01", 1, "deg2", r"Une forme factorisée de $x^2 - 5x + 6$ est :",
   r"$(x - 2)(x - 3)$", [r"$(x + 2)(x + 3)$", r"$(x - 1)(x - 6)$", r"$(x + 1)(x - 6)$"],
-  r"On cherche deux racines de somme 5 et de produit 6 : 2 et 3. Donc $(x - 2)(x - 3)$. « $(x + 2)(x + 3)$ » donne $+5x$ ; « $(x - 1)(x - 6)$ » a bien le produit 6 mais la somme 7.")
+  r"On cherche deux racines de somme 5 et de produit 6 : 2 et 3. Donc $(x - 2)(x - 3)$. « $(x + 2)(x + 3)$ » donne $+5x$ ; « $(x - 1)(x - 6)$ » a bien le produit 6 mais la somme 7. « $(x + 1)(x - 6)$ » a pour produit $-6$.")
 Q("d1-02", 1, "lit", r"Pour quelles valeurs de $x$ a-t-on $(x - 1)(x - 5) < 0$ ?",
   r"$1 < x < 5$", [r"$x < 1$ ou $x > 5$", r"$x < 5$", r"$x > 1$"],
-  r"Un produit est négatif quand ses facteurs ont des signes contraires : $x - 1 > 0$ et $x - 5 < 0$, soit entre les racines. Un polynôme du second degré avec $a > 0$ est négatif <b>entre</b> ses racines.")
+  r"Un produit est négatif quand ses facteurs ont des signes contraires : $x - 1 > 0$ et $x - 5 < 0$, soit entre les racines. Un polynôme du second degré avec $a > 0$ est négatif <b>entre</b> ses racines. « $x > 1$ » et « $x < 5$ » ne regardent qu'un des deux facteurs ; « $x < 1$ ou $x > 5$ » est la zone où le produit est positif.")
 Q("r1-01", 1, "der", r"Quelle est la dérivée de $f(x) = \frac{1}{x}$ (pour $x \neq 0$) ?",
   r"$-\frac{1}{x^2}$", [r"$\frac{1}{x^2}$", r"$-\frac{1}{x}$", r"$\frac{1}{2x}$"],
-  r"Formule à connaître : $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$. Le signe moins est logique : la fonction inverse est décroissante sur $]0 ; +\infty[$.")
+  r"Formule à connaître : $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$. Le signe moins est logique : la fonction inverse est décroissante sur $]0 ; +\infty[$. « $\frac{1}{x^2}$ » oublie le signe moins ; « $-\frac{1}{x}$ » change seulement le signe ; « $\frac{1}{2x}$ » confond avec la dérivée de $\sqrt{x}$, qui est $\frac{1}{2\sqrt{x}}$.")
 Q("r1-02", 1, "der", r"Quelles fonctions ont pour dérivée $2x$ ?",
   [r"$x^2$", r"$x^2 + 5$", r"$x^2 - 3$"], [r"$2x^2$", r"$x^2 + 2x$"],
   r"$(x^2)' = 2x$ et une constante ajoutée a une dérivée nulle : $x^2 + 5$ et $x^2 - 3$ conviennent aussi. $(2x^2)' = 4x$ ; $(x^2 + 2x)' = 2x + 2$.")
 Q("k1-01", 1, "ps", r"Dans un repère orthonormé, $\vec{u}(2 ; 3)$ et $\vec{v}(4 ; -1)$. Que vaut $\vec{u} \cdot \vec{v}$ ?",
   "5", ["11", "2", "−2"],
-  r"$\vec{u} \cdot \vec{v} = xx' + yy' = 2 \times 4 + 3 \times (-1) = 8 - 3 = 5$. « 11 » oublie le signe de $-1$ ; « 2 » calcule $2 \times 3 + 4 \times (-1)$, en mélangeant les coordonnées.")
+  r"$\vec{u} \cdot \vec{v} = xx' + yy' = 2 \times 4 + 3 \times (-1) = 8 - 3 = 5$. « 11 » oublie le signe de $-1$ ; « 2 » calcule $2 \times 3 + 4 \times (-1)$, en mélangeant les coordonnées. « −2 » ne garde que le produit $x \times y' = 2 \times (-1)$.")
 Q("a1-01", 1, "va", "Une variable aléatoire X prend les valeurs −1 ; 2 ; 5 avec les probabilités 0,5 ; 0,3 ; 0,2. Que vaut E(X) ?",
   "1,1", ["2", "6", "2,1"],
-  r"$E(X) = -1 \times 0{,}5 + 2 \times 0{,}3 + 5 \times 0{,}2 = -0{,}5 + 0{,}6 + 1 = 1{,}1$. « 2 » est la moyenne des trois valeurs sans tenir compte des probabilités ; « 2,1 » oublie le signe de −1.")
+  r"$E(X) = -1 \times 0{,}5 + 2 \times 0{,}3 + 5 \times 0{,}2 = -0{,}5 + 0{,}6 + 1 = 1{,}1$. « 2 » est la moyenne des trois valeurs sans tenir compte des probabilités ; « 2,1 » oublie le signe de −1. « 6 » additionne les valeurs sans les probabilités.")
 
 # ---------------------------------------------------------------------------
 # NIVEAU 2 — Je sais la règle (30)
@@ -335,7 +338,7 @@ Q("l2-04", 2, "num", r"Réduis $-(3 - x) - (2x + 1)$.",
   r"Un signe moins devant une parenthèse change tous les signes : $-3 + x - 2x - 1 = -x - 4$. « $-x - 2$ » ne change pas le signe du $+1$ ; « $-3x - 4$ » écrit $-(3 - x) = -3 - x$.")
 Q("l2-05", 2, "lit2", r"Quelle est la solution de $\frac{6}{x} = 3$ ?",
   r"$x = 2$", [r"$x = 18$", r"$x = \frac{1}{2}$", r"$x = 3$"],
-  r"$\frac{6}{x} = 3 \iff 6 = 3x$ (avec $x \neq 0$) $\iff x = 2$. Vérification : $\frac{6}{2} = 3$. « 18 » multiplie 6 par 3 ; « $\frac{1}{2}$ » calcule $\frac{3}{6}$.")
+  r"$\frac{6}{x} = 3 \iff 6 = 3x$ (avec $x \neq 0$) $\iff x = 2$. Vérification : $\frac{6}{2} = 3$. « 18 » multiplie 6 par 3 ; « $\frac{1}{2}$ » calcule $\frac{3}{6}$. « 3 » recopie le second membre.")
 
 Q("f2-01", 2, "fon", "Quelle est l'équation réduite de la droite passant par A(−1 ; 4) et B(3 ; −4) ?",
   r"$y = -2x + 2$", [r"$y = -2x + 6$", r"$y = 2x + 6$", r"$y = -\frac{1}{2}x + \frac{7}{2}$"],
@@ -383,13 +386,13 @@ Q("d2-02", 2, "deg2", r"Lesquels de ces nombres sont solutions de $x^2 - 7x + 10
   r"Somme des racines 7, produit 10 : ce sont 2 et 5 ($x^2 - 7x + 10 = (x - 2)(x - 5)$). Vérification : $4 - 14 + 10 = 0$ et $25 - 35 + 10 = 0$. Les opposés −2 et −5 donnent une somme de −7.")
 Q("d2-03", 2, "deg2", r"Quelle est la forme canonique de $x^2 + 6x + 1$ ?",
   r"$(x + 3)^2 - 8$", [r"$(x + 3)^2 + 1$", r"$(x + 6)^2 - 35$", r"$(x - 3)^2 - 8$"],
-  r"$x^2 + 6x = (x + 3)^2 - 9$ (complétion du carré), donc $x^2 + 6x + 1 = (x + 3)^2 - 9 + 1 = (x + 3)^2 - 8$. « $(x + 3)^2 + 1$ » oublie de retirer le 9 ajouté par le carré.")
+  r"$x^2 + 6x = (x + 3)^2 - 9$ (complétion du carré), donc $x^2 + 6x + 1 = (x + 3)^2 - 9 + 1 = (x + 3)^2 - 8$. « $(x + 3)^2 + 1$ » oublie de retirer le 9 ajouté par le carré. « $(x - 3)^2 - 8$ » se trompe de signe ($(x - 3)^2$ donne $-6x$) ; « $(x + 6)^2 - 35$ » oublie de prendre la moitié de 6.")
 Q("r2-01", 2, "der", r"Quelle est la dérivée de $f(x) = 3x^2 - 5x + 2$ ?",
   r"$6x - 5$", [r"$6x - 3$", r"$3x - 5$", r"$6x^2 - 5x$"],
   r"On dérive terme à terme : $(3x^2)' = 6x$, $(-5x)' = -5$, $(2)' = 0$. « $6x - 3$ » garde la constante ($-5 + 2$) ; « $3x - 5$ » oublie de multiplier par l'exposant.")
 Q("r2-02", 2, "der", r"Quelle est l'équation de la tangente à la courbe de $f(x) = x^2$ au point d'abscisse 1 ?",
   r"$y = 2x - 1$", [r"$y = 2x + 1$", r"$y = 2x$", r"$y = x + 1$"],
-  r"$y = f'(1)(x - 1) + f(1)$ avec $f(1) = 1$ et $f'(1) = 2$ : $y = 2(x - 1) + 1 = 2x - 1$. « $y = 2x$ » ne passe pas par le point (1 ; 1).")
+  r"$y = f'(1)(x - 1) + f(1)$ avec $f(1) = 1$ et $f'(1) = 2$ : $y = 2(x - 1) + 1 = 2x - 1$. « $y = 2x$ » ne passe pas par le point (1 ; 1). « $y = 2x + 1$ » oublie le $-1$ de $2(x - 1)$ ; « $y = x + 1$ » prend $f(1) = 1$ pour le coefficient directeur.")
 Q("x2-01", 2, "exp", r"Pour tout réel $x$, $e^{2x} \times e^{-x}$ est égal à :",
   r"$e^{x}$", [r"$e^{-2x^2}$", r"$e^{3x}$", r"$e^{-2x}$"],
   r"$e^{a} \times e^{b} = e^{a + b}$ : $e^{2x + (-x)} = e^{x}$. « $e^{-2x^2}$ » multiplie les exposants ; « $e^{3x}$ » oublie le signe moins.")
@@ -595,10 +598,12 @@ SECTIONS = [
 - **Produit scalaire** : $xx' + yy'$ en repère orthonormé, ou $\|\vec{u}\| \|\vec{v}\| \cos\theta$.
 - **Variable aléatoire** : $E(X) = \sum x_i p_i$ ; $V(X) = E(X^2) - E(X)^2$.
 """),
-    ("r-jourj", "À retenir", "À retenir : le QCM d'automatismes", r"""
+    ("r-jourj", "À retenir", "À retenir : la partie automatismes", r"""
+> Pour l'épreuve anticipée de juin 2027, la 1re partie est une liste de **questions à réponses courtes** : pas de propositions, tu écris toi-même le résultat. Ici, les options servent à repérer tes erreurs : cherche la réponse **avant** de les lire.
+
 1. Sans calculatrice : pose les calculs au brouillon et cherche les **valeurs simples** (fractions usuelles, carrés).
-2. Élimine d'abord les options **impossibles** : probabilité hors de [0 ; 1], cosinus supérieur à 1, signe incohérent.
-3. Une équation ou une factorisation ? **Teste** l'option : remplace $x$, redéveloppe.
+2. Contrôle la **vraisemblance** : une probabilité hors de [0 ; 1], un cosinus supérieur à 1, un signe incohérent trahissent une erreur.
+3. Une équation ou une factorisation ? **Teste** ta réponse : remplace $x$, redéveloppe.
 4. Un pourcentage ? Demande-toi « de quoi ? » : de la valeur de départ, du total, du sous-groupe.
 
 | Piège classique | Bonne règle |
@@ -634,7 +639,8 @@ def construire() -> dict:
             "date": "2026-12-22",
             "version": "1",
             "document_source": "programme de spécialité mathématiques de 1re générale et programme de 2nde "
-                               "(BO n° 14 du 02/04/2026, en vigueur à la rentrée 2026), partie Automatismes",
+                               "(BO n° 14 du 02/04/2026, en vigueur à la rentrée 2026), partie Automatismes ; épreuve anticipée : "
+                               "note de service du 11/09/2026 (BO spécial n° 4 du 17/09/2026)",
             "licence": "Usage personnel et familial. Reproduction et revente interdites.",
         },
     }

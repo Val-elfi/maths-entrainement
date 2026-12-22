@@ -138,7 +138,7 @@ footer{font-size:10pt;break-before:avoid}
 <span class="tab">{{ETIQUETTE}}</span>
 <h1>{{TITRE}}</h1>
 <p>{{SOUS_TITRE}}</p>
-<nav><a href="#qcm" id="nav-qcm">QCM</a><a href="#resume" id="nav-resume">Résumé</a><a href="#examen" id="nav-examen">Partiel blanc</a><button type="button" id="imprimer" class="imp">Imprimer / PDF</button></nav>
+<nav><a href="#qcm" id="nav-qcm">QCM</a><a href="#revoir" id="nav-revoir" title="Questions dont la date de révision est arrivée">À revoir aujourd’hui</a><a href="#resume" id="nav-resume">Résumé</a><a href="#examen" id="nav-examen">Partiel blanc</a><button type="button" id="imprimer" class="imp">Imprimer / PDF</button></nav>
 </div></header>
 
 <main>
@@ -217,7 +217,27 @@ const lire=(k,sto)=>{try{return JSON.parse((sto||localStorage).getItem(k))}catch
 const ecrire=(k,v,sto)=>{try{(sto||localStorage).setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const effacer=(k,sto)=>{try{(sto||localStorage).removeItem(k)}catch(e){}};
 const essaiValide=(e,nq,lg)=>!!(e&&e.etat==='encours'&&Array.isArray(e.t)&&Array.isArray(e.perm)&&e.t.length===e.perm.length&&e.t.length>0&&e.t.every((i,p)=>Number.isInteger(i)&&i>=0&&i<nq&&e.perm[p].length===lg(i))&&Number.isFinite(e.debut)&&Number.isFinite(e.fin)&&e.rep&&typeof e.rep==='object');
-return{melanger,tirer,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide};
+// Suivi pour la révision espacée (boîtes de Leitner), clé « <clé-du-pack>:suivi » :
+// {v:1,q:{"<i>":{n:essais,r:réussites,d:ms du dernier essai,o:1|0 (dernier essai juste),b:boîte 1→5,e:ms échéance}}}
+// i = indice de la question dans le QCM (numéro affiché − 1). Juste → boîte suivante, faux → boîte 1 ;
+// échéance = minuit (heure locale) du jour de la réponse + JOURS[b−1] jours. À revoir : échéance ≤ maintenant.
+const JOURS=[1,3,7,14,30];
+const minuit=(t,j)=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()+(j||0));return d.getTime()};
+const objet=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+// Lecture tolérante : null si la valeur stockée n'est pas un suivi (elle ne sera jamais écrasée) ; entrées abîmées ignorées.
+const suivi=v=>{if(v===null||v===undefined)return{v:1,q:{}};if(!objet(v)||(v.q!==undefined&&!objet(v.q)))return null;const q={};for(const[k,x]of Object.entries(v.q||{}))if(/^\d+$/.test(k)&&objet(x)&&[x.n,x.r,x.b,x.e].every(Number.isFinite))q[k]={n:x.n,r:x.r,d:Number.isFinite(x.d)?x.d:null,o:x.o?1:0,b:Math.min(5,Math.max(1,Math.round(x.b))),e:x.e};return{...v,v:1,q}};
+const noterSuivi=(s,i,ok,t)=>{const x=s.q[i]||{n:0,r:0,b:1},b=ok?Math.min(5,(x.b||1)+1):1;return{...s,q:{...s.q,[i]:{n:x.n+1,r:x.r+(ok?1:0),d:t,o:ok?1:0,b,e:minuit(t,JOURS[b-1])}}}};
+const idsSuivi=(s,nq)=>Object.keys((s&&s.q)||{}).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<nq).sort((a,b)=>a-b);
+const aRevoir=(s,t,nq)=>idsSuivi(s,nq).filter(i=>s.q[i].e<=t);
+const bilanSuivi=(s,nq,t)=>{const ids=idsSuivi(s,nq);return{vues:ids.length,reussies:ids.filter(i=>s.q[i].o).length,aRevoir:ids.filter(i=>s.q[i].e<=t).length}};
+// Réponses enregistrées avant le suivi (clé du QCM, sans date) : reprises sans perte, une fois ;
+// erreurs à revoir dès aujourd'hui, réussites en boîte 2 (dans 3 jours). Renvoie s lui-même si rien à reprendre.
+const depuisAns=(s,ans,nq,t)=>{let r=s;for(const[k,a]of Object.entries(objet(ans)?ans:{})){const i=+k;if(!Number.isInteger(i)||i<0||i>=nq||r.q[i]||!objet(a))continue;const ok=a.ok?1:0;r={...r,q:{...r.q,[i]:{n:1,r:ok,d:null,o:ok,b:ok?2:1,e:minuit(t,ok?JOURS[1]:0)}}}}return r};
+// Index commun à toutes les pages, clé « partiel-pret:index » : {v:1,packs:{"<clé-du-pack>":{titre,etiquette,n,chemin,vu}}}.
+// Fusion : les autres packs sont gardés, sauf une ancienne version de la même page (même chemin, autre clé).
+// null si la valeur stockée n'est pas un index (jamais écrasée).
+const indexer=(idx,cle,e)=>{if(idx===null||idx===undefined)idx={};if(!objet(idx)||(idx.packs!==undefined&&!objet(idx.packs)))return null;const packs={};for(const[k,x]of Object.entries(idx.packs||{}))if(k!==cle&&!(objet(x)&&x.chemin===e.chemin))packs[k]=x;packs[cle]=e;return{...idx,v:1,packs}};
+return{melanger,tirer,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide,JOURS,minuit,suivi,noterSuivi,aRevoir,bilanSuivi,depuisAns,indexer};
 })();
 /*pur:fin*/
 const $=id=>document.getElementById(id);
@@ -231,7 +251,15 @@ const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
 const garder=fn=>{const a=document.activeElement;let sel='';if(a&&a!==document.body){if(a.id)sel='#'+a.id;else if(a.dataset)sel=['o','q','lvl','xo','xp','n','t','voir'].filter(k=>a.dataset[k]!==undefined).map(k=>`[data-${k}="${a.dataset[k]}"]`).join('')}fn();if(sel){const b=document.querySelector(sel);if(b&&b!==document.activeElement&&!b.disabled)b.focus({preventScroll:true})}};
 const pts=i=>{const a=S.ans[i];return a?PP.points(Q[i].a,a.sel,Q[i].o.length,Q[i].m,BM):0};
 const somme=ids=>Math.round(ids.reduce((t,i)=>t+pts(i),0)*1000)/1000;
-const list=()=>S.errMode?Q.map((q,i)=>i).filter(i=>S.ans[i]&&!S.ans[i].ok):Q.map((q,i)=>i);
+/* ===== Suivi (révision espacée) et index commun des pages ===== */
+const KS=KEY+':suivi',KI='partiel-pret:index';
+let REV=null,REVT=0; // séance « À revoir aujourd'hui » : questions (instantané au début) et heure de début
+// Relu avant chaque écriture (autre onglet) ; rien n'est écrit si la clé contient une valeur étrangère.
+function suivre(l){const s=PP.suivi(PP.lire(KS));if(!s)return;let r=s;for(const[i,ok,t]of l)r=PP.noterSuivi(r,i,ok,t);PP.ecrire(KS,r)}
+const dus=()=>PP.aRevoir(PP.suivi(PP.lire(KS)),Date.now(),Q.length);
+function majRevoir(){const n=dus().length;$('nav-revoir').textContent=`À revoir aujourd’hui${n?' · '+n:''}`}
+{const idx=PP.indexer(PP.lire(KI),KEY,{titre:D.t||'',etiquette:D.et||'',n:Q.length,chemin:location.pathname,vu:Date.now()});if(idx)PP.ecrire(KI,idx)}
+const list=()=>REV?REV:S.errMode?Q.map((q,i)=>i).filter(i=>S.ans[i]&&!S.ans[i].ok):Q.map((q,i)=>i);
 
 function top(){
   const done=Object.keys(S.ans).length, ok=somme(Q.map((q,i)=>i));
@@ -241,10 +269,11 @@ function top(){
 }
 function map(){
   let last=-1;
-  $('map').innerHTML=Q.map((q,i)=>{const h=q.l!==last?`<h4>${D.levels[q.l]}</h4>`:'';last=q.l;const a=S.ans[i];const c=[a?(a.ok?'ok':'ko'):'',i===S.cur?'cur':''].join(' ');const hide=S.errMode&&!(a&&!a.ok);return h+(hide?'':`<button type="button" class="${c}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`)}).join('');
+  $('map').innerHTML=Q.map((q,i)=>{const h=q.l!==last?`<h4>${D.levels[q.l]}</h4>`:'';last=q.l;const a=REV&&S.ans[i]&&!(S.ans[i].t>=REVT)?null:S.ans[i];const c=[a?(a.ok?'ok':'ko'):'',i===S.cur?'cur':''].join(' ');const hide=REV?!REV.includes(i):S.errMode&&!(a&&!a.ok);return h+(hide?'':`<button type="button" class="${c}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`)}).join('');
 }
 function card(){
   const L=list();
+  if(REV&&!L.length){$('card').innerHTML=`<p class="qtext">Rien à revoir aujourd’hui.</p><p class="legend">Chaque question revient ici 1 jour après une erreur, puis 3, 7, 14 et 30 jours après chaque bonne réponse d’affilée. ${PP.aRevoir(PP.suivi(PP.lire(KS)),Infinity,Q.length).length} question(s) déjà planifiée(s).</p><div class="actions"><button class="main" type="button" id="exit">Retour à toutes les questions</button></div>`;return}
   if(S.errMode&&!L.length){$('card').innerHTML=`<p class="qtext">Aucune erreur à revoir.</p><div class="actions"><button class="main" type="button" id="exit">Retour à toutes les questions</button></div>`;return}
   if(!L.includes(S.cur))S.cur=L[0];
   const i=S.cur,q=Q[i],a=S.ans[i],sel=a?a.sel:(S.sel[i]||[]),pos=L.indexOf(i);
@@ -254,26 +283,32 @@ function card(){
     const mark=a?(q.a.includes(o)?'✓':(a.sel.includes(o)?'✗':'')):(sel.includes(o)?'✓':'');
     return `<button type="button" class="${cls}" data-o="${o}" aria-pressed="${sel.includes(o)}" ${a?'disabled':''}><span class="box">${mark}</span><span class="t">${q.o[o]}</span><span class="k">${k+1}</span></button>`}).join('');
   const v=a?`<div class="verdict ${a.ok?'ok':'ko'}"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:''):'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
-  $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
+  $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${REV?`<span>À revoir aujourd’hui : ${pos+1} sur ${L.length}</span>`:S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
   <p class="qtext">${q.m?'<span class="clover" title="Plusieurs réponses possibles">☘</span>':''}${q.q}</p>
   <div class="opts ${q.m?'multi':'single'}">${opts}</div>${v}
   <div class="actions"><button type="button" id="prev" ${pos<=0?'disabled':''}>Précédente</button>${a?(S.errMode?`<button type="button" id="retry">Réessayer</button>`:''):`<button type="button" class="main" id="check" ${sel.length?'':'disabled'}>Valider</button>`}<button type="button" ${a?'class="main"':''} id="next" ${pos>=L.length-1?'disabled':''}>Suivante</button></div>
-  ${Object.keys(S.ans).length===Q.length&&!S.errMode?bilan():''}`;
+  ${REV?fin():Object.keys(S.ans).length===Q.length&&!S.errMode?bilan():''}`;
   tex($('card'));
 }
 function bilan(){
   const ok=somme(Q.map((q,i)=>i));
   return `<div class="done"><h3>Bilan : ${PP.fmtPts(ok)} / ${Q.length} points (${Math.round(ok/Q.length*100)} %)</h3>${D.levels.map((l,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i].l===k);const g=somme(ids);return `<div class="row"><span>${l}</span><div><i style="width:${g/ids.length*100}%"></i></div><span>${PP.fmtPts(g)}/${ids.length}</span></div>`}).join('')}</div>`;
 }
-function draw(){garder(()=>{top();map();card();$('errs').classList.toggle('on',S.errMode);$('errs').textContent=S.errMode?'Toutes les questions':'Revoir mes erreurs'});save()}
+function fin(){const f=REV.filter(i=>S.ans[i]&&S.ans[i].t>=REVT);if(f.length<REV.length)return '';const ok=f.filter(i=>S.ans[i].ok).length;
+  return `<div class="done"><h3>Séance terminée : ${ok} / ${f.length} juste${ok>1?'s':''}</h3><p class="legend">Les questions justes reviendront dans 3 à 30 jours, les autres demain.</p></div>`}
+// Séance « À revoir aujourd'hui » : une question de la séance déjà répondue avant la séance est reposée.
+function frais(){if(!REV)return;if(REV.length&&!REV.includes(S.cur))S.cur=REV[0];const i=S.cur,a=S.ans[i];if(REV.includes(i)&&a&&!(a.t>=REVT)){delete S.ans[i];delete S.sel[i];S.perm[i]=shuffle(Q[i].o.length)}}
+function revoir(){S.errMode=false;REVT=Date.now();REV=dus();draw()}
+function sortirRevoir(){if(!REV)return;REV=null;if(location.hash==='#revoir'){try{history.replaceState(null,'','#qcm')}catch(e){location.hash='#qcm'}}route()}
+function draw(){garder(()=>{frais();top();map();card();majRevoir();$('errs').classList.toggle('on',S.errMode);$('errs').textContent=S.errMode?'Toutes les questions':'Revoir mes erreurs'});save()}
 function toggle(o){const i=S.cur,q=Q[i];if(S.ans[i])return;let s=S.sel[i]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];S.sel[i]=s;draw()}
-function check(){const i=S.cur,s=S.sel[i]||[];if(S.ans[i]||!s.length)return;S.ans[i]={sel:s,ok:same(s,Q[i].a)};draw()}
+function check(){const i=S.cur,s=S.sel[i]||[];if(S.ans[i]||!s.length)return;const t=Date.now(),ok=same(s,Q[i].a);S.ans[i]={sel:s,ok,t};suivre([[i,ok,t]]);draw()}
 function go(d){const L=list(),p=L.indexOf(S.cur)+d;if(p>=0&&p<L.length){S.cur=L[p];draw();$('card').scrollIntoView({block:'nearest'})}}
 
-$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!==undefined)toggle(+b.dataset.o);else if(b.id==='check')check();else if(b.id==='next')go(1);else if(b.id==='prev')go(-1);else if(b.id==='exit'){S.errMode=false;draw()}else if(b.id==='retry'){const i=S.cur;delete S.ans[i];delete S.sel[i];S.perm[i]=shuffle(Q[i].o.length);draw()}});
+$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!==undefined)toggle(+b.dataset.o);else if(b.id==='check')check();else if(b.id==='next')go(1);else if(b.id==='prev')go(-1);else if(b.id==='exit'){S.errMode=false;if(REV)sortirRevoir();draw()}else if(b.id==='retry'){const i=S.cur;delete S.ans[i];delete S.sel[i];S.perm[i]=shuffle(Q[i].o.length);draw()}});
 $('map').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){S.cur=+b.dataset.q;draw();if(innerWidth<860)$('card').scrollIntoView({block:'start'})}});
-$('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-lvl]');if(b){S.errMode=false;const k=+b.dataset.lvl;const i=Q.findIndex((q,j)=>q.l===k&&!S.ans[j]);S.cur=i>=0?i:Q.findIndex(q=>q.l===k);draw()}});
-$('errs').addEventListener('click',()=>{S.errMode=!S.errMode;if(S.errMode){const L=list();if(L.length)S.cur=L[0]}draw()});
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-lvl]');if(b){S.errMode=false;sortirRevoir();const k=+b.dataset.lvl;const i=Q.findIndex((q,j)=>q.l===k&&!S.ans[j]);S.cur=i>=0?i:Q.findIndex(q=>q.l===k);draw()}});
+$('errs').addEventListener('click',()=>{sortirRevoir();S.errMode=!S.errMode;if(S.errMode){const L=list();if(L.length)S.cur=L[0]}draw()});
 $('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S=fresh();delete b.dataset.c;b.textContent='Recommencer';draw()}else{b.dataset.c=1;b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Recommencer'},4000)}});
 addEventListener('keydown',e=>{if(location.hash==='#resume'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||t==='SUMMARY')return;
   if(location.hash==='#examen'){xkey(e);return}
@@ -329,10 +364,10 @@ function xtic(){clearInterval(tic);xa=0;tic=setInterval(()=>{if(!E||E.etat!=='en
   const seuil=r<=60000?1:r<=300000?5:0;if(seuil&&seuil!==xa){xa=seuil;$('x-annonce').textContent=`Partiel blanc : plus que ${seuil} minute${seuil>1?'s':''}.`}},250)}
 function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000)};xsave();xtic();xdraw();$('x-annonce').textContent=`Partiel blanc commencé : ${t.length} questions, ${PP.duree(E.fin-now)}.`;$('x-reste')?.scrollIntoView({block:'nearest'})}
 function xfin(cause){if(!E||E.etat!=='encours')return;clearInterval(tic);const now=Math.min(Date.now(),E.fin),res=PP.noter(E.t.map(i=>Q[i].a),E.rep,E.t.map(i=>({n:Q[i].o.length,m:Q[i].m})),BM);
-  E={...E,etat:'fini',cause,rendu:now,res};PP.effacer(KX);const old=PP.lire(KH);
+  E={...E,etat:'fini',cause,rendu:now,res};PP.effacer(KX);suivre(E.t.map((i,p)=>[i,!res.err.includes(p),(E.ts&&Number.isFinite(E.ts[p]))?Math.min(E.ts[p],now):now]).filter((x,p)=>(E.rep[p]||[]).length));majRevoir();const old=PP.lire(KH);
   if(PP.libre(old))PP.ecrire(KH,PP.ajouter(old,{d:new Date(now).toISOString(),n:E.t.length,ok:res.ok,pts:res.pts,note:res.note,bareme:BM,t:now-E.debut,max:E.fin-E.debut,cause}));
   $('x-annonce').textContent=cause==='temps'?'Temps écoulé : copie ramassée.':'Copie rendue.';if(location.hash==='#examen'){xdraw();$('x-titre')?.focus()}else xnav()}
-function xtoggle(o){if(!E||E.etat!=='encours')return;if(Date.now()>=E.fin){xfin('temps');return}const p=E.cur,q=Q[E.t[p]];let s=E.rep[p]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];E.rep[p]=s;xsave();xdraw()}
+function xtoggle(o){if(!E||E.etat!=='encours')return;if(Date.now()>=E.fin){xfin('temps');return}const p=E.cur,q=Q[E.t[p]];let s=E.rep[p]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];E.rep[p]=s;E.ts={...(E.ts||{}),[p]:Date.now()};xsave();xdraw()}
 function xgo(d){if(!E||E.etat!=='encours')return;const p=E.cur+d;if(p>=0&&p<E.t.length){E.cur=p;xsave();xdraw()}}
 function xkey(e){if(!E||E.etat!=='encours')return;
   if(/^[1-6]$/.test(e.key)){const o=E.perm[E.cur][+e.key-1];if(o!==undefined)xtoggle(o)}
@@ -353,11 +388,14 @@ addEventListener('beforeprint',imprimerPret);
 (window.requestIdleCallback||(f=>setTimeout(f,300)))(imprimerPret);
 $('imprimer').addEventListener('click',()=>{imprimerPret();window.print()});
 
-function route(){const h=location.hash,v=h==='#resume'?'resume':h==='#examen'?'examen':'qcm';for(const k of ['qcm','resume','examen']){$('v-'+k).hidden=k!==v;if(k===v)$('nav-'+k).setAttribute('aria-current','page');else $('nav-'+k).removeAttribute('aria-current')}if(v==='examen')xdraw()}
+function route(){const h=location.hash,v=h==='#resume'?'resume':h==='#examen'?'examen':'qcm',r=h==='#revoir',onglet=r?'revoir':v;for(const k of ['qcm','resume','examen'])$('v-'+k).hidden=k!==v;for(const k of ['qcm','revoir','resume','examen'])if(k===onglet)$('nav-'+k).setAttribute('aria-current','page');else $('nav-'+k).removeAttribute('aria-current');if(v==='examen')xdraw();
+  if(r&&!REV)revoir();else if(!r&&v==='qcm'&&REV){REV=null;draw()}}
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.go).scrollIntoView()}));
 addEventListener('hashchange',route);
 tex($('resume'));
-const start=d=>{load(d);route();draw()};
+// Réponses d'avant le suivi : reprises une fois dans « :suivi » (rien n'est écrit sur une valeur étrangère).
+const migrer=()=>{const s=PP.suivi(PP.lire(KS));if(s){const m=PP.depuisAns(s,S.ans,Q.length,Date.now());if(m!==s)PP.ecrire(KS,m)}};
+const start=d=>{load(d);migrer();route();draw()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }

@@ -68,9 +68,9 @@
    {
     "id": "r-jourj",
     "nav": "À retenir",
-    "titre": "À retenir : le QCM d'automatismes",
+    "titre": "À retenir : la partie automatismes",
     "format": "markdown",
-    "contenu": "1. Sans calculatrice : pose les calculs au brouillon et cherche les **valeurs simples** (fractions usuelles, carrés).\n2. Élimine d'abord les options **impossibles** : probabilité hors de [0 ; 1], cosinus supérieur à 1, signe incohérent.\n3. Une équation ou une factorisation ? **Teste** l'option : remplace $x$, redéveloppe.\n4. Un pourcentage ? Demande-toi « de quoi ? » : de la valeur de départ, du total, du sous-groupe.\n\n| Piège classique | Bonne règle |\n|---|---|\n| $(x - 2)^2 = x^2 - 4$ | $x^2 - 4x + 4$ |\n| $-5x < 15 \\iff x < -3$ | on inverse le sens : $x > -3$ |\n| $P(A \\cap B) = P_A(B)$ | diviser par le **total** |\n| $(uv)' = u'v'$ | $u'v + uv'$ |\n| $e^{3} \\times e^{4} = e^{12}$ | $e^{7}$ |\n| $x^2 = 49 \\Rightarrow x = 7$ | $x = 7$ ou $x = -7$ |\n| $+10\\,\\%$ deux fois = $+20\\,\\%$ | $1{,}1^2$ : $+21\\,\\%$ |"
+    "contenu": "> Pour l'épreuve anticipée de juin 2027, la 1re partie est une liste de **questions à réponses courtes** : pas de propositions, tu écris toi-même le résultat. Ici, les options servent à repérer tes erreurs : cherche la réponse **avant** de les lire.\n\n1. Sans calculatrice : pose les calculs au brouillon et cherche les **valeurs simples** (fractions usuelles, carrés).\n2. Contrôle la **vraisemblance** : une probabilité hors de [0 ; 1], un cosinus supérieur à 1, un signe incohérent trahissent une erreur.\n3. Une équation ou une factorisation ? **Teste** ta réponse : remplace $x$, redéveloppe.\n4. Un pourcentage ? Demande-toi « de quoi ? » : de la valeur de départ, du total, du sous-groupe.\n\n| Piège classique | Bonne règle |\n|---|---|\n| $(x - 2)^2 = x^2 - 4$ | $x^2 - 4x + 4$ |\n| $-5x < 15 \\iff x < -3$ | on inverse le sens : $x > -3$ |\n| $P(A \\cap B) = P_A(B)$ | diviser par le **total** |\n| $(uv)' = u'v'$ | $u'v + uv'$ |\n| $e^{3} \\times e^{4} = e^{12}$ | $e^{7}$ |\n| $x^2 = 49 \\Rightarrow x = 7$ | $x = 7$ ou $x = -7$ |\n| $+10\\,\\%$ deux fois = $+20\\,\\%$ | $1{,}1^2$ : $+21\\,\\%$ |"
    }
   ]
  },
@@ -95,7 +95,7 @@
    "reponses": [
     "1,05"
    ],
-   "explication": "Hausse de 5 % : on garde 100 % et on ajoute 5 %, soit $1 + \\frac{5}{100} = 1{,}05$. « 0,05 » donne seulement la hausse ; « 1,5 » correspond à +50 %.",
+   "explication": "Hausse de 5 % : on garde 100 % et on ajoute 5 %, soit $1 + \\frac{5}{100} = 1{,}05$. « 0,05 » donne seulement la hausse ; « 1,5 » correspond à +50 %. « 5 » prend le pourcentage pour le coefficient.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : proportions et pourcentages ; évolutions et variations"
   },
   {
@@ -112,7 +112,7 @@
    "reponses": [
     "0,8"
    ],
-   "explication": "Baisse de 20 % : il reste 80 %, soit $1 - \\frac{20}{100} = 0{,}8$. « 0,2 » est la part retirée ; « 0,98 » correspond à −2 %.",
+   "explication": "Baisse de 20 % : il reste 80 %, soit $1 - \\frac{20}{100} = 0{,}8$. « 0,2 » est la part retirée ; « 0,98 » correspond à −2 %. « 1,2 » correspond à une hausse de 20 %.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : proportions et pourcentages ; évolutions et variations"
   },
   {
@@ -146,7 +146,7 @@
    "reponses": [
     "30"
    ],
-   "explication": "$200 \\times \\frac{15}{100} = 2 \\times 15 = 30$. Astuce : 10 % de 200 = 20 et 5 % = 10. « 185 » retire 15 au lieu de prendre 15 %.",
+   "explication": "$200 \\times \\frac{15}{100} = 2 \\times 15 = 30$. Astuce : 10 % de 200 = 20 et 5 % = 10. « 185 » retire 15 au lieu de prendre 15 %. « 15 » recopie le pourcentage ; « 20 » n'est que 10 %.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : proportions et pourcentages ; évolutions et variations"
   },
   {
@@ -180,7 +180,7 @@
    "reponses": [
     "$2^{7}$"
    ],
-   "explication": "Même base : on <b>ajoute</b> les exposants, $2^{3+4} = 2^7 = 128$. « $2^{12}$ » multiplie les exposants ; « $4^{7}$ » multiplie aussi les bases, ce qui est faux.",
+   "explication": "Même base : on <b>ajoute</b> les exposants, $2^{3+4} = 2^7 = 128$. « $2^{12}$ » multiplie les exposants ; « $4^{7}$ » multiplie aussi les bases, ce qui est faux. « $4^{12}$ » multiplie les bases et les exposants.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : calcul numérique et algébrique"
   },
   {
@@ -299,7 +299,7 @@
    "reponses": [
     "$-3$"
    ],
-   "explication": "$f(3) = 3^2 - 4 \\times 3 = 9 - 12 = -3$. « 21 » ajoute 12 au lieu de le retirer ; « $-6$ » calcule $3^2$ comme $3 \\times 2$.",
+   "explication": "$f(3) = 3^2 - 4 \\times 3 = 9 - 12 = -3$. « 21 » ajoute 12 au lieu de le retirer ; « $-6$ » calcule $3^2$ comme $3 \\times 2$. « 3 » se trompe de signe : $9 - 12$ est négatif.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : fonctions et représentations"
   },
   {
@@ -316,7 +316,7 @@
    "reponses": [
     "$-2$"
    ],
-   "explication": "Dans $y = mx + p$, le coefficient directeur est $m$, le nombre devant $x$ : ici $-2$. « 5 » est l'ordonnée à l'origine $p$.",
+   "explication": "Dans $y = mx + p$, le coefficient directeur est $m$, le nombre devant $x$ : ici $-2$. « 5 » est l'ordonnée à l'origine $p$. « 2 » perd le signe moins ; « $\\frac{5}{2}$ » est l'abscisse du point où la droite coupe l'axe des abscisses.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Automatismes : fonctions et représentations"
   },
   {
@@ -333,7 +333,7 @@
    "reponses": [
     "(2 ; 5)"
    ],
-   "explication": "Pour $x = 2$ : $3 \\times 2 - 1 = 5$, donc (2 ; 5) convient. (5 ; 2) inverse abscisse et ordonnée ; pour (0 ; 1), on aurait $y = -1$.",
+   "explication": "Pour $x = 2$ : $3 \\times 2 - 1 = 5$, donc (2 ; 5) convient. (5 ; 2) inverse abscisse et ordonnée ; pour (0 ; 1), on aurait $y = -1$. Pour (1 ; 3), on aurait $y = 2$.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : fonctions et représentations"
   },
   {
@@ -490,7 +490,7 @@
    "reponses": [
     "13"
    ],
-   "explication": "On ajoute 3 à chaque rang : $u_3 = u_0 + 3 \\times 3 = 4 + 9 = 13$. « 108 » multiplie par 3 (suite géométrique) ; « 16 » est $u_4$.",
+   "explication": "On ajoute 3 à chaque rang : $u_3 = u_0 + 3 \\times 3 = 4 + 9 = 13$. « 108 » multiplie par 3 (suite géométrique) ; « 16 » est $u_4$. « 12 » multiplie $u_0$ par la raison au lieu d'ajouter 3 fois la raison.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Algèbre : suites numériques, modèles discrets (notion de 1re à automatiser)"
   },
   {
@@ -558,7 +558,7 @@
    "reponses": [
     "$5$"
    ],
-   "explication": "$(5x)' = 5$ et la dérivée d'une constante est 0 : $f'(x) = 5$. Une fonction affine a pour dérivée son coefficient directeur.",
+   "explication": "$(5x)' = 5$ et la dérivée d'une constante est 0 : $f'(x) = 5$. Une fonction affine a pour dérivée son coefficient directeur. « $5x$ » recopie le terme sans le dériver ; « $-2$ » garde la constante, dont la dérivée est 0 ; « 3 » calcule $5 - 2$.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Analyse : dérivation (notion de 1re à automatiser)"
   },
   {
@@ -575,7 +575,7 @@
    "reponses": [
     "$e^{7}$"
    ],
-   "explication": "$e^{a} \\times e^{b} = e^{a + b}$, donc $e^{3} \\times e^{4} = e^{7}$. Même règle que pour les puissances : on ajoute les exposants, on ne les multiplie pas.",
+   "explication": "$e^{a} \\times e^{b} = e^{a + b}$, donc $e^{3} \\times e^{4} = e^{7}$. Même règle que pour les puissances : on ajoute les exposants, on ne les multiplie pas. « $2e^{7}$ » ajoute un facteur 2 sans raison ; « $e^{-1}$ » soustrait les exposants.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Analyse : fonction exponentielle (notion de 1re à automatiser)"
   },
   {
@@ -592,7 +592,7 @@
    "reponses": [
     "$-1$"
    ],
-   "explication": "Le réel $\\pi$ correspond au point $(-1 ; 0)$ du cercle trigonométrique (demi-tour). Son abscisse est $\\cos(\\pi) = -1$ et son ordonnée $\\sin(\\pi) = 0$.",
+   "explication": "Le réel $\\pi$ correspond au point $(-1 ; 0)$ du cercle trigonométrique (demi-tour). Son abscisse est $\\cos(\\pi) = -1$ et son ordonnée $\\sin(\\pi) = 0$. « 1 » est $\\cos 0$ ; « 0 » est $\\sin \\pi$ ; « $\\frac{1}{2}$ » est $\\cos\\frac{\\pi}{3}$.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Analyse : trigonométrie (notion de 1re à automatiser)"
   },
   {
@@ -804,7 +804,7 @@
    "reponses": [
     "$x \\geq 2$"
    ],
-   "explication": "$3x - 6 \\geq 0 \\iff 3x \\geq 6 \\iff x \\geq 2$ (on divise par 3, positif : le sens ne change pas). Une fonction affine de coefficient positif est négative avant sa racine, positive après.",
+   "explication": "$3x - 6 \\geq 0 \\iff 3x \\geq 6 \\iff x \\geq 2$ (on divise par 3, positif : le sens ne change pas). Une fonction affine de coefficient positif est négative avant sa racine, positive après. « $x \\geq -2$ » se trompe de signe en passant le 6 ; « $x \\geq 6$ » oublie de diviser par 3 ; « $x \\leq 2$ » inverse le sens sans raison.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Automatismes : calcul numérique et algébrique"
   },
   {
@@ -855,7 +855,7 @@
    "reponses": [
     "$y = 2x - 1$"
    ],
-   "explication": "$y = mx + p$ avec $m = 2$, et $p = -1$ car la droite passe par (0 ; −1). « $y = -x + 2$ » échange $m$ et $p$.",
+   "explication": "$y = mx + p$ avec $m = 2$, et $p = -1$ car la droite passe par (0 ; −1). « $y = -x + 2$ » échange $m$ et $p$. « $y = 2x + 1$ » se trompe de signe pour $p$ ; « $y = x - 2$ » place le 2 en ordonnée à l'origine.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Automatismes : fonctions et représentations"
   },
   {
@@ -957,7 +957,7 @@
    "reponses": [
     "0,2"
    ],
-   "explication": "$P(A \\cap B) = P(A) \\times P_A(B) = 0{,}4 \\times 0{,}5 = 0{,}2$ (on multiplie le long d'une branche de l'arbre). « 0,9 » additionne ; « 0,8 » divise $0{,}4$ par $0{,}5$.",
+   "explication": "$P(A \\cap B) = P(A) \\times P_A(B) = 0{,}4 \\times 0{,}5 = 0{,}2$ (on multiplie le long d'une branche de l'arbre). « 0,9 » additionne ; « 0,8 » divise $0{,}4$ par $0{,}5$. « 0,1 » soustrait.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Automatismes : probabilités"
   },
   {
@@ -974,7 +974,7 @@
    "reponses": [
     "$\\dfrac{1}{2}$"
    ],
-   "explication": "$\\cos \\widehat{B} = \\frac{\\text{côté adjacent}}{\\text{hypoténuse}} = \\frac{AB}{BC} = \\frac{4}{8} = \\frac{1}{2}$. « 2 » renverse le quotient (un cosinus ne dépasse jamais 1) ; « $\\frac{\\sqrt{3}}{2}$ » est le sinus de $\\widehat{B}$ ($AC = \\sqrt{48} = 4\\sqrt{3}$).",
+   "explication": "$\\cos \\widehat{B} = \\frac{\\text{côté adjacent}}{\\text{hypoténuse}} = \\frac{AB}{BC} = \\frac{4}{8} = \\frac{1}{2}$. « 2 » renverse le quotient (un cosinus ne dépasse jamais 1) ; « $\\frac{\\sqrt{3}}{2}$ » est le sinus de $\\widehat{B}$ ($AC = \\sqrt{48} = 4\\sqrt{3}$). « $\\frac{\\sqrt{3}}{3}$ » est $\\frac{AB}{AC}$ : un quotient de deux côtés de l'angle droit, pas un cosinus.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : géométrie"
   },
   {
@@ -1025,7 +1025,7 @@
    "reponses": [
     "$(x - 2)(x - 3)$"
    ],
-   "explication": "On cherche deux racines de somme 5 et de produit 6 : 2 et 3. Donc $(x - 2)(x - 3)$. « $(x + 2)(x + 3)$ » donne $+5x$ ; « $(x - 1)(x - 6)$ » a bien le produit 6 mais la somme 7.",
+   "explication": "On cherche deux racines de somme 5 et de produit 6 : 2 et 3. Donc $(x - 2)(x - 3)$. « $(x + 2)(x + 3)$ » donne $+5x$ ; « $(x - 1)(x - 6)$ » a bien le produit 6 mais la somme 7. « $(x + 1)(x - 6)$ » a pour produit $-6$.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Algèbre : équations, fonctions polynômes du second degré (notion de 1re à automatiser)"
   },
   {
@@ -1042,7 +1042,7 @@
    "reponses": [
     "$1 < x < 5$"
    ],
-   "explication": "Un produit est négatif quand ses facteurs ont des signes contraires : $x - 1 > 0$ et $x - 5 < 0$, soit entre les racines. Un polynôme du second degré avec $a > 0$ est négatif <b>entre</b> ses racines.",
+   "explication": "Un produit est négatif quand ses facteurs ont des signes contraires : $x - 1 > 0$ et $x - 5 < 0$, soit entre les racines. Un polynôme du second degré avec $a > 0$ est négatif <b>entre</b> ses racines. « $x > 1$ » et « $x < 5$ » ne regardent qu'un des deux facteurs ; « $x < 1$ ou $x > 5$ » est la zone où le produit est positif.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Automatismes : calcul numérique et algébrique"
   },
   {
@@ -1059,7 +1059,7 @@
    "reponses": [
     "$-\\dfrac{1}{x^2}$"
    ],
-   "explication": "Formule à connaître : $\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}$. Le signe moins est logique : la fonction inverse est décroissante sur $]0 ; +\\infty[$.",
+   "explication": "Formule à connaître : $\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}$. Le signe moins est logique : la fonction inverse est décroissante sur $]0 ; +\\infty[$. « $\\frac{1}{x^2}$ » oublie le signe moins ; « $-\\frac{1}{x}$ » change seulement le signe ; « $\\frac{1}{2x}$ » confond avec la dérivée de $\\sqrt{x}$, qui est $\\frac{1}{2\\sqrt{x}}$.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Analyse : dérivation (notion de 1re à automatiser)"
   },
   {
@@ -1096,7 +1096,7 @@
    "reponses": [
     "5"
    ],
-   "explication": "$\\vec{u} \\cdot \\vec{v} = xx' + yy' = 2 \\times 4 + 3 \\times (-1) = 8 - 3 = 5$. « 11 » oublie le signe de $-1$ ; « 2 » calcule $2 \\times 3 + 4 \\times (-1)$, en mélangeant les coordonnées.",
+   "explication": "$\\vec{u} \\cdot \\vec{v} = xx' + yy' = 2 \\times 4 + 3 \\times (-1) = 8 - 3 = 5$. « 11 » oublie le signe de $-1$ ; « 2 » calcule $2 \\times 3 + 4 \\times (-1)$, en mélangeant les coordonnées. « −2 » ne garde que le produit $x \\times y' = 2 \\times (-1)$.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Géométrie : calcul vectoriel et produit scalaire (notion de 1re à automatiser)"
   },
   {
@@ -1113,7 +1113,7 @@
    "reponses": [
     "1,1"
    ],
-   "explication": "$E(X) = -1 \\times 0{,}5 + 2 \\times 0{,}3 + 5 \\times 0{,}2 = -0{,}5 + 0{,}6 + 1 = 1{,}1$. « 2 » est la moyenne des trois valeurs sans tenir compte des probabilités ; « 2,1 » oublie le signe de −1.",
+   "explication": "$E(X) = -1 \\times 0{,}5 + 2 \\times 0{,}3 + 5 \\times 0{,}2 = -0{,}5 + 0{,}6 + 1 = 1{,}1$. « 2 » est la moyenne des trois valeurs sans tenir compte des probabilités ; « 2,1 » oublie le signe de −1. « 6 » additionne les valeurs sans les probabilités.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Probabilités et statistiques : variables aléatoires réelles (notion de 1re à automatiser)"
   },
   {
@@ -1299,7 +1299,7 @@
    "reponses": [
     "$x = 2$"
    ],
-   "explication": "$\\frac{6}{x} = 3 \\iff 6 = 3x$ (avec $x \\neq 0$) $\\iff x = 2$. Vérification : $\\frac{6}{2} = 3$. « 18 » multiplie 6 par 3 ; « $\\frac{1}{2}$ » calcule $\\frac{3}{6}$.",
+   "explication": "$\\frac{6}{x} = 3 \\iff 6 = 3x$ (avec $x \\neq 0$) $\\iff x = 2$. Vérification : $\\frac{6}{2} = 3$. « 18 » multiplie 6 par 3 ; « $\\frac{1}{2}$ » calcule $\\frac{3}{6}$. « 3 » recopie le second membre.",
    "source": "BO n° 14 du 02/04/2026, programme de 2nde (à entretenir en 1re), Automatismes : calcul numérique et algébrique (équations, inéquations, isoler une variable)"
   },
   {
@@ -1542,7 +1542,7 @@
    "reponses": [
     "$(x + 3)^2 - 8$"
    ],
-   "explication": "$x^2 + 6x = (x + 3)^2 - 9$ (complétion du carré), donc $x^2 + 6x + 1 = (x + 3)^2 - 9 + 1 = (x + 3)^2 - 8$. « $(x + 3)^2 + 1$ » oublie de retirer le 9 ajouté par le carré.",
+   "explication": "$x^2 + 6x = (x + 3)^2 - 9$ (complétion du carré), donc $x^2 + 6x + 1 = (x + 3)^2 - 9 + 1 = (x + 3)^2 - 8$. « $(x + 3)^2 + 1$ » oublie de retirer le 9 ajouté par le carré. « $(x - 3)^2 - 8$ » se trompe de signe ($(x - 3)^2$ donne $-6x$) ; « $(x + 6)^2 - 35$ » oublie de prendre la moitié de 6.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Algèbre : équations, fonctions polynômes du second degré (notion de 1re à automatiser)"
   },
   {
@@ -1576,7 +1576,7 @@
    "reponses": [
     "$y = 2x - 1$"
    ],
-   "explication": "$y = f'(1)(x - 1) + f(1)$ avec $f(1) = 1$ et $f'(1) = 2$ : $y = 2(x - 1) + 1 = 2x - 1$. « $y = 2x$ » ne passe pas par le point (1 ; 1).",
+   "explication": "$y = f'(1)(x - 1) + f(1)$ avec $f(1) = 1$ et $f'(1) = 2$ : $y = 2(x - 1) + 1 = 2x - 1$. « $y = 2x$ » ne passe pas par le point (1 ; 1). « $y = 2x + 1$ » oublie le $-1$ de $2(x - 1)$ ; « $y = x + 1$ » prend $f(1) = 1$ pour le coefficient directeur.",
    "source": "BO n° 14 du 02/04/2026, programme de 1re spécialité, Analyse : dérivation (notion de 1re à automatiser)"
   },
   {
@@ -2153,7 +2153,7 @@
   "client": "",
   "date": "2026-12-22",
   "version": "1",
-  "document_source": "programme de spécialité mathématiques de 1re générale et programme de 2nde (BO n° 14 du 02/04/2026, en vigueur à la rentrée 2026), partie Automatismes",
+  "document_source": "programme de spécialité mathématiques de 1re générale et programme de 2nde (BO n° 14 du 02/04/2026, en vigueur à la rentrée 2026), partie Automatismes ; épreuve anticipée : note de service du 11/09/2026 (BO spécial n° 4 du 17/09/2026)",
   "licence": "Usage personnel et familial. Reproduction et revente interdites."
  }
 }

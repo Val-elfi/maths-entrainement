@@ -25,6 +25,8 @@ SOURCES_SANS_NUMERO = {"programme"}
 # Niveau scolaire normalisé, de la 6e au master.
 NIVEAUX_SCOLAIRES = ("6e", "5e", "4e", "3e", "2nde", "1re", "Tle", "L1", "L2", "L3", "M1", "M2")
 COLLEGE = frozenset(NIVEAUX_SCOLAIRES[:4])
+SUPERIEUR = frozenset(NIVEAUX_SCOLAIRES[7:])  # L1 → M2 : pas de « programme officiel » national
+LIBELLE_REFERENCE = "Référence :"
 
 CHAMPS_PACK = {
     "format": str, "titre": str, "sous_titre": str, "matiere": str, "niveau_etudes": str, "niveau_scolaire": str,
@@ -45,7 +47,7 @@ OBLIGATOIRES_QUESTION = ("niveau", "multi", "enonce", "options", "reponses", "ex
 
 CHAMPS_META = {
     "client": str, "date": str, "version": str, "document_source": str,
-    "nb_pages": int, "auteur": str, "licence": str, "bareme_multi": str,
+    "nb_pages": int, "auteur": str, "licence": str, "bareme_multi": str, "libelle_source": str,
 }
 OBLIGATOIRES_META = ("date", "version")
 
@@ -62,10 +64,30 @@ def bareme(pack: dict[str, Any]) -> str:
     return b if b in BAREMES else BAREME_DEFAUT
 
 
+def superieur(pack: dict[str, Any]) -> bool:
+    """Pack du supérieur (niveau_scolaire L1 → M2) : aucun programme officiel national."""
+    return pack.get("niveau_scolaire") in SUPERIEUR
+
+
+def libelle_source(pack: dict[str, Any]) -> str:
+    """Libellé affiché devant la source de chaque correction (texte brut, à échapper).
+
+    meta.libelle_source s'il est donné ; sinon, pour type_source « programme », « Référence : » au
+    supérieur (L1 → M2) et « Programme officiel : » de la 6e à la terminale ; sinon TYPES_SOURCE.
+    """
+    propre = pack.get("meta", {}).get("libelle_source")
+    if isinstance(propre, str) and propre.strip():
+        return propre.strip()
+    type_source = pack.get("type_source", "page")
+    if type_source == "programme" and superieur(pack):
+        return LIBELLE_REFERENCE
+    return TYPES_SOURCE.get(type_source, TYPES_SOURCE["page"])
+
+
 # Nature d'un champ affiché : « libelle » (texte simple, échappé), « html » (liste blanche, surete.py),
 # « markdown » (converti par markdown.py, qui échappe tout).
 LIBELLE, HTML, MARKDOWN = "libelle", "html", "markdown"
-META_AFFICHES = ("document_source", "client", "version", "date")
+META_AFFICHES = ("document_source", "client", "version", "date", "libelle_source")
 
 
 def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]:

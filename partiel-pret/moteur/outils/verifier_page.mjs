@@ -305,6 +305,9 @@ try {
   const h1 = await pc.evaluate(k => JSON.parse(localStorage.getItem(k + ':partiels')), cle);
   ok(Array.isArray(h1) && h1.length === 1 && h1[0].cause === 'temps', 'historique : 1 essai enregistré (clé ' + cle + ':partiels)');
   ok(await pc.evaluate(k => localStorage.getItem(k + ':chrono'), cle) === null, 'épreuve en cours effacée à la fin');
+  const sx = await pc.evaluate(k => JSON.parse(localStorage.getItem(k + ':suivi')), cle);
+  ok(sx && sx.q[tirage[0]].o === 1 && sx.q[tirage[0]].r === 1 && sx.q[tirage[1]].o === 0 && Object.keys(sx.q).length >= 2 && Object.keys(sx.q).length <= 3,
+     `suivi : les questions répondues du partiel blanc enregistrées (clé ${cle}:suivi), sans réponse ignorées (${Object.keys(sx ? sx.q : {}).length})`);
   ok(await pc.evaluate(k => localStorage.getItem(k), cle) === avant && await pc.evaluate(() => localStorage.getItem('autre-cle')) === 'à garder',
      'localStorage : progression du QCM et clé étrangère intactes');
   const voir = +(await pc.getAttribute('.xerr [data-voir]', 'data-voir'));
@@ -328,6 +331,37 @@ try {
   await pmc.clock.fastForward(60 * 60000); await pmc.waitForTimeout(400);
   const dr = await debordements(pmc);
   ok(dr.length === 0, 'mobile 390 px, résultat : rien ne déborde' + (dr.length ? ' : ' + dr.join(' | ') : ''));
+
+  // ===== Suivi (révision espacée) et onglet « À revoir aujourd'hui », horloge avancée de plusieurs jours =====
+  const ctxS = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: horsLigne });
+  const t0 = new Date('2027-01-10T10:00:00').getTime(), JOUR = 86400000;
+  const ps = await nouvellePage(ctxS, p => p.clock.install({ time: t0 }));
+  await ps.evaluate(() => localStorage.setItem('partiel-pret:index', JSON.stringify({ v: 1, packs: { 'autre:pack': { titre: 'Autre', n: 3, chemin: '/ailleurs.html' } } })));
+  await ps.reload({ waitUntil: 'networkidle' });
+  const idx = await ps.evaluate(() => JSON.parse(localStorage.getItem('partiel-pret:index')));
+  ok(idx.packs['autre:pack'] && idx.packs[D.key] && idx.packs[D.key].n === D.qs.length && idx.packs[D.key].chemin.endsWith('.html'),
+     'index commun « partiel-pret:index » : pack ajouté, autre pack gardé');
+  const qa = await repondre(ps, true); await ps.click('#next'); const qb = await repondre(ps, false);
+  let sv = await ps.evaluate(k => JSON.parse(localStorage.getItem(k + ':suivi')), D.key);
+  ok(sv.q[qa].n === 1 && sv.q[qa].r === 1 && sv.q[qa].b === 2 && sv.q[qb].b === 1 && sv.q[qb].r === 0 && sv.q[qa].d >= t0 && sv.q[qa].d < t0 + 60000,
+     'suivi : essais, réussites, date du jour, boîte 2 si juste, boîte 1 si faux');
+  ok((await ps.textContent('#nav-revoir')).trim() === 'À revoir aujourd’hui', 'jour même : rien à revoir');
+  const ps1 = await nouvellePage(ctxS, p => p.clock.install({ time: t0 + JOUR }));
+  ok((await ps1.textContent('#nav-revoir')).includes('· 1'), 'lendemain : 1 question à revoir (l’erreur) : ' + await ps1.textContent('#nav-revoir'));
+  await ps1.click('#nav-revoir');
+  await ps1.waitForFunction(() => /À revoir aujourd’hui :/.test(document.querySelector('#card .meta')?.textContent || ''));
+  ok((await ps1.locator('#card .meta').innerText()).includes('1 sur 1') && await ps1.locator('.map button').count() === 1 && +(await ps1.getAttribute('.map button', 'data-q')) === qb,
+     'onglet « À revoir aujourd’hui » : seule la question due, reposée');
+  await ps1.screenshot({ path: `${captures}/12-a-revoir.png` });
+  await repondre(ps1, true);
+  sv = await ps1.evaluate(k => JSON.parse(localStorage.getItem(k + ':suivi')), D.key);
+  ok(sv.q[qb].n === 2 && sv.q[qb].r === 1 && sv.q[qb].b === 2 && (await ps1.textContent('#card')).includes('Séance terminée'), 'séance : réponse juste → boîte 2, séance terminée');
+  const ps4 = await nouvellePage(ctxS, p => p.clock.install({ time: t0 + 4 * JOUR }));
+  ok((await ps4.textContent('#nav-revoir')).includes('· 2'), '4 jours plus tard : les 2 questions à revoir : ' + await ps4.textContent('#nav-revoir'));
+  await ps4.goto(pathToFileURL(fichier).href + '#revoir', { waitUntil: 'networkidle' });
+  ok(await ps4.locator('.map button').count() === 2 && await ps4.getAttribute('#nav-revoir', 'aria-current') === 'page', 'lien direct page.html#revoir : séance ouverte');
+  const dv = await debordements(ps4);
+  ok(dv.length === 0, 'séance de révision : rien ne déborde' + (dv.length ? ' : ' + dv.join(' | ') : ''));
 
   // ===== Version imprimable =====
   await page.click('#nav-qcm');

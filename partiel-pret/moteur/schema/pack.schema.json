@@ -51,6 +51,7 @@
         "nb_pages": { "type": "integer", "minimum": 1 },
         "auteur": { "type": "string" },
         "licence": { "type": "string" },
+        "libelle_source": { "type": "string", "description": "Libellé devant la source de chaque correction (texte simple), ex. « Maquette : ». Par défaut : « Cours : p. », « Cours : diapo », « Résumé : section » ; pour type_source « programme » : « Programme officiel : » (6e → Tle) ou « Référence : » (niveau_scolaire L1 → M2)." },
         "bareme_multi": {
           "enum": ["partiel", "tout_ou_rien"],
           "default": "partiel",

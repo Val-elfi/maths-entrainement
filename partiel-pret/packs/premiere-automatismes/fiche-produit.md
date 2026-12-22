@@ -16,10 +16,18 @@ corrigées sans calculatrice, chaque mauvaise réponse expliquée.
 - Usage autonome : ni compte, ni Internet, ni information demandée à l'élève. Aucun lien vers un réseau social.
 
 ## L'épreuve visée (ce qui est sourcé)
-- Épreuve de 2 h, sans calculatrice ; partie 1 : « un questionnaire à choix multiples de calcul pour évaluer
-  les automatismes, noté sur 6 points » (dossier de presse « Examens 2026 », ministère, lu le 22/12/2026).
-- Ce texte décrit la première session (juin 2026). Une note de service pour les épreuves suivantes est parue
-  au BO spécial n° 4 du 17/09/2026 : **non lue** (page refusée aux robots), format 2027 **à vérifier**.
+- Session de juin 2026 (première session) : épreuve de 2 h, sans calculatrice ; partie 1 : « un questionnaire
+  à choix multiples de calcul pour évaluer les automatismes, noté sur 6 points » (dossier de presse
+  « Examens 2026 », ministère, lu le 22/12/2026).
+- **Juin 2027 (élèves de 1re en 2026-2027)** : note de service du 11/09/2026, BO spécial n° 4 du 17/09/2026
+  (MENE2622640N). Le BO refuse les robots ; relu via le site de maths de l'académie de Toulouse (22/12/2026) :
+  la 1re partie « évalue la maîtrise des automatismes mathématiques à l'aide d'une liste de questions à
+  réponses courtes » ; **le format QCM est écarté** ; ce sont les listes d'automatismes des nouveaux
+  programmes de 2nde et de 1re qui sont évaluées. Épreuve écrite le lundi 21 juin 2027, 8 h-10 h (académie
+  de Bordeaux). Barème (6 points ?) et calculatrice : **non confirmés** sur un texte officiel pour 2027.
+- Le QCM de la page sert à l'entraînement ; la fiche « À retenir » dit à l'élève de chercher sa réponse
+  avant de lire les options. Les 32 « réflexes sur les notions de 1re » dépassent la liste d'automatismes
+  (utiles pour la 2e partie de l'épreuve).
 
 ## Ce que contient la page
 **Onglet Résumé : 9 fiches courtes**
@@ -32,7 +40,7 @@ corrigées sans calculatrice, chaque mauvaise réponse expliquée.
 7. Géométrie, rappels de 2nde (Pythagore, trigonométrie du triangle rectangle, aires et volumes)
 8. Réflexes sur les notions de 1re (suites, second degré, dérivées, tangente, exponentielle, cercle
    trigonométrique, produit scalaire, espérance et variance)
-9. À retenir (4 réflexes de QCM + tableau de 7 pièges classiques)
+9. À retenir (format 2027, 4 réflexes + tableau de 7 pièges classiques)
 
 **Onglet QCM : 120 questions en 4 niveaux de 30**
 | Niveau | Nom | Ce qu'on travaille |

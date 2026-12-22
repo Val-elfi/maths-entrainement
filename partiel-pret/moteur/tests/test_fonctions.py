@@ -283,3 +283,72 @@ def test_raccourcis_documentes(pack_valide):
     aide = page.split('<details class="aide">')[1].split("</details>")[0]
     for touche in ("<kbd>1</kbd>", "<kbd>Entrée</kbd>", "<kbd>←</kbd>", "<kbd>Tab</kbd>", "<kbd>P</kbd>"):
         assert touche in aide
+
+
+# ---------- Suivi : révision espacée (boîtes de Leitner) et index commun (node) ----------
+
+T0 = "const t0=new Date(2027,0,10,10,0).getTime(),J=d=>PP.minuit(t0,d);"
+
+
+def test_minuit_jour_local():
+    r = js(T0 + "const d=new Date(PP.minuit(t0,3));return [d.getHours(),d.getMinutes(),d.getDate(),d.getMonth(),PP.minuit(t0,0)<=t0]")
+    assert r == [0, 0, 13, 0, True]
+
+
+def test_leitner_juste_monte_faux_redescend():
+    r = js(T0 + "let s=PP.suivi(null);const out=[];for(let k=0;k<6;k++){s=PP.noterSuivi(s,4,true,t0);out.push([s.q[4].b,s.q[4].e===J(PP.JOURS[s.q[4].b-1])])}"
+           "s=PP.noterSuivi(s,4,false,t0+5);out.push([s.q[4].b,s.q[4].e===J(1),s.q[4].n,s.q[4].r,s.q[4].o,s.q[4].d===t0+5]);return out")
+    assert [b for b, *_ in r[:6]] == [2, 3, 4, 5, 5, 5]  # nouvelle question : boîte 1, juste → boîte suivante
+    assert all(ok for _, ok in r[:6])
+    assert r[6] == [1, True, 7, 6, 0, True]  # erreur → boîte 1, demain ; 7 essais, 6 réussites
+
+
+def test_jours_de_revision():
+    assert js("return PP.JOURS") == [1, 3, 7, 14, 30]
+
+
+def test_a_revoir_et_bilan():
+    r = js(T0 + "let s=PP.suivi(null);s=PP.noterSuivi(s,0,true,t0);s=PP.noterSuivi(s,2,false,t0);s=PP.noterSuivi(s,9,false,t0);"
+           "return [PP.aRevoir(s,t0,5),PP.aRevoir(s,J(1),5),PP.aRevoir(s,J(3),5),PP.aRevoir(s,J(1)-1,5),PP.bilanSuivi(s,5,J(3))]")
+    assert r[0] == [] and r[1] == [2] and r[2] == [0, 2] and r[3] == []  # 9 ≥ nombre de questions : ignorée
+    assert r[4] == {"vues": 2, "reussies": 1, "aRevoir": 2}
+
+
+def test_suivi_lecture_tolerante_et_valeurs_etrangeres():
+    r = js("return [PP.suivi('texte'),PP.suivi([1]),PP.suivi({q:[1]}),PP.suivi({}),"
+           "PP.suivi({v:1,q:{'0':{n:1,r:1,b:9,e:5,o:1,d:3},'x':{n:1,r:1,b:1,e:1},'1':{n:'a'},'2':null},autre:7})]")
+    assert r[:3] == [None, None, None]  # jamais écrasées
+    assert r[3] == {"v": 1, "q": {}}
+    assert r[4] == {"v": 1, "autre": 7, "q": {"0": {"n": 1, "r": 1, "d": 3, "o": 1, "b": 5, "e": 5}}}
+
+
+def test_reprise_des_reponses_d_avant_le_suivi():
+    r = js(T0 + "const s0=PP.noterSuivi(PP.suivi(null),1,false,t0);"
+           "const ans={0:{sel:[1],ok:true},1:{sel:[0],ok:true},2:{sel:[2],ok:false},50:{ok:true},x:{ok:true}};"
+           "const m=PP.depuisAns(s0,ans,10,t0);return [Object.keys(m.q),m.q[0],m.q[1].n,m.q[2].e===J(0),m.q[0].e===J(3),"
+           "PP.depuisAns(m,ans,10,t0)===m,PP.depuisAns(s0,null,10,t0)===s0]")
+    assert r[0] == ["0", "1", "2"]
+    assert r[1]["n"] == 1 and r[1]["r"] == 1 and r[1]["b"] == 2 and r[1]["d"] is None
+    assert r[2] == 1  # déjà suivie : pas touchée
+    assert r[3] and r[4]  # erreur à revoir aujourd'hui, réussite dans 3 jours
+    assert r[5] and r[6]  # rien à reprendre → même objet (pas d'écriture)
+
+
+def test_index_commun_fusion():
+    r = js("const e={titre:'T',etiquette:'L1',n:40,chemin:'/L1/a.html',vu:1};"
+           "const i0={v:1,packs:{'p:autre:1':{chemin:'/L2/b.html'},'p:a:ancien':{chemin:'/L1/a.html'},'bizarre':'x'},extra:2};"
+           "const i=PP.indexer(i0,'p:a:neuf',e);"
+           "return [Object.keys(i.packs).sort(),i.extra,i.packs['p:a:neuf'],PP.indexer(null,'k',e).packs.k.n,"
+           "PP.indexer('texte','k',e),PP.indexer([1],'k',e),PP.indexer({packs:[]},'k',e)]")
+    assert r[0] == ["bizarre", "p:a:neuf", "p:autre:1"]  # autres packs gardés, ancienne version de la même page remplacée
+    assert r[1] == 2 and r[2]["n"] == 40 and r[3] == 40
+    assert r[4] is None and r[5] is None and r[6] is None  # valeur étrangère : jamais écrasée
+
+
+def test_page_suivi_et_index_dans_le_script(pack_valide):
+    """Le script de page enregistre le suivi à chaque correction (QCM, erreurs, partiel blanc) et l'index."""
+    for morceau in ("KEY+':suivi'", "'partiel-pret:index'", "suivre([[i,ok,t]])", "suivre(E.t.map(", "id=\"nav-revoir\"",
+                    "location.pathname"):
+        assert morceau in GABARIT, morceau
+    d = json.loads(re.search(r"const D=(\{.*?\});\n", generer_html(pack_valide), re.S).group(1))
+    assert d["t"] == "Pack de test" and d["et"] == "L1 · Maths"

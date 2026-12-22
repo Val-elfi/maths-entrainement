@@ -69,6 +69,33 @@ def test_pied_selon_type_source(pack_valide):
     assert donnees(page)["src"] == "Programme officiel :"
 
 
+def test_pied_programme_au_superieur(pack_valide):
+    """Supérieur (L1 → M2) : pas de « programme officiel », libellé « Référence : »."""
+    pack_valide["meta"]["document_source"] = "Maquettes de licence"
+    pack_valide["type_source"] = "programme"
+    for q in pack_valide["questions"]:
+        q["source"] = "Maquette L2 info, UE probabilités"
+    for niveau, libelle in (("L2", "Référence :"), ("M2", "Référence :"), ("Tle", "Programme officiel :"),
+                            ("3e", "Programme officiel :")):
+        pack_valide["niveau_scolaire"] = niveau
+        page = generer_html(pack_valide)
+        assert donnees(page)["src"] == libelle
+        assert ("programme officiel" in page) == (libelle != "Référence :")
+        assert ("documents de formation cités" in page) == (libelle == "Référence :")
+
+
+def test_libelle_source_du_pack(pack_valide):
+    pack_valide["meta"]["libelle_source"] = "Maquette UGA :"
+    assert donnees(generer_html(pack_valide))["src"] == "Maquette UGA :"
+    pack_valide["meta"]["libelle_source"] = "Maquette <b>UGA</b> :"
+    with pytest.raises(PackInvalide, match="LIBELLE_HTML"):  # libellé = texte simple, contrôlé
+        generer_html(pack_valide)
+    d = donnees(generer_html(pack_valide, forcer=True))
+    assert d["src"] == "Maquette &lt;b&gt;UGA&lt;/b&gt; :"  # échappé quand même
+    pack_valide["meta"]["libelle_source"] = "  "
+    assert donnees(generer_html(pack_valide))["src"] == "Cours : p."
+
+
 def test_aller_retour(pack_valide):
     """Les données injectées redonnent exactement les questions du pack."""
     d = donnees(generer_html(pack_valide))

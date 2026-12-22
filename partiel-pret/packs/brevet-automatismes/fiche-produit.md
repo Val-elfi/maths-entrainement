@@ -4,9 +4,20 @@ Pas de vente pour l'instant (décision de l'utilisateur, 22/12/2026) : cette fic
 Ni prix, ni texte de vente. Le volet commercial sera écrit plus tard, si le projet est lancé.
 
 ## En une phrase
-Une page web en un seul fichier (`brevet-automatismes.html`) pour s'entraîner à la partie « automatismes »
-de l'épreuve de maths du brevet 2027 (6 points, 20 minutes, sans calculatrice) : 9 fiches méthode et
-120 questions corrigées, chaque mauvaise réponse expliquée.
+Une page web en un seul fichier (`brevet-automatismes.html`) pour s'entraîner à la 1re partie de l'épreuve
+de maths du brevet 2027, « automatismes et applications directes » (6 points, 20 minutes, sans calculatrice) :
+9 fiches méthode et 120 questions corrigées, chaque mauvaise réponse expliquée.
+
+## L'épreuve visée (état au 22/12/2026)
+- Session 2027 : note de service « Définition des épreuves du DNB à compter de la session 2027 »,
+  BO spécial n° 4 du 17/09/2026. Le BO refuse les robots : contenu relu sur les sites des académies de
+  Toulouse, Bordeaux et Nancy-Metz. Même structure qu'en 2026 (6 points + 14 points, 20 minutes sans
+  calculatrice) ; 1re partie renommée « automatismes et applications directes », **questions à réponses
+  courtes : pas de QCM le jour J** ; plus de liste d'automatismes, toute la matière du cycle 4 peut tomber.
+- Le QCM de la page sert à l'entraînement (chaque piège est expliqué) ; la fiche « À retenir » dit à l'élève
+  de chercher sa réponse avant de lire les options.
+- Programme évalué : cycle 4 de 2020 (BO n° 31 du 30/07/2020). Le nouveau programme de cycle 4
+  (BO du 5 mars 2026) n'entre en 3e qu'à la rentrée 2028.
 
 ## Pour qui
 - Élèves de 3e qui passent le brevet en juin 2027 (programme de cycle 4, BO n° 31 du 30/07/2020).

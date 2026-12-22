@@ -67,7 +67,12 @@ def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
             for q in pack["questions"]
         ],
         "key": cle_stockage(pack),
-        "src": P.TYPES_SOURCE[pack.get("type_source", "page")],
+        # Titre et étiquette en texte brut (sans balise) pour l'index commun « partiel-pret:index » :
+        # jamais insérés dans la page, affichés par textContent sur la page d'accueil privée.
+        "t": analyser(pack["titre"]).texte,
+        "et": analyser(pack["etiquette"]).texte if pack.get("etiquette")
+        else f"{pack['niveau_etudes']} · {pack['matiere']}",
+        "src": echapper(P.libelle_source(pack)),
         "bm": P.bareme(pack),
     }
 
@@ -137,6 +142,8 @@ _RENVOIS = {
     "section": "Les numéros renvoient aux sections de l'onglet Résumé.",
     "programme": "Les références renvoient au programme officiel de mathématiques.",
 }
+# Supérieur (L1 → M2) : pas de programme national, les références citent maquettes, plans de cours…
+RENVOI_SUPERIEUR = "Les références sous chaque correction renvoient aux documents de formation cités."
 _URL_SURE = re.compile(r"^(https?://|/(?!/)|\./|\.\./|#)[^\s\"'<>]*$|^[\w.-]+\.html?(#[\w-]*)?$")
 
 
@@ -162,7 +169,8 @@ def html_pied(pack: dict[str, Any], pour: str | None, retour: tuple[str, str] | 
     if doc:
         pages = f" ({meta['nb_pages']} pages)" if meta.get("nb_pages") else ""
         origine = "d'après" if type_source == "programme" else "tirés uniquement de"
-        lignes.append(f"Résumé et questions {origine} « {echapper(doc)} »{pages}. {_RENVOIS[type_source]}")
+        renvoi = RENVOI_SUPERIEUR if type_source == "programme" and P.superieur(pack) else _RENVOIS[type_source]
+        lignes.append(f"Résumé et questions {origine} « {echapper(doc)} »{pages}. {renvoi}")
     lignes.append('<span class="verif">Vérifie toujours avec ton cours :</span> cette page aide à réviser, '
                   "elle ne remplace ni le cours ni l'enseignant, et une erreur reste possible.")
     client = (pour if pour is not None else meta.get("client", "")).strip()

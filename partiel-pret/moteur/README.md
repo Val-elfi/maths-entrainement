@@ -66,6 +66,12 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
   temps passé, réussite par niveau, chaque erreur avec son explication et un bouton « Revoir dans le QCM ».
   Les 10 derniers essais restent sur l'appareil (localStorage, rien n'est envoyé). Un rechargement de la
   page en pleine épreuve la reprend avec le même temps limite.
+- **À revoir aujourd'hui** (onglet, ou lien direct `page.html#revoir`) : révision espacée simple (boîtes de
+  Leitner). Chaque réponse corrigée (QCM, « Revoir mes erreurs », partiel blanc ; les questions laissées sans
+  réponse au partiel blanc ne comptent pas) est notée sur l'appareil : une question revient 1 jour après une
+  erreur, puis 3, 7, 14 et 30 jours après chaque bonne réponse d'affilée. L'onglet repose dans le QCM les
+  questions dont la date est arrivée. Données : `<clé-du-pack>:suivi` ; résumé de chaque page vue dans l'index
+  commun `partiel-pret:index` (lu par une page d'accueil de la même origine). Rien n'est envoyé.
 - **Barème des ☘** (plusieurs bonnes réponses), dans le score du QCM et au partiel blanc, affiché dans la page :
   par défaut « points partiels » : avec k bonnes réponses et f fausses, +1/k par bonne case cochée, −1/f par
   fausse case cochée, jamais moins de 0 (tout cocher rapporte 0). Pour noter tout ou rien : dans le pack,
@@ -82,6 +88,9 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
 - Les questions citent leur page : l'élève vérifie dans son cours.
 - Chaque page dit « Vérifie toujours avec ton cours » : une erreur reste possible.
 - Niveaux acceptés : 6e, 5e, 4e, 3e, 2nde, 1re, Tle, L1, L2, L3, M1, M2.
+- Packs `type_source: "programme"` : la source de chaque correction est précédée de « Programme officiel : »
+  (6e → Tle) ou « Référence : » (`niveau_scolaire` L1 → M2, pas de programme national) ; libellé libre
+  possible avec `"meta": {"libelle_source": "Maquette :"}` (texte simple).
 - Sécurité : le pack peut être écrit par une IA à partir d'un document reçu. Tout texte passe par
   `partiel_pret/surete.py` (liste blanche : quelques balises, aucun attribut sauf `class`), et la page
   n'exécute que ses propres scripts (CSP à empreintes sha256).

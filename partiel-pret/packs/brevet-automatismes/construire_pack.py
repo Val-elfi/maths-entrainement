@@ -1,8 +1,11 @@
 """Construit pack.json pour « Brevet 2027 — Automatismes : 120 questions sans calculatrice ».
 
 Contenu 100 % original (aucun manuel, aucune annale, aucun site recopié).
-Périmètre : programme de cycle 4 (BO n° 31 du 30/07/2020), en vigueur en 3e en 2026-2027,
-et liste indicative d'automatismes du DNB (octobre 2025). Voir catalogue/programmes.md.
+Périmètre : programme de cycle 4 (BO n° 31 du 30/07/2020), en vigueur en 3e en 2026-2027 (le nouveau
+programme de cycle 4, BO du 5 mars 2026, n'arrive en 3e qu'à la rentrée 2028), et liste indicative
+d'automatismes du DNB (octobre 2025, écrite pour la session 2026). Épreuve visée : DNB session 2027,
+1re partie « Automatismes et applications directes » (note de service, BO spécial n° 4 du 17/09/2026 :
+questions à réponses courtes, pas de QCM, plus de liste d'automatismes). Voir packs/RELECTURE-ORIGINAUX.md.
 
 Usage : python construire_pack.py   (écrit pack.json à côté)
 Les questions s'écrivent ici en chaînes brutes (LaTeX lisible) ; la bonne réponse est écrite
@@ -17,7 +20,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 
 BO = "BO n° 31 du 30/07/2020, cycle 4"
-DNB = "automatismes DNB (oct. 2025)"
+DNB = "liste d'automatismes DNB d'oct. 2025"
 SRC = {
     "frac": f"{BO}, thème A, fractions ; {DNB}",
     "dec": f"{BO}, thème A, décimaux et relatifs ; {DNB}",
@@ -68,88 +71,88 @@ def Q(id_, niveau, src, enonce, bonnes, fausses, explication):
 # ---------------------------------------------------------------------------
 Q("n0-01", 0, "frac", r"Quelle est l'écriture décimale de $\frac{3}{4}$ ?",
   "0,75", ["3,4", "0,34", "1,33"],
-  r"$3 \div 4 = 0{,}75$. « 3,4 » vient de l'erreur qui colle le numérateur et le dénominateur ; 1,33 est le résultat de $4 \div 3$ (fraction lue à l'envers).")
+  r"$3 \div 4 = 0{,}75$. « 3,4 » vient de l'erreur qui colle le numérateur et le dénominateur ; 1,33 est le résultat de $4 \div 3$ (fraction lue à l'envers). « 0,34 » fait la même erreur : il écrit les deux chiffres après la virgule.")
 Q("n0-02", 0, "frac", r"Quelle fraction est égale à $\frac{2}{3}$ ?",
   r"$\frac{8}{12}$", [r"$\frac{4}{5}$", r"$\frac{5}{6}$", r"$\frac{3}{2}$"],
-  r"On multiplie le haut et le bas par 4 : $\frac{2 \times 4}{3 \times 4} = \frac{8}{12}$. Pour $\frac{4}{5}$ et $\frac{5}{6}$, tu as <b>ajouté</b> le même nombre en haut et en bas : ça ne donne pas une fraction égale.")
+  r"On multiplie le haut et le bas par 4 : $\frac{2 \times 4}{3 \times 4} = \frac{8}{12}$. Pour $\frac{4}{5}$ et $\frac{5}{6}$, tu as <b>ajouté</b> le même nombre en haut et en bas : ça ne donne pas une fraction égale. « $\frac{3}{2}$ » est la fraction renversée : elle vaut 1,5, plus que 1.")
 Q("n0-03", 0, "arith", "Lequel de ces nombres est premier ?",
   "97", ["51", "57", "91"],
   r"97 n'a que deux diviseurs : 1 et 97. Les autres ont l'air premiers mais ne le sont pas : $51 = 3 \times 17$, $57 = 3 \times 19$, $91 = 7 \times 13$.")
 Q("n0-04", 0, "arith", "Lequel de ces nombres est divisible par 9 ?",
   "5 274", ["1 249", "2 909", "5 273"],
-  "La somme des chiffres de 5 274 vaut 5 + 2 + 7 + 4 = 18, un multiple de 9. Finir par 9 ne suffit pas : pour 1 249, la somme vaut 16.")
+  "La somme des chiffres de 5 274 vaut 5 + 2 + 7 + 4 = 18, un multiple de 9. Finir par 9 ne suffit pas : pour 1 249, la somme vaut 16. De même, 2 909 → 20 et 5 273 → 17 : pas des multiples de 9.")
 Q("n0-05", 0, "dec", r"Que vaut $-3 + 8$ ?",
   r"$5$", [r"$-5$", r"$11$", r"$-11$"],
-  r"On part de $-3$ et on avance de 8 sur la droite graduée : on arrive à 5. « $-5$ » vient de l'erreur qui garde le signe du premier nombre ; « 11 » oublie le signe moins.")
+  r"On part de $-3$ et on avance de 8 sur la droite graduée : on arrive à 5. « $-5$ » vient de l'erreur qui garde le signe du premier nombre ; « 11 » oublie le signe moins. « $-11$ » fait comme si les deux nombres étaient négatifs.")
 
 Q("p0-01", 0, "pui", r"Que vaut $10^{3}$ ?",
   "1 000", ["30", "100", "10 000"],
-  r"$10^3 = 10 \times 10 \times 10 = 1\,000$ : un 1 suivi de 3 zéros. « 30 » vient de l'erreur qui calcule $10 \times 3$.")
+  r"$10^3 = 10 \times 10 \times 10 = 1\,000$ : un 1 suivi de 3 zéros. « 30 » vient de l'erreur qui calcule $10 \times 3$. « 100 » est $10^2$ et « 10 000 » est $10^4$ : compte les zéros.")
 Q("p0-02", 0, "pui", "Quelle est l'écriture scientifique de 45 000 ?",
   r"$4{,}5 \times 10^{4}$", [r"$45 \times 10^{3}$", r"$4{,}5 \times 10^{3}$", r"$4{,}5 \times 10^{-4}$"],
-  r"Écriture scientifique : un seul chiffre non nul avant la virgule. $45\,000 = 4{,}5 \times 10\,000 = 4{,}5 \times 10^4$. $45 \times 10^3$ a la bonne valeur, mais 45 n'est pas entre 1 et 10.")
+  r"Écriture scientifique : un seul chiffre non nul avant la virgule. $45\,000 = 4{,}5 \times 10\,000 = 4{,}5 \times 10^4$. $45 \times 10^3$ a la bonne valeur, mais 45 n'est pas entre 1 et 10. « $4{,}5 \times 10^{3}$ » vaut 4 500 (un rang de moins) ; « $4{,}5 \times 10^{-4}$ » est un petit nombre, 0,000 45.")
 Q("p0-03", 0, "carre", r"Combien vaut $7^2$ ?",
   "49", ["14", "9", "56"],
-  r"$7^2 = 7 \times 7 = 49$. « 14 » est l'erreur classique : tu as calculé $7 \times 2$ au lieu de $7 \times 7$.")
+  r"$7^2 = 7 \times 7 = 49$. « 14 » est l'erreur classique : tu as calculé $7 \times 2$ au lieu de $7 \times 7$. « 9 » calcule $7 + 2$ ; « 56 » est $7 \times 8$.")
 
 Q("l0-01", 0, "lit", r"Que signifie l'écriture $3x$ ?",
   r"$3 \times x$", [r"$3 + x$", r"$x \times x \times x$"],
-  r"Entre un nombre et une lettre, le signe $\times$ est sous-entendu : $3x = 3 \times x$. Ne confonds pas avec $x^3 = x \times x \times x$.")
+  r"Entre un nombre et une lettre, le signe $\times$ est sous-entendu : $3x = 3 \times x$. Ne confonds pas avec $x^3 = x \times x \times x$. « $3 + x$ » : aucun signe + n'est sous-entendu.")
 Q("l0-02", 0, "lit", r"Calcule $2x + 5$ pour $x = 4$.",
   "13", ["29", "11", "18"],
-  r"$2 \times 4 + 5 = 8 + 5 = 13$. « 29 » vient de l'erreur qui remplace $2x$ par « 24 » au lieu de $2 \times 4$ ; « 11 » ajoute 2 au lieu de multiplier.")
+  r"$2 \times 4 + 5 = 8 + 5 = 13$. « 29 » vient de l'erreur qui remplace $2x$ par « 24 » au lieu de $2 \times 4$ ; « 11 » ajoute 2 au lieu de multiplier. « 18 » calcule $2 \times (4 + 5)$ : la multiplication passe avant l'addition.")
 Q("l0-03", 0, "lit", r"Réduis $4x + 3x$.",
   r"$7x$", [r"$7x^2$", r"$12x$", r"$12x^2$"],
-  r"4 « x » plus 3 « x » font 7 « x » : $7x$. $7x^2$ vient de l'erreur qui ajoute aussi les exposants ; $12x^2$ serait le résultat de $4x \times 3x$.")
+  r"4 « x » plus 3 « x » font 7 « x » : $7x$. $7x^2$ vient de l'erreur qui ajoute aussi les exposants ; $12x^2$ serait le résultat de $4x \times 3x$. « $12x$ » multiplie 4 et 3 au lieu de les ajouter.")
 Q("l0-04", 0, "lit", r"Développe $3(x + 2)$.",
   r"$3x + 6$", [r"$3x + 2$", r"$3x + 5$", r"$x + 6$"],
-  r"Le 3 multiplie <b>chaque</b> terme : $3 \times x + 3 \times 2 = 3x + 6$. « $3x + 2$ » oublie de multiplier le 2.")
+  r"Le 3 multiplie <b>chaque</b> terme : $3 \times x + 3 \times 2 = 3x + 6$. « $3x + 2$ » oublie de multiplier le 2. « $x + 6$ » oublie de multiplier le $x$ ; « $3x + 5$ » ajoute 3 au 2 au lieu de le multiplier.")
 
 Q("r0-01", 0, "pro", "3 cahiers coûtent 6 €. Combien coûtent 5 cahiers ?",
   "10 €", ["8 €", "30 €", "11 €"],
-  "Retour à l'unité : 1 cahier coûte 6 ÷ 3 = 2 €, donc 5 cahiers coûtent 10 €. « 8 € » vient de l'erreur qui ajoute 2 cahiers → 2 € au lieu de multiplier.")
+  "Retour à l'unité : 1 cahier coûte 6 ÷ 3 = 2 €, donc 5 cahiers coûtent 10 €. « 8 € » vient de l'erreur qui ajoute 2 cahiers → 2 € au lieu de multiplier. « 30 € » multiplie 6 par 5 sans diviser par 3 ; « 11 € » ajoute 6 et 5.")
 Q("r0-02", 0, "pct", "Combien font 10 % de 70 ?",
   "7", ["0,7", "60", "700"],
-  "Prendre 10 %, c'est diviser par 10 : 70 ÷ 10 = 7. « 60 » vient de l'erreur qui retire 10 au lieu de prendre 10 %.")
+  "Prendre 10 %, c'est diviser par 10 : 70 ÷ 10 = 7. « 60 » vient de l'erreur qui retire 10 au lieu de prendre 10 %. « 700 » multiplie par 10 au lieu de diviser ; « 0,7 » divise par 100 : c'est 1 % de 70.")
 Q("r0-03", 0, "pro", "Lequel de ces tableaux est un tableau de proportionnalité ?",
   "1 → 3 ; 2 → 6 ; 5 → 15", ["1 → 3 ; 2 → 5 ; 5 → 11", "1 → 4 ; 2 → 6 ; 5 → 12", "2 → 4 ; 3 → 5 ; 6 → 8"],
   "Dans le bon tableau, on multiplie toujours par 3. Dans les autres, on <b>ajoute</b> un nombre fixe ou le coefficient change : ce n'est pas de la proportionnalité.")
 Q("r0-04", 0, "pct", "Quelle fraction est égale à 25 % ?",
   r"$\frac{1}{4}$", [r"$\frac{1}{25}$", r"$\frac{25}{10}$", r"$\frac{2}{5}$"],
-  r"$25\,\% = \frac{25}{100} = \frac{1}{4}$. Un pourcentage se lit toujours « sur 100 », pas « sur 10 ».")
+  r"$25\,\% = \frac{25}{100} = \frac{1}{4}$. Un pourcentage se lit toujours « sur 100 », pas « sur 10 ». « $\frac{2}{5}$ » vaut 40 % ; « $\frac{1}{25}$ » vaut 4 % ; « $\frac{25}{10}$ » vaut 250 %.")
 
 Q("e0-01", 0, "equ", r"Quelle est la solution de $x + 7 = 12$ ?",
   r"$x = 5$", [r"$x = 19$", r"$x = -5$", r"$x = \frac{12}{7}$"],
-  r"On retire 7 des deux côtés : $x = 12 - 7 = 5$. « 19 » vient de l'erreur qui ajoute 7 au lieu de le retirer.")
+  r"On retire 7 des deux côtés : $x = 12 - 7 = 5$. « 19 » vient de l'erreur qui ajoute 7 au lieu de le retirer. « $x = -5$ » se trompe de signe ($-5 + 7 = 2$) ; « $\frac{12}{7}$ » divise par 7 au lieu de soustraire 7.")
 Q("e0-02", 0, "equ", r"Quelle est la solution de $4x = 20$ ?",
   r"$x = 5$", [r"$x = 16$", r"$x = 80$", r"$x = 24$"],
-  r"$4x$ veut dire $4 \times x$ : on divise par 4, $x = 20 \div 4 = 5$. « 16 » vient de l'erreur qui soustrait 4 au lieu de diviser.")
+  r"$4x$ veut dire $4 \times x$ : on divise par 4, $x = 20 \div 4 = 5$. « 16 » vient de l'erreur qui soustrait 4 au lieu de diviser. « 24 » ajoute 4 et « 80 » multiplie par 4 : il faut diviser.")
 Q("e0-03", 0, "equ", r"Quel nombre est solution de $2x - 1 = 5$ ? (Teste chaque nombre.)",
   "3", ["2", "4", "6"],
   r"$2 \times 3 - 1 = 5$ : c'est vrai. Avec 2 on trouve 3, avec 4 on trouve 7. « 6 » vient de l'erreur qui fait $5 + 1$ en oubliant de diviser par 2.")
 
 Q("g0-01", 0, "repere", "Le point A a pour abscisse −2 et pour ordonnée 3. On note :",
   "A(−2 ; 3)", ["A(3 ; −2)", "A(−2 ; −3)", "A(2 ; 3)"],
-  "On écrit toujours l'abscisse (axe horizontal) en premier, puis l'ordonnée. « A(3 ; −2) » inverse les deux coordonnées.")
+  "On écrit toujours l'abscisse (axe horizontal) en premier, puis l'ordonnée. « A(3 ; −2) » inverse les deux coordonnées. « A(2 ; 3) » perd le signe de l'abscisse ; « A(−2 ; −3) » ajoute un signe moins à l'ordonnée.")
 Q("g0-02", 0, "pyth", "Dans un triangle rectangle, l'hypoténuse est :",
   "le côté opposé à l'angle droit", ["le plus court des trois côtés", "un des côtés de l'angle droit", "la hauteur issue de l'angle droit"],
   "L'hypoténuse est en face de l'angle droit ; c'est même le plus <b>long</b> des trois côtés. Les deux autres côtés forment l'angle droit.")
 Q("g0-03", 0, "unit", "Convertis 2,5 m en cm.",
   "250 cm", ["25 cm", "2 500 cm", "0,025 cm"],
-  "1 m = 100 cm, donc 2,5 m = 2,5 × 100 = 250 cm. « 25 cm » multiplie par 10 seulement ; « 0,025 cm » divise au lieu de multiplier.")
+  "1 m = 100 cm, donc 2,5 m = 2,5 × 100 = 250 cm. « 25 cm » multiplie par 10 seulement ; « 0,025 cm » divise au lieu de multiplier. « 2 500 cm » multiplie par 1 000 : c'est la conversion en mm.")
 Q("g0-04", 0, "aire", "Quelle est l'aire d'un rectangle de 6 cm sur 4 cm ?",
   "24 cm²", ["20 cm²", "10 cm²", "48 cm²"],
-  "Aire du rectangle = longueur × largeur = 6 × 4 = 24 cm². « 20 » est le périmètre (2 × (6 + 4)) : ne confonds pas aire et périmètre.")
+  "Aire du rectangle = longueur × largeur = 6 × 4 = 24 cm². « 20 » est le périmètre (2 × (6 + 4)) : ne confonds pas aire et périmètre. « 10 » additionne 6 et 4 ; « 48 » double l'aire sans raison.")
 Q("g0-05", 0, "transf", "Une translation transforme une figure en une figure :",
   "glissée, sans tourner ni changer", ["agrandie, de la même forme", "retournée comme dans un miroir", "tournée autour d'un point fixe"],
   "Une translation fait glisser la figure : même forme, même taille, même orientation. Le miroir, c'est la symétrie axiale ; tourner, c'est la rotation ; agrandir, c'est l'homothétie.")
 
 Q("s0-01", 0, "sta", "Quelle est la moyenne de 4, 8 et 12 ?",
   "8", ["24", "12", "6"],
-  "Moyenne = somme ÷ nombre de valeurs = (4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8. « 24 » oublie de diviser ; « 6 » divise par 4 au lieu de 3.")
+  "Moyenne = somme ÷ nombre de valeurs = (4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8. « 24 » oublie de diviser ; « 6 » divise par 4 au lieu de 3. « 12 » est la plus grande valeur, pas la moyenne.")
 Q("s0-02", 0, "proba", "On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir 5 ?",
   r"$\frac{1}{6}$", [r"$\frac{5}{6}$", r"$\frac{1}{5}$", r"$\frac{1}{2}$"],
-  r"1 issue favorable (le 5) sur 6 issues possibles : $\frac{1}{6}$. « $\frac{1}{2}$ » vient de l'idée « soit ça tombe, soit non » : les deux cas n'ont pas la même chance.")
+  r"1 issue favorable (le 5) sur 6 issues possibles : $\frac{1}{6}$. « $\frac{1}{2}$ » vient de l'idée « soit ça tombe, soit non » : les deux cas n'ont pas la même chance. « $\frac{1}{5}$ » oublie une face ; « $\frac{5}{6}$ » est la probabilité de ne <b>pas</b> obtenir 5.")
 Q("s0-03", 0, "sta", "Série : 3 ; 7 ; 9 ; 12 ; 15. Quelle est la médiane ?",
   "9", ["9,2", "12"],
   "Les 5 valeurs sont rangées ; la médiane est celle du milieu, la 3e : 9. « 9,2 » est la moyenne et « 12 » est l'étendue (15 − 3).")
@@ -159,7 +162,7 @@ Q("f0-01", 0, "fon", r"On a $f(x) = 2x + 1$. Que vaut $f(3)$ ?",
   r"$f(3) = 2 \times 3 + 1 = 7$. « 24 » remplace $2x$ par « 23 » ; « 8 » calcule $2 \times (3 + 1)$ ; « 6 » oublie le $+1$.")
 Q("f0-02", 0, "fon", r"Pour une fonction $f$, on lit $f(2) = 5$. Cela veut dire :",
   "l'image de 2 est 5", ["l'image de 5 est 2", "f multiplie 2 par 5", "le point (5 ; 2) est sur la courbe"],
-  r"$f(2) = 5$ : on part de 2, on arrive à 5. 5 est l'image de 2 (et 2 est un antécédent de 5). Le point de la courbe est (2 ; 5), abscisse d'abord.")
+  r"$f(2) = 5$ : on part de 2, on arrive à 5. 5 est l'image de 2 (et 2 est un antécédent de 5). Le point de la courbe est (2 ; 5), abscisse d'abord. « f multiplie 2 par 5 » : $f(2)$ ne veut pas dire « $f$ fois 2 », c'est l'image de 2.")
 Q("f0-03", 0, "fon", "Laquelle de ces fonctions est linéaire ?",
   r"$f(x) = 3x$", [r"$f(x) = 3x + 1$", r"$f(x) = x^2$", r"$f(x) = 3 + x$"],
   r"Une fonction linéaire s'écrit $f(x) = ax$, sans nombre ajouté. $3x + 1$ et $3 + x$ sont affines mais pas linéaires ; $x^2$ n'est ni l'un ni l'autre.")
@@ -178,17 +181,17 @@ Q("n1-03", 1, "frac", r"Quelles écritures sont égales à $\frac{1}{2}$ ?",
   r"$\frac{1}{2} = 0{,}5 = \frac{5}{10} = 50\,\%$. « 1,2 » colle le numérateur et le dénominateur ; « 0,2 » est $\frac{1}{5}$.")
 Q("n1-04", 1, "dec", r"Que vaut $(-4) \times (-5)$ ?",
   r"$20$", [r"$-20$", r"$-9$", r"$9$"],
-  r"Moins par moins donne plus : $(-4) \times (-5) = 20$. « $-9$ » vient de l'erreur qui additionne au lieu de multiplier.")
+  r"Moins par moins donne plus : $(-4) \times (-5) = 20$. « $-9$ » vient de l'erreur qui additionne au lieu de multiplier. « $-20$ » oublie la règle des signes ; « 9 » additionne 4 et 5.")
 Q("n1-05", 1, "arith", "Quels nombres sont divisibles par 3 ?",
   ["111", "252", "405"], ["124", "1 001"],
   "On ajoute les chiffres : 111 → 3, 252 → 9, 405 → 9 : multiples de 3. 124 → 7 et 1 001 → 2 : non. Le dernier chiffre ne compte pas pour 3.")
 
 Q("p1-01", 1, "pui", r"$10^{-2}$ est égal à :",
   "0,01", [r"$-100$", r"$-20$", "0,001"],
-  r"Un exposant négatif ne rend pas le nombre négatif : $10^{-2} = \frac{1}{10^2} = \frac{1}{100} = 0{,}01$. « $-20$ » vient de l'erreur qui calcule $10 \times (-2)$.")
+  r"Un exposant négatif ne rend pas le nombre négatif : $10^{-2} = \frac{1}{10^2} = \frac{1}{100} = 0{,}01$. « $-20$ » vient de l'erreur qui calcule $10 \times (-2)$. « 0,001 » est $10^{-3}$ ; « $-100$ » croit, lui aussi, que l'exposant négatif rend le nombre négatif.")
 Q("p1-02", 1, "pui", r"$10^{3} \times 10^{4}$ est égal à :",
   r"$10^{7}$", [r"$10^{12}$", r"$100^{7}$", r"$20^{7}$"],
-  r"On <b>ajoute</b> les exposants : $10^{3+4} = 10^7$. « $10^{12}$ » multiplie les exposants ; « $100^7$ » multiplie aussi les 10 entre eux.")
+  r"On <b>ajoute</b> les exposants : $10^{3+4} = 10^7$. « $10^{12}$ » multiplie les exposants ; « $100^7$ » multiplie aussi les 10 entre eux. « $20^{7}$ » additionne aussi les 10 entre eux.")
 Q("p1-03", 1, "pui", "Quelle écriture est égale à 0,000 3 ?",
   r"$3 \times 10^{-4}$", [r"$3 \times 10^{-3}$", r"$3 \times 10^{4}$", r"$3 \times 10^{-5}$"],
   r"Le 3 est au 4e rang après la virgule : $0{,}0003 = 3 \times 10^{-4}$. « $10^{-3}$ » compte les zéros après la virgule (3) au lieu de la position du 3.")
@@ -198,13 +201,13 @@ Q("l1-01", 1, "lit", r"Quelles expressions sont égales à $2(x + 3)$ ?",
   r"$2(x + 3)$, c'est deux fois $x + 3$ : $2x + 6$, ou $(x + 3) \times 2$, ou $x + 3 + x + 3$. « $2x + 3$ » oublie de multiplier le 3.")
 Q("l1-02", 1, "lit", r"Quelle est une forme factorisée de $5x + 15$ ?",
   r"$5(x + 3)$", [r"$5(x + 15)$", r"$3(x + 5)$", r"$5(3x + 1)$"],
-  r"$15 = 5 \times 3$, donc $5x + 15 = 5 \times x + 5 \times 3 = 5(x + 3)$. « $5(x + 15)$ » oublie de diviser 15 par 5 ; vérifie toujours en redéveloppant.")
+  r"$15 = 5 \times 3$, donc $5x + 15 = 5 \times x + 5 \times 3 = 5(x + 3)$. « $5(x + 15)$ » oublie de diviser 15 par 5 ; vérifie toujours en redéveloppant. « $3(x + 5)$ » redonne $3x + 15$ ; « $5(3x + 1)$ » redonne $15x + 5$.")
 Q("l1-03", 1, "lit", r"Pour $x = 5$, que valent $x^2$ et $2x$ ?",
   r"$x^2 = 25$ et $2x = 10$", [r"$x^2 = 10$ et $2x = 10$", r"$x^2 = 10$ et $2x = 25$", r"$x^2 = 25$ et $2x = 25$"],
   r"$x^2 = 5 \times 5 = 25$ et $2x = 2 \times 5 = 10$. Confondre $x^2$ (x fois x) et $2x$ (2 fois x) est l'erreur la plus fréquente du calcul littéral.")
 Q("l1-04", 1, "algo", r"Programme : choisir un nombre, lui ajouter 3, puis multiplier le résultat par 2. Avec le nombre $x$, on obtient :",
   r"$2(x + 3)$", [r"$2x + 3$", r"$x + 3 \times 2$", r"$(x + 2) \times 3$"],
-  r"On ajoute 3 d'abord, donc il faut des parenthèses : $(x + 3) \times 2 = 2(x + 3)$. « $2x + 3$ » et « $x + 3 \times 2$ » oublient les parenthèses et changent l'ordre des étapes.")
+  r"On ajoute 3 d'abord, donc il faut des parenthèses : $(x + 3) \times 2 = 2(x + 3)$. « $2x + 3$ » et « $x + 3 \times 2$ » oublient les parenthèses et changent l'ordre des étapes. « $(x + 2) \times 3$ » échange le 2 et le 3 du programme.")
 
 Q("r1-01", 1, "pct", "Augmenter un prix de 20 %, c'est le multiplier par :",
   "1,2", ["1,02", "0,2", "0,8"],
@@ -214,17 +217,17 @@ Q("r1-02", 1, "pct", "Baisser un prix de 30 %, c'est le multiplier par :",
   r"Baisse de 30 % : $1 - \frac{30}{100} = 0{,}7$. « 0,3 » donne la réduction elle-même, pas le nouveau prix ; « 0,97 » correspond à une baisse de 3 %.")
 Q("r1-03", 1, "pro", "Laquelle de ces situations est une situation de proportionnalité ?",
   "le prix de pommes à 2 € le kilo et leur masse", ["la taille d'un enfant et son âge en années", "un taxi à 4 € de départ + 1 € par km", "l'aire d'un carré et la longueur du côté"],
-  "Le prix des pommes vaut toujours 2 × la masse. Le taxi a un prix de départ (situation affine) ; l'aire d'un carré ne double pas quand le côté double (elle est multipliée par 4).")
+  "Le prix des pommes vaut toujours 2 × la masse. Le taxi a un prix de départ (situation affine) ; l'aire d'un carré ne double pas quand le côté double (elle est multipliée par 4). La taille d'un enfant n'est pas proportionnelle à son âge : à 2 ans, on ne mesure pas le double de sa taille à 1 an.")
 Q("r1-04", 1, "pct", "Quels calculs donnent 20 % de 45 ?",
   [r"$45 \times 0{,}2$", r"$45 \div 5$", r"$\frac{45 \times 20}{100}$"], [r"$45 \times 20$", r"$45 - 20$"],
   r"20 % de 45 = $45 \times \frac{20}{100} = 45 \times 0{,}2 = 9$, et 20 %, c'est aussi un cinquième : $45 \div 5 = 9$. « $45 - 20$ » retire 20 au lieu de prendre 20 %.")
 
 Q("e1-01", 1, "equ", r"Pour résoudre $x - 4 = 9$, on :",
   "ajoute 4 aux deux membres", ["retire 4 aux deux membres", "divise les deux membres par 4", "multiplie les deux membres par 4"],
-  r"Pour « défaire » le $-4$, on ajoute 4 des deux côtés : $x = 9 + 4 = 13$. Retirer 4 donnerait $x - 8 = 5$ : on s'éloigne de $x$.")
+  r"Pour « défaire » le $-4$, on ajoute 4 des deux côtés : $x = 9 + 4 = 13$. Retirer 4 donnerait $x - 8 = 5$ : on s'éloigne de $x$. Multiplier ou diviser par 4 ne défait pas une soustraction.")
 Q("e1-02", 1, "equ", r"Quelles sont les solutions de $(x - 2)(x + 5) = 0$ ?",
   r"$2$ et $-5$", [r"$-2$ et $5$", r"$2$ et $5$", r"$-2$ et $-5$"],
-  r"Un produit est nul si un des facteurs est nul : $x - 2 = 0$ donne $x = 2$, $x + 5 = 0$ donne $x = -5$. « $-2$ et $5$ » est l'erreur de signe classique : vérifie en remplaçant.")
+  r"Un produit est nul si un des facteurs est nul : $x - 2 = 0$ donne $x = 2$, $x + 5 = 0$ donne $x = -5$. « $-2$ et $5$ » est l'erreur de signe classique : vérifie en remplaçant. « 2 et 5 » oublie de changer le signe pour le facteur $x + 5$ ; « $-2$ et $-5$ » le change aussi pour $x - 2$.")
 Q("e1-03", 1, "equ", r"Quelles sont les solutions de $x^2 = 16$ ?",
   r"$4$ et $-4$", [r"$4$ seulement", r"$8$ et $-8$", r"$8$ seulement"],
   r"$4^2 = 16$ et $(-4)^2 = 16$ : deux solutions. « 4 seulement » oublie la solution négative ; « 8 » vient de l'erreur $16 \div 2$.")
@@ -237,10 +240,10 @@ Q("g1-02", 1, "angle", "Deux droites parallèles sont coupées par une sécante.
   "Avec des droites parallèles, les angles alternes-internes ont la même mesure. « Somme 180° » est vrai pour d'autres paires d'angles (angles adjacents sur une droite), pas pour celles-ci.")
 Q("g1-03", 1, "trigo", r"Dans le triangle ABC rectangle en A, que vaut $\cos \widehat{ABC}$ ?",
   r"$\frac{AB}{BC}$", [r"$\frac{AC}{BC}$", r"$\frac{BC}{AB}$", r"$\frac{AB}{AC}$"],
-  r"Cosinus = côté adjacent ÷ hypoténuse. Pour l'angle en B, le côté adjacent est [AB] et l'hypoténuse est [BC]. $\frac{AC}{BC}$ prend le côté opposé ; $\frac{BC}{AB}$ est à l'envers.")
+  r"Cosinus = côté adjacent ÷ hypoténuse. Pour l'angle en B, le côté adjacent est [AB] et l'hypoténuse est [BC]. $\frac{AC}{BC}$ prend le côté opposé ; $\frac{BC}{AB}$ est à l'envers. « $\frac{AB}{AC}$ » n'utilise pas l'hypoténuse : ce n'est pas un cosinus.")
 Q("g1-04", 1, "aire", "On double la longueur du côté d'un carré. Son aire est :",
   "multipliée par 4", ["multipliée par 2", "multipliée par 8", "augmentée de 2"],
-  r"Côté 1 → aire 1 ; côté 2 → aire 4. Quand les longueurs sont multipliées par $k$, les aires sont multipliées par $k^2$. « Par 8 », c'est pour les volumes ($k^3$).")
+  r"Côté 1 → aire 1 ; côté 2 → aire 4. Quand les longueurs sont multipliées par $k$, les aires sont multipliées par $k^2$. « Par 8 », c'est pour les volumes ($k^3$). « Augmentée de 2 » ajoute au lieu de multiplier.")
 Q("g1-05", 1, "transf", "Quelle transformation fait tourner une figure autour d'un point ?",
   "la rotation", ["la translation", "la symétrie axiale", "l'homothétie"],
   "La rotation fait tourner autour d'un centre, d'un angle donné. La translation fait glisser, la symétrie axiale retourne, l'homothétie agrandit ou réduit.")
@@ -253,17 +256,17 @@ Q("s1-02", 1, "proba", "Une probabilité est toujours :",
   "Une probabilité va de 0 (impossible) à 1 (certain). Elle n'est jamais négative. On peut l'écrire en %, mais alors entre 0 % et 100 %.")
 Q("s1-03", 1, "sta", "Sur 50 lancers, une pièce est tombée 22 fois sur Pile. Quelle est la fréquence de Pile ?",
   "0,44", ["0,22", "22", "0,5"],
-  "Fréquence = effectif ÷ total = 22 ÷ 50 = 0,44. « 22 » est l'effectif ; « 0,5 » est la probabilité théorique, pas la fréquence observée.")
+  "Fréquence = effectif ÷ total = 22 ÷ 50 = 0,44. « 22 » est l'effectif ; « 0,5 » est la probabilité théorique, pas la fréquence observée. « 0,22 » divise par 100 au lieu de 50.")
 
 Q("f1-01", 1, "fon", r"Pour $f(x) = -2x + 5$, quelle est l'ordonnée à l'origine ?",
   r"$5$", [r"$-2$", r"$2{,}5$", r"$-5$"],
-  r"L'ordonnée à l'origine est $f(0) = -2 \times 0 + 5 = 5$. « $-2$ » est le coefficient directeur ; « 2,5 » est le nombre qui a pour image 0.")
+  r"L'ordonnée à l'origine est $f(0) = -2 \times 0 + 5 = 5$. « $-2$ » est le coefficient directeur ; « 2,5 » est le nombre qui a pour image 0. « $-5$ » change le signe de $b$.")
 Q("f1-02", 1, "graph", "La représentation graphique d'une fonction linéaire est :",
-  "une droite passant par l'origine", ["une droite ne passant pas par l'origine", "une courbe passant par l'origine", "une droite parallèle à l'axe horizontal"],
-  r"$f(x) = ax$ donne $f(0) = 0$ : c'est une droite qui passe par le point (0 ; 0). Une droite qui ne passe pas par l'origine représente une fonction affine non linéaire.")
+  "une droite passant par l'origine", ["une droite ne passant pas par l'origine", "une demi-droite partant de l'origine", "une droite parallèle à l'axe horizontal"],
+  r"$f(x) = ax$ donne $f(0) = 0$ : c'est une droite qui passe par le point (0 ; 0). Une droite qui ne passe pas par l'origine représente une fonction affine non linéaire. Ce n'est pas une demi-droite : $x$ peut aussi être négatif, la droite se prolonge de l'autre côté de l'origine. Une droite parallèle à l'axe horizontal représente une fonction constante.")
 Q("f1-03", 1, "fon", r"Une fonction affine $f$ vérifie $f(0) = 1$ et $f(1) = 4$. Alors :",
   r"$f(x) = 3x + 1$", [r"$f(x) = x + 4$", r"$f(x) = 4x + 1$", r"$f(x) = 3x + 4$"],
-  r"$f(0) = 1$ donne $b = 1$ ; de 0 à 1, $f$ augmente de 3, donc $a = 3$. Vérifie : $f(1) = 3 + 1 = 4$. « $4x + 1$ » prend $f(1)$ pour le coefficient.")
+  r"$f(0) = 1$ donne $b = 1$ ; de 0 à 1, $f$ augmente de 3, donc $a = 3$. Vérifie : $f(1) = 3 + 1 = 4$. « $4x + 1$ » prend $f(1)$ pour le coefficient. « $3x + 4$ » et « $x + 4$ » prennent $f(1)$ pour l'ordonnée à l'origine, alors que $b = f(0) = 1$.")
 
 # ---------------------------------------------------------------------------
 # NIVEAU 2 — Je sais la règle (30)
@@ -302,7 +305,7 @@ Q("l2-02", 2, "lit", r"Développe $(x - 4)^2$.",
   r"$(x - 4)^2 = (x - 4)(x - 4) = x^2 - 4x - 4x + 16 = x^2 - 8x + 16$. « $x^2 - 16$ » élève chaque terme au carré : c'est faux, il manque le terme $-8x$.")
 Q("l2-03", 2, "lit", r"Factorise $x^2 - 9$.",
   r"$(x - 3)(x + 3)$", [r"$(x - 3)^2$", r"$(x - 9)(x + 9)$", r"$(x + 3)^2$"],
-  r"$x^2 - 9 = x^2 - 3^2 = (x - 3)(x + 3)$. « $(x - 9)(x + 9)$ » oublie que $9 = 3^2$ ; « $(x - 3)^2$ » redonne $x^2 - 6x + 9$.")
+  r"$x^2 - 9 = x^2 - 3^2 = (x - 3)(x + 3)$. « $(x - 9)(x + 9)$ » oublie que $9 = 3^2$ ; « $(x - 3)^2$ » redonne $x^2 - 6x + 9$. « $(x + 3)^2$ » redonne $x^2 + 6x + 9$.")
 Q("l2-04", 2, "lit", r"Simplifie $5x - (2x - 3)$.",
   r"$3x + 3$", [r"$3x - 3$", r"$7x - 3$", r"$7x + 3$"],
   r"Un moins devant une parenthèse change <b>tous</b> les signes : $5x - 2x + 3 = 3x + 3$. « $3x - 3$ » oublie de changer le signe du 3.")
@@ -318,7 +321,7 @@ Q("r2-03", 2, "pro", "Une voiture parcourt 150 km en 2 h. Quelle est sa vitesse 
   "Vitesse = distance ÷ durée = 150 ÷ 2 = 75 km/h. « 300 km/h » multiplie au lieu de diviser ; « 150 km/h » oublie la durée.")
 Q("r2-04", 2, "pro", r"Sur un plan à l'échelle $\frac{1}{1\,000}$, 3 cm représentent en réalité :",
   "30 m", ["3 m", "300 m", "3 km"],
-  r"Réel = $3 \times 1\,000 = 3\,000$ cm = 30 m. « 3 m » et « 300 m » viennent d'une conversion ratée (1 m = 100 cm).")
+  r"Réel = $3 \times 1\,000 = 3\,000$ cm = 30 m. « 3 m » et « 300 m » viennent d'une conversion ratée (1 m = 100 cm). « 3 km » = 300 000 cm : 100 fois trop.")
 
 Q("e2-01", 2, "equ", r"Résous $3x + 5 = 20$.",
   r"$x = 5$", [r"$x = \frac{25}{3}$", r"$x = 15$", r"$x = 12$"],
@@ -338,7 +341,7 @@ Q("g2-02", 2, "pyth", "Un triangle rectangle a une hypoténuse de 13 et un côt�
   r"On soustrait car on cherche un côté de l'angle droit : $13^2 - 5^2 = 169 - 25 = 144$, et $\sqrt{144} = 12$. « $\sqrt{194}$ » additionne les carrés alors que 13 est l'hypoténuse.")
 Q("g2-03", 2, "thales", "M est sur [AB], N sur [AC], et (MN) est parallèle à (BC). AM = 2, AB = 6, AC = 9. Combien mesure AN ?",
   "3", ["5", "27", "6"],
-  r"Thalès : $\frac{AN}{AC} = \frac{AM}{AB} = \frac{2}{6} = \frac{1}{3}$, donc $AN = \frac{9}{3} = 3$. « 5 » retire 4 (la différence 6 − 2) : Thalès marche avec des quotients, pas des différences.")
+  r"Thalès : $\frac{AN}{AC} = \frac{AM}{AB} = \frac{2}{6} = \frac{1}{3}$, donc $AN = \frac{9}{3} = 3$. « 5 » retire 4 (la différence 6 − 2) : Thalès marche avec des quotients, pas des différences. « 27 » multiplie 9 par 3 au lieu de diviser ; « 6 » recopie AB.")
 Q("g2-04", 2, "aire", "Quel est le volume d'un pavé droit de 2 cm × 3 cm × 5 cm ?",
   "30 cm³", ["10 cm³", "62 cm³", "15 cm³"],
   "Volume = longueur × largeur × hauteur = 2 × 3 × 5 = 30 cm³. « 62 » est l'aire totale des 6 faces ; « 10 » additionne les dimensions.")
@@ -445,7 +448,7 @@ Q("g3-04", 3, "aire", "Quelle est l'aire d'un disque de rayon 3 cm ?",
   r"Aire = $\pi \times r^2 = \pi \times 3^2 = 9\pi$ cm². « $6\pi$ » est le périmètre ($2\pi r$) ; « $36\pi$ » met le diamètre au carré au lieu du rayon.")
 Q("g3-05", 3, "aire", r"On réduit un solide avec le rapport $\frac{1}{2}$. Son volume est multiplié par :",
   r"$\frac{1}{8}$", [r"$\frac{1}{2}$", r"$\frac{1}{4}$"],
-  r"Longueurs × $k$, aires × $k^2$, volumes × $k^3$ : $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$. « $\frac{1}{4}$ » est le rapport des aires.")
+  r"Longueurs × $k$, aires × $k^2$, volumes × $k^3$ : $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$. « $\frac{1}{4}$ » est le rapport des aires. « $\frac{1}{2}$ » est le rapport des longueurs.")
 
 Q("s3-01", 3, "sta", "Dans une classe de 25 élèves, 10 sont externes. Quel est le pourcentage d'externes ?",
   "40 %", ["10 %", "15 %", "25 %"],
@@ -462,7 +465,7 @@ Q("f3-01", 3, "fon", r"On a $f(x) = x^2 - 3$. Que vaut $f(-2)$ ?",
   r"$(-2)^2 = 4$, puis $4 - 3 = 1$. « $-7$ » croit que $(-2)^2 = -4$ ; « 7 » ajoute 3 au lieu de le retirer.")
 Q("f3-02", 3, "fon", r"Une fonction linéaire $f$ vérifie $f(4) = 10$. Que vaut $f(6)$ ?",
   "15", ["12", "60"],
-  r"$f(x) = ax$ avec $a = 10 \div 4 = 2{,}5$, donc $f(6) = 2{,}5 \times 6 = 15$. « 12 » ajoute 2 (l'écart des $x$) au résultat : une fonction linéaire multiplie, elle n'ajoute pas.")
+  r"$f(x) = ax$ avec $a = 10 \div 4 = 2{,}5$, donc $f(6) = 2{,}5 \times 6 = 15$. « 12 » ajoute 2 (l'écart des $x$) au résultat : une fonction linéaire multiplie, elle n'ajoute pas. « 60 » multiplie 10 par 6.")
 Q("f3-03", 3, "graph", "Tableau de valeurs de f : pour x = 0 ; 1 ; 2, on a f(x) = 3 ; 5 ; 7. Quelle formule convient ?",
   r"$f(x) = 2x + 3$", [r"$f(x) = 3x + 2$", r"$f(x) = x + 3$", r"$f(x) = 5x$"],
   r"$f(0) = 3$ donne $b = 3$ ; $f$ augmente de 2 quand $x$ augmente de 1 : $a = 2$. Vérifie : $2 \times 2 + 3 = 7$. « $3x + 2$ » échange $a$ et $b$.")
@@ -571,6 +574,8 @@ SECTIONS = [
 > Lecture graphique : abscisse sur l'axe horizontal, ordonnée sur l'axe vertical, dans cet ordre.
 """),
     ("r-jourj", "À retenir", "À retenir : le jour J (20 minutes)", r"""
+> Le jour J, la 1re partie (« automatismes et applications directes ») n'est **pas** un QCM : tu écris toi-même chaque réponse. Ici, les options servent à repérer tes erreurs : cherche la réponse **avant** de les lire.
+
 1. Lis toutes les questions et commence par celles que tu sais faire.
 2. Pas de calculatrice : pose les calculs au brouillon, avec des nombres simples.
 3. Vérifie l'**ordre de grandeur**, l'**unité** et le **signe** de chaque résultat.
@@ -596,7 +601,7 @@ def construire() -> dict:
     return {
         "format": "partiel-pret/pack@1",
         "titre": "Brevet 2027 — Automatismes : 120 questions sans calculatrice",
-        "sous_titre": "La partie « automatismes » du brevet de maths (6 points, 20 minutes, sans calculatrice) : "
+        "sous_titre": "La 1re partie du brevet de maths, « automatismes et applications directes » (6 points, 20 minutes, sans calculatrice) : "
                       "9 fiches méthode et 120 questions corrigées, chaque erreur expliquée.",
         "matiere": "Maths",
         "niveau_etudes": "3e — brevet 2027",
@@ -611,7 +616,8 @@ def construire() -> dict:
             "date": "2026-12-21",
             "version": "1",
             "document_source": "programme de mathématiques du cycle 4 (BO n° 31 du 30/07/2020), en vigueur en 3e "
-                               "en 2026-2027, et liste indicative d'automatismes du DNB (octobre 2025)",
+                               "en 2026-2027 ; liste indicative d'automatismes du DNB (octobre 2025, session 2026) ; "
+                               "définition des épreuves du DNB à compter de la session 2027 (BO spécial n° 4 du 17/09/2026)",
             "licence": "Usage personnel et familial. Reproduction et revente interdites.",
         },
     }

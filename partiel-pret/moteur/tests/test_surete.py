@@ -87,7 +87,7 @@ def test_aucun_champ_ne_peut_injecter(pack_valide, attaque):
     for morceau in _html_des_donnees(donnees(sale)):  # ce qui part dans innerHTML
         paires = inventaire(morceau).paires
         assert all(b in BALISES and a in (None, "class") for b, a in paires), (morceau, paires)
-    assert inv.liens <= {"#qcm", "#resume", "#examen", "#haut"}, inv.liens
+    assert inv.liens <= {"#qcm", "#revoir", "#resume", "#examen", "#haut"}, inv.liens
 
 
 def test_champs_affiches_complets(pack_valide):
