@@ -639,7 +639,7 @@
     "70 %"
    ],
    "reponses": [
-    3
+    "70 %"
    ],
    "explication": "$\\frac{2{,}1+1{,}4}{5}=0{,}7$. ($42$ % ne compte que l'axe 1.)",
    "source": "3, 4"
@@ -655,7 +655,7 @@
     "3"
    ],
    "reponses": [
-    2
+    "2"
    ],
    "explication": "Kaiser garde $\\lambda>1$ : seuls $2{,}1$ et $1{,}4$ dépassent 1.",
    "source": "4"

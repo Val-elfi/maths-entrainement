@@ -5,6 +5,8 @@ from math import sqrt
 
 import pytest
 
+from partiel_pret.pack import indice_reponse
+
 
 def moy(v):
     return sum(v) / len(v)
@@ -26,7 +28,7 @@ def bonne(demo, debut):
     """Texte de la bonne réponse de la question dont l'énoncé commence par `debut`."""
     qs = [q for q in demo["questions"] if q["enonce"].startswith(debut)]
     assert len(qs) == 1, debut
-    return [qs[0]["options"][k] for k in qs[0]["reponses"]]
+    return [qs[0]["options"][indice_reponse(qs[0], r)] for r in qs[0]["reponses"]]
 
 
 def nombre(texte):

@@ -6,29 +6,27 @@ Pour en ajouter un : écrire la fonction, l'ajouter à la liste, ajouter un test
 
 from __future__ import annotations
 
+import html
 import re
+import subprocess
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Callable, Iterable, Iterator
 
+from . import latex
 from . import pack as P
-from .texte import accolades_equilibrees, compter_dollars, formules, hors_formules, longueur_visible, normaliser
+from .surete import analyser, probleme_libelle
+from .texte import compter_dollars, decouper, formules, longueur_visible, normaliser
 
 ERREUR = "erreur"
 ATTENTION = "attention"
 
-# Balises permises dans les questions (énoncé, options, explication).
-BALISES_QUESTION = {"b", "strong", "i", "em", "code", "sub", "sup", "br", "span", "u", "small"}
-# Motifs interdits partout (le HTML est injecté tel quel dans la page).
-_DANGEREUX = re.compile(
-    r"<\s*/?\s*(script|iframe|object|embed|style|link|meta|form|input|textarea|base|svg)\b"
-    r"|\son[a-z]+\s*=|javascript\s*:",
-    re.IGNORECASE,
-)
-_BALISE = re.compile(r"<\s*/?\s*([a-zA-Z][\w-]*)")
 _ENTIER = re.compile(r"\d+")
 _ID_SECTION = re.compile(r"^[A-Za-z][\w-]*$")
+_INVISIBLES = re.compile(r"[\s\u200b-\u200d\u2060\ufeff]")
+# « ressemble à un nombre » : 3 ; -2,5 ; 1/2 ; $\frac{1}{2}$ ; 50 % (balises et $ ignorés)
+_NOMBRE = re.compile(r"^[-+−]?(\d+([.,]\d+)?(\s*/\s*\d+)?|\\[dt]?frac\{-?\d+\}\{\d+\})\s*(%|\\%)?$")
 
 
 @dataclass(frozen=True)
@@ -46,6 +44,7 @@ class Options:
     ratio_longueur: float = 1.6      # bonne réponse ≥ ratio × moyenne des distracteurs : attention
     part_plus_longue_max: float = 0.40  # au-delà, la longueur trahit la réponse : erreur
     part_position_max: float = 0.50     # même position de bonne réponse trop souvent : attention
+    katex_node: bool = False            # --strict : chaque formule rendue par le vrai KaTeX (node)
 
 
 @dataclass
@@ -101,23 +100,7 @@ def _questions(ctx: Contexte) -> Iterator[tuple[int, dict[str, Any]]]:
     yield from enumerate(ctx.pack["questions"])
 
 
-def _champs_texte(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]:
-    """(où, nom du champ, valeur, nature) pour chaque texte affiché. nature ∈ entete/resume/question."""
-    for nom in ("titre", "sous_titre", "etiquette"):
-        if isinstance(pack.get(nom), str):
-            yield "en-tête", nom, pack[nom], "entete"
-    for k, s in enumerate(pack["resume"]["sections"]):
-        ou = f"résumé, section {k + 1}"
-        yield ou, "titre", s["titre"], "entete"
-        if "nav" in s:
-            yield ou, "nav", s["nav"], "entete"
-        yield ou, "contenu", s["contenu"], "markdown" if s.get("format") == "markdown" else "resume"
-    for i, q in enumerate(pack["questions"]):
-        ou = _q_ou(i, q)
-        yield ou, "énoncé", q["enonce"], "question"
-        for k, o in enumerate(q["options"]):
-            yield ou, f"option {k + 1}", o, "question"
-        yield ou, "explication", q["explication"], "question"
+_champs_texte = P.champs_affiches  # la même liste que celle qui part dans la page
 
 
 # ---------------------------------------------------------------- structure
@@ -184,8 +167,10 @@ def controle_entete(ctx: Contexte) -> Iterator[Probleme]:
     p = ctx.pack
     if p["format"] != P.FORMAT:
         yield Probleme("FORMAT_INCONNU", ERREUR, f"« format » doit valoir « {P.FORMAT} ».")
-    if not p["titre"].strip():
+    if not _INVISIBLES.sub("", p["titre"]):
         yield Probleme("TITRE_VIDE", ERREUR, "le titre est vide.")
+    if not p["meta"]["version"].strip():
+        yield Probleme("META_VERSION", ATTENTION, "« meta.version » est vide.", "meta")
     ts = p.get("type_source", "page")
     if ts not in P.TYPES_SOURCE:
         yield Probleme("TYPE_SOURCE", ERREUR, f"« type_source » doit être l'un de : {', '.join(P.TYPES_SOURCE)}.")
@@ -232,6 +217,9 @@ def controle_niveaux(ctx: Contexte) -> Iterator[Probleme]:
         compte[n] += 1
         desordre |= n < precedent
         precedent = n
+    for nom, nb in Counter(normaliser(n) for n in niveaux).items():
+        if nb > 1:
+            yield Probleme("NIVEAUX_EN_DOUBLE", ERREUR, f"nom de niveau répété {nb} fois : « {nom} ».")
     for k, nom in enumerate(niveaux):
         if compte[k] == 0:
             yield Probleme("NIVEAU_VIDE", ERREUR, f"le niveau « {nom} » n'a aucune question.")
@@ -267,7 +255,8 @@ def controle_questions(ctx: Contexte) -> Iterator[Probleme]:
         yield from _controle_reponses(q, ou)
         if not q["explication"].strip():
             yield Probleme("EXPLICATION_VIDE", ERREUR, "explication vide : chaque correction doit dire pourquoi.", ou)
-        yield from _controle_source(q, ou, ctx.options.nb_pages, ctx.pack.get("type_source", "page"))
+        yield from _controle_source(q, ou, ctx.options.nb_pages, ctx.pack.get("type_source", "page"),
+                                    len(ctx.pack["resume"]["sections"]))
 
 
 def _controle_reponses(q: dict[str, Any], ou: str) -> Iterator[Probleme]:
@@ -298,9 +287,34 @@ def _controle_reponses(q: dict[str, Any], ou: str) -> Iterator[Probleme]:
                        "trèfle (plusieurs réponses possibles) mais une seule bonne réponse : voulu ?", ou)
     if q["multi"] and n and len(uniques) == n:
         yield Probleme("MULTI_TOUT_JUSTE", ATTENTION, "toutes les options sont justes : voulu ?", ou)
+    yield from _controle_reponse_ambigue(q, ou)
 
 
-def _controle_source(q: dict[str, Any], ou: str, nb_pages: int | None, type_source: str) -> Iterator[Probleme]:
+def _visible(option: str) -> str:
+    return re.sub(r"<[^>]*>|\$|\\[,;:! ]|\s", "", option)
+
+
+def _controle_reponse_ambigue(q: dict[str, Any], ou: str) -> Iterator[Probleme]:
+    """Options numériques + réponse en indice : « 3 » veut-il dire l'option n° 4 ou l'option « 3 » ?"""
+    entiers = [r for r in q["reponses"] if isinstance(r, int) and not isinstance(r, bool)]
+    opts = [_visible(o) for o in q["options"]]
+    if not entiers or not opts or not all(_NOMBRE.match(o) for o in opts):
+        return
+    for r in entiers:
+        homonymes = [k for k, o in enumerate(opts) if o == str(r)]
+        if homonymes and r not in homonymes:
+            yield Probleme("REPONSE_AMBIGUE", ERREUR,
+                           f"réponse {r} : indice (option « {q['options'][r] if 0 <= r < len(opts) else '?'} ») "
+                           f"ou texte (option « {q['options'][homonymes[0]]} ») ? Écrire le texte exact de "
+                           "la bonne option dans « reponses ».", ou)
+            return
+    yield Probleme("REPONSE_INDICE_OU_TEXTE", ATTENTION,
+                   "options toutes numériques et réponse donnée en indice : réponse donnée en indice ou en "
+                   "texte ? Écrire le texte exact de la bonne option dans « reponses ».", ou)
+
+
+def _controle_source(q: dict[str, Any], ou: str, nb_pages: int | None, type_source: str,
+                     nb_sections: int) -> Iterator[Probleme]:
     source = str(q["source"]).strip()
     if not source:
         yield Probleme("SOURCE_ABSENTE", ERREUR, "source absente : indiquer la page, la diapo ou la partie du programme.", ou)
@@ -314,7 +328,12 @@ def _controle_source(q: dict[str, Any], ou: str, nb_pages: int | None, type_sour
     if not nombres:
         yield Probleme("SOURCE_ILLISIBLE", ERREUR, f"source « {source} » sans numéro de page.", ou)
         return
-    if nb_pages is not None:
+    if type_source == "section":  # numéros = sections du résumé, pas pages du PDF
+        hors = [x for x in nombres if not 1 <= x <= nb_sections]
+        if hors:
+            yield Probleme("SOURCE_HORS_DOCUMENT", ERREUR,
+                           f"section(s) {', '.join(map(str, hors))} inexistante(s) (le résumé en a {nb_sections}).", ou)
+    elif nb_pages is not None:
         hors = [x for x in nombres if not 1 <= x <= nb_pages]
         if hors:
             yield Probleme("SOURCE_HORS_DOCUMENT", ERREUR,
@@ -322,30 +341,44 @@ def _controle_source(q: dict[str, Any], ou: str, nb_pages: int | None, type_sour
 
 
 def controle_latex(ctx: Contexte) -> Iterator[Probleme]:
+    """Formules : contrôle syntaxique toujours ; rendu réel par KaTeX (node) avec --strict."""
+    a_rendre: list[tuple[str, bool]] = []
+    lieux: list[tuple[str, str]] = []
     for ou, nom, valeur, _ in _champs_texte(ctx.pack):
         if compter_dollars(valeur) % 2:
             yield Probleme("LATEX_DOLLARS_IMPAIRS", ERREUR,
                            f"{nom} : nombre impair de $ (formule mal fermée). Dollar littéral : écrire \\$.", ou)
             continue
-        for f in formules(valeur):
-            if not accolades_equilibrees(f):
-                yield Probleme("LATEX_ACCOLADES", ERREUR, f"{nom} : accolades déséquilibrées dans « ${f}$ ».", ou)
+        for seg in (s for s in decouper(valeur) if s.maths):
+            pbs = latex.problemes_syntaxe(seg.texte)
+            for code, message in pbs:
+                yield Probleme(code, ERREUR, f"{nom} : « ${seg.texte}$ » : {message}", ou)
+            if not pbs and (seg.texte, seg.affiche) not in a_rendre:
+                a_rendre.append((seg.texte, seg.affiche))
+                lieux.append((ou, nom))
+    if not ctx.options.katex_node:
+        return
+    try:
+        resultats = latex.rendre_avec_node(a_rendre)
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
+        yield Probleme("LATEX_NON_VERIFIE", ATTENTION,
+                       f"rendu KaTeX non vérifié ({e}) : seul le contrôle syntaxique a été fait. "
+                       "Installer node, ou relire la page avec outils/verifier_page.mjs.")
+        return
+    for (f, _), (ou, nom), erreur in zip(a_rendre, lieux, resultats):
+        if erreur:
+            yield Probleme("LATEX_KATEX", ERREUR, f"{nom} : KaTeX ne sait pas afficher « ${f}$ » : {erreur}", ou)
 
 
 def controle_html(ctx: Contexte) -> Iterator[Probleme]:
+    """Même analyse que la génération (surete.py) : liste blanche, aucun attribut sauf class."""
     for ou, nom, valeur, nature in _champs_texte(ctx.pack):
-        if nature == "markdown":
-            continue  # le Markdown est échappé à la génération
-        texte = hors_formules(valeur)
-        if _DANGEREUX.search(texte):
-            yield Probleme("HTML_INTERDIT", ERREUR, f"{nom} : HTML interdit (script, on…=, iframe…).", ou)
-            continue
-        if nature in ("question", "entete"):
-            autres = {b.lower() for b in _BALISE.findall(texte)} - BALISES_QUESTION
-            if autres:
-                yield Probleme("BALISE_NON_AUTORISEE", ERREUR,
-                               f"{nom} : balise(s) {', '.join(sorted(autres))} non autorisée(s) ici. "
-                               "Un « < » de comparaison doit être dans une formule $…$.", ou)
+        if nature == P.LIBELLE:
+            if message := probleme_libelle(valeur):
+                yield Probleme("LIBELLE_HTML", ERREUR, f"{nom} : {message}", ou)
+        elif nature == P.HTML:
+            for code, message in analyser(valeur).problemes:
+                yield Probleme(code, ERREUR, f"{nom} : {message}", ou)
 
 
 def controle_longueurs(ctx: Contexte) -> Iterator[Probleme]:
@@ -419,10 +452,147 @@ def controle_doublons(ctx: Contexte) -> Iterator[Probleme]:
             vus[cle] = i
 
 
+# ---------------------------------------------------------------- questions autonomes (relecture du 22/12)
+# Deux défauts de fabrication invisibles aux autres contrôles :
+# 1. citer une option par sa PLACE (« la dernière option », « la 3e est … », « réponse B ») : la page
+#    mélange les options, la place ne veut rien dire (et 18 renvois sur 22 étaient déjà faux) ;
+# 2. un énoncé « Même graphe : … » sans les données : insoluble en partiel blanc (tirage au hasard).
+
+_ORD = (r"(?:premi[eè]re?s?|deuxi[eè]mes?|secon(?:de?s?|ds?)|troisi[eè]mes?|quatri[eè]mes?|cinqui[eè]mes?"
+        r"|sixi[eè]mes?|(?:avant-)?derni[eè]re?s?"
+        r"|(?:[1-9]|1[0-2])(?:ers?|res?|ères?|èmes?|emes?|es?|è|ndes?|nds?))")
+_NOMS_SAUF_CHOIX = r"(?:options?|r[ée]ponses?|propositions?|affirmations?|assertions?|items?|distracteurs?)"
+_NOMS = rf"(?:{_NOMS_SAUF_CHOIX}|choix)"
+_ADJ = r"(?:(?:bonnes?|mauvaises?|fausses?|justes?|autres?)\s+)?"
+_FIN = r"(?![\w'])"
+# verbes qui suivent un ordinal employé seul (« la dernière oublie »), sans les mots aussi noms (reste, compte…)
+_V1 = (r"(?:est|ne|serait|était|donne|oublie|confond|décrit|définit|applique|divise|multiplie|inverse"
+       r"|correspond|calcule|prend|ajoute|retire|ignore|utilise|néglige|suppose|un|une)")
+_V2 = (r"(?:sont|ne|seraient|étaient|donnent|oublient|confondent|décrivent|définissent|appliquent"
+       r"|divisent|multiplient|inversent|correspondent|calculent|prennent|ajoutent|retirent|ignorent|utilisent"
+       r"|négligent|supposent|font|ont)")
+# Énoncé, explication et options. Pas de faux positif sur « la 1re ligne », « le premier terme », « la 3e colonne »,
+# « Parmi les propositions suivantes », « Proposition 3 du cours » (testé sur les 1 724 questions existantes).
+_PLACE = re.compile("|".join([
+    rf"(?<![\w-]){_ORD}\s+{_ADJ}{_NOMS_SAUF_CHOIX}{_FIN}",                       # la 3e option, la dernière réponse
+    rf"(?<![\w-]){_ORD}\s+{_ADJ}choix(?!\s+(?:de|d'|du|des|pour|parmi)\b)",      # le dernier choix (pas « 1er choix de »)
+    rf"(?<![\w-]){_NOMS}\s+(?:n°\s*|numéro\s*)?\(?(?-i:[A-F])\)?(?![\w'])",      # réponse B, option (C) — majuscule
+    rf"(?<![\w-])(?:options?|choix)\s+(?:n°\s*|numéro\s*)?\(?[1-6]\)?(?![\w,.])",   # option 3
+    rf"(?<![\w-])(?:r[ée]ponses?|propositions?|affirmations?)\s+(?:n°|numéro)\s*[1-6]{_FIN}",
+    rf"(?<![\w-]){_NOMS}\s+du\s+milieu{_FIN}",
+    rf"(?<![\w-]){_NOMS}[^.;:?!]{{0,40}}?\ben\s+{_ORD}\s+(?:position|place){_FIN}",
+    rf"(?<![\w-]){_NOMS}\s+(?:\w+\s+)?(?:est|était|serait)\s+(?:la|le)\s+{_ORD}{_FIN}",  # la bonne réponse est la 3e
+    rf"(?<![\w-])(?:{_NOMS}|celles?|les\s+(?:deux|trois))\s+(?:ci-dessus|ci-dessous|pr[ée]c[ée]dente?s){_FIN}",
+]), re.I)
+# Ordinal employé seul : seulement dans l'explication (« la 3e est la binomiale », « les deux dernières : … »).
+_PLACE_ELLIPSE = re.compile("|".join([
+    rf"(?<![\w-])(?:la|le|seule\s+la|seul\s+le)\s+{_ORD}(?:\s+et\s+(?:la\s+|le\s+)?{_ORD})?\s+(?:n'|{_V1}(?!\w))",
+    rf"(?<![\w-])les\s+(?:(?:deux|trois|quatre|[2-4])\s+)?(?:{_ORD}|suivante?s|pr[ée]c[ée]dente?s)"
+    rf"(?:\s+et\s+(?:la\s+|le\s+|les\s+)?{_ORD})?(?:\s+(?:n'|{_V2}(?!\w))|\s*[:;])",
+]), re.I)
+_SUP_ORDINAL = re.compile(r"<sup>\s*(er|re|ère|e|ème|nde?)\s*</sup>", re.I)
+_BALISE = re.compile(r"<[^>]*>")
+
+
+def _texte_visible(s: str) -> str:
+    """Texte lu par l'élève, approché : formules → « § », balises retirées, apostrophes droites."""
+    s = _SUP_ORDINAL.sub(r"\1", s)  # 3<sup>e</sup> → 3e
+    s = "".join(" § " if seg.maths else seg.texte for seg in decouper(s))
+    s = html.unescape(_BALISE.sub(" ", s)).replace("’", "'").replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", s)
+
+
+def renvois_de_place(s: str, explication: bool = False) -> list[str]:
+    """Extraits de `s` qui désignent une option par sa place (vide si aucun)."""
+    t = _texte_visible(s)
+    trouves = [m.group(0).strip() for m in _PLACE.finditer(t)]
+    if explication:
+        trouves += [m.group(0).strip() for m in _PLACE_ELLIPSE.finditer(t)]
+    return trouves
+
+
+def controle_renvoi_de_place(ctx: Contexte) -> Iterator[Probleme]:
+    for i, q in _questions(ctx):
+        textes = [("énoncé", q["enonce"], False), ("explication", q["explication"], True)]
+        textes += [(f"option {k + 1}", o, False) for k, o in enumerate(q["options"])]
+        for nom, valeur, explication in textes:
+            for extrait in renvois_de_place(valeur, explication)[:1]:
+                yield Probleme("OPTION_DESIGNEE_PAR_SA_PLACE", ERREUR,
+                               f"{nom} : « {extrait} » désigne une option par sa place, or la page mélange les "
+                               "options. Nommer l'option par son contenu (ex. : « $e^{-3t}$ oublie le facteur $a$ »).",
+                               _q_ou(i, q))
+
+
+_OUVERTURE = re.compile(
+    r"^\s*(?:(?:(?:toujours\s+)?(?:avec|pour|dans|sur|de)\s+)?(?:le|la|les|l'|ce|cette|ces)?\s*m[êe]mes?"
+    r"|reprendre|reprenons|on\s+reprend|suite\s+(?:de|du|des|à)|toujours\s+(?:avec|pour|dans|sur))(?!\w)", re.I)
+_MEME_QUESTION = re.compile(r"^\s*(?:la\s+)?m[êe]me\s+question", re.I)  # la question elle-même manque
+_RENVOI_PRECEDENT = re.compile(r"(?<![\w-])(?:question|exercice|exemple|énoncé|cas)s?\s+pr[ée]c[ée]dente?s?(?!\w)", re.I)
+_DEBUT_QUESTION = re.compile(
+    r"\?|(?<![\w-])(?:que|qu'|quel(?:le)?s?|combien|comment|pourquoi|lequel|laquelle|lesquel(?:le)?s|où|quand"
+    r"|peut-on|parmi|calculer|donner|déterminer|indiquer|trouver)(?!\w)", re.I)
+_SEPARATEUR = re.compile(r"(?<!\d)[.:;](?!\d)")
+_ETIQUETTE = re.compile(r"(?i)\b(exemple|exercice|figure|graphe|tableau|question|cas|partie|matrice|automate"
+                        r"|arbre|grammaire|système|réseau)\s+(?:n°\s*)?\d+\b")  # « Exemple 1 » n'est pas une donnée
+_TABLEAU = re.compile(r"<(?:table|ul|ol|pre)\b", re.I)
+_NOMBRE_TEXTE = re.compile(r"\d+(?:[.,]\d+)?")
+_DECOR = re.compile(r"\\(?:math[a-z]+|bm|boldsymbol|hat|bar|tilde|vec|overline|operatorname|text)(?![A-Za-z])|[{}\s]")
+_SYMBOLE_SEUL = re.compile(r"(?:\\[A-Za-z]+|[A-Za-z])(?:[_^](?:\\[A-Za-z]+|\w+))*'*")  # $A$, $\mathcal B_2$, $s_3$
+
+
+def _masquer_formules(s: str) -> str:
+    """Même longueur que `s`, formules (délimiteurs compris) remplacées par des « § »."""
+    return "".join("§" * (len(seg.texte) + (4 if seg.affiche else 2)) if seg.maths else seg.texte
+                   for seg in decouper(s))
+
+
+def _a_des_donnees(s: str) -> bool:
+    """Données redonnées : un tableau, au moins 2 nombres, ou une formule qui n'est pas un simple nom ($A$)."""
+    if _TABLEAU.search(s):
+        return True
+    segs = decouper(_ETIQUETTE.sub(r"\1", s))
+    texte = html.unescape(_BALISE.sub(" ", "".join(" " if seg.maths else seg.texte for seg in segs)))
+    if len(_NOMBRE_TEXTE.findall(texte)) >= 2:
+        return True
+    return any(not _SYMBOLE_SEUL.fullmatch(_DECOR.sub("", seg.texte)) for seg in segs if seg.maths)
+
+
+def enonce_dependant(enonce: str) -> str | None:
+    """Amorce fautive si l'énoncé renvoie à une autre question sans redonner de données, sinon None.
+
+    Heuristique : « Même … », « Avec le même … », « Reprendre l'exemple … », « Suite de … », « question
+    précédente ». Le contexte (avant la question proprement dite, « Même Exemple 1 : » compris) doit contenir
+    des données ; une formule réduite à un nom ($A$) ou une étiquette (« Exemple 1 ») n'en est pas.
+    """
+    if m := _MEME_QUESTION.match(enonce):
+        return m.group(0).strip()
+    if m := _RENVOI_PRECEDENT.search(enonce):
+        return None if _a_des_donnees(enonce) else m.group(0).strip()
+    if not (m := _OUVERTURE.match(enonce)):
+        return None
+    reste = enonce[m.end():]
+    if _TABLEAU.search(reste):
+        return None
+    masque = _masquer_formules(reste)
+    seps = list(_SEPARATEUR.finditer(masque))
+    q = _DEBUT_QUESTION.search(masque, seps[-1].end() if seps else 0)
+    contexte = reste[:q.start() if q else len(reste)]
+    return None if _a_des_donnees(contexte) else m.group(0).strip()
+
+
+def controle_enonce_autonome(ctx: Contexte) -> Iterator[Probleme]:
+    for i, q in _questions(ctx):
+        if amorce := enonce_dependant(q["enonce"]):
+            yield Probleme("ENONCE_DEPENDANT", ATTENTION,
+                           f"l'énoncé commence par « {amorce} » sans redonner les données : insoluble en partiel "
+                           "blanc et dans « revoir mes erreurs » (questions tirées au hasard). Redonner les données "
+                           "(graphe, matrice, valeurs…) dans l'énoncé.", _q_ou(i, q))
+
+
 CONTROLES: list[Callable[[Contexte], Iterable[Probleme]]] = [
     controle_entete, controle_resume, controle_niveaux, controle_questions,
     controle_latex, controle_html, controle_longueurs, controle_positions, controle_doublons,
-    controle_niveau_scolaire,
+    controle_niveau_scolaire, controle_renvoi_de_place, controle_enonce_autonome,
 ]
 
 

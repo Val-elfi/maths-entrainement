@@ -86,7 +86,7 @@
           "minItems": 1,
           "items": {
             "oneOf": [
-              { "type": "integer", "minimum": 0, "description": "Indice de l'option (0 = première)." },
+              { "type": "integer", "minimum": 0, "description": "Indice de l'option (0 = première). Déconseillé : interdit d'usage si les options sont des nombres (ambiguïté)." },
               { "type": "string", "description": "Texte exact de l'option (plus sûr quand un modèle écrit le pack)." }
             ]
           }

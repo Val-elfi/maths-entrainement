@@ -84,12 +84,54 @@ aside h3{margin-top:0;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
 footer{color:var(--mute);font-size:13px}
 footer p{margin:4px 0;max-width:90ch}footer .verif{color:var(--ink);font-weight:600}footer a{color:var(--slate);font-weight:600}
+
+/* Ajouts moteur : partiel blanc, impression, accessibilité (les lignes d'origine ci-dessus restent intactes) */
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+nav{flex-wrap:wrap;align-items:center}
+nav .imp{margin-left:auto;font-size:14px;min-height:40px;padding:8px 14px}
+@media(max-width:560px){nav a{padding:12px 10px}nav .imp{margin-left:0}}
+sub,sup{font-size:max(13px,.75em)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+kbd{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;padding:0 5px;background:var(--bg);white-space:nowrap}
+.aide{margin-top:14px;font-size:14px}.aide summary{cursor:pointer;font-weight:600;min-height:32px}.aide ul{padding-left:18px;margin:6px 0}.aide li{margin:4px 0}
+.xreg{display:flex;flex-wrap:wrap;gap:10px 32px;margin:10px 0}.xreg>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xlab{width:100%;margin:0;font-weight:600;font-size:14px;color:var(--mute)}
+.xreg button{font-size:15px;padding:8px 16px}.xreg button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:var(--bg)}
+.xbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--bg);padding:10px 0;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.chrono{font:600 32px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}.chrono.urgent{color:var(--ko)}
+.xinfo{color:var(--mute);font-size:14px}.xbar button{margin-left:auto}
+.map button.fait{background:var(--bg);border-color:var(--slate);color:var(--slate);font-weight:700}
+.xres p{margin:8px 0}
+.xerrs{list-style:none;padding:0;margin:0}.xerr{background:var(--panel);padding:clamp(14px,2.5vw,24px);margin:12px 0}
+.xerr .qtext{font-size:clamp(18px,2vw,22px)}
+.xhist{max-width:640px;font-size:14px}
+.imprimable{display:none}
+@media print{
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--mute:#333;--panel:#f1f1f1;--line:#999;--slate:#1f4e66;--red:#a00;--ok:#1d6b3f;--ko:#a00}
+@page{margin:14mm 13mm}
+body{font-size:11pt;line-height:1.4}
+nav,#v-qcm,#v-examen,.secnav,.sr{display:none!important}
+#v-resume{display:block!important}
+.imprimable{display:block}
+.band{padding:0 0 6pt}header.band{border:0}header p{margin-bottom:6pt}
+.tab{background:none;color:#000;border:1px solid #000}
+h1{font-size:22pt}h2{font-size:15pt;margin:14pt 0 6pt;break-after:avoid}h3{break-after:avoid;margin:10pt 0 4pt}
+.scroll,.formulas div,.katex-display{overflow:visible!important}
+table,.formulas div,.steps div,li{break-inside:avoid}
+a{color:inherit;text-decoration:none}
+.imp-consigne{font-size:10.5pt;color:#333}
+.imp-q{break-inside:avoid;margin:0 0 8pt}.imp-enonce{font-weight:600}.imp-enonce p{margin:0}
+.imp-opts{list-style:upper-alpha;margin:3pt 0 0;padding-left:24pt}.imp-opts li{margin:1pt 0}
+#impression,.imp-corrige{break-before:page}
+.imp-c{break-inside:avoid;margin:0 0 6pt;font-size:10.5pt}.imp-c p{margin:0}.imp-e{color:#222}.imp-e p{margin:2pt 0}.imp-e small{color:#444;font-size:10pt}
+footer{font-size:10pt;break-before:avoid}
+}
 </style></head><body>
 <header class="band"><div class="wrap">
 <span class="tab">{{ETIQUETTE}}</span>
 <h1>{{TITRE}}</h1>
 <p>{{SOUS_TITRE}}</p>
-<nav><a href="#qcm" id="nav-qcm">QCM</a><a href="#resume" id="nav-resume">Résumé</a></nav>
+<nav><a href="#qcm" id="nav-qcm">QCM</a><a href="#resume" id="nav-resume">Résumé</a><a href="#examen" id="nav-examen">Partiel blanc</a><button type="button" id="imprimer" class="imp">Imprimer / PDF</button></nav>
 </div></header>
 
 <main>
@@ -105,6 +147,13 @@ footer p{margin:4px 0;max-width:90ch}footer .verif{color:var(--ink);font-weight:
 <h3>Toutes les questions</h3>
 <div class="map" id="map"></div>
 <p class="legend">Clavier : 1 à 6 pour cocher, Entrée pour valider puis passer, flèches pour naviguer.</p>
+<details class="aide"><summary>Raccourcis clavier</summary><ul>
+<li><kbd>1</kbd> à <kbd>6</kbd> : cocher / décocher une réponse (QCM et partiel blanc)</li>
+<li><kbd>Entrée</kbd> : valider, puis question suivante (partiel blanc : suivante)</li>
+<li><kbd>←</kbd> <kbd>→</kbd> : question précédente / suivante</li>
+<li><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd> : passer d'un bouton à l'autre ; <kbd>Espace</kbd> : l'activer</li>
+<li><kbd>Ctrl</kbd>+<kbd>P</kbd> : imprimer résumé, questions et corrigé (ou bouton « Imprimer / PDF »)</li>
+</ul></details>
 <div class="tools">
 <button id="errs" type="button">Revoir mes erreurs</button>
 <button id="reset" type="button">Recommencer</button>
@@ -116,6 +165,13 @@ footer p{margin:4px 0;max-width:90ch}footer .verif{color:var(--ink);font-weight:
 <section class="view band" id="v-resume" hidden><div class="wrap" id="resume">
 {{RESUME}}
 </div></section>
+
+<section class="view band" id="v-examen" hidden><div class="wrap" id="examen"></div></section>
+<p class="sr" id="x-annonce" aria-live="polite"></p>
+
+<section class="imprimable band" id="impression"><div class="wrap">
+{{IMPRESSION}}
+</div></section>
 </main>
 <footer class="band"><div class="wrap">
 {{PIED}}
@@ -126,6 +182,30 @@ footer p{margin:4px 0;max-width:90ch}footer .verif{color:var(--ink);font-weight:
 {
 const D={{DONNEES}};
 const Q=D.qs, KEY=D.key;
+/*pur:debut*/
+const PP=(()=>{
+const melanger=(a,alea=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(alea()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// n questions prises à tour de rôle dans chaque niveau (tous représentés), puis mélangées.
+const tirer=(niveaux,n,alea=Math.random)=>{const par=new Map();niveaux.forEach((l,i)=>{if(!par.has(l))par.set(l,[]);par.get(l).push(i)});const files=[...par.keys()].sort((a,b)=>a-b).map(l=>melanger(par.get(l),alea));const out=[];const m=Math.min(Math.max(0,Math.floor(n)||0),niveaux.length);while(out.length<m)for(const f of files)if(f.length&&out.length<m)out.push(f.pop());return melanger(out,alea)};
+const memes=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+// Note sur 20, au dixième : une question compte si toutes ses bonnes réponses, et elles seules, sont cochées.
+const noter=(bonnes,rep)=>{let ok=0;const err=[];bonnes.forEach((a,p)=>{const s=(rep&&rep[p])||[];if(s.length&&memes(s,a))ok++;else err.push(p)});const n=bonnes.length;return{ok,n,note:n?Math.round(ok/n*200)/10:0,err}};
+const fmtNote=x=>String(x).replace('.',',');
+const horloge=ms=>{const s=Math.max(0,Math.ceil((+ms||0)/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const duree=ms=>{const s=Math.max(0,Math.round((+ms||0)/1000)),m=Math.floor(s/60);return m?m+' min '+String(s%60).padStart(2,'0')+' s':s+' s'};
+const tailles=total=>{const t=[10,20,40].filter(n=>n<=total);return t.length?t:[total]};
+const parDefaut=total=>{const t=tailles(total);return t.includes(20)?20:t[t.length-1]};
+const histo=v=>(Array.isArray(v)?v:[]).filter(e=>e&&typeof e==='object'&&[e.n,e.ok,e.note,e.t,e.max].every(Number.isFinite)).slice(0,10);
+const ajouter=(h,essai,max=10)=>[essai,...histo(h)].slice(0,max);
+// Ne jamais écraser une valeur étrangère : on n'écrit l'historique que si la clé est vide ou déjà un tableau.
+const libre=v=>v===null||Array.isArray(v);
+const lire=(k,sto)=>{try{return JSON.parse((sto||localStorage).getItem(k))}catch(e){return null}};
+const ecrire=(k,v,sto)=>{try{(sto||localStorage).setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const effacer=(k,sto)=>{try{(sto||localStorage).removeItem(k)}catch(e){}};
+const essaiValide=(e,nq,lg)=>!!(e&&e.etat==='encours'&&Array.isArray(e.t)&&Array.isArray(e.perm)&&e.t.length===e.perm.length&&e.t.length>0&&e.t.every((i,p)=>Number.isInteger(i)&&i>=0&&i<nq&&e.perm[p].length===lg(i))&&Number.isFinite(e.debut)&&Number.isFinite(e.fin)&&e.rep&&typeof e.rep==='object');
+return{melanger,tirer,memes,noter,fmtNote,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide};
+})();
+/*pur:fin*/
 const $=id=>document.getElementById(id);
 const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -134,6 +214,7 @@ let S;
 const load=d=>{S=d&&d.perm&&d.perm.length===Q.length&&d.perm.every((p,i)=>p.length===Q[i].o.length)?d:null;if(!S){try{const s=JSON.parse(localStorage.getItem(KEY));S=s&&s.perm&&s.perm.length===Q.length&&s.perm.every((p,i)=>p.length===Q[i].o.length)?s:null}catch(e){}}if(!S)S=fresh()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const garder=fn=>{const a=document.activeElement;let sel='';if(a&&a!==document.body){if(a.id)sel='#'+a.id;else if(a.dataset)sel=['o','q','lvl','xo','xp','n','t','voir'].filter(k=>a.dataset[k]!==undefined).map(k=>`[data-${k}="${a.dataset[k]}"]`).join('')}fn();if(sel){const b=document.querySelector(sel);if(b&&b!==document.activeElement&&!b.disabled)b.focus({preventScroll:true})}};
 const list=()=>S.errMode?Q.map((q,i)=>i).filter(i=>S.ans[i]&&!S.ans[i].ok):Q.map((q,i)=>i);
 
 function top(){
@@ -168,7 +249,7 @@ function bilan(){
   const ok=Object.values(S.ans).filter(a=>a.ok).length;
   return `<div class="done"><h3>Bilan : ${ok} / ${Q.length} (${Math.round(ok/Q.length*100)} %)</h3>${D.levels.map((l,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i].l===k);const g=ids.filter(i=>S.ans[i].ok).length;return `<div class="row"><span>${l}</span><div><i style="width:${g/ids.length*100}%"></i></div><span>${g}/${ids.length}</span></div>`}).join('')}</div>`;
 }
-function draw(){top();map();card();$('errs').classList.toggle('on',S.errMode);$('errs').textContent=S.errMode?'Toutes les questions':'Revoir mes erreurs';save()}
+function draw(){garder(()=>{top();map();card();$('errs').classList.toggle('on',S.errMode);$('errs').textContent=S.errMode?'Toutes les questions':'Revoir mes erreurs'});save()}
 function toggle(o){const i=S.cur,q=Q[i];if(S.ans[i])return;let s=S.sel[i]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];S.sel[i]=s;draw()}
 function check(){const i=S.cur,s=S.sel[i]||[];if(S.ans[i]||!s.length)return;S.ans[i]={sel:s,ok:same(s,Q[i].a)};draw()}
 function go(d){const L=list(),p=L.indexOf(S.cur)+d;if(p>=0&&p<L.length){S.cur=L[p];draw();$('card').scrollIntoView({block:'nearest'})}}
@@ -178,12 +259,82 @@ $('map').addEventListener('click',e=>{const b=e.target.closest('button[data-q]')
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-lvl]');if(b){S.errMode=false;const k=+b.dataset.lvl;const i=Q.findIndex((q,j)=>q.l===k&&!S.ans[j]);S.cur=i>=0?i:Q.findIndex(q=>q.l===k);draw()}});
 $('errs').addEventListener('click',()=>{S.errMode=!S.errMode;if(S.errMode){const L=list();if(L.length)S.cur=L[0]}draw()});
 $('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S=fresh();delete b.dataset.c;b.textContent='Recommencer';draw()}else{b.dataset.c=1;b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Recommencer'},4000)}});
-addEventListener('keydown',e=>{if(location.hash==='#resume'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+addEventListener('keydown',e=>{if(location.hash==='#resume'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||t==='SUMMARY')return;
+  if(location.hash==='#examen'){xkey(e);return}
   if(/^[1-6]$/.test(e.key)){const o=S.perm[S.cur][+e.key-1];if(o!==undefined)toggle(o)}
   else if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();S.ans[S.cur]?go(1):check()}
   else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
 
-function route(){const r=location.hash==='#resume';$('v-resume').hidden=!r;$('v-qcm').hidden=r;$('nav-resume').toggleAttribute('aria-current',r);$('nav-qcm').toggleAttribute('aria-current',!r)}
+/* ===== Partiel blanc (chrono) ===== */
+const KX=KEY+':chrono',KH=KEY+':partiels';
+const X={n:PP.parDefaut(Q.length),mpq:1};
+let E=null,tic=null,xa=0;
+const trefle=q=>q.m?'<span class="clover" title="Plusieurs réponses possibles">☘</span>':'';
+const fmtDate=d=>{const x=new Date(d);return isNaN(x)?'—':x.toLocaleDateString('fr-FR')+' '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+function xhisto(){const h=PP.histo(PP.lire(KH));if(!h.length)return '<p class="legend">Aucun essai enregistré pour l’instant (les 10 derniers sont gardés sur cet appareil).</p>';
+  return `<h3>Derniers essais (${h.length} sur 10 gardés)</h3><div class="scroll"><table class="xhist"><thead><tr><th>Date</th><th>Questions</th><th>Note</th><th>Temps passé</th></tr></thead><tbody>${h.map(e=>`<tr><td>${fmtDate(e.d)}</td><td>${e.n}</td><td>${PP.fmtNote(e.note)} / 20</td><td>${PP.duree(e.t)} sur ${PP.duree(e.max)}${e.cause==='temps'?' (temps écoulé)':''}</td></tr>`).join('')}</tbody></table></div>`}
+function xreglage(){const tl=PP.tailles(Q.length);if(!tl.includes(X.n))X.n=PP.parDefaut(Q.length);
+  return `<h2 tabindex="-1" id="x-titre">Partiel blanc</h2>
+<p class="lead">Des questions tirées au hasard dans tous les niveaux, dans le désordre, avec un compte à rebours. Rien n’est corrigé avant la fin. Quand le temps est écoulé, les réponses sont verrouillées et la copie est ramassée.</p>
+<div class="xreg"><div role="group" aria-labelledby="x-l-n"><p class="xlab" id="x-l-n">Nombre de questions</p>${tl.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===X.n}">${n}</button>`).join('')}</div>
+<div role="group" aria-labelledby="x-l-t"><p class="xlab" id="x-l-t">Temps par question</p>${[[0.5,'30 s'],[1,'1 min'],[2,'2 min']].map(([v,l])=>`<button type="button" data-t="${v}" aria-pressed="${v===X.mpq}">${l}</button>`).join('')}</div></div>
+<div class="actions"><button type="button" class="main" id="x-go">Commencer : ${X.n} questions en ${PP.duree(X.n*X.mpq*60000)}</button></div>
+${xhisto()}`}
+function xcopie(){const p=E.cur,i=E.t[p],q=Q[i],sel=E.rep[p]||[],N=E.t.length,nr=E.t.filter((x,k)=>(E.rep[k]||[]).length).length;
+  return `<div class="xbar"><span class="chrono" id="x-reste" role="timer" aria-label="Temps restant">${PP.horloge(E.fin-Date.now())}</span><span class="xinfo" id="x-info">${nr} / ${N} répondues</span><button type="button" id="x-rendre">Rendre la copie</button></div>
+<div class="grid"><div class="card" id="x-card" data-i="${i}"><div class="meta"><span><b>Question ${p+1}</b> / ${N}</span><span>${D.levels[q.l]}</span><span>Partiel blanc</span></div>
+<p class="qtext">${trefle(q)}${q.q}</p>
+<div class="opts ${q.m?'multi':'single'}">${E.perm[p].map((o,k)=>`<button type="button" class="opt" data-xo="${o}" aria-pressed="${sel.includes(o)}"><span class="box">${sel.includes(o)?'✓':''}</span><span class="t">${q.o[o]}</span><span class="k">${k+1}</span></button>`).join('')}</div>
+<div class="actions"><button type="button" id="x-prev" ${p<=0?'disabled':''}>Précédente</button><button type="button" class="main" id="x-next" ${p>=N-1?'disabled':''}>Suivante</button></div></div>
+<aside><h3>Ta copie</h3><div class="map" id="x-map">${E.t.map((x,k)=>{const f=(E.rep[k]||[]).length;return `<button type="button" class="${f?'fait':''} ${k===p?'cur':''}" data-xp="${k}" aria-label="Question ${k+1}${f?', répondue':''}">${k+1}</button>`}).join('')}</div>
+<p class="legend">Cases cerclées : questions répondues. Tu peux changer d’avis jusqu’à la fin du temps.<br>Clavier : 1 à 6 pour cocher, Entrée ou → pour la suivante, ← pour la précédente.</p></aside></div>`}
+function xresultat(){const r=E.res,N=E.t.length;
+  const lv=D.levels.map((l,k)=>{const ps=E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].l===k);if(!ps.length)return '';const g=ps.filter(p=>!r.err.includes(p)).length;return `<div class="row"><span>${l}</span><div><i style="width:${g/ps.length*100}%"></i></div><span>${g}/${ps.length}</span></div>`}).join('');
+  const errs=r.err.map(p=>{const i=E.t[p],q=Q[i],s=E.rep[p]||[];
+    const opts=E.perm[p].map(o=>{const right=q.a.includes(o),picked=s.includes(o);return `<button type="button" class="opt${right&&picked?' good':!right&&picked?' bad':right?' miss':''}" disabled><span class="box">${right?'✓':picked?'✗':''}</span><span class="t">${q.o[o]}</span></button>`}).join('');
+    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span><span>${s.length?'Réponse fausse':'Sans réponse'}</span></div><p class="qtext">${trefle(q)}${q.q}</p><div class="opts ${q.m?'multi':'single'}">${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
+  return `<h2 tabindex="-1" id="x-titre">Résultat du partiel blanc</h2>
+<div class="xres"><div class="score" id="x-note">${PP.fmtNote(r.note)}<small>/ 20</small></div>
+<p>${r.ok} / ${N} justes · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>
+${E.cause==='temps'?'<p><b>Temps écoulé : copie ramassée, réponses verrouillées.</b></p>':''}</div>
+<div class="done">${lv}</div>
+<div class="actions"><button type="button" class="main" id="x-new">Nouveau partiel blanc</button></div>
+<h3 id="x-h-err">${r.err.length?`Erreurs et questions sans réponse (${r.err.length})`:'Aucune erreur : bravo.'}</h3>
+<ol class="xerrs">${errs}</ol>
+${xhisto()}`}
+function xdraw(){garder(()=>{const el=$('examen');el.innerHTML=!E?xreglage():E.etat==='encours'?xcopie():xresultat();tex(el)});xnav()}
+function xnav(){$('nav-examen').textContent=E&&E.etat==='encours'?'Partiel blanc · '+PP.horloge(E.fin-Date.now()):'Partiel blanc'}
+function xsave(){if(E&&E.etat==='encours')PP.ecrire(KX,E);else PP.effacer(KX)}
+function xtic(){clearInterval(tic);xa=0;tic=setInterval(()=>{if(!E||E.etat!=='encours'){clearInterval(tic);return}const r=E.fin-Date.now();if(r<=0){xfin('temps');return}
+  const c=$('x-reste');if(c){c.textContent=PP.horloge(r);c.classList.toggle('urgent',r<=60000)}xnav();
+  const seuil=r<=60000?1:r<=300000?5:0;if(seuil&&seuil!==xa){xa=seuil;$('x-annonce').textContent=`Partiel blanc : plus que ${seuil} minute${seuil>1?'s':''}.`}},250)}
+function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000)};xsave();xtic();xdraw();$('x-annonce').textContent=`Partiel blanc commencé : ${t.length} questions, ${PP.duree(E.fin-now)}.`;$('x-reste')?.scrollIntoView({block:'nearest'})}
+function xfin(cause){if(!E||E.etat!=='encours')return;clearInterval(tic);const now=Math.min(Date.now(),E.fin),res=PP.noter(E.t.map(i=>Q[i].a),E.rep);
+  E={...E,etat:'fini',cause,rendu:now,res};PP.effacer(KX);const old=PP.lire(KH);
+  if(PP.libre(old))PP.ecrire(KH,PP.ajouter(old,{d:new Date(now).toISOString(),n:E.t.length,ok:res.ok,note:res.note,t:now-E.debut,max:E.fin-E.debut,cause}));
+  $('x-annonce').textContent=cause==='temps'?'Temps écoulé : copie ramassée.':'Copie rendue.';if(location.hash==='#examen'){xdraw();$('x-titre')?.focus()}else xnav()}
+function xtoggle(o){if(!E||E.etat!=='encours')return;if(Date.now()>=E.fin){xfin('temps');return}const p=E.cur,q=Q[E.t[p]];let s=E.rep[p]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];E.rep[p]=s;xsave();xdraw()}
+function xgo(d){if(!E||E.etat!=='encours')return;const p=E.cur+d;if(p>=0&&p<E.t.length){E.cur=p;xsave();xdraw()}}
+function xkey(e){if(!E||E.etat!=='encours')return;
+  if(/^[1-6]$/.test(e.key)){const o=E.perm[E.cur][+e.key-1];if(o!==undefined)xtoggle(o)}
+  else if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();xgo(1)}
+  else if(e.key==='ArrowRight')xgo(1);else if(e.key==='ArrowLeft')xgo(-1)}
+$('examen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.n!==undefined){X.n=+d.n;xdraw()}else if(d.t!==undefined){X.mpq=+d.t;xdraw()}else if(b.id==='x-go')xstart();
+  else if(d.xo!==undefined)xtoggle(+d.xo);else if(d.xp!==undefined){if(E&&E.etat==='encours'){E.cur=+d.xp;xsave();xdraw()}}
+  else if(b.id==='x-prev')xgo(-1);else if(b.id==='x-next')xgo(1);
+  else if(b.id==='x-rendre'){if(d.c)xfin('rendu');else{d.c=1;const sans=E.t.filter((x,k)=>!(E.rep[k]||[]).length).length;b.textContent=`Confirmer : rendre la copie${sans?` (${sans} sans réponse)`:''} ?`;setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Rendre la copie'}},4000)}}
+  else if(b.id==='x-new'){E=null;xdraw();$('x-titre')?.focus()}
+  else if(d.voir!==undefined){S.errMode=false;S.cur=+d.voir;draw();location.hash='#qcm';$('card').scrollIntoView({block:'start'})}});
+{const enc=PP.lire(KX);if(PP.essaiValide(enc,Q.length,i=>Q[i].o.length)){E=enc;if(!Number.isInteger(E.cur)||E.cur<0||E.cur>=E.t.length)E.cur=0;if(Date.now()>=E.fin)xfin('temps');else xtic()}else if(enc!==null)PP.effacer(KX)}
+
+/* ===== Impression : questions + corrigé générés dans la page (section #impression) ===== */
+const imprimerPret=()=>{const el=$('impression');if(el.dataset.rendu)return;tex(el);el.dataset.rendu='1'};
+addEventListener('beforeprint',imprimerPret);
+(window.requestIdleCallback||(f=>setTimeout(f,300)))(imprimerPret);
+$('imprimer').addEventListener('click',()=>{imprimerPret();window.print()});
+
+function route(){const h=location.hash,v=h==='#resume'?'resume':h==='#examen'?'examen':'qcm';for(const k of ['qcm','resume','examen']){$('v-'+k).hidden=k!==v;if(k===v)$('nav-'+k).setAttribute('aria-current','page');else $('nav-'+k).removeAttribute('aria-current')}if(v==='examen')xdraw()}
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.go).scrollIntoView()}));
 addEventListener('hashchange',route);
 tex($('resume'));

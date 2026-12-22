@@ -23,7 +23,7 @@ from .valider import Options, valider
 
 def _options(args: argparse.Namespace) -> Options:
     nb = nb_pages_texte(args.texte) if getattr(args, "texte", None) else None
-    return Options(min_par_niveau=args.min_par_niveau, nb_pages=nb)
+    return Options(min_par_niveau=args.min_par_niveau, nb_pages=nb, katex_node=args.strict)
 
 
 def cmd_extraire(args: argparse.Namespace) -> int:
@@ -85,7 +85,8 @@ def construire_parseur() -> argparse.ArgumentParser:
         c = sous.add_parser(nom, help=aide)
         c.add_argument("pack")
         c.add_argument("--texte", help="texte.json du cours : vérifie que chaque page citée existe")
-        c.add_argument("--strict", action="store_true", help="les points « à vérifier » bloquent aussi")
+        c.add_argument("--strict", action="store_true", help="les points « à vérifier » bloquent aussi, et chaque formule est "
+                       "rendue par le vrai KaTeX (node requis)")
         c.add_argument("--min-par-niveau", type=int, default=5)
         if nom == "generer":
             c.add_argument("-o", "--sortie")

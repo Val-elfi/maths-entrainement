@@ -7,7 +7,7 @@ import pytest
 
 from partiel_pret import pack as P
 from partiel_pret.generer import LienInvalide, PackInvalide, cle_stockage, generer_html
-from partiel_pret.texte import proteger_formules
+from partiel_pret.surete import nettoyer
 
 REFERENCE_CSS_JS = ["Revoir mes erreurs", "Recommencer", "clover", "localStorage", "renderMathInElement",
                     "Clavier : 1 à 6", 'id="map"', "function bilan()", "Pas tout à fait"]
@@ -43,7 +43,8 @@ def test_autonome_aucun_appel_reseau(pack_valide):
 def test_mode_cdn(pack_valide):
     page = generer_html(pack_valide, autonome=False)
     assert page.count('integrity="sha384-') == 3 and "fonts.googleapis" in page
-    assert "Content-Security-Policy" not in page and len(page) < 60_000
+    assert "Content-Security-Policy" in page and "'unsafe-inline'" not in page.split("script-src")[1].split(";")[0]
+    assert "https://cdnjs.cloudflare.com" in page.split("script-src")[1].split(";")[0] and len(page) < 60_000
 
 
 def test_lien_retour(pack_valide):
@@ -52,7 +53,7 @@ def test_lien_retour(pack_valide):
     assert "<a href" not in generer_html(pack_valide).split("<footer")[1]
 
 
-@pytest.mark.parametrize("url", ["javascript:alert(1)", 'x" onclick="y', "data:text/html,hi"])
+@pytest.mark.parametrize("url", ["javascript:alert(1)", 'x" onclick="y', "data:text/html,hi", "//autre-site.fr"])
 def test_lien_retour_dangereux_refuse(pack_valide, url):
     with pytest.raises(LienInvalide):
         generer_html(pack_valide, retour=("retour", url))
@@ -76,15 +77,15 @@ def test_aller_retour(pack_valide):
     assert len(d["qs"]) == len(norm["questions"])
     for q, c in zip(norm["questions"], d["qs"]):
         assert (c["l"], c["m"], c["a"], c["s"]) == (q["niveau"], q["multi"], q["reponses"], q["source"])
-        assert c["q"] == proteger_formules(q["enonce"])
-        assert c["o"] == [proteger_formules(o) for o in q["options"]]
+        assert c["q"] == nettoyer(q["enonce"])
+        assert c["o"] == [nettoyer(o) for o in q["options"]]
         assert c["e"] == q["explication"]
 
 
 def test_aller_retour_demo(demo):
     d = donnees(generer_html(demo))
     assert len(d["qs"]) == 40 and d["src"] == "Résumé : section"
-    for q, c in zip(demo["questions"], d["qs"]):
+    for q, c in zip(P.normaliser(demo)["questions"], d["qs"]):
         assert c["a"] == q["reponses"]
 
 

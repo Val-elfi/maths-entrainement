@@ -16,7 +16,7 @@ from __future__ import annotations
 import html
 import re
 
-from .texte import decouper
+from .texte import decouper, formule_html
 
 _GRAS = re.compile(r"\*\*(.+?)\*\*")
 _ITALIQUE = re.compile(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")
@@ -32,8 +32,7 @@ def en_ligne(texte: str) -> str:
     morceaux = []
     for seg in decouper(texte):
         if seg.maths:
-            d = "$$" if seg.affiche else "$"
-            morceaux.append(d + html.escape(seg.texte, quote=False) + d)
+            morceaux.append(formule_html(seg))
             continue
         t = html.escape(seg.texte, quote=False)
         codes: list[str] = []

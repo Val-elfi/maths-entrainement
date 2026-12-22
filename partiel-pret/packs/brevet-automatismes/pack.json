@@ -1,0 +1,2142 @@
+{
+ "format": "partiel-pret/pack@1",
+ "titre": "Brevet 2027 — Automatismes : 120 questions sans calculatrice",
+ "sous_titre": "La partie « automatismes » du brevet de maths (6 points, 20 minutes, sans calculatrice) : 9 fiches méthode et 120 questions corrigées, chaque erreur expliquée.",
+ "matiere": "Maths",
+ "niveau_etudes": "3e — brevet 2027",
+ "niveau_scolaire": "3e",
+ "etiquette": "Brevet 2027 · Maths 3e",
+ "type_source": "programme",
+ "resume": {
+  "sections": [
+   {
+    "id": "r-num",
+    "nav": "1. Nombres et fractions",
+    "titre": "1. Calcul numérique et fractions",
+    "format": "markdown",
+    "contenu": "> Sans calculatrice, on gagne du temps en connaissant quelques écritures par cœur.\n\n- **Priorités** : parenthèses, puis $\\times$ et $\\div$, puis $+$ et $-$. Exemple : $5 - 3 \\times 2 = 5 - 6 = -1$.\n- **Relatifs** : soustraire, c'est ajouter l'opposé : $-7 - (-3) = -7 + 3 = -4$. Produit : signes pareils → résultat positif ; signes différents → négatif.\n- **Fractions égales** : on multiplie (ou divise) le haut **et** le bas par le même nombre. Jamais d'addition.\n- **Addition** : même dénominateur d'abord. $\\frac{1}{3} + \\frac{1}{4} = \\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$.\n- **Produit** : haut × haut, bas × bas. **Quotient** : on multiplie par l'inverse ($\\div \\frac{2}{5}$ devient $\\times \\frac{5}{2}$).\n- **Fraction d'un nombre** : $\\frac{3}{4}$ de 20 = $20 \\div 4 \\times 3 = 15$.\n- **Divisibilité** : par 2 (pair), par 5 (finit par 0 ou 5), par 3 ou 9 (somme des chiffres). Premiers jusqu'à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.\n\n| $\\frac{1}{2}$ | $\\frac{1}{4}$ | $\\frac{3}{4}$ | $\\frac{1}{5}$ | $\\frac{1}{10}$ |\n|---|---|---|---|---|\n| 0,5 | 0,25 | 0,75 | 0,2 | 0,1 |\n\n**Pièges** : ajouter les dénominateurs ; $0{,}65 > 0{,}7$ (faux : compare 0,65 et 0,70) ; $0{,}2 \\times 0{,}3 = 0{,}6$ (faux : 0,06)."
+   },
+   {
+    "id": "r-pui",
+    "nav": "2. Puissances",
+    "titre": "2. Puissances et écriture scientifique",
+    "format": "markdown",
+    "contenu": "- $a^n$ = $a$ multiplié $n$ fois par lui-même. $7^2 = 7 \\times 7 = 49$ (et pas 14).\n- **Carrés à connaître** : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.\n- $10^n$ = 1 suivi de $n$ zéros. $10^{-n}$ = $\\frac{1}{10^n}$ : $10^{-2} = 0{,}01$. Un exposant négatif ne rend pas le nombre négatif.\n- **Règles (puissances de 10)** : $10^a \\times 10^b = 10^{a+b}$ ; $\\frac{10^a}{10^b} = 10^{a-b}$ ; $(10^a)^b = 10^{a \\times b}$.\n- **Écriture scientifique** : $a \\times 10^n$ avec $1 \\le a < 10$. $45\\,000 = 4{,}5 \\times 10^4$ ; $0{,}052 = 5{,}2 \\times 10^{-2}$.\n\n> Piège : $-5^2 = -25$ (le carré d'abord), mais $(-5)^2 = 25$."
+   },
+   {
+    "id": "r-lit",
+    "nav": "3. Calcul littéral",
+    "titre": "3. Calcul littéral",
+    "format": "markdown",
+    "contenu": "- $3x = 3 \\times x$ et $x^2 = x \\times x$. Ne pas confondre $2x$ et $x^2$.\n- **Réduire** : $4x + 3x = 7x$ (on compte les $x$) ; mais $4x \\times 3x = 12x^2$.\n- **Développer** : $k(a + b) = ka + kb$. Double distributivité : $(a + b)(c + d) = ac + ad + bc + bd$.\n- **Moins devant une parenthèse** : tous les signes changent. $5x - (2x - 3) = 5x - 2x + 3 = 3x + 3$.\n- **Factoriser** : sortir le facteur commun. $5x + 15 = 5(x + 3)$ ; $x^2 + 6x = x(x + 6)$. Et $a^2 - b^2 = (a - b)(a + b)$.\n- **Remplacer** $x$ par un nombre : mettre des parenthèses. $3x^2$ pour $x = -2$ : $3 \\times (-2)^2 = 3 \\times 4 = 12$.\n- **Programme de calcul** : écrire chaque étape ; « ajouter 3 puis multiplier par 2 » donne $(x + 3) \\times 2$.\n\n> Vérifie une factorisation en la redéveloppant."
+   },
+   {
+    "id": "r-pro",
+    "nav": "4. Proportionnalité, %",
+    "titre": "4. Proportionnalité et pourcentages",
+    "format": "markdown",
+    "contenu": "- **Proportionnalité** : on passe d'une grandeur à l'autre en multipliant toujours par le même nombre. Graphiquement : une droite qui passe par l'origine.\n- **Retour à l'unité** : 3 cahiers = 6 €, donc 1 cahier = 2 €, donc 5 cahiers = 10 €.\n- **Pourcentage d'un nombre** : $p\\,\\%$ de $N$ = $N \\times \\frac{p}{100}$. Raccourcis : 10 % → $\\div 10$ ; 25 % → $\\div 4$ ; 50 % → $\\div 2$ ; 20 % → $\\div 5$.\n- **Hausse** de $p\\,\\%$ : $\\times \\left(1 + \\frac{p}{100}\\right)$ ; **baisse** : $\\times \\left(1 - \\frac{p}{100}\\right)$. +20 % → $\\times 1{,}2$ ; −30 % → $\\times 0{,}7$.\n- **Taux d'évolution** = (arrivée − départ) ÷ **départ**. De 50 à 60 : $10 \\div 50 = 20\\,\\%$.\n- **Évolutions successives** : on multiplie les coefficients. +10 % puis −10 % : $1{,}1 \\times 0{,}9 = 0{,}99$, soit −1 %.\n- **Retrouver le départ** : on divise par le coefficient. $60 \\div 1{,}2 = 50$.\n- **Vitesse** = distance ÷ durée. Durées : 15 min = 0,25 h ; 30 min = 0,5 h ; 1 h 15 min = 1,25 h.\n- **Échelle** $\\frac{1}{1\\,000}$ : 1 cm sur le plan = 1 000 cm = 10 m en vrai."
+   },
+   {
+    "id": "r-equ",
+    "nav": "5. Équations",
+    "titre": "5. Équations",
+    "format": "markdown",
+    "contenu": "- Une **solution** rend l'égalité vraie. Pour vérifier : remplacer $x$ et calculer les deux membres.\n- On fait **la même opération des deux côtés** :\n  - $x + 7 = 12$ → on retire 7 → $x = 5$ ;\n  - $4x = 20$ → on divise par 4 → $x = 5$ ;\n  - $3x + 5 = 20$ → $3x = 15$ → $x = 5$.\n- **Inconnue des deux côtés** : $5x - 2 = 3x + 6$ → $5x - 3x = 6 + 2$ → $2x = 8$ → $x = 4$.\n- **Produit nul** : $(x - 2)(x + 5) = 0$ ⇔ $x - 2 = 0$ ou $x + 5 = 0$, donc $x = 2$ ou $x = -5$.\n- $x^2 = 16$ a **deux** solutions : $4$ et $-4$.\n\n> Piège : un terme qui change de côté change de signe ($+3x$ devient $-3x$)."
+   },
+   {
+    "id": "r-geo",
+    "nav": "6. Géométrie",
+    "titre": "6. Géométrie de base",
+    "format": "markdown",
+    "contenu": "- **Repère** : A(abscisse ; ordonnée), l'axe horizontal d'abord.\n- **Angles** : somme des angles d'un triangle = 180°. Triangle isocèle : angles à la base égaux. Droites parallèles : angles alternes-internes égaux.\n- **Pythagore** : ABC rectangle en A ⇔ $BC^2 = AB^2 + AC^2$ ([BC] = hypoténuse, en face de l'angle droit, le plus long côté).\n- **Thalès** : $(MN) \\parallel (BC)$, M sur (AB), N sur (AC) : $\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}$.\n- **Cosinus** (triangle rectangle) : $\\cos \\widehat{B} = \\frac{\\text{côté adjacent}}{\\text{hypoténuse}}$.\n\n| Figure | Formule |\n|---|---|\n| rectangle | aire $= L \\times \\ell$ ; périmètre $= 2(L + \\ell)$ |\n| triangle | aire $= \\frac{b \\times h}{2}$ |\n| disque | aire $= \\pi r^2$ ; périmètre $= 2\\pi r$ |\n| pavé droit | volume $= L \\times \\ell \\times h$ |\n\n- **Conversions** : longueurs × 10 par unité, aires × 100, volumes × 1 000. 1 L = 1 dm³ = 1 000 cm³.\n- **Agrandir ou réduire** (rapport $k$) : longueurs × $k$, aires × $k^2$, volumes × $k^3$.\n- **Transformations** : symétrie axiale (miroir), symétrie centrale (demi-tour), translation (glisser), rotation (tourner), homothétie (agrandir ou réduire)."
+   },
+   {
+    "id": "r-sta",
+    "nav": "7. Stats et probas",
+    "titre": "7. Statistiques et probabilités",
+    "format": "markdown",
+    "contenu": "- **Moyenne** = somme des valeurs ÷ nombre de valeurs. **Pondérée** : $\\frac{10 \\times 1 + 16 \\times 2}{1 + 2} = 14$.\n- **Médiane** : ranger les valeurs. Nombre impair : la valeur du milieu. Nombre pair : la moyenne des deux valeurs du milieu.\n- **Étendue** = plus grande valeur − plus petite.\n- **Fréquence** = effectif ÷ effectif total (entre 0 et 1, ou en %).\n- **Probabilité** (issues équiprobables) = nombre d'issues favorables ÷ nombre d'issues possibles. Toujours entre 0 et 1.\n- **Événement contraire** : $p(\\text{non } A) = 1 - p(A)$.\n- **Deux épreuves** : lister toutes les issues (arbre). Deux lancers de pièce : PP, PF, FP, FF.\n\n> Piège : diviser par une partie (les bleues) au lieu du **total**."
+   },
+   {
+    "id": "r-fon",
+    "nav": "8. Fonctions",
+    "titre": "8. Fonctions et lecture graphique",
+    "format": "markdown",
+    "contenu": "- $f(3) = 7$ se lit : l'**image** de 3 est 7 ; 3 est **un antécédent** de 7 ; le point (3 ; 7) est sur la courbe.\n- **Image** : on calcule (ou on part de l'axe horizontal). **Antécédent** : on résout (ou on part de l'axe vertical) ; il peut y en avoir plusieurs.\n- **Fonction linéaire** $f(x) = ax$ : proportionnalité, droite qui passe par l'origine.\n- **Fonction affine** $f(x) = ax + b$ : droite ; $b = f(0)$ (ordonnée à l'origine) ; $a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}$.\n- **Tableau de valeurs** : si $f$ augmente toujours du même nombre quand $x$ augmente de 1, $f$ est affine et ce nombre est $a$.\n\n> Lecture graphique : abscisse sur l'axe horizontal, ordonnée sur l'axe vertical, dans cet ordre."
+   },
+   {
+    "id": "r-jourj",
+    "nav": "À retenir",
+    "titre": "À retenir : le jour J (20 minutes)",
+    "format": "markdown",
+    "contenu": "1. Lis toutes les questions et commence par celles que tu sais faire.\n2. Pas de calculatrice : pose les calculs au brouillon, avec des nombres simples.\n3. Vérifie l'**ordre de grandeur**, l'**unité** et le **signe** de chaque résultat.\n4. Une équation ? Remplace $x$ par ta solution pour vérifier.\n5. Un pourcentage ? Demande-toi « pourcentage de quoi ? » (le prix de départ, le total…).\n\n| Piège classique | Bonne règle |\n|---|---|\n| $\\frac{1}{3} + \\frac{1}{4} = \\frac{2}{7}$ | même dénominateur d'abord |\n| $7^2 = 14$ | $7^2 = 7 \\times 7$ |\n| $10^{-2}$ est négatif | $10^{-2} = 0{,}01$ |\n| $(x - 4)^2 = x^2 - 16$ | il manque $-8x$ |\n| +10 % puis −10 % = 0 % | on multiplie : −1 % |\n| $x^2 = 16$ donne seulement 4 | $4$ et $-4$ |\n| 1 h 15 = 1,15 h | 1 h 15 = 1,25 h |\n| 3 m² = 300 cm² | 3 m² = 30 000 cm² |"
+   }
+  ]
+ },
+ "niveaux": [
+  "Je reconnais",
+  "Je comprends",
+  "Je sais la règle",
+  "Je calcule"
+ ],
+ "questions": [
+  {
+   "id": "n0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est l'écriture décimale de $\\frac{3}{4}$ ?",
+   "options": [
+    "0,34",
+    "0,75",
+    "3,4",
+    "1,33"
+   ],
+   "reponses": [
+    "0,75"
+   ],
+   "explication": "$3 \\div 4 = 0{,}75$. « 3,4 » vient de l'erreur qui colle le numérateur et le dénominateur ; 1,33 est le résultat de $4 \\div 3$ (fraction lue à l'envers).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle fraction est égale à $\\frac{2}{3}$ ?",
+   "options": [
+    "$\\dfrac{5}{6}$",
+    "$\\dfrac{3}{2}$",
+    "$\\dfrac{4}{5}$",
+    "$\\dfrac{8}{12}$"
+   ],
+   "reponses": [
+    "$\\dfrac{8}{12}$"
+   ],
+   "explication": "On multiplie le haut et le bas par 4 : $\\frac{2 \\times 4}{3 \\times 4} = \\frac{8}{12}$. Pour $\\frac{4}{5}$ et $\\frac{5}{6}$, tu as <b>ajouté</b> le même nombre en haut et en bas : ça ne donne pas une fraction égale.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Lequel de ces nombres est premier ?",
+   "options": [
+    "91",
+    "57",
+    "97",
+    "51"
+   ],
+   "reponses": [
+    "97"
+   ],
+   "explication": "97 n'a que deux diviseurs : 1 et 97. Les autres ont l'air premiers mais ne le sont pas : $51 = 3 \\times 17$, $57 = 3 \\times 19$, $91 = 7 \\times 13$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, divisibilité et nombres premiers ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Lequel de ces nombres est divisible par 9 ?",
+   "options": [
+    "5 274",
+    "5 273",
+    "2 909",
+    "1 249"
+   ],
+   "reponses": [
+    "5 274"
+   ],
+   "explication": "La somme des chiffres de 5 274 vaut 5 + 2 + 7 + 4 = 18, un multiple de 9. Finir par 9 ne suffit pas : pour 1 249, la somme vaut 16.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, divisibilité et nombres premiers ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n0-05",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Que vaut $-3 + 8$ ?",
+   "options": [
+    "$-5$",
+    "$5$",
+    "$-11$",
+    "$11$"
+   ],
+   "reponses": [
+    "$5$"
+   ],
+   "explication": "On part de $-3$ et on avance de 8 sur la droite graduée : on arrive à 5. « $-5$ » vient de l'erreur qui garde le signe du premier nombre ; « 11 » oublie le signe moins.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, décimaux et relatifs ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Que vaut $10^{3}$ ?",
+   "options": [
+    "30",
+    "100",
+    "10 000",
+    "1 000"
+   ],
+   "reponses": [
+    "1 000"
+   ],
+   "explication": "$10^3 = 10 \\times 10 \\times 10 = 1\\,000$ : un 1 suivi de 3 zéros. « 30 » vient de l'erreur qui calcule $10 \\times 3$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est l'écriture scientifique de 45 000 ?",
+   "options": [
+    "$4{,}5 \\times 10^{4}$",
+    "$4{,}5 \\times 10^{-4}$",
+    "$4{,}5 \\times 10^{3}$",
+    "$45 \\times 10^{3}$"
+   ],
+   "reponses": [
+    "$4{,}5 \\times 10^{4}$"
+   ],
+   "explication": "Écriture scientifique : un seul chiffre non nul avant la virgule. $45\\,000 = 4{,}5 \\times 10\\,000 = 4{,}5 \\times 10^4$. $45 \\times 10^3$ a la bonne valeur, mais 45 n'est pas entre 1 et 10.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien vaut $7^2$ ?",
+   "options": [
+    "9",
+    "49",
+    "56",
+    "14"
+   ],
+   "reponses": [
+    "49"
+   ],
+   "explication": "$7^2 = 7 \\times 7 = 49$. « 14 » est l'erreur classique : tu as calculé $7 \\times 2$ au lieu de $7 \\times 7$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, carrés ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Que signifie l'écriture $3x$ ?",
+   "options": [
+    "$3 + x$",
+    "$3 \\times x$",
+    "$x \\times x \\times x$"
+   ],
+   "reponses": [
+    "$3 \\times x$"
+   ],
+   "explication": "Entre un nombre et une lettre, le signe $\\times$ est sous-entendu : $3x = 3 \\times x$. Ne confonds pas avec $x^3 = x \\times x \\times x$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Calcule $2x + 5$ pour $x = 4$.",
+   "options": [
+    "18",
+    "11",
+    "13",
+    "29"
+   ],
+   "reponses": [
+    "13"
+   ],
+   "explication": "$2 \\times 4 + 5 = 8 + 5 = 13$. « 29 » vient de l'erreur qui remplace $2x$ par « 24 » au lieu de $2 \\times 4$ ; « 11 » ajoute 2 au lieu de multiplier.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Réduis $4x + 3x$.",
+   "options": [
+    "$12x$",
+    "$12x^2$",
+    "$7x^2$",
+    "$7x$"
+   ],
+   "reponses": [
+    "$7x$"
+   ],
+   "explication": "4 « x » plus 3 « x » font 7 « x » : $7x$. $7x^2$ vient de l'erreur qui ajoute aussi les exposants ; $12x^2$ serait le résultat de $4x \\times 3x$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Développe $3(x + 2)$.",
+   "options": [
+    "$3x + 6$",
+    "$x + 6$",
+    "$3x + 2$",
+    "$3x + 5$"
+   ],
+   "reponses": [
+    "$3x + 6$"
+   ],
+   "explication": "Le 3 multiplie <b>chaque</b> terme : $3 \\times x + 3 \\times 2 = 3x + 6$. « $3x + 2$ » oublie de multiplier le 2.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "3 cahiers coûtent 6 €. Combien coûtent 5 cahiers ?",
+   "options": [
+    "10 €",
+    "30 €",
+    "8 €",
+    "11 €"
+   ],
+   "reponses": [
+    "10 €"
+   ],
+   "explication": "Retour à l'unité : 1 cahier coûte 6 ÷ 3 = 2 €, donc 5 cahiers coûtent 10 €. « 8 € » vient de l'erreur qui ajoute 2 cahiers → 2 € au lieu de multiplier.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, proportionnalité ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien font 10 % de 70 ?",
+   "options": [
+    "7",
+    "60",
+    "700",
+    "0,7"
+   ],
+   "reponses": [
+    "7"
+   ],
+   "explication": "Prendre 10 %, c'est diviser par 10 : 70 ÷ 10 = 7. « 60 » vient de l'erreur qui retire 10 au lieu de prendre 10 %.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Lequel de ces tableaux est un tableau de proportionnalité ?",
+   "options": [
+    "1 → 3 ; 2 → 6 ; 5 → 15",
+    "1 → 3 ; 2 → 5 ; 5 → 11",
+    "2 → 4 ; 3 → 5 ; 6 → 8",
+    "1 → 4 ; 2 → 6 ; 5 → 12"
+   ],
+   "reponses": [
+    "1 → 3 ; 2 → 6 ; 5 → 15"
+   ],
+   "explication": "Dans le bon tableau, on multiplie toujours par 3. Dans les autres, on <b>ajoute</b> un nombre fixe ou le coefficient change : ce n'est pas de la proportionnalité.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, proportionnalité ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle fraction est égale à 25 % ?",
+   "options": [
+    "$\\dfrac{2}{5}$",
+    "$\\dfrac{25}{10}$",
+    "$\\dfrac{1}{25}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{4}$"
+   ],
+   "explication": "$25\\,\\% = \\frac{25}{100} = \\frac{1}{4}$. Un pourcentage se lit toujours « sur 100 », pas « sur 10 ».",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est la solution de $x + 7 = 12$ ?",
+   "options": [
+    "$x = 5$",
+    "$x = -5$",
+    "$x = \\dfrac{12}{7}$",
+    "$x = 19$"
+   ],
+   "reponses": [
+    "$x = 5$"
+   ],
+   "explication": "On retire 7 des deux côtés : $x = 12 - 7 = 5$. « 19 » vient de l'erreur qui ajoute 7 au lieu de le retirer.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est la solution de $4x = 20$ ?",
+   "options": [
+    "$x = 5$",
+    "$x = 16$",
+    "$x = 24$",
+    "$x = 80$"
+   ],
+   "reponses": [
+    "$x = 5$"
+   ],
+   "explication": "$4x$ veut dire $4 \\times x$ : on divise par 4, $x = 20 \\div 4 = 5$. « 16 » vient de l'erreur qui soustrait 4 au lieu de diviser.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quel nombre est solution de $2x - 1 = 5$ ? (Teste chaque nombre.)",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "6"
+   ],
+   "reponses": [
+    "3"
+   ],
+   "explication": "$2 \\times 3 - 1 = 5$ : c'est vrai. Avec 2 on trouve 3, avec 4 on trouve 7. « 6 » vient de l'erreur qui fait $5 + 1$ en oubliant de diviser par 2.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Le point A a pour abscisse −2 et pour ordonnée 3. On note :",
+   "options": [
+    "A(2 ; 3)",
+    "A(−2 ; 3)",
+    "A(−2 ; −3)",
+    "A(3 ; −2)"
+   ],
+   "reponses": [
+    "A(−2 ; 3)"
+   ],
+   "explication": "On écrit toujours l'abscisse (axe horizontal) en premier, puis l'ordonnée. « A(3 ; −2) » inverse les deux coordonnées.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, repérage ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Dans un triangle rectangle, l'hypoténuse est :",
+   "options": [
+    "la hauteur issue de l'angle droit",
+    "le côté opposé à l'angle droit",
+    "un des côtés de l'angle droit",
+    "le plus court des trois côtés"
+   ],
+   "reponses": [
+    "le côté opposé à l'angle droit"
+   ],
+   "explication": "L'hypoténuse est en face de l'angle droit ; c'est même le plus <b>long</b> des trois côtés. Les deux autres côtés forment l'angle droit.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, théorème de Pythagore ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Convertis 2,5 m en cm.",
+   "options": [
+    "25 cm",
+    "0,025 cm",
+    "2 500 cm",
+    "250 cm"
+   ],
+   "reponses": [
+    "250 cm"
+   ],
+   "explication": "1 m = 100 cm, donc 2,5 m = 2,5 × 100 = 250 cm. « 25 cm » multiplie par 10 seulement ; « 0,025 cm » divise au lieu de multiplier.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, grandeurs et conversions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est l'aire d'un rectangle de 6 cm sur 4 cm ?",
+   "options": [
+    "10 cm²",
+    "48 cm²",
+    "24 cm²",
+    "20 cm²"
+   ],
+   "reponses": [
+    "24 cm²"
+   ],
+   "explication": "Aire du rectangle = longueur × largeur = 6 × 4 = 24 cm². « 20 » est le périmètre (2 × (6 + 4)) : ne confonds pas aire et périmètre.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, périmètres, aires, volumes ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g0-05",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Une translation transforme une figure en une figure :",
+   "options": [
+    "retournée comme dans un miroir",
+    "tournée autour d'un point fixe",
+    "glissée, sans tourner ni changer",
+    "agrandie, de la même forme"
+   ],
+   "reponses": [
+    "glissée, sans tourner ni changer"
+   ],
+   "explication": "Une translation fait glisser la figure : même forme, même taille, même orientation. Le miroir, c'est la symétrie axiale ; tourner, c'est la rotation ; agrandir, c'est l'homothétie.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, transformations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est la moyenne de 4, 8 et 12 ?",
+   "options": [
+    "12",
+    "6",
+    "8",
+    "24"
+   ],
+   "reponses": [
+    "8"
+   ],
+   "explication": "Moyenne = somme ÷ nombre de valeurs = (4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8. « 24 » oublie de diviser ; « 6 » divise par 4 au lieu de 3.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir 5 ?",
+   "options": [
+    "$\\dfrac{1}{5}$",
+    "$\\dfrac{5}{6}$",
+    "$\\dfrac{1}{6}$",
+    "$\\dfrac{1}{2}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{6}$"
+   ],
+   "explication": "1 issue favorable (le 5) sur 6 issues possibles : $\\frac{1}{6}$. « $\\frac{1}{2}$ » vient de l'idée « soit ça tombe, soit non » : les deux cas n'ont pas la même chance.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, probabilités ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Série : 3 ; 7 ; 9 ; 12 ; 15. Quelle est la médiane ?",
+   "options": [
+    "9,2",
+    "12",
+    "9"
+   ],
+   "reponses": [
+    "9"
+   ],
+   "explication": "Les 5 valeurs sont rangées ; la médiane est celle du milieu, la 3e : 9. « 9,2 » est la moyenne et « 12 » est l'étendue (15 − 3).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On a $f(x) = 2x + 1$. Que vaut $f(3)$ ?",
+   "options": [
+    "7",
+    "6",
+    "8",
+    "24"
+   ],
+   "reponses": [
+    "7"
+   ],
+   "explication": "$f(3) = 2 \\times 3 + 1 = 7$. « 24 » remplace $2x$ par « 23 » ; « 8 » calcule $2 \\times (3 + 1)$ ; « 6 » oublie le $+1$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Pour une fonction $f$, on lit $f(2) = 5$. Cela veut dire :",
+   "options": [
+    "f multiplie 2 par 5",
+    "le point (5 ; 2) est sur la courbe",
+    "l'image de 5 est 2",
+    "l'image de 2 est 5"
+   ],
+   "reponses": [
+    "l'image de 2 est 5"
+   ],
+   "explication": "$f(2) = 5$ : on part de 2, on arrive à 5. 5 est l'image de 2 (et 2 est un antécédent de 5). Le point de la courbe est (2 ; 5), abscisse d'abord.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Laquelle de ces fonctions est linéaire ?",
+   "options": [
+    "$f(x) = x^2$",
+    "$f(x) = 3 + x$",
+    "$f(x) = 3x$",
+    "$f(x) = 3x + 1$"
+   ],
+   "reponses": [
+    "$f(x) = 3x$"
+   ],
+   "explication": "Une fonction linéaire s'écrit $f(x) = ax$, sans nombre ajouté. $3x + 1$ et $3 + x$ sont affines mais pas linéaires ; $x^2$ n'est ni l'un ni l'autre.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelle est la forme irréductible de $\\frac{12}{18}$ ?",
+   "options": [
+    "$\\dfrac{6}{9}$",
+    "$\\dfrac{4}{6}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{3}{2}$"
+   ],
+   "reponses": [
+    "$\\dfrac{2}{3}$"
+   ],
+   "explication": "On divise le haut et le bas par 6 (le plus grand diviseur commun) : $\\frac{2}{3}$. $\\frac{6}{9}$ et $\\frac{4}{6}$ sont égales mais on peut encore simplifier : elles ne sont pas irréductibles.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Range dans l'ordre croissant : 0,7 ; 0,65 ; 0,8.",
+   "options": [
+    "$0{,}7 < 0{,}8 < 0{,}65$",
+    "$0{,}65 < 0{,}7 < 0{,}8$",
+    "$0{,}8 < 0{,}7 < 0{,}65$",
+    "$0{,}7 < 0{,}65 < 0{,}8$"
+   ],
+   "reponses": [
+    "$0{,}65 < 0{,}7 < 0{,}8$"
+   ],
+   "explication": "Compare chiffre par chiffre : $0{,}65 = 0{,}650$ et $0{,}7 = 0{,}700$, donc $0{,}65 < 0{,}7$. Croire que 0,65 est plus grand « parce que 65 > 7 » est l'erreur classique.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, décimaux et relatifs ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n1-03",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Quelles écritures sont égales à $\\frac{1}{2}$ ?",
+   "options": [
+    "0,5",
+    "1,2",
+    "$\\dfrac{5}{10}$",
+    "0,2",
+    "50 %"
+   ],
+   "reponses": [
+    "0,5",
+    "$\\dfrac{5}{10}$",
+    "50 %"
+   ],
+   "explication": "$\\frac{1}{2} = 0{,}5 = \\frac{5}{10} = 50\\,\\%$. « 1,2 » colle le numérateur et le dénominateur ; « 0,2 » est $\\frac{1}{5}$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n1-04",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Que vaut $(-4) \\times (-5)$ ?",
+   "options": [
+    "$20$",
+    "$-9$",
+    "$-20$",
+    "$9$"
+   ],
+   "reponses": [
+    "$20$"
+   ],
+   "explication": "Moins par moins donne plus : $(-4) \\times (-5) = 20$. « $-9$ » vient de l'erreur qui additionne au lieu de multiplier.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, décimaux et relatifs ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n1-05",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Quels nombres sont divisibles par 3 ?",
+   "options": [
+    "111",
+    "1 001",
+    "252",
+    "405",
+    "124"
+   ],
+   "reponses": [
+    "111",
+    "252",
+    "405"
+   ],
+   "explication": "On ajoute les chiffres : 111 → 3, 252 → 9, 405 → 9 : multiples de 3. 124 → 7 et 1 001 → 2 : non. Le dernier chiffre ne compte pas pour 3.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, divisibilité et nombres premiers ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "$10^{-2}$ est égal à :",
+   "options": [
+    "0,001",
+    "0,01",
+    "$-20$",
+    "$-100$"
+   ],
+   "reponses": [
+    "0,01"
+   ],
+   "explication": "Un exposant négatif ne rend pas le nombre négatif : $10^{-2} = \\frac{1}{10^2} = \\frac{1}{100} = 0{,}01$. « $-20$ » vient de l'erreur qui calcule $10 \\times (-2)$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "$10^{3} \\times 10^{4}$ est égal à :",
+   "options": [
+    "$10^{7}$",
+    "$100^{7}$",
+    "$20^{7}$",
+    "$10^{12}$"
+   ],
+   "reponses": [
+    "$10^{7}$"
+   ],
+   "explication": "On <b>ajoute</b> les exposants : $10^{3+4} = 10^7$. « $10^{12}$ » multiplie les exposants ; « $100^7$ » multiplie aussi les 10 entre eux.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelle écriture est égale à 0,000 3 ?",
+   "options": [
+    "$3 \\times 10^{-5}$",
+    "$3 \\times 10^{-4}$",
+    "$3 \\times 10^{-3}$",
+    "$3 \\times 10^{4}$"
+   ],
+   "reponses": [
+    "$3 \\times 10^{-4}$"
+   ],
+   "explication": "Le 3 est au 4e rang après la virgule : $0{,}0003 = 3 \\times 10^{-4}$. « $10^{-3}$ » compte les zéros après la virgule (3) au lieu de la position du 3.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l1-01",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Quelles expressions sont égales à $2(x + 3)$ ?",
+   "options": [
+    "$2x + 5$",
+    "$x + 3 + x + 3$",
+    "$(x + 3) \\times 2$",
+    "$2x + 6$",
+    "$2x + 3$"
+   ],
+   "reponses": [
+    "$2x + 6$",
+    "$(x + 3) \\times 2$",
+    "$x + 3 + x + 3$"
+   ],
+   "explication": "$2(x + 3)$, c'est deux fois $x + 3$ : $2x + 6$, ou $(x + 3) \\times 2$, ou $x + 3 + x + 3$. « $2x + 3$ » oublie de multiplier le 3.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelle est une forme factorisée de $5x + 15$ ?",
+   "options": [
+    "$3(x + 5)$",
+    "$5(x + 15)$",
+    "$5(x + 3)$",
+    "$5(3x + 1)$"
+   ],
+   "reponses": [
+    "$5(x + 3)$"
+   ],
+   "explication": "$15 = 5 \\times 3$, donc $5x + 15 = 5 \\times x + 5 \\times 3 = 5(x + 3)$. « $5(x + 15)$ » oublie de diviser 15 par 5 ; vérifie toujours en redéveloppant.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Pour $x = 5$, que valent $x^2$ et $2x$ ?",
+   "options": [
+    "$x^2 = 25$ et $2x = 25$",
+    "$x^2 = 25$ et $2x = 10$",
+    "$x^2 = 10$ et $2x = 25$",
+    "$x^2 = 10$ et $2x = 10$"
+   ],
+   "reponses": [
+    "$x^2 = 25$ et $2x = 10$"
+   ],
+   "explication": "$x^2 = 5 \\times 5 = 25$ et $2x = 2 \\times 5 = 10$. Confondre $x^2$ (x fois x) et $2x$ (2 fois x) est l'erreur la plus fréquente du calcul littéral.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l1-04",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Programme : choisir un nombre, lui ajouter 3, puis multiplier le résultat par 2. Avec le nombre $x$, on obtient :",
+   "options": [
+    "$x + 3 \\times 2$",
+    "$2(x + 3)$",
+    "$2x + 3$",
+    "$(x + 2) \\times 3$"
+   ],
+   "reponses": [
+    "$2(x + 3)$"
+   ],
+   "explication": "On ajoute 3 d'abord, donc il faut des parenthèses : $(x + 3) \\times 2 = 2(x + 3)$. « $2x + 3$ » et « $x + 3 \\times 2$ » oublient les parenthèses et changent l'ordre des étapes.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème E, programmes de calcul ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Augmenter un prix de 20 %, c'est le multiplier par :",
+   "options": [
+    "0,2",
+    "1,2",
+    "0,8",
+    "1,02"
+   ],
+   "reponses": [
+    "1,2"
+   ],
+   "explication": "Hausse de 20 % : $1 + \\frac{20}{100} = 1{,}2$. « 1,02 » correspond à une hausse de 2 % ; « 0,8 » à une baisse de 20 %.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Baisser un prix de 30 %, c'est le multiplier par :",
+   "options": [
+    "0,7",
+    "1,3",
+    "0,97",
+    "0,3"
+   ],
+   "reponses": [
+    "0,7"
+   ],
+   "explication": "Baisse de 30 % : $1 - \\frac{30}{100} = 0{,}7$. « 0,3 » donne la réduction elle-même, pas le nouveau prix ; « 0,97 » correspond à une baisse de 3 %.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Laquelle de ces situations est une situation de proportionnalité ?",
+   "options": [
+    "la taille d'un enfant et son âge en années",
+    "le prix de pommes à 2 € le kilo et leur masse",
+    "un taxi à 4 € de départ + 1 € par km",
+    "l'aire d'un carré et la longueur du côté"
+   ],
+   "reponses": [
+    "le prix de pommes à 2 € le kilo et leur masse"
+   ],
+   "explication": "Le prix des pommes vaut toujours 2 × la masse. Le taxi a un prix de départ (situation affine) ; l'aire d'un carré ne double pas quand le côté double (elle est multipliée par 4).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, proportionnalité ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r1-04",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Quels calculs donnent 20 % de 45 ?",
+   "options": [
+    "$\\dfrac{45 \\times 20}{100}$",
+    "$45 \\times 0{,}2$",
+    "$45 - 20$",
+    "$45 \\times 20$",
+    "$45 \\div 5$"
+   ],
+   "reponses": [
+    "$45 \\times 0{,}2$",
+    "$45 \\div 5$",
+    "$\\dfrac{45 \\times 20}{100}$"
+   ],
+   "explication": "20 % de 45 = $45 \\times \\frac{20}{100} = 45 \\times 0{,}2 = 9$, et 20 %, c'est aussi un cinquième : $45 \\div 5 = 9$. « $45 - 20$ » retire 20 au lieu de prendre 20 %.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Pour résoudre $x - 4 = 9$, on :",
+   "options": [
+    "multiplie les deux membres par 4",
+    "divise les deux membres par 4",
+    "ajoute 4 aux deux membres",
+    "retire 4 aux deux membres"
+   ],
+   "reponses": [
+    "ajoute 4 aux deux membres"
+   ],
+   "explication": "Pour « défaire » le $-4$, on ajoute 4 des deux côtés : $x = 9 + 4 = 13$. Retirer 4 donnerait $x - 8 = 5$ : on s'éloigne de $x$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelles sont les solutions de $(x - 2)(x + 5) = 0$ ?",
+   "options": [
+    "$2$ et $5$",
+    "$2$ et $-5$",
+    "$-2$ et $-5$",
+    "$-2$ et $5$"
+   ],
+   "reponses": [
+    "$2$ et $-5$"
+   ],
+   "explication": "Un produit est nul si un des facteurs est nul : $x - 2 = 0$ donne $x = 2$, $x + 5 = 0$ donne $x = -5$. « $-2$ et $5$ » est l'erreur de signe classique : vérifie en remplaçant.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelles sont les solutions de $x^2 = 16$ ?",
+   "options": [
+    "$8$ et $-8$",
+    "$4$ et $-4$",
+    "$4$ seulement",
+    "$8$ seulement"
+   ],
+   "reponses": [
+    "$4$ et $-4$"
+   ],
+   "explication": "$4^2 = 16$ et $(-4)^2 = 16$ : deux solutions. « 4 seulement » oublie la solution négative ; « 8 » vient de l'erreur $16 \\div 2$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g1-01",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Avec ces longueurs de côtés (en cm), quels triangles sont rectangles ?",
+   "options": [
+    "4 ; 5 ; 6",
+    "3 ; 4 ; 5",
+    "2 ; 3 ; 4",
+    "6 ; 8 ; 10",
+    "5 ; 12 ; 13"
+   ],
+   "reponses": [
+    "3 ; 4 ; 5",
+    "6 ; 8 ; 10",
+    "5 ; 12 ; 13"
+   ],
+   "explication": "Réciproque de Pythagore : le carré du plus grand côté doit égaler la somme des deux autres carrés. $9 + 16 = 25$, $36 + 64 = 100$, $25 + 144 = 169$ : oui. $16 + 25 = 41 \\ne 36$ et $4 + 9 = 13 \\ne 16$ : non.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, théorème de Pythagore ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Deux droites parallèles sont coupées par une sécante. Deux angles alternes-internes sont :",
+   "options": [
+    "de mesures sans lien",
+    "de somme égale à 180°",
+    "de même mesure",
+    "de somme égale à 90°"
+   ],
+   "reponses": [
+    "de même mesure"
+   ],
+   "explication": "Avec des droites parallèles, les angles alternes-internes ont la même mesure. « Somme 180° » est vrai pour d'autres paires d'angles (angles adjacents sur une droite), pas pour celles-ci.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, angles et triangles ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Dans le triangle ABC rectangle en A, que vaut $\\cos \\widehat{ABC}$ ?",
+   "options": [
+    "$\\dfrac{BC}{AB}$",
+    "$\\dfrac{AB}{BC}$",
+    "$\\dfrac{AB}{AC}$",
+    "$\\dfrac{AC}{BC}$"
+   ],
+   "reponses": [
+    "$\\dfrac{AB}{BC}$"
+   ],
+   "explication": "Cosinus = côté adjacent ÷ hypoténuse. Pour l'angle en B, le côté adjacent est [AB] et l'hypoténuse est [BC]. $\\frac{AC}{BC}$ prend le côté opposé ; $\\frac{BC}{AB}$ est à l'envers.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, cosinus ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g1-04",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "On double la longueur du côté d'un carré. Son aire est :",
+   "options": [
+    "augmentée de 2",
+    "multipliée par 2",
+    "multipliée par 4",
+    "multipliée par 8"
+   ],
+   "reponses": [
+    "multipliée par 4"
+   ],
+   "explication": "Côté 1 → aire 1 ; côté 2 → aire 4. Quand les longueurs sont multipliées par $k$, les aires sont multipliées par $k^2$. « Par 8 », c'est pour les volumes ($k^3$).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, périmètres, aires, volumes ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g1-05",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelle transformation fait tourner une figure autour d'un point ?",
+   "options": [
+    "la symétrie axiale",
+    "l'homothétie",
+    "la translation",
+    "la rotation"
+   ],
+   "reponses": [
+    "la rotation"
+   ],
+   "explication": "La rotation fait tourner autour d'un centre, d'un angle donné. La translation fait glisser, la symétrie axiale retourne, l'homothétie agrandit ou réduit.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, transformations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Une urne contient 3 boules rouges et 5 boules bleues. Quelle est la probabilité de tirer une boule rouge ?",
+   "options": [
+    "$\\dfrac{5}{8}$",
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{3}{8}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{8}$"
+   ],
+   "explication": "3 boules rouges sur 8 boules en tout : $\\frac{3}{8}$. « $\\frac{3}{5}$ » divise par le nombre de bleues au lieu du <b>total</b>.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, probabilités ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Une probabilité est toujours :",
+   "options": [
+    "un nombre entier",
+    "un nombre entre −1 et 1",
+    "un nombre entre 1 et 100",
+    "un nombre entre 0 et 1"
+   ],
+   "reponses": [
+    "un nombre entre 0 et 1"
+   ],
+   "explication": "Une probabilité va de 0 (impossible) à 1 (certain). Elle n'est jamais négative. On peut l'écrire en %, mais alors entre 0 % et 100 %.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, probabilités ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Sur 50 lancers, une pièce est tombée 22 fois sur Pile. Quelle est la fréquence de Pile ?",
+   "options": [
+    "0,22",
+    "0,44",
+    "0,5",
+    "22"
+   ],
+   "reponses": [
+    "0,44"
+   ],
+   "explication": "Fréquence = effectif ÷ total = 22 ÷ 50 = 0,44. « 22 » est l'effectif ; « 0,5 » est la probabilité théorique, pas la fréquence observée.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Pour $f(x) = -2x + 5$, quelle est l'ordonnée à l'origine ?",
+   "options": [
+    "$5$",
+    "$-2$",
+    "$2{,}5$",
+    "$-5$"
+   ],
+   "reponses": [
+    "$5$"
+   ],
+   "explication": "L'ordonnée à l'origine est $f(0) = -2 \\times 0 + 5 = 5$. « $-2$ » est le coefficient directeur ; « 2,5 » est le nombre qui a pour image 0.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "La représentation graphique d'une fonction linéaire est :",
+   "options": [
+    "une courbe passant par l'origine",
+    "une droite parallèle à l'axe horizontal",
+    "une droite passant par l'origine",
+    "une droite ne passant pas par l'origine"
+   ],
+   "reponses": [
+    "une droite passant par l'origine"
+   ],
+   "explication": "$f(x) = ax$ donne $f(0) = 0$ : c'est une droite qui passe par le point (0 ; 0). Une droite qui ne passe pas par l'origine représente une fonction affine non linéaire.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, lecture graphique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Une fonction affine $f$ vérifie $f(0) = 1$ et $f(1) = 4$. Alors :",
+   "options": [
+    "$f(x) = 3x + 4$",
+    "$f(x) = 3x + 1$",
+    "$f(x) = x + 4$",
+    "$f(x) = 4x + 1$"
+   ],
+   "reponses": [
+    "$f(x) = 3x + 1$"
+   ],
+   "explication": "$f(0) = 1$ donne $b = 1$ ; de 0 à 1, $f$ augmente de 3, donc $a = 3$. Vérifie : $f(1) = 3 + 1 = 4$. « $4x + 1$ » prend $f(1)$ pour le coefficient.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $\\frac{1}{3} + \\frac{1}{4}$.",
+   "options": [
+    "$\\dfrac{1}{7}$",
+    "$\\dfrac{7}{12}$",
+    "$\\dfrac{2}{7}$",
+    "$\\dfrac{2}{12}$"
+   ],
+   "reponses": [
+    "$\\dfrac{7}{12}$"
+   ],
+   "explication": "Même dénominateur d'abord : $\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$. « $\\frac{2}{7}$ » : tu as ajouté les numérateurs <b>et</b> les dénominateurs, ce qui est interdit.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $\\frac{2}{3} \\times \\frac{5}{7}$.",
+   "options": [
+    "$\\dfrac{10}{21}$",
+    "$\\dfrac{7}{10}$",
+    "$\\dfrac{14}{15}$"
+   ],
+   "reponses": [
+    "$\\dfrac{10}{21}$"
+   ],
+   "explication": "On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\frac{2 \\times 5}{3 \\times 7} = \\frac{10}{21}$. « $\\frac{14}{15}$ » vient d'un produit en croix, qui sert pour l'égalité de deux fractions, pas pour un produit.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Diviser par $\\frac{2}{5}$, c'est multiplier par :",
+   "options": [
+    "$\\dfrac{2}{5}$",
+    "$-\\dfrac{5}{2}$",
+    "$\\dfrac{5}{2}$",
+    "$-\\dfrac{2}{5}$"
+   ],
+   "reponses": [
+    "$\\dfrac{5}{2}$"
+   ],
+   "explication": "Diviser par une fraction, c'est multiplier par son <b>inverse</b> : $\\frac{5}{2}$. « $-\\frac{2}{5}$ » est l'opposé, pas l'inverse.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Combien valent les $\\frac{3}{4}$ de 20 ?",
+   "options": [
+    "15",
+    "60",
+    "80",
+    "5"
+   ],
+   "reponses": [
+    "15"
+   ],
+   "explication": "$20 \\div 4 \\times 3 = 5 \\times 3 = 15$. « 5 » s'arrête au quart sans multiplier par 3 ; « 60 » multiplie par 3 sans diviser par 4.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n2-05",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $5 - 3 \\times 2$.",
+   "options": [
+    "$4$",
+    "$-1$",
+    "$1$",
+    "$-4$"
+   ],
+   "reponses": [
+    "$-1$"
+   ],
+   "explication": "La multiplication passe avant la soustraction : $5 - 6 = -1$. « 4 » vient de l'erreur qui calcule $5 - 3$ d'abord.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, priorités opératoires ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $\\frac{10^{5}}{10^{2}}$.",
+   "options": [
+    "$1^{3}$",
+    "$10^{3}$",
+    "$10^{7}$",
+    "$10^{10}$"
+   ],
+   "reponses": [
+    "$10^{3}$"
+   ],
+   "explication": "Pour un quotient, on <b>soustrait</b> les exposants : $10^{5-2} = 10^3$. « $10^7$ » les ajoute ; « $1^3$ » divise aussi les 10 entre eux.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $(10^{2})^{3}$.",
+   "options": [
+    "$10^{9}$",
+    "$10^{6}$",
+    "$10^{5}$",
+    "$10^{8}$"
+   ],
+   "reponses": [
+    "$10^{6}$"
+   ],
+   "explication": "$(10^2)^3 = 10^2 \\times 10^2 \\times 10^2 = 10^6$ : on multiplie les exposants. « $10^5$ » les ajoute ; « $10^8$ » calcule $2^3$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p2-03",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "Quelles écritures sont égales à 3 000 ?",
+   "options": [
+    "$300 \\times 10^{-1}$",
+    "$3 \\times 10^{3}$",
+    "$30 \\times 10^{2}$",
+    "$0{,}3 \\times 10^{4}$",
+    "$3 \\times 10^{4}$"
+   ],
+   "reponses": [
+    "$3 \\times 10^{3}$",
+    "$30 \\times 10^{2}$",
+    "$0{,}3 \\times 10^{4}$"
+   ],
+   "explication": "$3 \\times 1\\,000$, $30 \\times 100$ et $0{,}3 \\times 10\\,000$ valent 3 000. $3 \\times 10^4 = 30\\,000$ (un zéro de trop) et $300 \\times 10^{-1} = 30$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Développe $(x + 3)(x + 2)$.",
+   "options": [
+    "$x^2 + 6x + 5$",
+    "$x^2 + 6$",
+    "$x^2 + 5x + 6$",
+    "$x^2 + 5x + 5$"
+   ],
+   "reponses": [
+    "$x^2 + 5x + 6$"
+   ],
+   "explication": "Double distributivité : $x^2 + 2x + 3x + 6 = x^2 + 5x + 6$. « $x^2 + 6$ » oublie les deux termes du milieu ; « $x^2 + 6x + 5$ » échange la somme et le produit.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Développe $(x - 4)^2$.",
+   "options": [
+    "$x^2 - 8x - 16$",
+    "$x^2 + 16$",
+    "$x^2 - 16$",
+    "$x^2 - 8x + 16$"
+   ],
+   "reponses": [
+    "$x^2 - 8x + 16$"
+   ],
+   "explication": "$(x - 4)^2 = (x - 4)(x - 4) = x^2 - 4x - 4x + 16 = x^2 - 8x + 16$. « $x^2 - 16$ » élève chaque terme au carré : c'est faux, il manque le terme $-8x$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Factorise $x^2 - 9$.",
+   "options": [
+    "$(x - 3)(x + 3)$",
+    "$(x - 3)^2$",
+    "$(x - 9)(x + 9)$",
+    "$(x + 3)^2$"
+   ],
+   "reponses": [
+    "$(x - 3)(x + 3)$"
+   ],
+   "explication": "$x^2 - 9 = x^2 - 3^2 = (x - 3)(x + 3)$. « $(x - 9)(x + 9)$ » oublie que $9 = 3^2$ ; « $(x - 3)^2$ » redonne $x^2 - 6x + 9$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Simplifie $5x - (2x - 3)$.",
+   "options": [
+    "$7x - 3$",
+    "$7x + 3$",
+    "$3x - 3$",
+    "$3x + 3$"
+   ],
+   "reponses": [
+    "$3x + 3$"
+   ],
+   "explication": "Un moins devant une parenthèse change <b>tous</b> les signes : $5x - 2x + 3 = 3x + 3$. « $3x - 3$ » oublie de changer le signe du 3.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Un article à 40 € est soldé à −25 %. Quel est son nouveau prix ?",
+   "options": [
+    "10 €",
+    "50 €",
+    "30 €",
+    "15 €"
+   ],
+   "reponses": [
+    "30 €"
+   ],
+   "explication": "25 % de 40 = 10 €, donc 40 − 10 = 30 €. « 15 € » retire 25 € au lieu de 25 % ; « 10 € » est la réduction, pas le nouveau prix.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Un prix passe de 50 € à 60 €. Quel est le pourcentage d'augmentation ?",
+   "options": [
+    "10 %",
+    "20 %",
+    "120 %",
+    "16,7 %"
+   ],
+   "reponses": [
+    "20 %"
+   ],
+   "explication": "Hausse = 10 € sur un prix de départ de 50 € : 10 ÷ 50 = 0,2 = 20 %. « 10 % » confond 10 € et 10 % ; « 16,7 % » divise par le prix d'arrivée au lieu du prix de départ.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Une voiture parcourt 150 km en 2 h. Quelle est sa vitesse moyenne ?",
+   "options": [
+    "150 km/h",
+    "75 km/h",
+    "37,5 km/h",
+    "300 km/h"
+   ],
+   "reponses": [
+    "75 km/h"
+   ],
+   "explication": "Vitesse = distance ÷ durée = 150 ÷ 2 = 75 km/h. « 300 km/h » multiplie au lieu de diviser ; « 150 km/h » oublie la durée.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, proportionnalité ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Sur un plan à l'échelle $\\frac{1}{1\\,000}$, 3 cm représentent en réalité :",
+   "options": [
+    "300 m",
+    "30 m",
+    "3 km",
+    "3 m"
+   ],
+   "reponses": [
+    "30 m"
+   ],
+   "explication": "Réel = $3 \\times 1\\,000 = 3\\,000$ cm = 30 m. « 3 m » et « 300 m » viennent d'une conversion ratée (1 m = 100 cm).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, proportionnalité ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Résous $3x + 5 = 20$.",
+   "options": [
+    "$x = 12$",
+    "$x = 15$",
+    "$x = 5$",
+    "$x = \\dfrac{25}{3}$"
+   ],
+   "reponses": [
+    "$x = 5$"
+   ],
+   "explication": "On retire 5 : $3x = 15$, puis on divise par 3 : $x = 5$. « $\\frac{25}{3}$ » ajoute 5 au lieu de le retirer ; « 15 » oublie de diviser par 3 ; « 12 » soustrait 3 au lieu de diviser.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Résous $7 - 2x = 1$.",
+   "options": [
+    "$x = -3$",
+    "$x = 6$",
+    "$x = 4$",
+    "$x = 3$"
+   ],
+   "reponses": [
+    "$x = 3$"
+   ],
+   "explication": "$-2x = 1 - 7 = -6$, donc $x = \\frac{-6}{-2} = 3$. « $-3$ » perd le signe moins de $-2x$ ; « 6 » oublie de diviser.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Résous $5x - 2 = 3x + 6$.",
+   "options": [
+    "$x = -4$",
+    "$x = 4$",
+    "$x = 2$",
+    "$x = 1$"
+   ],
+   "reponses": [
+    "$x = 4$"
+   ],
+   "explication": "On regroupe : $5x - 3x = 6 + 2$, donc $2x = 8$ et $x = 4$. « 1 » vient de l'erreur $5x + 3x$ : en passant de l'autre côté, $3x$ devient $-3x$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Le triangle ABC est rectangle en A, avec AB = 6 et AC = 8. Combien mesure BC ?",
+   "options": [
+    "10",
+    "100",
+    "$\\sqrt{28}$",
+    "14"
+   ],
+   "reponses": [
+    "10"
+   ],
+   "explication": "$BC^2 = 6^2 + 8^2 = 36 + 64 = 100$, donc $BC = 10$. « 14 » additionne les côtés sans les carrés ; « 100 » oublie la racine carrée.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, théorème de Pythagore ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Un triangle rectangle a une hypoténuse de 13 et un côté de 5. Combien mesure le troisième côté ?",
+   "options": [
+    "$\\sqrt{194}$",
+    "18",
+    "12",
+    "8"
+   ],
+   "reponses": [
+    "12"
+   ],
+   "explication": "On soustrait car on cherche un côté de l'angle droit : $13^2 - 5^2 = 169 - 25 = 144$, et $\\sqrt{144} = 12$. « $\\sqrt{194}$ » additionne les carrés alors que 13 est l'hypoténuse.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, théorème de Pythagore ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "M est sur [AB], N sur [AC], et (MN) est parallèle à (BC). AM = 2, AB = 6, AC = 9. Combien mesure AN ?",
+   "options": [
+    "3",
+    "27",
+    "6",
+    "5"
+   ],
+   "reponses": [
+    "3"
+   ],
+   "explication": "Thalès : $\\frac{AN}{AC} = \\frac{AM}{AB} = \\frac{2}{6} = \\frac{1}{3}$, donc $AN = \\frac{9}{3} = 3$. « 5 » retire 4 (la différence 6 − 2) : Thalès marche avec des quotients, pas des différences.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, théorème de Thalès ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quel est le volume d'un pavé droit de 2 cm × 3 cm × 5 cm ?",
+   "options": [
+    "10 cm³",
+    "15 cm³",
+    "62 cm³",
+    "30 cm³"
+   ],
+   "reponses": [
+    "30 cm³"
+   ],
+   "explication": "Volume = longueur × largeur × hauteur = 2 × 3 × 5 = 30 cm³. « 62 » est l'aire totale des 6 faces ; « 10 » additionne les dimensions.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, périmètres, aires, volumes ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g2-05",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Convertis 3 m² en cm².",
+   "options": [
+    "300 cm²",
+    "30 000 cm²",
+    "3 000 cm²",
+    "300 000 cm²"
+   ],
+   "reponses": [
+    "30 000 cm²"
+   ],
+   "explication": "1 m = 100 cm, donc 1 m² = $100 \\times 100$ = 10 000 cm². 3 m² = 30 000 cm². « 300 cm² » convertit comme une longueur (× 100 au lieu de × 10 000).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, grandeurs et conversions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s2-01",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "Série : 3 ; 5 ; 5 ; 8 ; 9. Quelles affirmations sont vraies ?",
+   "options": [
+    "la médiane est 5",
+    "l'étendue est 9",
+    "l'étendue est 6",
+    "la médiane est 6",
+    "la moyenne est 6"
+   ],
+   "reponses": [
+    "la moyenne est 6",
+    "la médiane est 5",
+    "l'étendue est 6"
+   ],
+   "explication": "Moyenne : 30 ÷ 5 = 6. Médiane : la 3e valeur rangée, 5. Étendue : 9 − 3 = 6. « La médiane est 6 » confond médiane et moyenne ; « l'étendue est 9 » oublie de retirer la plus petite valeur.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Série : 2 ; 5 ; 7 ; 14. Quelle est la médiane ?",
+   "options": [
+    "12",
+    "6",
+    "7",
+    "5"
+   ],
+   "reponses": [
+    "6"
+   ],
+   "explication": "4 valeurs : la médiane est entre la 2e et la 3e, (5 + 7) ÷ 2 = 6. « 7 » est la moyenne (28 ÷ 4) ; « 12 » est l'étendue.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "On lance deux fois une pièce équilibrée. Quelle est la probabilité d'obtenir deux fois Pile ?",
+   "options": [
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{4}$"
+   ],
+   "explication": "4 issues également probables : PP, PF, FP, FF. Une seule est favorable : $\\frac{1}{4}$. « $\\frac{1}{3}$ » compte PF et FP comme une seule issue.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, probabilités ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "$f$ est affine avec $f(1) = 5$ et $f(3) = 9$. Que vaut son coefficient $a$ ?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "0,5"
+   ],
+   "reponses": [
+    "2"
+   ],
+   "explication": "$a = \\frac{f(3) - f(1)}{3 - 1} = \\frac{4}{2} = 2$. « 4 » oublie de diviser par l'écart des $x$ ; « 0,5 » divise dans le mauvais sens.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f2-02",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "La courbe d'une fonction g passe par les points (−1 ; 4), (0 ; 2), (3 ; 2) et (5 ; 0). Quels nombres sont des antécédents de 2 ?",
+   "options": [
+    "3",
+    "2",
+    "0",
+    "−1",
+    "4"
+   ],
+   "reponses": [
+    "0",
+    "3"
+   ],
+   "explication": "Un antécédent de 2 est une abscisse dont l'ordonnée vaut 2 : les points (0 ; 2) et (3 ; 2) donnent 0 et 3. « 4 » est l'image de $-1$ : ne confonds pas image et antécédent.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, lecture graphique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quel est l'antécédent de 11 par $f(x) = 2x + 3$ ?",
+   "options": [
+    "25",
+    "4",
+    "7",
+    "5,5"
+   ],
+   "reponses": [
+    "4"
+   ],
+   "explication": "On résout $2x + 3 = 11$ : $2x = 8$, $x = 4$. « 25 » calcule l'image de 11 ($2 \\times 11 + 3$) au lieu de l'antécédent ; « 7 » ajoute 3 au lieu de le retirer.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $\\frac{5}{6} - \\frac{1}{3}$.",
+   "options": [
+    "$\\dfrac{4}{6}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{4}{3}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{2}$"
+   ],
+   "explication": "$\\frac{1}{3} = \\frac{2}{6}$, donc $\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2}$. « $\\frac{4}{3}$ » soustrait les dénominateurs ; « $\\frac{4}{6}$ » oublie de mettre $\\frac{1}{3}$ en sixièmes.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $\\frac{3}{4} \\div \\frac{1}{2}$.",
+   "options": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{3}{8}$",
+    "$\\dfrac{3}{2}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{2}$"
+   ],
+   "explication": "$\\frac{3}{4} \\times \\frac{2}{1} = \\frac{6}{4} = \\frac{3}{2}$. « $\\frac{3}{8}$ » multiplie par $\\frac{1}{2}$ au lieu de diviser ; « $\\frac{2}{3}$ » inverse la mauvaise fraction.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $-7 - (-3)$.",
+   "options": [
+    "$-10$",
+    "$-4$",
+    "$4$",
+    "$10$"
+   ],
+   "reponses": [
+    "$-4$"
+   ],
+   "explication": "Soustraire $-3$, c'est ajouter 3 : $-7 + 3 = -4$. « $-10$ » oublie que « moins moins » devient « plus ».",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, décimaux et relatifs ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n3-04",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $1 + \\frac{2}{5}$.",
+   "options": [
+    "$\\dfrac{3}{6}$",
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{7}{5}$"
+   ],
+   "reponses": [
+    "$\\dfrac{7}{5}$"
+   ],
+   "explication": "$1 = \\frac{5}{5}$, donc $\\frac{5}{5} + \\frac{2}{5} = \\frac{7}{5}$. « $\\frac{3}{5}$ » ajoute 1 au numérateur seulement ; « $\\frac{3}{6}$ » ajoute 1 en haut et en bas.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, fractions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "n3-05",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $0{,}2 \\times 0{,}3$.",
+   "options": [
+    "6",
+    "0,5",
+    "0,06",
+    "0,6"
+   ],
+   "reponses": [
+    "0,06"
+   ],
+   "explication": "$2 \\times 3 = 6$, et il faut 2 chiffres après la virgule (1 + 1) : 0,06. « 0,6 » n'en met qu'un ; « 0,5 » additionne au lieu de multiplier.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, décimaux et relatifs ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Que vaut $-5^2$ ?",
+   "options": [
+    "$-25$",
+    "$-10$",
+    "$10$",
+    "$25$"
+   ],
+   "reponses": [
+    "$-25$"
+   ],
+   "explication": "Le carré passe avant le signe moins : $-5^2 = -(5 \\times 5) = -25$. « 25 » serait $(-5)^2$, avec des parenthèses ; « $-10$ » calcule $-5 \\times 2$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, carrés ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $3 \\times 10^{4} \\times 2 \\times 10^{-1}$.",
+   "options": [
+    "$6 \\times 10^{5}$",
+    "$6 \\times 10^{3}$",
+    "$5 \\times 10^{3}$",
+    "$6 \\times 10^{-4}$"
+   ],
+   "reponses": [
+    "$6 \\times 10^{3}$"
+   ],
+   "explication": "$3 \\times 2 = 6$ et $10^4 \\times 10^{-1} = 10^{4 + (-1)} = 10^3$. « $10^{-4}$ » multiplie les exposants ; « $10^5$ » fait $4 - (-1)$ ; « 5 » additionne 3 et 2.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "p3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Quelle est l'écriture scientifique de 0,052 ?",
+   "options": [
+    "$5{,}2 \\times 10^{2}$",
+    "$5{,}2 \\times 10^{-3}$",
+    "$52 \\times 10^{-3}$",
+    "$5{,}2 \\times 10^{-2}$"
+   ],
+   "reponses": [
+    "$5{,}2 \\times 10^{-2}$"
+   ],
+   "explication": "On déplace la virgule de 2 rangs vers la droite : $0{,}052 = 5{,}2 \\times 10^{-2}$. « $52 \\times 10^{-3}$ » a la bonne valeur, mais 52 n'est pas entre 1 et 10 ; « $10^{2}$ » donnerait 520.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, puissances et notation scientifique ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Développe et réduis $(2x - 1)(x + 3)$.",
+   "options": [
+    "$2x^2 + 5x - 3$",
+    "$2x^2 - 3$",
+    "$2x^2 + 7x - 3$",
+    "$2x^2 + 5x + 3$"
+   ],
+   "reponses": [
+    "$2x^2 + 5x - 3$"
+   ],
+   "explication": "$2x \\times x + 2x \\times 3 - 1 \\times x - 1 \\times 3 = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3$. « $7x$ » ajoute $x$ au lieu de le retirer ; « $+3$ » se trompe sur $(-1) \\times 3$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Factorise $x^2 + 6x$.",
+   "options": [
+    "$x^2(1 + 6)$",
+    "$x(x + 6)$",
+    "$6x(x + 1)$",
+    "$x(x + 6x)$"
+   ],
+   "reponses": [
+    "$x(x + 6)$"
+   ],
+   "explication": "Le facteur commun est $x$ : $x \\times x + x \\times 6 = x(x + 6)$. « $x(x + 6x)$ » garde le $x$ dans la parenthèse : en redéveloppant on trouve $x^2 + 6x^2$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule $3x^2$ pour $x = -2$.",
+   "options": [
+    "$-12$",
+    "12",
+    "36"
+   ],
+   "reponses": [
+    "12"
+   ],
+   "explication": "Le carré d'abord : $(-2)^2 = 4$, puis $3 \\times 4 = 12$. « 36 » calcule $(3 \\times (-2))^2$ ; « $-12$ » croit que $(-2)^2 = -4$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, calcul littéral ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "l3-04",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Programme : choisir un nombre ; le multiplier par 4 ; soustraire 6 ; diviser le résultat par 2. On choisit −3. Quel est le résultat ?",
+   "options": [
+    "$-9$",
+    "$-15$",
+    "$9$",
+    "$-3$"
+   ],
+   "reponses": [
+    "$-9$"
+   ],
+   "explication": "$-3 \\times 4 = -12$ ; $-12 - 6 = -18$ ; $-18 \\div 2 = -9$. « $-3$ » fait $-12 + 6$ ; « $-15$ » ne divise que le 6 par 2.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème E, programmes de calcul ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Un prix augmente de 10 %, puis baisse de 10 %. Au total, le prix :",
+   "options": [
+    "baisse de 10 %",
+    "augmente de 1 %",
+    "baisse de 1 %",
+    "ne change pas"
+   ],
+   "reponses": [
+    "baisse de 1 %"
+   ],
+   "explication": "On multiplie les coefficients : $1{,}1 \\times 0{,}9 = 0{,}99$, soit une baisse de 1 %. « Ne change pas » croit que les pourcentages s'annulent : la baisse porte sur un prix plus grand.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Combien font 15 % de 60 ?",
+   "options": [
+    "9",
+    "90",
+    "4",
+    "45"
+   ],
+   "reponses": [
+    "9"
+   ],
+   "explication": "10 % de 60 = 6 et 5 % de 60 = 3, donc 15 % = 9. « 4 » divise 60 par 15 ; « 45 » retire 15 ; « 90 » oublie de diviser par 10.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Après une hausse de 20 %, un prix vaut 60 €. Quel était le prix de départ ?",
+   "options": [
+    "48 €",
+    "40 €",
+    "50 €",
+    "72 €"
+   ],
+   "reponses": [
+    "50 €"
+   ],
+   "explication": "Prix de départ × 1,2 = 60, donc prix de départ = $60 \\div 1{,}2 = 50$ €. « 48 € » retire 20 % de 60 : mais les 20 % portaient sur le prix de départ, pas sur 60.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, pourcentages ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "r3-04",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Combien d'heures font 1 h 15 min ?",
+   "options": [
+    "1,5 h",
+    "1,25 h",
+    "1,15 h",
+    "1,75 h"
+   ],
+   "reponses": [
+    "1,25 h"
+   ],
+   "explication": "15 min = $\\frac{15}{60}$ h = $\\frac{1}{4}$ h = 0,25 h, donc 1,25 h. « 1,15 h » écrit les minutes comme des centièmes d'heure : une heure compte 60 minutes, pas 100.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, grandeurs et conversions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Résous $\\frac{x}{3} = 4$.",
+   "options": [
+    "$x = 1$",
+    "$x = 12$",
+    "$x = \\dfrac{4}{3}$",
+    "$x = 7$"
+   ],
+   "reponses": [
+    "$x = 12$"
+   ],
+   "explication": "On multiplie les deux membres par 3 : $x = 4 \\times 3 = 12$. « $\\frac{4}{3}$ » divise au lieu de multiplier ; « 7 » ajoute 3.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Résous $2(x - 3) = 10$.",
+   "options": [
+    "$x = 2$",
+    "$x = 8$",
+    "$x = 6{,}5$"
+   ],
+   "reponses": [
+    "$x = 8$"
+   ],
+   "explication": "On divise par 2 : $x - 3 = 5$, puis $x = 8$. « 6,5 » oublie de multiplier le 3 par 2 en développant ($2x - 3 = 10$) ; « 2 » retire 3 au lieu de l'ajouter.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "e3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Quelles sont les solutions de $(2x - 6)(x + 1) = 0$ ?",
+   "options": [
+    "$6$ et $-1$",
+    "$3$ et $1$",
+    "$3$ et $-1$",
+    "$-3$ et $1$"
+   ],
+   "reponses": [
+    "$3$ et $-1$"
+   ],
+   "explication": "$2x - 6 = 0$ donne $x = 3$ ; $x + 1 = 0$ donne $x = -1$. « 6 » oublie de diviser par 2 ; « $-3$ et $1$ » se trompe de signe.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème A, équations ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Le triangle ABC est rectangle en A, avec BC = 10 et $\\cos \\widehat{ABC} = 0{,}6$. Combien mesure AB ?",
+   "options": [
+    "8",
+    "6",
+    "$\\dfrac{50}{3}$"
+   ],
+   "reponses": [
+    "6"
+   ],
+   "explication": "$\\cos \\widehat{ABC} = \\frac{AB}{BC}$, donc $AB = 10 \\times 0{,}6 = 6$. « 8 » est AC, le côté opposé ; « $\\frac{50}{3}$ » divise 10 par 0,6 au lieu de multiplier.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, cosinus ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Un triangle isocèle a un angle au sommet de 40°. Combien mesure chaque angle à la base ?",
+   "options": [
+    "70°",
+    "40°",
+    "140°",
+    "50°"
+   ],
+   "reponses": [
+    "70°"
+   ],
+   "explication": "Les deux angles à la base sont égaux et la somme vaut 180° : (180 − 40) ÷ 2 = 70°. « 140° » oublie de partager entre les deux angles.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème D, angles et triangles ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Convertis 1,2 L en cm³.",
+   "options": [
+    "1 200 cm³",
+    "12 000 cm³",
+    "120 cm³",
+    "12 cm³"
+   ],
+   "reponses": [
+    "1 200 cm³"
+   ],
+   "explication": "1 L = 1 dm³ = 1 000 cm³, donc 1,2 L = 1 200 cm³. « 120 cm³ » multiplie par 100 comme pour une aire.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, grandeurs et conversions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g3-04",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Quelle est l'aire d'un disque de rayon 3 cm ?",
+   "options": [
+    "$3\\pi$ cm²",
+    "$36\\pi$ cm²",
+    "$9\\pi$ cm²",
+    "$6\\pi$ cm²"
+   ],
+   "reponses": [
+    "$9\\pi$ cm²"
+   ],
+   "explication": "Aire = $\\pi \\times r^2 = \\pi \\times 3^2 = 9\\pi$ cm². « $6\\pi$ » est le périmètre ($2\\pi r$) ; « $36\\pi$ » met le diamètre au carré au lieu du rayon.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, périmètres, aires, volumes ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "g3-05",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On réduit un solide avec le rapport $\\frac{1}{2}$. Son volume est multiplié par :",
+   "options": [
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{8}$"
+   ],
+   "explication": "Longueurs × $k$, aires × $k^2$, volumes × $k^3$ : $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$. « $\\frac{1}{4}$ » est le rapport des aires.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème C, périmètres, aires, volumes ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Dans une classe de 25 élèves, 10 sont externes. Quel est le pourcentage d'externes ?",
+   "options": [
+    "10 %",
+    "25 %",
+    "40 %",
+    "15 %"
+   ],
+   "reponses": [
+    "40 %"
+   ],
+   "explication": "10 ÷ 25 = 0,4 = 40 %. « 10 % » prend l'effectif pour un pourcentage ; « 15 % » calcule 25 − 10.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Moyenne de 10 (coefficient 1) et de 16 (coefficient 2) ?",
+   "options": [
+    "14",
+    "13",
+    "21"
+   ],
+   "reponses": [
+    "14"
+   ],
+   "explication": "$\\frac{10 \\times 1 + 16 \\times 2}{1 + 2} = \\frac{42}{3} = 14$. « 13 » oublie les coefficients ; « 21 » divise par 2 au lieu de la somme des coefficients (3).",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, statistiques ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "s3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Un sac contient 4 boules rouges et 6 vertes. On tire une boule. Probabilité qu'elle ne soit pas rouge ?",
+   "options": [
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{2}{5}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{3}{5}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{5}$"
+   ],
+   "explication": "Pas rouge = verte : 6 sur 10, soit $\\frac{3}{5}$ (ou $1 - \\frac{2}{5}$). « $\\frac{2}{5}$ » est la probabilité de tirer une rouge ; « $\\frac{2}{3}$ » divise 4 rouges par 6 vertes au lieu du total.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, probabilités ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On a $f(x) = x^2 - 3$. Que vaut $f(-2)$ ?",
+   "options": [
+    "$7$",
+    "$-7$",
+    "$1$"
+   ],
+   "reponses": [
+    "$1$"
+   ],
+   "explication": "$(-2)^2 = 4$, puis $4 - 3 = 1$. « $-7$ » croit que $(-2)^2 = -4$ ; « 7 » ajoute 3 au lieu de le retirer.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une fonction linéaire $f$ vérifie $f(4) = 10$. Que vaut $f(6)$ ?",
+   "options": [
+    "60",
+    "12",
+    "15"
+   ],
+   "reponses": [
+    "15"
+   ],
+   "explication": "$f(x) = ax$ avec $a = 10 \\div 4 = 2{,}5$, donc $f(6) = 2{,}5 \\times 6 = 15$. « 12 » ajoute 2 (l'écart des $x$) au résultat : une fonction linéaire multiplie, elle n'ajoute pas.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, fonctions ; automatismes DNB (oct. 2025)"
+  },
+  {
+   "id": "f3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Tableau de valeurs de f : pour x = 0 ; 1 ; 2, on a f(x) = 3 ; 5 ; 7. Quelle formule convient ?",
+   "options": [
+    "$f(x) = 3x + 2$",
+    "$f(x) = 5x$",
+    "$f(x) = 2x + 3$",
+    "$f(x) = x + 3$"
+   ],
+   "reponses": [
+    "$f(x) = 2x + 3$"
+   ],
+   "explication": "$f(0) = 3$ donne $b = 3$ ; $f$ augmente de 2 quand $x$ augmente de 1 : $a = 2$. Vérifie : $2 \\times 2 + 3 = 7$. « $3x + 2$ » échange $a$ et $b$.",
+   "source": "BO n° 31 du 30/07/2020, cycle 4, thème B, lecture graphique ; automatismes DNB (oct. 2025)"
+  }
+ ],
+ "meta": {
+  "client": "",
+  "date": "2026-12-21",
+  "version": "1",
+  "document_source": "programme de mathématiques du cycle 4 (BO n° 31 du 30/07/2020), en vigueur en 3e en 2026-2027, et liste indicative d'automatismes du DNB (octobre 2025)",
+  "licence": "Usage personnel et familial. Reproduction et revente interdites."
+ }
+}

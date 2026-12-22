@@ -8,3 +8,9 @@
 **Tu dois remplir** : dans `config.js`, ton e-mail, 3 liens Stripe et 2 liens Tally. Dans les 3 pages légales, tous les `[À COMPLÉTER]` en rouge : nom, adresse, SIRET, téléphone, médiateur de la consommation (obligatoire, payant), prestataires, dates.
 **À décider** : les prix ; « remboursé si pas livré en 24 h » ; 80 pages par cours ; validité 6 mois ; délai de livraison des packs.
 **À signaler au moteur** : `demo.html` charge Google Fonts et KaTeX depuis des CDN (adresse IP envoyée à Google, sujet RGPD). Elle n'a pas de lien retour vers le site. Elle compte 40 questions (la page d'accueil le précise).
+
+## Agent CORRECTIONS (21/12/2026) : arrêté sur changement de cap (pas de vente pour l'instant)
+**Changé** : rien. L'arrêt est arrivé pendant la lecture, avant toute modification. site/ et contenu/ sont restés tels quels, sans fichier à moitié écrit.
+**Laissé de côté (vente)** : les points 1 à 4 de RELECTURE-CROISEE.md : case de renonciation et e-mail de confirmation, modèle de facture, médiateur, grille de prix (config.js montre encore 15 / 39 / 69 €).
+**Laissé de côté (hors vente, à relancer si besoin)** : « sous 48 h » et « environ 100 questions » partout ; vidéos collège sans #6eme ni #5eme ; renvois vers des pages qui existent ; Brevet Automatismes « bientôt disponible » ; bloc IA de confidentialite.html.
+**Constat** : packs/brevet-automatismes/ n'existe pas encore. Aucune démo brevet n'a été faite.

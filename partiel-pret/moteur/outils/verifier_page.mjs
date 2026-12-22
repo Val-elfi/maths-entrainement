@@ -3,8 +3,12 @@
 // « hors-ligne » : toute requête réseau est bloquée (vérifie le mode autonome, sans CDN).
 // Répond à 3 questions (juste, faux, juste), vérifie score, mode erreurs, sauvegarde locale,
 // clavier, onglet Résumé, rendu KaTeX, absence d'erreur console ; prend des captures.
+// Puis : partiel blanc chronométré (horloge accélérée page.clock), version imprimable
+// (emulateMedia print + page.pdf → impression.pdf), accessibilité (focus visible, texte ≥ 13 px,
+// 390 px sans débordement sur chaque vue).
 import { createRequire } from 'node:module';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -20,6 +24,9 @@ mkdirSync(captures, { recursive: true });
 // Les bonnes réponses sont lues dans le fichier lui-même (bloc « const D=… »).
 const html = readFileSync(fichier, 'utf8');
 const D = JSON.parse(html.match(/const D=(\{.*?\});\n/s)[1]);
+// Nombre de formules attendues dans le résumé : lu dans le HTML source (marche pour tout pack).
+const resumeSource = (html.match(/<div class="wrap" id="resume">([\s\S]*?)<\/div><\/section>/) || ['', ''])[1];
+const formulesResume = (resumeSource.replace(/\\\$/g, '').match(/\$/g) || []).length > 0;
 
 const verifs = [];
 const ok = (cond, msg) => { verifs.push([!!cond, msg]); if (!cond) console.error('ÉCHEC : ' + msg); };
@@ -29,8 +36,9 @@ const navigateur = await chromium.launch({ proxy });
 const erreursConsole = [];
 const requetesReseau = [];
 
-async function nouvellePage(contexte) {
+async function nouvellePage(contexte, avant) {
   const page = await contexte.newPage();
+  if (avant) await avant(page);
   await page.route(/^https?:/, r => { requetesReseau.push(r.request().url()); return horsLigne ? r.abort() : r.continue(); });
   page.on('console', m => { if (m.type() === 'error') erreursConsole.push(m.text()); });
   page.on('pageerror', e => erreursConsole.push(String(e)));
@@ -48,6 +56,39 @@ async function repondre(page, juste) {
 }
 
 const score = page => page.$eval('#score', e => e.textContent.trim());
+
+// Éléments qui dépassent à droite de l'écran (hors conteneurs défilants et formules).
+const debordements = page => page.evaluate(() => {
+  const W = document.documentElement.clientWidth, out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (!el.getClientRects().length || el.closest('.katex')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.right <= W + 1 || r.width === 0) continue;
+    let p = el.parentElement, defile = false;
+    while (p && p !== document.body) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') { defile = true; break; } p = p.parentElement; }
+    if (!defile) out.push(`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${el.className} (${Math.round(r.right)} px)`);
+  }
+  return out.slice(0, 5);
+});
+// Texte visible écrit en moins de 13 px (indices et exposants des formules KaTeX exclus).
+const petitsTextes = page => page.evaluate(() => {
+  const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const n = w.currentNode, el = n.parentElement;
+    if (!n.textContent.trim() || !el || el.closest('.katex') || !el.getClientRects().length) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 12.95) out.push(`${el.tagName.toLowerCase()}.${el.className} ${fs}px « ${n.textContent.trim().slice(0, 20)} »`);
+  }
+  return out.slice(0, 5);
+});
+// Partiel blanc : position → indice de la question du pack (attribut data-i de la carte).
+async function xrepondre(page, juste) {
+  const i = +(await page.getAttribute('#x-card', 'data-i'));
+  const q = D.qs[i];
+  const choix = juste ? q.a : [[...q.o.keys()].find(k => !q.a.includes(k))];
+  for (const o of choix) await page.click(`#x-card .opt[data-xo="${o}"]`);
+  return i;
+}
 
 try {
   const contexte = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: horsLigne });
@@ -86,12 +127,15 @@ try {
   ok((await score(page)).startsWith('2/ 3 justes'), 'progression conservée après rechargement');
 
   // Clavier : touche 1 puis Entrée sur une question non répondue.
-  const libre = D.qs.findIndex((q, i) => i > 3 && !q.m);
-  await page.click(`.map button[data-q="${libre}"]`);
-  await page.evaluate(() => document.activeElement?.blur());
-  await page.keyboard.press('1');
-  await page.keyboard.press('Enter');
-  ok((await score(page)).includes('/ 4 justes'), 'clavier : 1 puis Entrée valide une 4e réponse');
+  const repondues = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k)).ans).map(Number), D.key);
+  const libre = D.qs.findIndex((q, i) => !repondues.includes(i) && !q.m);
+  if (libre >= 0) {
+    await page.click(`.map button[data-q="${libre}"]`);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press('1');
+    await page.keyboard.press('Enter');
+    ok((await score(page)).includes('/ 4 justes'), 'clavier : 1 puis Entrée valide une 4e réponse');
+  }
 
   // Onglet Résumé + KaTeX
   await page.click('#nav-resume');
@@ -99,12 +143,17 @@ try {
   ok(await page.locator('#v-resume').isVisible(), 'onglet Résumé visible');
   ok(await page.locator('#v-qcm').isHidden(), 'QCM masqué pendant le résumé');
   const nbKatex = await page.locator('#resume .katex').count();
-  ok(nbKatex > 20, `KaTeX rendu dans le résumé (${nbKatex} formules)`);
+  ok(!formulesResume || nbKatex > 0, `KaTeX rendu dans le résumé (${nbKatex} formules)`);
+  // Sections lues dans la page (aucune dépendance à un pack précis) : chacune a un titre et un lien.
+  const sections = await page.$$eval('#resume section[id]', l => l.map(s => s.id));
+  ok(sections.length > 0, `résumé : ${sections.length} section(s)`);
+  const liens = await page.$$eval('.secnav [data-go]', l => l.map(a => a.dataset.go));
+  ok(sections.every(id => liens.includes(id)), 'résumé : un lien de navigation par section');
   ok(await page.locator('.katex-error').count() === 0, 'aucune formule en erreur (.katex-error)');
   const dollars = await page.$eval('#resume', e => [...e.querySelectorAll('p,li,td')].filter(n => /\$/.test(n.textContent)).length);
   ok(dollars === 0, 'aucun $ brut restant dans le résumé');
   await page.screenshot({ path: `${captures}/3-resume.png` });
-  await page.locator('#r-lire').scrollIntoViewIfNeeded();
+  await page.locator(`#${sections[sections.length - 1]}`).scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${captures}/4-resume-formules.png` });
 
   // Mobile
@@ -114,8 +163,148 @@ try {
   const deborde = await pm.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   ok(!deborde, 'mobile : pas de défilement horizontal');
 
+  // Accessibilité : focus visible au clavier, aucun texte sous 13 px (bureau), chaque vue en 390 px.
+  await page.click('#nav-qcm');
+  await page.evaluate(() => document.activeElement?.blur());
+  const sansContour = [];
+  for (let k = 0; k < 8; k++) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a);
+      return { nom: a.id || a.textContent.trim().slice(0, 15), ok: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; });
+    if (!f.ok) sansContour.push(f.nom);
+  }
+  ok(sansContour.length === 0, 'focus clavier visible sur 8 éléments successifs' + (sansContour.length ? ' : ' + sansContour.join(', ') : ''));
+  for (const vue of ['qcm', 'resume', 'examen']) {
+    await page.click('#nav-' + vue);
+    const petits = await petitsTextes(page);
+    ok(petits.length === 0, `vue ${vue} : aucun texte sous 13 px` + (petits.length ? ' : ' + petits.join(' | ') : ''));
+  }
+  for (const vue of ['resume', 'examen']) {
+    await pm.click('#nav-' + vue);
+    const d = await debordements(pm);
+    ok(d.length === 0, `mobile 390 px, vue ${vue} : rien ne déborde` + (d.length ? ' : ' + d.join(' | ') : ''));
+  }
+  const dq = (await pm.click('#nav-qcm'), await debordements(pm));
+  ok(dq.length === 0, 'mobile 390 px, vue qcm : rien ne déborde' + (dq.length ? ' : ' + dq.join(' | ') : ''));
+
+  // ===== Partiel blanc, horloge accélérée =====
+  const ctxC = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: horsLigne });
+  const pc = await nouvellePage(ctxC, p => p.clock.install());
+  await pc.evaluate(() => localStorage.setItem('autre-cle', 'à garder'));
+  await pc.click('#nav-examen');
+  await pc.waitForSelector('#x-go');
+  const n10 = D.qs.length >= 10 ? 10 : D.qs.length;
+  if (await pc.locator(`#examen [data-n="${n10}"]`).count()) await pc.click(`#examen [data-n="${n10}"]`);
+  ok(await pc.locator('#examen [data-t="1"][aria-pressed="true"]').count() === 1, 'partiel blanc : 1 min par question par défaut');
+  ok(await pc.locator('#examen [data-n]').count() >= 1, 'partiel blanc : choix du nombre de questions (10/20/40)');
+  await pc.click('#x-go');
+  const N = await pc.locator('#x-map button').count();
+  ok(N === n10, `partiel blanc : ${n10} questions tirées (${N})`);
+  const reste0 = await pc.textContent('#x-reste');
+  ok(reste0 === `${String(n10).padStart(2, '0')}:00` || reste0 === `${String(n10 - 1).padStart(2, '0')}:59`, 'compte à rebours démarré : ' + reste0);
+  const tirage = [];
+  for (let k = 0; k < N; k++) { tirage.push(+(await pc.getAttribute('#x-card', 'data-i'))); if (k < N - 1) await pc.click('#x-next'); }
+  ok(new Set(tirage).size === N, 'partiel blanc : aucune question en double');
+  const niveauxTires = new Set(tirage.map(i => D.qs[i].l)), niveauxPack = new Set(D.qs.map(q => q.l));
+  ok(niveauxTires.size === Math.min(niveauxPack.size, N), `partiel blanc : tous les niveaux représentés (${niveauxTires.size}/${niveauxPack.size})`);
+  await pc.click('#x-map [data-xp="0"]');
+  await xrepondre(pc, true);
+  ok(await pc.locator('#examen .verdict').count() === 0, 'partiel blanc : aucune correction pendant l’épreuve');
+  await pc.click('#x-next');
+  await xrepondre(pc, false);
+  await pc.click('#x-next');
+  await pc.evaluate(() => document.activeElement?.blur());
+  await pc.keyboard.press('1');
+  ok(await pc.locator('#x-card .opt[aria-pressed="true"]').count() === 1, 'partiel blanc : touche 1 coche une réponse');
+  await pc.keyboard.press('1'); // décoche (multi) ou laisse cochée (unique) : on ne compte pas cette question
+  const q3 = +(await pc.getAttribute('#x-card', 'data-i'));
+  const cle = D.key, avant = await pc.evaluate(k => localStorage.getItem(k), cle);
+  await pc.clock.fastForward(Math.floor(n10 * 60000 / 2));
+  await pc.waitForTimeout(400);
+  const resteMi = await pc.textContent('#x-reste');
+  ok(resteMi.startsWith(String(Math.floor(n10 / 2) - 1).padStart(2, '0')) || resteMi.startsWith(String(Math.floor(n10 / 2)).padStart(2, '0')), 'mi-temps (horloge accélérée) : ' + resteMi);
+  ok((await pc.textContent('#nav-examen')).includes(':'), 'onglet « Partiel blanc » affiche le temps restant');
+  await pc.screenshot({ path: `${captures}/6-chrono-en-cours.png` });
+  await pc.reload({ waitUntil: 'networkidle' });
+  await pc.click('#nav-examen');
+  await pc.waitForSelector('#x-reste');
+  ok((await pc.textContent('#x-reste')) === resteMi || (await pc.textContent('#x-reste')) < resteMi,
+     'rechargement : épreuve reprise avec le même temps limite (' + await pc.textContent('#x-reste') + ')');
+  ok(await pc.locator('#x-map button.fait').count() >= 2, 'rechargement : réponses cochées conservées');
+  await pc.clock.fastForward(Math.ceil(n10 * 60000 / 2) + 2000);
+  await pc.waitForTimeout(500);
+  ok(await pc.locator('#x-note').count() === 1, 'fin du temps : copie ramassée automatiquement');
+  ok(await pc.locator('#examen [data-xo]').count() === 0 && await pc.locator('#examen .opt:not([disabled])').count() === 0,
+     'fin du temps : réponses verrouillées (aucune option cliquable)');
+  const note = await pc.textContent('#x-note');
+  const attendus = [1, 2].map(ok => String(Math.round(ok / N * 200) / 10).replace('.', ','));
+  ok(attendus.some(a => note.startsWith(a)), `note /20 : ${note} (attendu ${attendus.join(' ou ')} selon la 3e question)`);
+  ok((await pc.textContent('#x-temps')) === `${n10} min 00 s`, 'temps passé = durée totale : ' + await pc.textContent('#x-temps'));
+  const nbErr = await pc.locator('.xerr').count();
+  ok(nbErr >= N - 2 && nbErr <= N - 1, `liste des erreurs : ${nbErr} (dont questions sans réponse)`);
+  ok(await pc.locator('.xerr .verdict').count() === nbErr && await pc.locator('.xerr [data-voir]').count() === nbErr,
+     'chaque erreur a son explication et un renvoi vers le QCM');
+  await pc.screenshot({ path: `${captures}/7-chrono-resultat.png`, fullPage: false });
+  const h1 = await pc.evaluate(k => JSON.parse(localStorage.getItem(k + ':partiels')), cle);
+  ok(Array.isArray(h1) && h1.length === 1 && h1[0].cause === 'temps', 'historique : 1 essai enregistré (clé ' + cle + ':partiels)');
+  ok(await pc.evaluate(k => localStorage.getItem(k + ':chrono'), cle) === null, 'épreuve en cours effacée à la fin');
+  ok(await pc.evaluate(k => localStorage.getItem(k), cle) === avant && await pc.evaluate(() => localStorage.getItem('autre-cle')) === 'à garder',
+     'localStorage : progression du QCM et clé étrangère intactes');
+  const voir = +(await pc.getAttribute('.xerr [data-voir]', 'data-voir'));
+  await pc.click('.xerr [data-voir]');
+  ok(await pc.evaluate(() => location.hash) === '#qcm' && +(await pc.getAttribute('.map button.cur', 'data-q')) === voir,
+     'renvoi : la question ratée s’ouvre dans le QCM');
+  // 11 essais rendus tout de suite : l'historique garde les 10 derniers.
+  await pc.click('#nav-examen');
+  for (let k = 0; k < 11; k++) {
+    await pc.click('#x-new'); await pc.click('#x-go'); await pc.click('#x-rendre'); await pc.click('#x-rendre');
+  }
+  const h2 = await pc.evaluate(k => JSON.parse(localStorage.getItem(k + ':partiels')), cle);
+  ok(h2.length === 10 && h2[0].cause === 'rendu', `historique limité aux 10 derniers essais (${h2.length})`);
+  ok(await pc.locator('.xhist tbody tr').count() === 10, 'historique affiché : 10 lignes');
+  // Mobile : épreuve en cours en 390 px
+  const pmc = await nouvellePage(mobile, p => p.clock.install());
+  await pmc.click('#nav-examen'); await pmc.click('#x-go'); await pmc.waitForSelector('#x-reste');
+  const dx = await debordements(pmc);
+  ok(dx.length === 0, 'mobile 390 px, épreuve en cours : rien ne déborde' + (dx.length ? ' : ' + dx.join(' | ') : ''));
+  await pmc.screenshot({ path: `${captures}/8-mobile-chrono.png` });
+  await pmc.clock.fastForward(60 * 60000); await pmc.waitForTimeout(400);
+  const dr = await debordements(pmc);
+  ok(dr.length === 0, 'mobile 390 px, résultat : rien ne déborde' + (dr.length ? ' : ' + dr.join(' | ') : ''));
+
+  // ===== Version imprimable =====
+  await page.click('#nav-qcm');
+  await page.evaluate(() => { window.__imp = 0; window.print = () => { window.__imp++; }; });
+  await page.click('#imprimer');
+  ok(await page.evaluate(() => window.__imp) === 1, 'bouton « Imprimer / PDF » appelle window.print()');
+  await page.waitForFunction(() => document.getElementById('impression').dataset.rendu === '1');
+  await page.emulateMedia({ media: 'print' });
+  ok(await page.locator('#v-resume').isVisible() && await page.locator('#impression').isVisible(), 'impression : résumé puis questions visibles (même depuis l’onglet QCM)');
+  ok(await page.locator('nav').isHidden() && await page.locator('#v-qcm').isHidden() && await page.locator('#v-examen').isHidden(), 'impression : navigation et QCM interactif masqués');
+  ok(await page.locator('.imp-q').count() === D.qs.length && await page.locator('.imp-c').count() === D.qs.length, `impression : ${D.qs.length} questions numérotées + ${D.qs.length} corrections`);
+  ok(await page.$eval('.imp-corrige', e => getComputedStyle(e).breakBefore) === 'page', 'impression : le corrigé commence sur une nouvelle page');
+  const avecFormules = D.qs.some(q => /\$/.test(q.q + q.o.join('') + q.e));
+  ok(!avecFormules || await page.locator('#impression .katex').count() > 0, `impression : formules KaTeX rendues (${await page.locator('#impression .katex').count()})`);
+  ok(await page.locator('#impression .katex-error').count() === 0, 'impression : aucune formule en erreur');
+  const premierCorrige = await page.$eval('.imp-q', e => e.textContent);
+  ok(!premierCorrige.includes(D.qs[0].e.replace(/<[^>]+>/g, '').slice(0, 25)) || D.qs[0].e.length < 10, 'impression : pas de réponse ni d’explication dans les questions');
+  await page.screenshot({ path: `${captures}/9-impression-ecran.png`, fullPage: false });
+  const pdf = `${captures}/impression.pdf`;
+  await page.pdf({ path: pdf, format: 'A4', printBackground: true });
+  const octets = readFileSync(pdf).toString('latin1');
+  const nbPages = (octets.match(/\/Type\s*\/Page[^s]/g) || []).length;
+  ok(nbPages >= 2, `PDF : ${nbPages} pages (${Math.round(octets.length / 1024)} Ko) → ${pdf}`);
+  await page.emulateMedia({ media: 'screen' });
+  if (spawnSync('pdftoppm', ['-v']).status === 0) {
+    spawnSync('pdftoppm', ['-png', '-r', '60', '-f', '1', '-l', '1', pdf, `${captures}/10-pdf-page`]);
+    spawnSync('pdftoppm', ['-png', '-r', '60', '-f', nbPages, '-l', nbPages, pdf, `${captures}/11-pdf-derniere`]);
+  }
+
   if (horsLigne) ok(requetesReseau.length === 0, 'hors ligne : aucune requête réseau tentée' +
      (requetesReseau.length ? ' : ' + requetesReseau.join(' ') : ''));
+  // CSP : aucun script inline refusé (empreintes sha256 justes) ; KaTeX chargé.
+  ok(!erreursConsole.some(e => /Content Security Policy/i.test(e)), 'CSP : aucun script refusé');
+  ok(await page.evaluate(() => typeof katex === 'object'), 'KaTeX chargé malgré la CSP stricte');
   ok(erreursConsole.length === 0, 'aucune erreur console' + (erreursConsole.length ? ' : ' + erreursConsole.join(' | ') : ''));
 } finally {
   await navigateur.close();

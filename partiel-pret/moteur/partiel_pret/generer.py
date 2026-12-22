@@ -17,7 +17,8 @@ from typing import Any
 from . import __version__, katex
 from . import pack as P
 from .markdown import vers_html
-from .texte import proteger_formules, slug
+from .surete import analyser, echapper, nettoyer, texte_seul
+from .texte import slug
 from .valider import Options, Rapport, valider
 
 
@@ -25,6 +26,9 @@ class PackInvalide(Exception):
     def __init__(self, rapport: Rapport):
         super().__init__(rapport.texte())
         self.rapport = rapport
+
+
+_SCRIPT_PAGE = re.compile(r"<script>([^<]*?\{\{DONNEES\}\}.*?)</script>", re.S)
 
 
 def _gabarit() -> str:
@@ -49,16 +53,16 @@ def cle_stockage(pack: dict[str, Any]) -> str:
 def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
     """Format compact attendu par le JavaScript de la page (identique à la référence)."""
     return {
-        "levels": [f"Niveau {k + 1} · {n}" for k, n in enumerate(pack["niveaux"])],
+        "levels": [f"Niveau {k + 1} · {echapper(n)}" for k, n in enumerate(pack["niveaux"])],
         "qs": [
             {
                 "l": q["niveau"],
                 "m": q["multi"],
-                "q": proteger_formules(q["enonce"]),
-                "o": [proteger_formules(o) for o in q["options"]],
+                "q": nettoyer(q["enonce"]),
+                "o": [nettoyer(o) for o in q["options"]],
                 "a": q["reponses"],
-                "e": proteger_formules(q["explication"]),
-                "s": html.escape(q["source"]),
+                "e": nettoyer(q["explication"]),
+                "s": echapper(q["source"]),
             }
             for q in pack["questions"]
         ],
@@ -67,17 +71,48 @@ def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+LETTRES = "ABCDEFGHIJ"
+
+
+def html_impression(donnees: dict[str, Any]) -> str:
+    """Version imprimable (cachée à l'écran, montrée par @media print) : questions numérotées
+    avec options A, B, C…, sans réponse ; puis le « Corrigé » (nouvelle page) avec lettres, texte des
+    bonnes options et explication. Reçoit les données déjà nettoyées par donnees_qcm (surete.py),
+    donc aucun texte du pack n'arrive ici sans être passé par echapper/nettoyer.
+    La numérotation est celle du QCM (questions groupées par niveau)."""
+    qs, niveaux = donnees["qs"], donnees["levels"]
+    trefle = '<span class="clover" title="Plusieurs réponses possibles">☘</span>'
+    parties = [f"<h2>Questions d'entraînement ({len(qs)})</h2>",
+               '<p class="imp-consigne">Entoure la ou les bonnes réponses. '
+               f'{trefle}= plusieurs réponses possibles ; pas de trèfle = une seule. Le corrigé est à la fin.</p>']
+    niveau = None
+    for k, q in enumerate(qs, 1):
+        if q["l"] != niveau:
+            niveau = q["l"]
+            parties.append(f"<h3>{niveaux[niveau]}</h3>")
+        options = "".join(f"<li>{o}</li>" for o in q["o"])
+        parties.append(f'<div class="imp-q"><div class="imp-enonce"><b>{k}.</b> {trefle if q["m"] else ""}{q["q"]}</div>'
+                       f'<ol class="imp-opts">{options}</ol></div>')
+    parties.append('<div class="imp-corrige"><h2>Corrigé</h2>')
+    for k, q in enumerate(qs, 1):
+        bonnes = " ; ".join(f"<b>{LETTRES[a]}</b> — {q['o'][a]}" for a in q["a"])
+        parties.append(f'<div class="imp-c"><p><b>{k}.</b> {bonnes}</p>'
+                       f'<div class="imp-e">{q["e"]} <small>{donnees["src"]} {q["s"]}</small></div></div>')
+    parties.append("</div>")
+    return "\n".join(parties)
+
+
 def html_resume(pack: dict[str, Any]) -> str:
     sections = pack["resume"]["sections"]
-    ids = [s.get("id", f"r-{k + 1}") for k, s in enumerate(sections)]
+    ids = [echapper(s.get("id", f"r-{k + 1}")) for k, s in enumerate(sections)]
     nav = "".join(
-        f'<a href="#resume" data-go="{sid}">{proteger_formules(s.get("nav", s["titre"]))}</a>'
+        f'<a href="#resume" data-go="{sid}">{nettoyer(s.get("nav", s["titre"]))}</a>'
         for sid, s in zip(ids, sections)
     )
     corps = []
     for sid, s in zip(ids, sections):
-        contenu = vers_html(s["contenu"]) if s.get("format") == "markdown" else proteger_formules(s["contenu"])
-        corps.append(f'<section id="{sid}">\n<h2>{proteger_formules(s["titre"])}</h2>\n{contenu}\n</section>')
+        contenu = vers_html(s["contenu"]) if s.get("format") == "markdown" else nettoyer(s["contenu"])
+        corps.append(f'<section id="{sid}">\n<h2>{nettoyer(s["titre"])}</h2>\n{contenu}\n</section>')
     return f'<div class="secnav scroll">{nav}</div>\n' + "\n\n".join(corps)
 
 
@@ -87,7 +122,7 @@ _RENVOIS = {
     "section": "Les numéros renvoient aux sections de l'onglet Résumé.",
     "programme": "Les références renvoient au programme officiel de mathématiques.",
 }
-_URL_SURE = re.compile(r"^(https?://|/|\./|\.\./|#)[^\s\"'<>]*$|^[\w.-]+\.html?(#[\w-]*)?$")
+_URL_SURE = re.compile(r"^(https?://|/(?!/)|\./|\.\./|#)[^\s\"'<>]*$|^[\w.-]+\.html?(#[\w-]*)?$")
 
 
 class LienInvalide(ValueError):
@@ -97,11 +132,12 @@ class LienInvalide(ValueError):
 def lien_retour(texte: str, url: str) -> str:
     """Lien « ← … » du pied de page. Seuls http(s), chemins relatifs et ancres sont acceptés."""
     if not _URL_SURE.match(url):
-        raise LienInvalide(f"lien de retour refusé : « {url} » (http(s)://…, chemin relatif ou #ancre seulement)")
-    return f'<a href="{html.escape(url)}">{html.escape(texte)}</a>'
+        raise LienInvalide(f"lien de retour refusé : « {url} » (http(s)://…, chemin relatif ou #ancre seulement ; « //site » sans protocole refusé)")
+    return f'<a href="{echapper(url)}">{echapper(texte)}</a>'
 
 
-def html_pied(pack: dict[str, Any], pour: str | None, retour: tuple[str, str] | None = None) -> str:
+def html_pied(pack: dict[str, Any], pour: str | None, retour: tuple[str, str] | None = None,
+              autonome: bool = True) -> str:
     meta = pack["meta"]
     type_source = pack.get("type_source", "page")
     lignes = []
@@ -111,13 +147,15 @@ def html_pied(pack: dict[str, Any], pour: str | None, retour: tuple[str, str] | 
     if doc:
         pages = f" ({meta['nb_pages']} pages)" if meta.get("nb_pages") else ""
         origine = "d'après" if type_source == "programme" else "tirés uniquement de"
-        lignes.append(f"Résumé et questions {origine} « {html.escape(doc)} »{pages}. {_RENVOIS[type_source]}")
+        lignes.append(f"Résumé et questions {origine} « {echapper(doc)} »{pages}. {_RENVOIS[type_source]}")
     lignes.append('<span class="verif">Vérifie toujours avec ton cours :</span> cette page aide à réviser, '
                   "elle ne remplace ni le cours ni l'enseignant, et une erreur reste possible.")
     client = (pour if pour is not None else meta.get("client", "")).strip()
     if client:
-        lignes.append(f"Fait pour {html.escape(client)} — usage personnel.")
-    lignes.append(f"Version {html.escape(meta['version'])} · {html.escape(meta['date'])}.")
+        lignes.append(f"Fait pour {echapper(client)} — usage personnel.")
+    lignes.append(f"Version {echapper(meta['version'])} · {echapper(meta['date'])}.")
+    if autonome:
+        lignes.append(katex.MENTION_LICENCE)
     return "\n".join(f"<p>{l}</p>" for l in lignes)
 
 
@@ -133,23 +171,38 @@ def generer_html(pack: dict[str, Any], *, pour: str | None = None, forcer: bool 
     if rapport.erreurs and not forcer:
         raise PackInvalide(rapport)
     pack = P.normaliser(pack)
-    etiquette = pack.get("etiquette") or f"{pack['niveau_etudes']} · {pack['matiere']}"
-    sous_titre = pack.get("sous_titre", "")
+    if pack.get("etiquette"):
+        etiquette = nettoyer(pack["etiquette"])
+    else:
+        etiquette = f"{echapper(pack['niveau_etudes'])} · {echapper(pack['matiere'])}"
+    gabarit = _gabarit()
+    qcm = donnees_qcm(pack)
+    donnees = _json_pour_script(qcm)
+    scripts_katex = katex.scripts(autonome)
+    # CSP : empreinte sha256 de chaque script inline (KaTeX + script de la page), calculée ici.
+    script_page = _SCRIPT_PAGE.search(gabarit).group(1).replace("{{DONNEES}}", donnees)
+    empreintes = [katex.empreinte(c) for c in katex.contenus_scripts(scripts_katex) + [script_page]]
     valeurs = {
-        "TITRE_PAGE": html.escape(re.sub(r"<[^>]+>", "", pack["titre"])),
-        "DESCRIPTION": html.escape(f"Page de révision : {pack['titre']}. Résumé du cours et QCM corrigé."),
+        "TITRE_PAGE": texte_seul(pack["titre"]),
+        "DESCRIPTION": html.escape(f"Page de révision : {analyser(pack['titre']).texte}. Résumé du cours et QCM corrigé."),
         "VERSION_MOTEUR": __version__,
-        "TETE": katex.tete(autonome),
-        "SCRIPTS_KATEX": katex.scripts(autonome),
-        "ETIQUETTE": proteger_formules(etiquette),
-        "TITRE": proteger_formules(pack["titre"]),
-        "SOUS_TITRE": proteger_formules(sous_titre),
+        "TETE": katex.tete(autonome, empreintes),
+        "SCRIPTS_KATEX": scripts_katex,
+        "ETIQUETTE": etiquette,
+        "TITRE": nettoyer(pack["titre"]),
+        "SOUS_TITRE": nettoyer(pack.get("sous_titre", "")),
         "RESUME": html_resume(pack),
-        "PIED": html_pied(pack, pour, retour),
-        "DONNEES": _json_pour_script(donnees_qcm(pack)),
+        "PIED": html_pied(pack, pour, retour, autonome),
+        "IMPRESSION": html_impression(qcm),
+        "DONNEES": donnees,
     }
     # Remplacement en une passe : un {{NOM}} écrit dans le contenu n’est jamais réinterprété.
-    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valeurs[m.group(1)], _gabarit())
+    page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valeurs[m.group(1)], gabarit)
+    # Garde-fou : chaque script inline de la page doit avoir son empreinte dans la CSP.
+    inconnus = [c for c in katex.contenus_scripts(page) if katex.empreinte(c) not in empreintes]
+    if inconnus:
+        raise RuntimeError(f"{len(inconnus)} script(s) inline sans empreinte CSP : gabarit modifié ?")
+    return page
 
 
 def generer_fichier(entree: str | Path, sortie: str | Path, **kwargs: Any) -> Path:

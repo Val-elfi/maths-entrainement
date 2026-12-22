@@ -1,7 +1,8 @@
 # Partiel Prêt — le moteur
 
 Un cours en PDF → une page de révision en **un seul fichier HTML** : résumé du cours + QCM corrigé
-(4 niveaux, trèfle ☘ pour les choix multiples, « revoir mes erreurs », sauvegarde automatique).
+(4 niveaux, trèfle ☘ pour les choix multiples, « revoir mes erreurs », sauvegarde automatique),
+**partiel blanc chronométré** et **version imprimable / PDF** avec corrigé.
 La page marche **sans Internet** et n'envoie rien à personne.
 
 Démo : ouvrir `exemples/demo.html` dans un navigateur.
@@ -28,13 +29,16 @@ python -m partiel_pret extraire cours.pdf -o texte.json
 `texte.json`, enregistrer la réponse dans `pack.json`.
 
 **3. Contrôler le pack** — dit en français ce qui est faux (réponse impossible, formule mal fermée,
-page qui n'existe pas…) :
+page qui n'existe pas, explication qui cite « la dernière option » alors que les options sont mélangées,
+énoncé « Même graphe : … » sans ses données…) :
 
 ```bash
 python -m partiel_pret valider pack.json --texte texte.json
 ```
 
 Si « BLOQUÉ » : recoller le rapport à Claude (« corrige exactement ces points »), puis recommencer.
+Avant livraison : `valider --strict` (les points « à vérifier » bloquent aussi, et chaque formule est
+rendue par le vrai KaTeX si `node` est installé).
 
 **4. Fabriquer la page** — avec le prénom de l'élève en bas de page :
 
@@ -53,9 +57,30 @@ python -m pytest -q
 
 Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`) avant toute livraison.
 
+## Dans la page
+
+- **Partiel blanc** (onglet du même nom) : 10, 20 ou 40 questions (20 par défaut) tirées au hasard dans
+  tous les niveaux et mélangées ; 30 s, 1 min (défaut) ou 2 min par question. Rien n'est corrigé avant la
+  fin ; à la fin du temps les réponses sont verrouillées et la copie est ramassée. Résultat : note /20,
+  temps passé, réussite par niveau, chaque erreur avec son explication et un bouton « Revoir dans le QCM ».
+  Les 10 derniers essais restent sur l'appareil (localStorage, rien n'est envoyé). Un rechargement de la
+  page en pleine épreuve la reprend avec le même temps limite.
+- **Imprimer / PDF** (bouton, ou Ctrl+P depuis n'importe quel onglet) : le résumé, puis les questions
+  numérotées avec leurs options A, B, C… sans réponse, puis une page « Corrigé » (lettres, réponses,
+  explications, source). Les formules s'impriment. Pour un PDF : choisir « Enregistrer au format PDF ».
+- **Clavier** : 1 à 6 cocher ; Entrée valider puis suivante ; ← → précédente / suivante ; Tab et Espace
+  pour tous les boutons (contour de focus visible) ; Ctrl+P imprimer. Liste dans « Raccourcis clavier »
+  sous la carte des questions.
+
 ## Bon à savoir
 
 - Les questions citent leur page : l'élève vérifie dans son cours.
 - Chaque page dit « Vérifie toujours avec ton cours » : une erreur reste possible.
 - Niveaux acceptés : 6e, 5e, 4e, 3e, 2nde, 1re, Tle, L1, L2, L3, M1, M2.
+- Sécurité : le pack peut être écrit par une IA à partir d'un document reçu. Tout texte passe par
+  `partiel_pret/surete.py` (liste blanche : quelques balises, aucun attribut sauf `class`), et la page
+  n'exécute que ses propres scripts (CSP à empreintes sha256).
+- Vérifier une page dans Chromium : `node outils/verifier_page.mjs page.html captures/ hors-ligne`
+  (Playwright ; marche pour tout pack ; teste aussi le partiel blanc avec une horloge accélérée,
+  l'impression avec un vrai PDF `captures/impression.pdf`, le focus, les tailles de texte et le mobile).
 - Détails techniques : `CARTE.md`. Format du pack : `schema/pack.schema.json`.

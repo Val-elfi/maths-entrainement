@@ -98,20 +98,14 @@ def accolades_equilibrees(formule: str) -> bool:
     return niveau == 0
 
 
-def proteger_formules(s: str) -> str:
-    """Échappe <, > et & à l'intérieur des formules seulement.
+def formule_html(seg: Segment) -> str:
+    """Une formule prête pour la page : délimiteurs gardés, <, > et & échappés.
 
-    Le texte autour reste du HTML. Sans ça, « $a<b$ » casserait la page
-    (le navigateur lirait « <b » comme une balise).
+    Sans ça, « $a<b$ » casserait la page (le navigateur lirait « <b » comme une balise).
+    Seul endroit où une formule est écrite dans la page (surete.py et markdown.py l'appellent).
     """
-    morceaux = []
-    for seg in decouper(s):
-        if seg.maths:
-            d = "$$" if seg.affiche else "$"
-            morceaux.append(d + html.escape(seg.texte, quote=False) + d)
-        else:
-            morceaux.append(seg.texte)
-    return "".join(morceaux)
+    d = "$$" if seg.affiche else "$"
+    return d + html.escape(seg.texte, quote=False) + d
 
 
 def hors_formules(s: str) -> str:

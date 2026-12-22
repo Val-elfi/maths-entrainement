@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 FORMAT = "partiel-pret/pack@1"
 MAX_OPTIONS = 6  # le clavier de la page gère les touches 1 à 6
@@ -48,6 +48,43 @@ CHAMPS_META = {
     "nb_pages": int, "auteur": str, "licence": str,
 }
 OBLIGATOIRES_META = ("date", "version")
+
+
+# Nature d'un champ affiché : « libelle » (texte simple, échappé), « html » (liste blanche, surete.py),
+# « markdown » (converti par markdown.py, qui échappe tout).
+LIBELLE, HTML, MARKDOWN = "libelle", "html", "markdown"
+META_AFFICHES = ("document_source", "client", "version", "date")
+
+
+def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]:
+    """(où, nom, valeur, nature) pour CHAQUE texte du pack qui finit dans la page.
+
+    Liste unique partagée par le validateur et par les tests de sûreté : un champ ajouté ici est
+    contrôlé partout. À appeler sur un pack dont la structure est valide.
+    """
+    for nom in ("titre", "sous_titre", "etiquette"):
+        if isinstance(pack.get(nom), str):
+            yield "en-tête", nom, pack[nom], HTML
+    for nom in ("matiere", "niveau_etudes"):
+        yield "en-tête", nom, pack[nom], LIBELLE
+    for k, n in enumerate(pack["niveaux"]):
+        yield "niveaux", f"niveau {k + 1}", n, LIBELLE
+    for nom in META_AFFICHES:
+        if isinstance(pack["meta"].get(nom), str):
+            yield "meta", nom, pack["meta"][nom], LIBELLE
+    for k, s in enumerate(pack["resume"]["sections"]):
+        ou = f"résumé, section {k + 1}"
+        yield ou, "titre", s["titre"], HTML
+        if "nav" in s:
+            yield ou, "nav", s["nav"], HTML
+        yield ou, "contenu", s["contenu"], MARKDOWN if s.get("format") == "markdown" else HTML
+    for i, q in enumerate(pack["questions"]):
+        ou = f"question {i + 1}"
+        yield ou, "énoncé", q["enonce"], HTML
+        for k, o in enumerate(q["options"]):
+            yield ou, f"option {k + 1}", o, HTML
+        yield ou, "explication", q["explication"], HTML
+        yield ou, "source", str(q["source"]), LIBELLE
 
 
 class PackIllisible(Exception):

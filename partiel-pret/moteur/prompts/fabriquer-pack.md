@@ -41,6 +41,9 @@ SORTIE : un seul objet JSON, rien autour, avec :
 - "questions": environ 100 (25 par niveau ; collège : 15 à 20 par niveau). Chaque question :
   {"niveau": 0-3, "multi": true|false, "enonce", "options": [3 à 5 textes, 6 max],
    "reponses": [texte EXACT de chaque bonne option, copié-collé], "explication", "source"}.
+  OBLIGATOIRE : « reponses » contient le TEXTE de l'option, jamais son numéro. Avec des options
+  ["1", "2", "3", "4"], la réponse « 3 » s'écrit "3" (texte), pas 2 ni 3 (indices) : le validateur
+  refuse ou signale toute réponse en indice sur des options numériques.
 - "meta": {"client": prénom ou "", "date": "AAAA-MM-JJ", "version": "1",
   "document_source": titre du cours ou « Programme de [niveau] », "nb_pages": nombre de pages}.
 
@@ -64,6 +67,12 @@ CHAQUE QUESTION
 - Pas de « toutes les réponses » / « aucune réponse ». Pas d'options en double.
 - "explication" : 1 ou 2 phrases. Pourquoi la bonne est bonne ET d'où vient le piège principal
   (ex. « 1,8 = b·x̄, il faut le retrancher »). Pour un calcul : le calcul en une ligne.
+- JAMAIS d'option désignée par sa PLACE (« la dernière option », « la 3e est … », « le 2e choix »,
+  « réponse B », « les deux suivantes ») : la page MÉLANGE les options, la place ne veut rien dire.
+  Citer le piège par son contenu : « « $e^{-3t}$ » oublie le facteur $a$ ». Le contrôle bloque (erreur).
+- Chaque question se suffit à elle-même : en partiel blanc et dans « revoir mes erreurs », les questions
+  sont tirées au hasard. Pas de « Même graphe : … », « Avec la même matrice… », « Reprendre l'exemple… »
+  sans redonner les données (arcs, matrice, valeurs) dans l'énoncé. Contrôle « à vérifier », bloquant en --strict.
 - "source" : mode cours = numéro(s) de page ou diapo où l'élève vérifie (« 12 », « 12-13 », « 5, 9 ») ;
   mode programme = partie du programme (« BO 2019, 1re spé, Second degré »).
 - Ne pas répéter une même question avec d'autres mots. Couvrir tout le cours, pas seulement le début.
@@ -73,6 +82,11 @@ CHAQUE QUESTION
 - Formules entre $…$ (LaTeX), décimales à la française : $0{,}6$. Toujours un nombre PAIR de $.
   Un « < » ou « > » de comparaison va DANS une formule : $a<b$.
 - HTML permis dans questions/explications : <b>, <i>, <code>, <sub>, <sup>, <br>. Rien d'autre.
+  Résumé en HTML : en plus <p>, <ul>/<ol>/<li>, <table>…<td>, <div>, <span>, <small>, <h3>.
+  AUCUN attribut sauf class (pas de style, href, title, on…). AUCUN commentaire <!-- -->.
+  Chaque balise ouverte est fermée. Jamais de $ à l'intérieur d'une balise.
+- Libellés (matière, niveau d'études, noms des niveaux, source) : texte simple, sans HTML.
+- LaTeX : seulement des commandes connues de KaTeX ; \left et \right par paires ; pas de \href ni \url.
 
 ADAPTER AU NIVEAU SCOLAIRE
 - 6e – 5e : vocabulaire du quotidien, nombres entiers et décimaux simples, fractions simples.
