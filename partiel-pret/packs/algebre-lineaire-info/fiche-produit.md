@@ -17,8 +17,10 @@ expliquée, et les exemples viennent de l'informatique.
 ## Le périmètre (ce qui est sourcé)
 Le supérieur n'a pas de programme national. Le périmètre reprend les thèmes communs aux maquettes publiques
 de 3 établissements, relevées le 21/12/2026 (détail et liens dans `catalogue/programmes.md`) :
-- [S14] Université Grenoble Alpes, licence informatique : L1 « intro à l'algèbre linéaire », « algèbre et
-  géométrie élémentaires » ; L2 « diagonalisation, formes quadratiques », « algèbre et arithmétique » ;
+- [S14] Université Grenoble Alpes, licence informatique (PDF relu le 23/12/2026) : L1 « introduction à
+  l'algèbre linéaire » (MAT201), « langage mathématique, algèbre et géométrie élémentaires » (MAT101) ;
+  L2 « algèbre et arithmétique » (MAT309, Grenoble), « diagonalisation, forme quadratique et séries de
+  Fourier » (MAT454, parcours info-MIAGE de Valence) ;
 - [S15] Paris Nanterre, MIASHS parcours MIAGE : L2 « algèbre S3 », « algèbre linéaire pour l'informatique »
   et « algèbre et optimisation » (S4) (maquette de 2022) ;
 - [S16] Paris Dauphine-PSL, L3 MIAGE S5 : « analyse de données » (pour les moindres carrés).
@@ -29,7 +31,7 @@ son thème. Les formes quadratiques ne sont pas traitées.
 ## Ce que contient la page
 **Onglet Résumé : 10 fiches méthode**
 1. Systèmes linéaires et pivot de Gauss (opérations permises, tableau « nombre de solutions », paramètre, cas de F2)
-2. Calcul matriciel (produit, non-commutativité, transposée, inverse 2 × 2 et Gauss-Jordan, puissances, trace)
+2. Calcul matriciel (notations du pack, produit, non-commutativité, transposée, inverse 2 × 2 et Gauss-Jordan, puissances, trace)
 3. Déterminant (2 × 2, 3 × 3, tableau des opérations sur les lignes, propriétés, aire et volume)
 4. Espaces vectoriels et sous-espaces (critère, contre-exemples, dimensions usuelles, somme et intersection)
 5. Familles libres, génératrices, bases, dimension, rang (coordonnées dans une base, compléter en base)
@@ -38,7 +40,7 @@ son thème. Les formes quadratiques ne sont pas traitées.
 8. Valeurs propres et diagonalisation (polynôme caractéristique, sous-espaces propres, critères, puissances)
 9. Algèbre linéaire en informatique (graphismes 2D/3D et coordonnées homogènes ; Markov et PageRank ;
    codes correcteurs sur F2 ; moindres carrés)
-10. À retenir (11 pièges classiques et leur bonne règle, réflexes de QCM, périmètre)
+10. À retenir (11 pièges classiques et leur bonne règle, réflexes de vérification, périmètre)
 
 **Onglet QCM : 120 questions en 4 niveaux de 30**
 | Niveau | Nom | Ce qu'on travaille |
@@ -63,7 +65,7 @@ son thème. Les formes quadratiques ne sont pas traitées.
 - 57 questions avec une matrice dans l'énoncé ou dans les options (KaTeX), aucune image.
 
 **Fonctions de la page** (moteur commun) : score, carte des 120 questions, mode « revoir mes erreurs »,
-« À revoir aujourd'hui » (révision espacée), partiel blanc chronométré, impression / PDF (53 pages avec
+« À revoir aujourd'hui » (révision espacée), partiel blanc chronométré, impression / PDF (54 pages avec
 corrigé), sauvegarde dans le navigateur, clavier, téléphone, formules KaTeX, fonctionne hors ligne.
 
 ## Qualité et limites (à dire honnêtement)
@@ -77,7 +79,8 @@ corrigé), sauvegarde dans le navigateur, clavier, téléphone, formules KaTeX, 
 - Les explications (texte) ne sont pas vérifiées par script : relecture humaine à faire.
 - Pas encore relu par un enseignant ni testé par des étudiants.
 - Les conventions varient d'un cours à l'autre (vecteurs en ligne ou en colonne pour Markov et l'infographie,
-  sens de la matrice de passage, notation rg ou rang) : la page le signale et fixe la convention dans chaque énoncé.
+  sens de la matrice de passage, notation rg ou rang) : la fiche 2 donne les notations du pack (vecteurs en colonne) et
+  chaque énoncé concerné rappelle sa convention (Markov en ligne, PageRank et coordonnées homogènes en colonne).
 - Aucune promesse de note : c'est un outil d'entraînement.
 
 ## 5 visuels à faire (pour plus tard)

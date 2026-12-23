@@ -352,3 +352,86 @@ def test_page_suivi_et_index_dans_le_script(pack_valide):
         assert morceau in GABARIT, morceau
     d = json.loads(re.search(r"const D=(\{.*?\});\n", generer_html(pack_valide), re.S).group(1))
     assert d["t"] == "Pack de test" and d["et"] == "L1 · Maths"
+
+
+# ---------- Accessibilité 1.4 : lecture des formules, réglages, structure, contrastes ----------
+
+@pytest.mark.parametrize("tex,attendu", [
+    ("0{,}77", "0,77"),
+    ("x^2+1", "x au carré plus 1"),
+    (r"\hat{y}=a+bx", "y chapeau égale a plus b x"),
+    (r"\frac{1}{2}", "1 sur 2"),
+    (r"\dfrac{a+b}{2}", "fraction a plus b sur 2 fin de fraction"),
+    (r"\sqrt[3]{8}=2", "racine cubique de 8 égale 2"),
+    ("u_{n+1}=2u_n", "u indice n plus 1 fin d'indice égale 2 u indice n"),
+    (r"\sum_{i=1}^{n} x_i", "somme pour i égale 1 à n x indice i"),
+    (r"\lim_{x\to 0}\frac{\sin x}{x}=1", "limite quand x tend vers 0 fraction sinus x sur x fin de fraction égale 1"),
+    (r"A^{\top}", "A transposée"),
+    (r"\begin{pmatrix}1&2\\3&4\end{pmatrix}", "matrice de 2 lignes, ligne 1: 1, 2; ligne 2: 3, 4; fin de matrice"),
+    (r"\operatorname{cov}(x,y)", "cov parenthèse x, y fin de parenthèse"),
+    (r"\binom{n}{k}", "k parmi n"),
+    (r"x \in [0;1]", "x appartient à crochet 0; 1 crochet"),
+    (r"\text{si } x>0", "si x supérieur à 0"),
+    (r"\commandeinconnue{x}", "commandeinconnue x"),
+    (r"\frac{1", "1 sur"),  # formule abîmée : jamais d'erreur
+])
+def test_parler_formule_en_francais(tex, attendu):
+    """Nom accessible d'une formule dans un bouton / un titre : Chromium ignore le MathML dans ces noms."""
+    assert js(f"return PP.parler({json.dumps(tex)})") == attendu
+
+
+def test_reglages_lecture_tolerante():
+    r = js("return [PP.reglages(null),PP.reglages({touches:false,x:1}),PP.reglages('texte'),PP.reglages([1])]")
+    assert r[0] == {"v": 1} and r[1] == {"touches": False, "x": 1, "v": 1}
+    assert r[2] is None and r[3] is None  # valeur étrangère : jamais écrasée
+
+
+def test_page_accessible_structure(pack_valide):
+    """Questions = titres de niveau 2 focalisables ; options nommées « Réponse k : … » (coche et numéro cachés) ;
+    état après correction en toutes lettres ; focus jamais perdu ; annonces ; touches 1 à 6 désactivables."""
+    for morceau in ('role="heading" aria-level="2" id="q-titre" tabindex="-1"', 'id="x-q-titre"', 'aria-level="4"',
+                    '<span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">',
+                    '<span class="k" aria-hidden="true">', "aria-keyshortcuts", "etatOpt(", "'ta réponse, juste'",
+                    "focaliser('next','verdict')", "focaliser('q-titre')", "focaliser('x-q-titre')",
+                    'id="x-annonce" role="status" aria-live="polite"', "annoncer(direVerdict(i))",
+                    'role="timer"', '<span class="sr">Temps restant : </span>', "aria-current=\"true\"",
+                    'id="touches"', "!touches())return", "'partiel-pret:reglages'", 'id="x-tt"', "facteur()",
+                    "m.setAttribute('aria-label',PP.parler(", 'role="group" aria-label="${q.m?'):
+        assert morceau in GABARIT, morceau
+    page = generer_html(pack_valide)
+    assert '<span class="clover" aria-hidden="true">☘</span><span class="sr">Trèfle </span>' in page
+    assert 'title="Plusieurs réponses possibles">☘</span>\'' not in GABARIT  # ☘ jamais lu seul
+    assert "<p class=\"qtext\">" not in GABARIT
+
+
+def _couleurs_theme():
+    racine = re.search(r":root\{color-scheme:light dark;([^}]*)\}", GABARIT).group(1)
+    racine += ";" + re.search(r":root\{(--red-txt:[^}]*)\}", GABARIT).group(1)
+    clair, sombre = {}, {}
+    for nom, a, b in re.findall(r"--([\w-]+):light-dark\((#[0-9a-f]{3,6}),(#[0-9a-f]{3,6})\)", racine):
+        clair[nom], sombre[nom] = a, b
+    return clair, sombre
+
+
+def _contraste(a, b):
+    def lum(h):
+        h = h.lstrip("#")
+        h = "".join(c * 2 for c in h) if len(h) == 3 else h
+        v = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        v = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    l1, l2 = lum(a), lum(b)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+@pytest.mark.parametrize("theme", [0, 1], ids=["clair", "sombre"])
+def test_contrastes_texte_aa(theme):
+    """WCAG 1.4.3 (texte ≥ 4,5:1) pour chaque couleur de texte sur chaque fond où elle est écrite, thèmes clair et sombre."""
+    c = _couleurs_theme()[theme]
+    paires = [("ink", "bg"), ("ink", "panel"), ("mute", "bg"), ("mute", "panel"), ("slate", "bg"), ("slate", "panel"),
+              ("red", "bg"), ("red-txt", "bg"), ("red-txt", "panel"), ("ok", "bg"), ("ok", "okbg"), ("ko", "bg"),
+              ("ko", "kobg"), ("bg", "slate"), ("bg", "ink"), ("bg", "ok"), ("bg", "ko")]
+    faibles = [(t, f, round(_contraste(c[t], c[f]), 2)) for t, f in paires if _contraste(c[t], c[f]) < 4.5]
+    assert not faibles, faibles
+    tab = re.search(r"\.tab\{background:light-dark\((#[0-9a-f]+),(#[0-9a-f]+)\)\}", GABARIT).groups()
+    assert _contraste("#ffffff", tab[theme]) >= 4.5  # étiquette blanche sur rouge (13 px gras)

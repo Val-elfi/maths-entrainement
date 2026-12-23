@@ -81,7 +81,12 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
   explications, source). Les formules s'impriment. Pour un PDF : choisir « Enregistrer au format PDF ».
 - **Clavier** : 1 à 6 cocher ; Entrée valider puis suivante ; ← → précédente / suivante ; Tab et Espace
   pour tous les boutons (contour de focus visible) ; Ctrl+P imprimer. Liste dans « Raccourcis clavier »
-  sous la carte des questions.
+  sous la carte des questions, avec une case pour couper les touches 1 à 6 (commande vocale, lecteur d'écran).
+- **Accessibilité** (version 1.4, WCAG 2.2 AA visé) : chaque question est un titre, chaque réponse est lue
+  « Réponse 2 : … » (formules dites en français : « x au carré plus 1 »), le verdict est annoncé, le focus suit
+  (Valider → Suivante → question suivante), contrastes AA en clair et en sombre, rien n'est coupé au zoom 400 %
+  (tableaux et formules larges défilent). Partiel blanc : case **Tiers-temps** (un tiers de temps en plus).
+  Détails, limites (pas encore testé avec un vrai lecteur d'écran ni Firefox) et tests : `ACCESSIBILITE.md`.
 
 ## Bon à savoir
 
@@ -98,5 +103,6 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
   n'exécute que ses propres scripts (CSP à empreintes sha256).
 - Vérifier une page dans Chromium : `node outils/verifier_page.mjs page.html captures/ hors-ligne`
   (Playwright ; marche pour tout pack ; teste aussi le partiel blanc avec une horloge accélérée,
-  l'impression avec un vrai PDF `captures/impression.pdf`, le focus, les tailles de texte et le mobile).
+  l'impression avec un vrai PDF `captures/impression.pdf`, le focus, les tailles de texte, le mobile et
+  l'accessibilité ; avec `AXE_CORE=/chemin/axe.min.js`, ajoute un passage axe-core sur chaque vue).
 - Détails techniques : `CARTE.md`. Format du pack : `schema/pack.schema.json`.

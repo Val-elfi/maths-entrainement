@@ -107,7 +107,8 @@ def vers_html(source: str) -> str:
             while i < len(lignes) and lignes[i].lstrip().startswith("|"):
                 corps.append(_cellules(lignes[i]))
                 i += 1
-            th = "".join(f"<th>{en_ligne(c)}</th>" for c in entete)
+            # Case d'en-tête vide (coin d'un tableau à double entrée) : <td>, pas un <th> sans nom (WCAG 1.3.1).
+            th = "".join(f"<th>{en_ligne(c)}</th>" if c.strip() else "<td></td>" for c in entete)
             tr = "".join("<tr>" + "".join(f"<td>{en_ligne(c)}</td>" for c in r) + "</tr>" for r in corps)
             sortie.append(f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>')
             continue

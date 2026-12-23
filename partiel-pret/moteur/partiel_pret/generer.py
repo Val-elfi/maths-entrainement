@@ -50,6 +50,42 @@ def cle_stockage(pack: dict[str, Any]) -> str:
     return f"partiel-pret:{slug(pack['titre'])}:{empreinte}"
 
 
+_BALISE_TABLE = re.compile(r"<table\b|</table>")
+_DEJA_DEFILANT = '<div class="scroll">'
+_TH_VIDE = re.compile(r"<th>(\s*)</th>")
+
+
+def tableaux_accessibles(fragment: str) -> str:
+    """Tableaux d'un HTML déjà nettoyé (résumé, énoncé, explication) :
+    - chaque tableau de premier niveau dans <div class="scroll"> (défilement horizontal propre au tableau) : sinon,
+      à 320 px (zoom 400 %), un tableau large dépasse et sa fin est coupée (body{overflow-x:clip}) — WCAG 1.4.10 ;
+      tableau déjà dans un tel conteneur (Markdown) : inchangé ;
+    - case d'en-tête vide (coin d'un tableau à double entrée) → <td> : un <th> sans nom gêne la lecture des
+      en-têtes par les lecteurs d'écran (WCAG 1.3.1)."""
+    fragment = _TH_VIDE.sub(r"<td>\1</td>", fragment)
+    morceaux, pos, prof, enveloppe = [], 0, 0, False
+    for m in _BALISE_TABLE.finditer(fragment):
+        morceaux.append(fragment[pos:m.start()])
+        pos = m.end()
+        if m.group(0) != "</table>":
+            if prof == 0:
+                enveloppe = not "".join(morceaux).rstrip().endswith(_DEJA_DEFILANT)
+                if enveloppe:
+                    morceaux.append(_DEJA_DEFILANT)
+            prof += 1
+            morceaux.append(m.group(0))
+        else:
+            morceaux.append(m.group(0))
+            prof = max(0, prof - 1)
+            if prof == 0 and enveloppe:
+                morceaux.append("</div>")
+                enveloppe = False
+    morceaux.append(fragment[pos:])
+    if enveloppe:  # tableau jamais fermé : on referme quand même le conteneur
+        morceaux.append("</div>")
+    return "".join(morceaux)
+
+
 def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
     """Format compact attendu par le JavaScript de la page (identique à la référence)."""
     return {
@@ -58,10 +94,10 @@ def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
             {
                 "l": q["niveau"],
                 "m": q["multi"],
-                "q": nettoyer(q["enonce"]),
+                "q": tableaux_accessibles(nettoyer(q["enonce"])),
                 "o": [nettoyer(o) for o in q["options"]],
                 "a": q["reponses"],
-                "e": nettoyer(q["explication"]),
+                "e": tableaux_accessibles(nettoyer(q["explication"])),
                 "s": echapper(q["source"]),
             }
             for q in pack["questions"]
@@ -131,7 +167,7 @@ def html_resume(pack: dict[str, Any]) -> str:
     )
     corps = []
     for sid, s in zip(ids, sections):
-        contenu = vers_html(s["contenu"]) if s.get("format") == "markdown" else nettoyer(s["contenu"])
+        contenu = vers_html(s["contenu"]) if s.get("format") == "markdown" else tableaux_accessibles(nettoyer(s["contenu"]))
         corps.append(f'<section id="{sid}">\n<h2>{nettoyer(s["titre"])}</h2>\n{contenu}\n</section>')
     return f'<div class="secnav scroll">{nav}</div>\n' + "\n\n".join(corps)
 

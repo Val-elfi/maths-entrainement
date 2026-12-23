@@ -21,10 +21,10 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 
 # Périmètre : intitulés d'UE des maquettes publiques (catalogue/programmes.md, section 3 « Supérieur »).
-UGA_L1 = "[S14] UGA, licence info L1 « intro à l'algèbre linéaire »"
-UGA_GEO = "[S14] UGA, licence info L1 « algèbre et géométrie élémentaires »"
-UGA_DIAG = "[S14] UGA, licence info L2 « diagonalisation, formes quadratiques »"
-UGA_ARI = "[S14] UGA, licence info L2 « algèbre et arithmétique »"
+UGA_L1 = "[S14] UGA, licence info L1 « introduction à l'algèbre linéaire » (MAT201)"
+UGA_GEO = "[S14] UGA, licence info L1 « langage mathématique, algèbre et géométrie élémentaires » (MAT101)"
+UGA_DIAG = "[S14] UGA, licence info-MIAGE L2 à Valence « diagonalisation, forme quadratique et séries de Fourier » (MAT454)"
+UGA_ARI = "[S14] UGA, licence info-MIAGE L2 à Grenoble « algèbre et arithmétique » (MAT309)"
 NANT_ALG = "[S15] Paris Nanterre, MIAGE L2 « algèbre S3 »"
 NANT_ALI = "[S15] Paris Nanterre, MIAGE L2 « algèbre linéaire pour l'informatique » (S4)"
 NANT_OPT = "[S15] Paris Nanterre, MIAGE L2 « algèbre et optimisation » (S4)"
@@ -294,7 +294,7 @@ Q("e1-01", 1, "ev", r"Quelle est la dimension du sous-espace $F = \{(x, y, z) \i
 Q("e1-02", 1, "ev", r"Lequel de ces ensembles de matrices $2 \times 2$ est un sous-espace vectoriel de $\mathcal{M}_2(\mathbb{R})$ ?",
   "les matrices de trace nulle",
   ["les matrices inversibles", "les matrices de déterminant nul", "les matrices à coefficients positifs ou nuls"],
-  rf"La trace est linéaire : $\mathrm{{tr}}(A + B) = \mathrm{{tr}}\,A + \mathrm{{tr}}\,B$ et $\mathrm{{tr}}(\lambda A) = \lambda\,\mathrm{{tr}}\,A$, donc les matrices de trace nulle forment un sous-espace (le noyau de la trace). Les inversibles ne contiennent pas la matrice nulle. Les matrices de déterminant nul ne sont pas stables par somme : ${mi([[1, 0], [0, 0]])} + {mi([[0, 0], [0, 1]])} = I_2$. Les coefficients positifs ne sont pas stables par multiplication par $-1$.")
+  rf"La trace est linéaire : $\operatorname{{tr}}(A + B) = \operatorname{{tr}}\,A + \operatorname{{tr}}\,B$ et $\operatorname{{tr}}(\lambda A) = \lambda\,\operatorname{{tr}}\,A$, donc les matrices de trace nulle forment un sous-espace (le noyau de la trace). Les inversibles ne contiennent pas la matrice nulle. Les matrices de déterminant nul ne sont pas stables par somme : ${mi([[1, 0], [0, 0]])} + {mi([[0, 0], [0, 1]])} = I_2$. Les coefficients positifs ne sont pas stables par multiplication par $-1$.")
 
 Q("f1-01", 1, "fam", r"Dans la base $\big((1, 1), (1, -1)\big)$ de $\mathbb{R}^2$, quelles sont les coordonnées du vecteur $(3, 1)$ ?",
   v(2, 1), [v(3, 1), v(1, 2), v(4, 2)],
@@ -343,13 +343,13 @@ Q("p1-03", 1, "vp", r"$A$ est une matrice réelle carrée de taille $n$. Quelles
 Q("g1-01", 1, "geo", rf"On applique d'abord la rotation $R = {R90}$ (quart de tour direct), puis la symétrie $S = {SX}$ par rapport à l'axe des abscisses. Quelle est la matrice de la transformation obtenue ?",
   m([[0, -1], [-1, 0]]), [m([[0, 1], [1, 0]]), m([[1, -1], [1, -1]]), m([[0, 1], [-1, 0]])],
   rf"« D'abord $R$, puis $S$ » s'écrit $S \circ R$, de matrice $SR = {mi([[0, -1], [-1, 0]])}$ : la matrice appliquée en premier est à DROITE. On vérifie : $(1, 0) \mapsto (0, 1) \mapsto (0, -1)$. ${mi([[0, 1], [1, 0]])}$ est $RS$ (ordre inversé : symétrie puis rotation). ${mi([[1, -1], [1, -1]])}$ est $R + S$, qui n'est pas une composition. ${mi([[0, 1], [-1, 0]])}$ est la rotation d'angle $-\frac{{\pi}}{{2}}$ : elle envoie $(1, 0)$ sur $(0, -1)$ elle aussi, mais $(0, 1)$ sur $(1, 0)$ au lieu de $(-1, 0)$.")
-Q("g1-02", 1, "geo", r"En infographie, on représente le point $(x, y)$ par $(x, y, 1)$ (coordonnées homogènes) pour écrire une translation comme un produit matriciel. Quelle matrice réalise la translation de vecteur $(3, -2)$ ?",
+Q("g1-02", 1, "geo", rf"En infographie, on représente le point $(x, y)$ par la colonne ${coli('x', 'y', 1)}$ (coordonnées homogènes) pour écrire une translation comme un produit matriciel : l'image est $M {coli('x', 'y', 1)}$. Quelle matrice $M$ réalise la translation de vecteur $(3, -2)$ ?",
   m([[1, 0, 3], [0, 1, -2], [0, 0, 1]]), [m([[1, 0, 0], [0, 1, 0], [3, -2, 1]]), m([[3, 0, 0], [0, -2, 0], [0, 0, 1]]), m([[1, 0, -3], [0, 1, 2], [0, 0, 1]])],
-  rf"${mi([[1, 0, 3], [0, 1, -2], [0, 0, 1]])} {coli('x', 'y', 1)} = {coli('x + 3', 'y - 2', 1)}$ : la translation est dans la dernière colonne. La matrice avec $3, -2$ sur la dernière ligne est la transposée (convention des vecteurs en ligne, pas celle de l'énoncé) : elle donne $(x, y, 3x - 2y + 1)$. La matrice diagonale $3, -2, 1$ est un changement d'échelle, pas une translation. Celle avec $-3$ et $2$ est la translation inverse.")
+  rf"${mi([[1, 0, 3], [0, 1, -2], [0, 0, 1]])} {coli('x', 'y', 1)} = {coli('x + 3', 'y - 2', 1)}$ : la translation est dans la dernière colonne. La matrice avec $3, -2$ sur la dernière ligne est la transposée : elle serait la bonne avec des vecteurs en ligne (image $(x, y, 1)M$, convention de certains logiciels), mais pas ici, où $M$ multiplie une colonne : elle donne $(x, y, 3x - 2y + 1)$. La matrice diagonale $3, -2, 1$ est un changement d'échelle, pas une translation. Celle avec $-3$ et $2$ est la translation inverse.")
 
 Q("k1-01", 1, "markov", rf"Une chaîne de Markov à deux états a pour matrice de transition $P = {P_MARKOV}$ {CONV_MARKOV}. Quelle est sa loi stationnaire $\pi$ (loi telle que $\pi P = \pi$) ?",
   lig(F(5, 6), F(1, 6)), [lig(F(1, 2), F(1, 2)), lig(F(1, 6), F(5, 6)), lig(F(9, 14), F(5, 14))],
-  r"$\pi = (p, 1 - p)$ et $\pi P = \pi$ donne $0{,}9p + 0{,}5(1 - p) = p$, soit $0{,}5 = 0{,}6p$, $p = \frac{5}{6}$. L'état 1 (« disponible ») est le plus stable, il garde la plus grande part. « $(\frac{1}{2} ; \frac{1}{2})$ » suppose la loi uniforme : $\pi P = (0{,}7 ; 0{,}3) \neq \pi$. « $(\frac{1}{6} ; \frac{5}{6})$ » inverse les deux états. « $(\frac{9}{14} ; \frac{5}{14})$ » normalise la colonne 1 de $P$ $(0{,}9 ; 0{,}5)$, ce qui n'a pas de sens.")
+  r"$\pi = (p, 1 - p)$ et $\pi P = \pi$ donne $0{,}9p + 0{,}5(1 - p) = p$, soit $0{,}5 = 0{,}6p$, $p = \frac{5}{6}$. L'état 1 (« disponible ») est le plus stable, il garde la plus grande part. « $(\frac{1}{2} ; \frac{1}{2})$ » suppose la loi uniforme : $\pi P = (0{,}7 ; 0{,}3) \neq \pi$ ; c'est aussi ce que donne l'équation en colonne $P\pi = \pi$, que la loi uniforme vérifie toujours (lignes de somme 1), d'où l'importance de la convention. « $(\frac{1}{6} ; \frac{5}{6})$ » inverse les deux états. « $(\frac{9}{14} ; \frac{5}{14})$ » prend la colonne 1 de $P$, $(0{,}9 ; 0{,}5)$, ramenée à une somme 1 : une colonne de $P$ n'est pas une loi (ses coefficients viennent de deux états de départ différents) ; on vérifie $\pi P \neq \pi$.")
 Q("c1-01", 1, "f2", r"Code de parité : à un mot de 3 bits, on ajoute à la fin un 4e bit égal à la somme des 3 bits dans $\mathbb{F}_2$ (ainsi la somme des 4 bits vaut 0). Quel est le mot codé de 101 ?",
   "1010", ["1011", "1012", "0101"],
   r"$1 + 0 + 1 = 0$ dans $\mathbb{F}_2$ (deux 1 s'annulent) : on ajoute 0, d'où 1010, dont la somme des bits vaut bien 0. « 1011 » rend la somme impaire (parité inverse) ou prend le OU logique des bits. « 1012 » calcule la somme dans les entiers : un bit vaut 0 ou 1. « 0101 » place le bit de contrôle en tête et décale le mot, alors que l'énoncé l'ajoute à la fin.")
@@ -445,14 +445,14 @@ Q("p2-02", 2, "vp", rf"Avec $A = {mi([[1, 2], [2, 1]])} = PDP^{{-1}}$, $D = {mi(
 Q("p2-03", 2, "vp", rf"Pour $A = {mi([[2, 1], [0, 2]])}$, quelles affirmations sont vraies ?",
   [r"2 est la seule valeur propre de $A$", r"le sous-espace propre associé à 2 est une droite", r"$A$ est inversible"],
   [r"$A$ est diagonalisable", r"$(0, 1)$ est un vecteur propre de $A$"],
-  rf"$A$ est triangulaire, de valeur propre double 2. $A - 2I = {mi([[0, 1], [0, 0]])}$ est de rang 1, donc $E_2 = \ker(A - 2I) = \mathrm{{Vect}}\big((1, 0)\big)$ : une droite. $\det A = 4 \neq 0$ : inversible. « Diagonalisable » : il faudrait une base de vecteurs propres, mais ils sont tous sur une seule droite (sinon $A$ serait $2I$). « $(0, 1)$ » : $A(0, 1) = (1, 2)$, non proportionnel.")
+  rf"$A$ est triangulaire, de valeur propre double 2. $A - 2I = {mi([[0, 1], [0, 0]])}$ est de rang 1, donc $E_2 = \ker(A - 2I) = \operatorname{{Vect}}\big((1, 0)\big)$ : une droite. $\det A = 4 \neq 0$ : inversible. « Diagonalisable » : il faudrait une base de vecteurs propres, mais ils sont tous sur une seule droite (sinon $A$ serait $2I$). « $(0, 1)$ » : $A(0, 1) = (1, 2)$, non proportionnel.")
 
-Q("g2-01", 2, "geo", r"En coordonnées homogènes ($(x, y)$ représenté par $(x, y, 1)$), on applique d'abord la rotation d'angle $\frac{\pi}{2}$ de centre $O$, puis la translation de vecteur $(2, 0)$. Quelle est la matrice de la transformation obtenue ?",
+Q("g2-01", 2, "geo", r"En coordonnées homogènes ($(x, y)$ représenté par la colonne $X = (x, y, 1)$, l'image par une matrice $M$ étant $MX$), on applique d'abord la rotation d'angle $\frac{\pi}{2}$ de centre $O$, puis la translation de vecteur $(2, 0)$. Quelle est la matrice de la transformation obtenue ?",
   m([[0, -1, 2], [1, 0, 0], [0, 0, 1]]), [m([[0, -1, 0], [1, 0, 2], [0, 0, 1]]), m([[0, 1, 2], [-1, 0, 0], [0, 0, 1]]), m([[0, 1, 0], [-1, 0, 0], [2, 0, 1]])],
-  rf"$(x, y) \mapsto (-y, x)$ puis $\mapsto (-y + 2, x)$ : produit $TR$ (la rotation, appliquée d'abord, est à droite). La matrice avec 2 sur la ligne 2 est $RT$ : translater d'abord puis tourner fait aussi tourner le vecteur de translation, devenu $(0, 2)$. ${mi([[0, 1, 2], [-1, 0, 0], [0, 0, 1]])}$ tourne dans le sens indirect (angle $-\frac{{\pi}}{{2}}$). ${mi([[0, 1, 0], [-1, 0, 0], [2, 0, 1]])}$ est la transposée de la bonne : convention des vecteurs en ligne, pas celle de l'énoncé.")
+  rf"$(x, y) \mapsto (-y, x)$ puis $\mapsto (-y + 2, x)$ : produit $TR$ (la rotation, appliquée d'abord, est à droite). La matrice avec 2 sur la ligne 2 est $RT$ : translater d'abord puis tourner fait aussi tourner le vecteur de translation, devenu $(0, 2)$. ${mi([[0, 1, 2], [-1, 0, 0], [0, 0, 1]])}$ tourne dans le sens indirect (angle $-\frac{{\pi}}{{2}}$). ${mi([[0, 1, 0], [-1, 0, 0], [2, 0, 1]])}$ est la transposée de la bonne : elle conviendrait avec des vecteurs en ligne (image $XM$), pas avec la convention de l'énoncé.")
 Q("g2-02", 2, "geo", rf"Une application linéaire du plan a pour matrice ${mi([[3, 1], [2, 2]])}$. Un triangle d'aire 2 a une image d'aire :",
-  "8", ["10", "32", "16"],
-  r"Une application linéaire multiplie les aires par $|\det|$ : ici $\det = 3 \times 2 - 1 \times 2 = 4$, donc $2 \times 4 = 8$. « 10 » multiplie par la trace $3 + 2 = 5$. « 32 » multiplie par $\det^2 = 16$. « 16 » multiplie par la somme des coefficients, 8.")
+  "8", ["10", "32", "4"],
+  r"Une application linéaire multiplie les aires par $|\det|$ : ici $\det = 3 \times 2 - 1 \times 2 = 4$, donc $2 \times 4 = 8$. « 10 » multiplie par la trace $3 + 2 = 5$. « 32 » multiplie par $\det^2 = 16$. « 4 » est le facteur $|\det|$ seul : il faut encore le multiplier par l'aire de départ, 2.")
 
 Q("k2-01", 2, "markov", rf"Chaîne de Markov de matrice de transition $P = {P_MARKOV}$ {CONV_MARKOV}. On part de l'état 1. Quelle est la probabilité d'être dans l'état 2 après exactement 2 étapes ?",
   "0,14", ["0,01", "0,2", "0,86"],
@@ -543,7 +543,7 @@ Q("a3-03", 3, "al", r"$f : \mathbb{R}^4 \to \mathbb{R}^3$ est linéaire de rang 
 
 Q("b3-01", 3, "mb", r"$A$ et $B = P^{-1}AP$ sont deux matrices semblables ($P$ inversible). Laquelle de ces quantités n'est PAS toujours la même pour $A$ et pour $B$ ?",
   "la diagonale", ["la trace", "le déterminant", "le rang"],
-  rf"Trace, déterminant et rang ne dépendent que de l'endomorphisme, pas de la base : $\mathrm{{tr}}(P^{{-1}}AP) = \mathrm{{tr}}(APP^{{-1}}) = \mathrm{{tr}}\,A$, $\det(P^{{-1}}AP) = \det A$, et multiplier par une matrice inversible ne change pas le rang. La diagonale, elle, change : avec $A = {mi([[1, 2], [0, 3]])}$ et $P = {mi([[1, 0], [2, 1]])}$, $P^{{-1}}AP = {mi([[5, 2], [-4, -1]])}$ : diagonale $(5, -1)$ au lieu de $(1, 3)$, alors que la trace (4), le déterminant (3) et le rang (2) sont conservés.")
+  rf"Trace, déterminant et rang ne dépendent que de l'endomorphisme, pas de la base : $\operatorname{{tr}}(P^{{-1}}AP) = \operatorname{{tr}}(APP^{{-1}}) = \operatorname{{tr}}\,A$, $\det(P^{{-1}}AP) = \det A$, et multiplier par une matrice inversible ne change pas le rang. La diagonale, elle, change : avec $A = {mi([[1, 2], [0, 3]])}$ et $P = {mi([[1, 0], [2, 1]])}$, $P^{{-1}}AP = {mi([[5, 2], [-4, -1]])}$ : diagonale $(5, -1)$ au lieu de $(1, 3)$, alors que la trace (4), le déterminant (3) et le rang (2) sont conservés.")
 Q("b3-02", 3, "mb", r"$T$ est la transposition $M \mapsto M^T$ sur $\mathcal{M}_2(\mathbb{R})$. Quelle est sa matrice dans la base $(E_{11}, E_{12}, E_{21}, E_{22})$, où $E_{ij}$ a un seul coefficient non nul, égal à 1, en ligne $i$ et colonne $j$ ?",
   m([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]),
   [m([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]), m([[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]]), m([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]])],
@@ -588,7 +588,7 @@ SECTIONS = [
 - **Écriture matricielle** : $AX = b$ ; matrice augmentée $(A \mid b)$, une ligne par équation, colonnes dans l'ordre des inconnues.
 - **Opérations permises** (elles ne changent pas les solutions) : échanger deux lignes ; multiplier une ligne par un réel **non nul** ; $L_i \leftarrow L_i + c\,L_j$ ($j \neq i$). On applique l'opération **aux deux membres** (piège : oublier de multiplier le second membre).
 - **Pivot de Gauss** : on élimine colonne par colonne jusqu'à une forme échelonnée, puis on **remonte** (dernière équation d'abord). Un **pivot nul** n'est pas un blocage : on échange avec une ligne plus bas.
-- **Nombre de solutions** : 0, 1 ou une infinité, jamais 2. Une ligne $0 = c$ avec $c \neq 0$ : aucune solution. Sinon : $r$ = nombre de pivots (le rang), $n - r$ inconnues libres.
+- **Nombre de solutions** : 0, 1 ou une infinité, jamais 2. Une ligne $0 = c$ avec $c \neq 0$ : aucune solution. Sinon, avec $n$ inconnues et $r$ = nombre de pivots (le rang) : $n - r$ inconnues libres.
 
 | Situation après échelonnement | Solutions (dans $\mathbb{R}$) |
 |---|---|
@@ -602,6 +602,7 @@ SECTIONS = [
 - **Toujours vérifier** la solution dans **toutes** les équations.
 """),
     ("r-mat", "2. Matrices", "2. Calcul matriciel : produit, transposée, inverse", r"""
+- **Notations du pack** : un vecteur $(x, y)$ est identifié à la **colonne** $\begin{pmatrix} x \\ y \end{pmatrix}$, et $A(x, y)$ désigne le produit de $A$ par cette colonne ; $A^T$ = transposée (souvent notée ${}^t\!A$ en cours) ; $\operatorname{rg}$ = rang ; $\ker f$ = noyau (souvent $\operatorname{Ker} f$) ; $\operatorname{Im} f$ = image ; $\operatorname{tr}$ = trace ; $\mathbb{F}_2 = \{0, 1\}$ avec $1 + 1 = 0$. Seules exceptions, dites dans l'énoncé : les lois des chaînes de Markov, écrites en ligne.
 - **Produit** $AB$ défini si (colonnes de $A$) = (lignes de $B$) : $(n \times p)(p \times q) = n \times q$. Coefficient : $(AB)_{ij} = \sum_k A_{ik}B_{kj}$ (ligne de $A$ × colonne de $B$).
 - **Pas commutatif** : $AB \neq BA$ en général, donc $(A + B)^2 = A^2 + AB + BA + B^2$. Multiplier **à droite** agit sur les colonnes, **à gauche** sur les lignes.
 - **Diviseurs de zéro** : $AB = 0$ ou $A^2 = 0$ n'impose pas $A = 0$ (matrices nilpotentes).
@@ -644,7 +645,7 @@ SECTIONS = [
 - **Rang d'une famille** = dimension de l'espace engendré = rang de la matrice des vecteurs (en colonnes) = nombre de pivots. « Aucun n'est multiple d'un autre » ne prouve pas qu'une famille de 3 vecteurs est libre ($\cos^2 + \sin^2 - 1 = 0$).
 - **Coordonnées dans une base** : résoudre $a_1 u_1 + \dots + a_n u_n = x$ (système de matrice $P$, les $u_i$ en colonnes), c'est-à-dire $X' = P^{-1}X$ — et non $PX$.
 - **Compléter en base** : ajouter un vecteur hors de $\operatorname{Vect}(u_1, \dots, u_k)$, vérifier avec un déterminant non nul.
-- **Rang d'une matrice** = rang de ses colonnes = rang de ses lignes ; $\operatorname{rg}(A^T A) = \operatorname{rg}\,A$ ; $\operatorname{rg}(uv^T) = 1$ ; $\operatorname{rg}(AB) \leq \min(\operatorname{rg}\,A, \operatorname{rg}\,B)$.
+- **Rang d'une matrice** = rang de ses colonnes = rang de ses lignes ; $\operatorname{rg}(A^T A) = \operatorname{rg}\,A$ pour $A$ **réelle** (faux sur $\mathbb{F}_2$ : $A = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ donne $A^TA = 1 + 1 = 0$) ; $\operatorname{rg}(uv^T) = 1$ si $u$ et $v$ sont non nuls ; $\operatorname{rg}(AB) \leq \min(\operatorname{rg}\,A, \operatorname{rg}\,B)$.
 """),
     ("r-al", "6. Applications linéaires", "6. Applications linéaires : noyau, image, théorème du rang", r"""
 - **Linéaire** : $f(\lambda u + \mu v) = \lambda f(u) + \mu f(v)$. En coordonnées : chaque composante est une combinaison $ax + by + \dots$, sans constante ni produit ni carré. Toujours $f(0) = 0$.
@@ -679,16 +680,16 @@ SECTIONS = [
 **Graphismes 2D/3D**
 - Rotation d'angle $\theta$ : $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ ; en 3D autour de $Oz$, on ajoute une ligne et une colonne $(0, 0, 1)$. Symétrie d'axe $Ox$ : $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ ; changement d'échelle : diagonale.
 - **Composer** : « d'abord $R$, puis $S$ » = $SR$ (la première appliquée est à droite). Deux symétries axiales donnent une rotation.
-- **Coordonnées homogènes** : $(x, y) \to (x, y, 1)$ ; la translation de vecteur $(a, b)$ devient la matrice $3 \times 3$ avec $a, b$ dans la dernière colonne. Translater puis tourner ≠ tourner puis translater.
+- **Coordonnées homogènes** : $(x, y) \to (x, y, 1)$ ; la translation de vecteur $(a, b)$ devient la matrice $3 \times 3$ avec $a, b$ dans la dernière colonne (point écrit en colonne, image $MX$). Translater puis tourner ≠ tourner puis translater. **Attention** : certains logiciels écrivent les points en ligne ($XM$) ; tout est alors transposé et l'ordre des produits s'inverse.
 
 **Chaînes de Markov et PageRank**
 - Matrice de transition $P$ (lignes de somme 1) ; loi en ligne : $\pi_{n+1} = \pi_n P$ ; $P(X_k = j \mid X_0 = i) = (P^k)_{ij}$.
 - Loi stationnaire : $\pi P = \pi$ et somme des $\pi_i$ égale à 1 (vecteur propre pour la valeur propre 1).
-- PageRank : $r = Mr$ (colonnes de $M$ : poids d'une page réparti entre ses liens sortants) ; avec amortissement $d$ : $r = \frac{1 - d}{n}\mathbf{1} + d\,Mr$. Ce n'est ni le nombre de liens entrants, ni sortants.
+- PageRank : $r = Mr$ (colonne $j$ de $M$ : poids de la page $j$ réparti entre ses liens sortants) ; avec amortissement $d$ et $n$ pages : $r = \frac{1 - d}{n}\mathbf{1} + d\,Mr$, où $\mathbf{1}$ est la colonne de $n$ uns. Ce n'est ni le nombre de liens entrants, ni sortants. **Convention** : $M$ est stochastique en **colonnes** et $r$ est une colonne ; c'est la transposée de la matrice de transition $P$ du surfeur (stochastique en lignes) : $r = Mr$ équivaut à $r^T = r^T P$.
 
 **Codes correcteurs** (calculs dans $\mathbb{F}_2$)
 - $\mathbb{F}_2 = \{0, 1\}$, $1 + 1 = 0$ (XOR). Code $C = \ker H$ : $\dim C = n - \operatorname{rg}\,H$, et $C$ contient $2^{\dim C}$ mots.
-- Bit de parité : somme des bits = 0. Hamming (7, 4) : la colonne $j$ de $H$ est $j$ en binaire ; le syndrome $Hy$ donne la position de l'erreur (syndrome nul : pas d'erreur détectée).
+- Bit de parité : somme des bits = 0. Hamming (7, 4) : la colonne $j$ de $H$ est $j$ en binaire ; s'il y a au plus une erreur, le syndrome $Hy$ donne sa position (syndrome nul : pas d'erreur détectée).
 
 **Moindres carrés**
 - Système surdéterminé $AX \approx Y$ : on résout les **équations normales** $A^T A X = A^T Y$. Droite $y = ax + b$ : $A^T A = \begin{pmatrix} \sum x_i^2 & \sum x_i \\ \sum x_i & n \end{pmatrix}$.
@@ -709,9 +710,9 @@ SECTIONS = [
 | $\dim \ker f = \operatorname{rg} f$ | $\dim \ker f + \operatorname{rg} f$ = dimension de départ |
 | sur $\mathbb{F}_2$ : $1 + 1 = 1$ ou 2 | $1 + 1 = 0$ |
 
-**Réflexes de QCM** : vérifier les tailles avant de multiplier ; tester la solution dans **toutes** les équations ; vérifier un inverse par $AA^{-1} = I$ ; contrôler qu'une loi de probabilité a une somme égale à 1 ; contrôler trace et déterminant d'une diagonalisation.
+**Réflexes de vérification** (à écrire sur la copie : un partiel d'algèbre linéaire est le plus souvent rédigé) : vérifier les tailles avant de multiplier ; tester la solution dans **toutes** les équations ; vérifier un inverse par $AA^{-1} = I$ ; contrôler qu'une loi de probabilité a une somme égale à 1 ; contrôler trace et déterminant d'une diagonalisation.
 
-**Périmètre de ce pack** (pas de programme national dans le supérieur) : thèmes communs aux maquettes publiques de licence informatique et MIAGE de l'université Grenoble Alpes [S14] (intro à l'algèbre linéaire, algèbre et géométrie élémentaires, diagonalisation), de Paris Nanterre [S15] (algèbre S3, algèbre linéaire pour l'informatique S4) et de Paris Dauphine-PSL [S16] (analyse de données), relevées le 21/12/2026. Ces maquettes donnent des noms d'UE ; le découpage en chapitres, les questions et les exemples sont écrits par nous. Le contenu de ton propre cours peut différer : **vérifie toujours avec ton cours** (notations $\operatorname{rg}$ ou $\mathrm{rang}$, convention des vecteurs en ligne ou en colonne pour Markov et les coordonnées homogènes, sens de la matrice de passage).
+**Périmètre de ce pack** (pas de programme national dans le supérieur) : thèmes communs aux maquettes publiques de licence informatique et MIAGE de l'université Grenoble Alpes [S14] (introduction à l'algèbre linéaire et algèbre et géométrie élémentaires en L1 ; algèbre et arithmétique, ou diagonalisation et forme quadratique à Valence, en L2), de Paris Nanterre [S15] (algèbre S3, algèbre linéaire pour l'informatique S4) et de Paris Dauphine-PSL [S16] (analyse de données, en L3), relevées le 21/12/2026 (la maquette de Nanterre date de 2022). Ces maquettes donnent des noms d'UE ; le découpage en chapitres, les questions et les exemples sont écrits par nous. Le contenu de ton propre cours peut différer : **vérifie toujours avec ton cours** (notations $\operatorname{rg}$ ou $\mathrm{rang}$, convention des vecteurs en ligne ou en colonne pour Markov et les coordonnées homogènes, sens de la matrice de passage).
 """),
 ]
 

@@ -2,13 +2,14 @@
 
 **Choix** : rang 6 de `catalogue/gamme.md` ; périmètre = maquettes publiques [S14]-[S16] de `catalogue/programmes.md` (tronc commun L1-L2, point 3), citées dans la référence de chaque question (libellé « Référence : » du moteur).
 **Fait** : `construire_pack.py` → `pack.json` original : 10 fiches, 120 questions (4 × 30), 13 trèfles ☘ (11 %), 57 avec matrices ; exemples d'info (transformations 2D/3D, coordonnées homogènes, Markov, PageRank, parité et Hamming sur F2, moindres carrés, Fibonacci).
-**Fait** : `algebre-lineaire-info.html` (autonome, hors ligne, sans prénom, « ← Accueil » vers ../index.html), `fiche-produit.md` (contenu seul, ni prix ni vente), captures + PDF de 53 pages dans `captures/`.
+**Fait** : `algebre-lineaire-info.html` (autonome, hors ligne, sans prénom, « ← Accueil » vers ../index.html), `fiche-produit.md` (contenu seul, ni prix ni vente), captures + PDF de 54 pages dans `captures/`.
 **Règle respectée** : aucun cours d'enseignant ni dossier privé lu ; aucun manuel, sujet ni cours en ligne copié.
 **Vérifié (calculs)** : `verifier_calculs.py` (sympy exact, données ressaisies) : 120/120 questions recalculées option par option, aucune « à relire » ; affirmations testées sur matrices symboliques, contre-exemples ou grilles exhaustives ; mutation 352/352 détectées ; `--fausser d1-01` le montre.
 **Vérifié (moteur)** : `valider --strict` : 0 erreur, 0 « à vérifier » ; `verifier_page.mjs` hors ligne : 84/84 (captures dans mon dossier).
 **Vérifié (affichage)** : les 120 questions ouvertes et corrigées à 390 px et 1280 px : aucun débordement, aucune erreur KaTeX (script de contrôle hors dépôt).
 **Captures regardées** : QCM, résumé, mobile, PDF p. 1, Hamming (mobile), PageRank, projection (mobile), transposition 4 × 4 (mobile), homogènes, fiches déterminant et informatique.
 **Corrigé** : `\mathrm{rg} f` affiché « rgf » → `\operatorname` ; gras Markdown contenant une formule (non rendu) ; famille de 3 vecteurs de R⁴ qui débordait sur téléphone (e2-02) ; renvoi « le dernier » refusé par le validateur.
-**Pas vérifié** : contenu réel des UE (noms seulement ; Nanterre date de 2022) ; explications relues par moi seul ; ni enseignant ni étudiants ; Firefox/Safari.
-**Limites** : formes quadratiques non traitées ; pas de figure (transformations décrites par leurs matrices) ; conventions fixées dans chaque énoncé (Markov en ligne, homogènes en colonne, X = PX').
+**Relecture tierce** (23/12/2026, agent relecteur, `../RELECTURE-ORIGINAUX.md` § 8) : 90/120 questions + 10 fiches ; 0 bloquant ; 1 important corrigé (g1-02, g2-01 : convention colonne des coordonnées homogènes absente de l'énoncé, le distracteur « transposée » était juste avec des vecteurs en ligne) ; mineurs corrigés (g2-02, k1-01, notations du pack en fiche 2, PageRank = transposée de Markov en fiche 9, hypothèses « A réelle », « u, v non nuls », intitulés UGA exacts : MAT454 est à Valence) ; 3 mineurs laissés. Après corrections : vérificateur 120/120, mutation 352/352, `valider --strict` OK, `verifier_page` 84/84, PDF 54 pages.
+**Pas vérifié** : contenu réel des UE (les maquettes, relues le 23/12, ne donnent que les intitulés ; Nanterre date de 2022) ; ni enseignant ni étudiants ; Firefox/Safari.
+**Limites** : formes quadratiques non traitées ; pas de figure (transformations décrites par leurs matrices) ; conventions écrites dans les énoncés concernés (Markov en ligne, homogènes et PageRank en colonne, X = PX') et rassemblées en fiche 2.
 **À décider** : relecture humaine avant diffusion ; lien depuis `../index.html` (non modifié ici).

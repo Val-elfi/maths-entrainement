@@ -21,6 +21,7 @@ RACINE = ICI.parent
 
 # (dossier du pack.json, page HTML relative à packs/index.html, démo ?)
 PAGES = [
+    (ICI / "sixieme-fractions-decimaux" / "pack.json", "sixieme-fractions-decimaux/sixieme-fractions-decimaux.html", False),
     (ICI / "brevet-automatismes" / "pack.json", "brevet-automatismes/brevet-automatismes.html", False),
     (ICI / "premiere-automatismes" / "pack.json", "premiere-automatismes/premiere-automatismes.html", False),
     (ICI / "terminale-spe" / "pack.json", "terminale-spe/terminale-spe.html", False),

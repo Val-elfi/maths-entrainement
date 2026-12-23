@@ -5,11 +5,15 @@
 // clavier, onglet Résumé, rendu KaTeX, absence d'erreur console ; prend des captures.
 // Puis : partiel blanc chronométré (horloge accélérée page.clock), version imprimable
 // (emulateMedia print + page.pdf → impression.pdf), accessibilité (focus visible, texte ≥ 13 px,
-// 390 px sans débordement sur chaque vue).
+// 390 px sans débordement sur chaque vue ; 1.4 : nom accessible de chaque option y compris les formules seules,
+// titre de question, focus après Valider / Suivante / début d'épreuve, annonces, touches 1 à 6 désactivables,
+// thème sombre, zoom 200 % et 320 px).
+// axe-core (facultatif) : si `AXE_CORE=/chemin/axe.min.js` ou si `axe-core` se trouve depuis le dossier courant,
+// passage axe (WCAG 2.2 A/AA + bonnes pratiques) sur chaque vue, thèmes clair et sombre ; sinon sauté.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
@@ -27,6 +31,21 @@ const D = JSON.parse(html.match(/const D=(\{.*?\});\n/s)[1]);
 // Nombre de formules attendues dans le résumé : lu dans le HTML source (marche pour tout pack).
 const resumeSource = (html.match(/<div class="wrap" id="resume">([\s\S]*?)<\/div><\/section>/) || ['', ''])[1];
 const formulesResume = (resumeSource.replace(/\\\$/g, '').match(/\$/g) || []).length > 0;
+
+// axe-core facultatif : jamais obligatoire pour les tests.
+const cheminAxe = (() => {
+  if (process.env.AXE_CORE && existsSync(process.env.AXE_CORE)) return process.env.AXE_CORE;
+  for (const base of [join(process.cwd(), 'x.js'), import.meta.url]) { try { return createRequire(base).resolve('axe-core/axe.min.js'); } catch { /* absent */ } }
+  return null;
+})();
+const AXE = cheminAxe ? readFileSync(cheminAxe, 'utf8') : null;
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+async function passageAxe(page, vue) {
+  if (!AXE) return;
+  if (!(await page.evaluate(() => typeof window.axe === 'object'))) await page.evaluate(AXE);
+  const r = await page.evaluate(t => window.axe.run(document, { runOnly: { type: 'tag', values: t } }), AXE_TAGS);
+  ok(r.violations.length === 0, `axe-core, ${vue} : aucune violation` + (r.violations.length ? ' : ' + r.violations.map(v => `${v.id} [${v.impact}] ×${v.nodes.length} (${v.nodes[0].target.join(' ')})`).join(' | ') : ''));
+}
 
 const verifs = [];
 const ok = (cond, msg) => { verifs.push([!!cond, msg]); if (!cond) console.error('ÉCHEC : ' + msg); };
@@ -275,6 +294,87 @@ try {
   }
   ok(seules.length === 0, 'mobile 390 px, résumé et question : aucune ponctuation seule en début ou fin de ligne contre une formule' + (seules.length ? ' : ' + seules.slice(0, 5).join(' | ') : ''));
 
+  // ===== Accessibilité 1.4 : noms, titres, focus, annonces, touches désactivables =====
+  // Nom accessible de chaque option de CHAQUE question : « Réponse k : … » non vide (formules seules comprises :
+  // Chromium ne compte pas le MathML dans le nom d'un bouton), sans ✓ ✗ ni numéro de touche.
+  await page.click('#nav-qcm');
+  const optionsSansNom = [];
+  for (let i = 0; i < D.qs.length; i++) {
+    await page.click(`.map button[data-q="${i}"]`);
+    const noms = [...(await page.locator('#card .opts').ariaSnapshot()).matchAll(/button "((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
+    const n = await page.locator('#card .opt').count();
+    if (noms.length !== n || noms.some((t, k) => !new RegExp(`^Réponse ${k + 1} : \\S`).test(t) || /[✓✗]/.test(t))) optionsSansNom.push(`Q${i + 1} : ${noms.join(' | ') || '(aucun nom)'}`);
+  }
+  ok(optionsSansNom.length === 0, `nom accessible « Réponse k : … » pour les options des ${D.qs.length} questions` + (optionsSansNom.length ? ' : ' + optionsSansNom.slice(0, 3).join(' || ') : ''));
+  ok(await page.locator('#card [role=heading][aria-level="2"]#q-titre').count() === 1 && await page.locator('#card .opts[role=group][aria-label]').count() === 1,
+     'question : titre de niveau 2 (#q-titre) et groupe de réponses nommé');
+  ok(await page.locator('.map button[aria-current="true"]').count() === 1, 'carte des questions : question en cours signalée (aria-current)');
+  // Clavier seul sur une question pas encore répondue : Espace coche, Entrée sur Valider → focus sur Suivante (ou la
+  // correction) et verdict annoncé ; Entrée sur Suivante → focus sur le titre de la question suivante.
+  const dejaRep = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k)).ans).map(Number), D.key);
+  const qk = D.qs.findIndex((q, i) => !dejaRep.includes(i) && i < D.qs.length - 1);
+  if (qk >= 0) {
+    await page.click(`.map button[data-q="${qk}"]`);
+    await page.focus('#card .opt');
+    await page.keyboard.press('Space');
+    await page.focus('#check');
+    await page.keyboard.press('Enter');
+    const apresValider = await page.evaluate(() => document.activeElement?.id);
+    ok(apresValider === 'next' || apresValider === 'verdict', 'clavier : après « Valider », focus sur « Suivante » (pas perdu) : ' + apresValider);
+    ok(/^(Bonne réponse|Mauvaise réponse|Pas tout à fait)/.test(await page.textContent('#x-annonce')), 'verdict annoncé (role=status) : ' + await page.textContent('#x-annonce'));
+    await page.focus('#next');
+    await page.keyboard.press('Enter');
+    ok(await page.evaluate(() => document.activeElement?.id) === 'q-titre', 'clavier : après « Suivante », focus sur le titre de la nouvelle question');
+    // Touches 1 à 6 désactivables (WCAG 2.1.4) ; réglage gardé dans « partiel-pret:reglages ».
+    const rep2 = await page.evaluate(k => Object.keys(JSON.parse(localStorage.getItem(k)).ans).map(Number), D.key);
+    const qt = D.qs.findIndex((q, i) => !rep2.includes(i));
+    if (qt >= 0) await page.click(`.map button[data-q="${qt}"]`);
+    await page.locator('details.aide summary').click();
+    await page.uncheck('#touches');
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press('1');
+    const coche = await page.locator('#card .opt[aria-pressed="true"]').count();
+    const reg = await page.evaluate(() => JSON.parse(localStorage.getItem('partiel-pret:reglages')));
+    await page.check('#touches');
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press('1');
+    ok(coche === 0 && reg && reg.touches === false && await page.locator('#card .opt[aria-pressed="true"]').count() === 1,
+       'touches 1 à 6 désactivables (case « Touches 1 à 6 », réglage enregistré) puis réactivées');
+    await page.locator('details.aide summary').click();
+  }
+  // Résumé : un lien de section met le focus sur le titre de la section.
+  await page.click('#nav-resume');
+  await page.click('.secnav [data-go]');
+  ok(await page.evaluate(() => { const a = document.activeElement; return a?.tagName === 'H2' && !!a.closest('section[id]'); }), 'résumé : lien de section → focus sur son titre');
+  await passageAxe(page, 'résumé');
+  await page.click('#nav-qcm');
+  await passageAxe(page, 'QCM (question répondue)');
+  // Thème sombre : capture + axe (contraste) ; zoom 200 % (640 × 450) et 320 px : aucune vue ne déborde.
+  const sombre = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: horsLigne, colorScheme: 'dark' });
+  const pd = await nouvellePage(sombre);
+  await pd.click('#card .opt'); await pd.click('#check');
+  await pd.screenshot({ path: `${captures}/13-sombre-qcm.png` });
+  await passageAxe(pd, 'QCM, thème sombre');
+  await pd.click('#nav-resume'); await passageAxe(pd, 'résumé, thème sombre');
+  await pd.click('#nav-examen'); await passageAxe(pd, 'partiel blanc (réglages), thème sombre');
+  for (const [w, h, nom] of [[640, 450, 'zoom 200 %'], [320, 640, '320 px']]) {
+    const cz = await navigateur.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, offline: horsLigne });
+    const pz = await nouvellePage(cz);
+    const larges = [];
+    for (const vue of ['qcm', 'resume', 'examen']) { await pz.click('#nav-' + vue); await pz.waitForFunction(v => !document.getElementById('v-' + v).hidden, vue); if (await pz.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) larges.push(vue); }
+    await pz.click('#x-go'); await pz.waitForSelector('#x-reste');
+    if (await pz.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) larges.push('épreuve');
+    // Le titre focalisé au début de l'épreuve est à l'écran, sous la barre collante du chrono (WCAG 2.4.11) : en entier
+    // s'il tient sous la barre, sinon (énoncé avec un grand tableau) au moins en partie.
+    const vis = await pz.evaluate(() => { const t = document.getElementById('x-q-titre').getBoundingClientRect(), b = document.querySelector('.xbar').getBoundingClientRect();
+      const tient = t.height <= innerHeight - b.bottom;
+      return document.activeElement?.id === 'x-q-titre' && (tient ? t.top >= b.bottom - 1 && t.bottom <= innerHeight + 1 : t.bottom > b.bottom && t.top < innerHeight); });
+    ok(vis, `${nom} : début d'épreuve, titre de la question focalisé et visible sous la barre du chrono`);
+    if (w === 640) await pz.screenshot({ path: `${captures}/14-zoom-200.png` });
+    ok(larges.length === 0, `${nom} : aucune vue ne défile en largeur` + (larges.length ? ' : ' + larges.join(', ') : ''));
+    await cz.close();
+  }
+
   // ===== Partiel blanc, horloge accélérée =====
   const ctxC = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: horsLigne });
   const pc = await nouvellePage(ctxC, p => p.clock.install());
@@ -286,6 +386,8 @@ try {
   ok(await pc.locator('#examen [data-t="1"][aria-pressed="true"]').count() === 1, 'partiel blanc : 1 min par question par défaut');
   ok(await pc.locator('#examen [data-n]').count() >= 1, 'partiel blanc : choix du nombre de questions (10/20/40)');
   await pc.click('#x-go');
+  ok(await pc.evaluate(() => document.activeElement?.id) === 'x-q-titre', 'partiel blanc : au début, focus sur le titre de la question 1');
+  ok(await pc.locator('[role=timer] .sr').count() === 1 && /^Partiel blanc commencé/.test(await pc.textContent('#x-annonce')), 'partiel blanc : minuteur nommé « Temps restant », début annoncé');
   const N = await pc.locator('#x-map button').count();
   ok(N === n10, `partiel blanc : ${n10} questions tirées (${N})`);
   const reste0 = await pc.textContent('#x-reste');
@@ -313,6 +415,7 @@ try {
   ok(resteMi.startsWith(String(Math.floor(n10 / 2) - 1).padStart(2, '0')) || resteMi.startsWith(String(Math.floor(n10 / 2)).padStart(2, '0')), 'mi-temps (horloge accélérée) : ' + resteMi);
   ok((await pc.textContent('#nav-examen')).includes(':'), 'onglet « Partiel blanc » affiche le temps restant');
   await pc.screenshot({ path: `${captures}/6-chrono-en-cours.png` });
+  await passageAxe(pc, 'partiel blanc en cours');
   await pc.reload({ waitUntil: 'networkidle' });
   await pc.click('#nav-examen');
   await pc.waitForSelector('#x-reste');
@@ -333,6 +436,7 @@ try {
   ok(await pc.locator('.xerr .verdict').count() === nbErr && await pc.locator('.xerr [data-voir]').count() === nbErr,
      'chaque erreur a son explication et un renvoi vers le QCM');
   await pc.screenshot({ path: `${captures}/7-chrono-resultat.png`, fullPage: false });
+  await passageAxe(pc, 'résultat du partiel blanc');
   const h1 = await pc.evaluate(k => JSON.parse(localStorage.getItem(k + ':partiels')), cle);
   ok(Array.isArray(h1) && h1.length === 1 && h1[0].cause === 'temps', 'historique : 1 essai enregistré (clé ' + cle + ':partiels)');
   ok(await pc.evaluate(k => localStorage.getItem(k + ':chrono'), cle) === null, 'épreuve en cours effacée à la fin');
@@ -384,6 +488,7 @@ try {
   ok((await ps1.locator('#card .meta').innerText()).includes('1 sur 1') && await ps1.locator('.map button').count() === 1 && +(await ps1.getAttribute('.map button', 'data-q')) === qb,
      'onglet « À revoir aujourd’hui » : seule la question due, reposée');
   await ps1.screenshot({ path: `${captures}/12-a-revoir.png` });
+  await passageAxe(ps1, 'à revoir aujourd’hui');
   await repondre(ps1, true);
   sv = await ps1.evaluate(k => JSON.parse(localStorage.getItem(k + ':suivi')), D.key);
   ok(sv.q[qb].n === 2 && sv.q[qb].r === 1 && sv.q[qb].b === 2 && (await ps1.textContent('#card')).includes('Séance terminée'), 'séance : réponse juste → boîte 2, séance terminée');
@@ -434,5 +539,6 @@ try {
 
 const echecs = verifs.filter(([v]) => !v).length;
 for (const [v, m] of verifs) console.log(`${v ? 'OK  ' : 'KO  '} ${m}`);
+if (!AXE) console.log('axe-core absent : passage axe sauté (AXE_CORE=/chemin/node_modules/axe-core/axe.min.js pour l’activer).');
 console.log(`\n${verifs.length - echecs}/${verifs.length} vérifications réussies. Captures : ${captures}`);
 process.exit(echecs ? 1 : 0);

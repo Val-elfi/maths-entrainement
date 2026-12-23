@@ -1,0 +1,1587 @@
+{
+ "format": "partiel-pret/pack@1",
+ "titre": "6e — Fractions et nombres décimaux : 88 questions corrigées",
+ "sous_titre": "Fractions, nombres décimaux, calculs et petits problèmes de la vie de tous les jours : 8 fiches méthode et 88 questions, chaque erreur expliquée.",
+ "matiere": "Maths",
+ "niveau_etudes": "6e",
+ "niveau_scolaire": "6e",
+ "etiquette": "Maths 6e · Fractions et décimaux",
+ "type_source": "programme",
+ "resume": {
+  "sections": [
+   {
+    "id": "r-sens",
+    "nav": "1. C'est quoi, une fraction ?",
+    "titre": "1. C'est quoi, une fraction ?",
+    "format": "markdown",
+    "contenu": "- $\\dfrac{3}{8}$ : le **dénominateur** (en bas, 8) dit en combien de parts égales on coupe. Le **numérateur** (en haut, 3) dit combien de parts on prend.\n- **Partage** : une pizza coupée en 8 parts égales, j'en mange 3 : j'ai mangé $\\dfrac{3}{8}$ de la pizza.\n- **Quotient** : $\\dfrac{3}{4}$, c'est aussi $3 \\div 4 = 0{,}75$. Partager 3 pizzas entre 4 amis donne $\\dfrac{3}{4}$ de pizza chacun.\n- $\\dfrac{3}{4}$ est le nombre qui, multiplié par 4, donne 3 : $4 \\times \\dfrac{3}{4} = 3$.\n- Une fraction peut être un **entier** ($\\dfrac{12}{4} = 3$), un **décimal** ($\\dfrac{12}{5} = 2{,}4$) ou **ni l'un ni l'autre** ($\\dfrac{1}{3} = 0{,}333\\ldots$).\n\n| Fraction | $\\dfrac{1}{4}$ | $\\dfrac{1}{2}$ | $\\dfrac{3}{4}$ | $\\dfrac{3}{2}$ | $\\dfrac{5}{2}$ |\n|---|---|---|---|---|---|\n| Décimal | 0,25 | 0,5 | 0,75 | 1,5 | 2,5 |\n\n> Astuce : pense à l'argent. Un quart d'euro = 25 centimes = 0,25 €."
+   },
+   {
+    "id": "r-quantite",
+    "nav": "2. Fraction d'une quantité",
+    "titre": "2. Prendre une fraction d'une quantité",
+    "format": "markdown",
+    "contenu": "- $\\dfrac{3}{4}$ de 24 billes : je **divise** par le dénominateur, puis je **multiplie** par le numérateur.\n  $24 \\div 4 = 6$ (un quart), puis $6 \\times 3 = 18$ (trois quarts).\n- La moitié = $\\dfrac{1}{2}$ ; le tiers = $\\dfrac{1}{3}$ ; le quart = $\\dfrac{1}{4}$.\n- Avec les heures : 1 h = 60 min. $\\dfrac{3}{4}$ d'heure = $60 \\div 4 \\times 3 = 45$ min.\n- **Pourcentages** : 50 % = la moitié ; 25 % = le quart ; 10 % = le dixième ; 75 % = les trois quarts.\n  25 % de 40 enfants : $40 \\div 4 = 10$ enfants.\n- **Écrire une part en pourcentage** : 7 tirs réussis sur 10 = $\\dfrac{7}{10} = \\dfrac{70}{100}$ = 70 %.\n\n> Piège : $\\dfrac{3}{4}$ de 24, ce n'est pas 24 − 3. On partage d'abord."
+   },
+   {
+    "id": "r-egales",
+    "nav": "3. Comparer des fractions",
+    "titre": "3. Fractions égales, comparer, demi-droite",
+    "format": "markdown",
+    "contenu": "- **Fractions égales** : on multiplie (ou on divise) le haut **et** le bas par le même nombre.\n  $\\dfrac{1}{2} = \\dfrac{2}{4} = \\dfrac{5}{10}$ ; $\\dfrac{3}{5} = \\dfrac{12}{20}$ (× 4 en haut et en bas).\n- On n'**ajoute** jamais le même nombre en haut et en bas : $\\dfrac{1}{2}$ n'est pas égal à $\\dfrac{2}{3}$.\n- **Comparer à 1** : numérateur plus petit → moins que 1 ($\\dfrac{3}{4}$) ; égal → 1 ($\\dfrac{4}{4}$) ; plus grand → plus que 1 ($\\dfrac{7}{4}$).\n- **Même numérateur** : la plus grande fraction a le plus petit dénominateur (les parts sont plus grandes). $\\dfrac{5}{6} > \\dfrac{5}{9}$.\n- **Même dénominateur** : on compare les numérateurs. $\\dfrac{5}{6} > \\dfrac{4}{6}$.\n- **Demi-droite graduée** : si l'unité (de 0 à 1) est coupée en 3 parts égales, une graduation vaut $\\dfrac{1}{3}$. Le point à la 5e graduation a pour abscisse $\\dfrac{5}{3}$.\n- $\\dfrac{11}{4} = \\dfrac{8}{4} + \\dfrac{3}{4} = 2 + \\dfrac{3}{4}$ : le point est entre 2 et 3."
+   },
+   {
+    "id": "r-calculs-fractions",
+    "nav": "4. Calculer avec des fractions",
+    "titre": "4. Ajouter, soustraire, multiplier des fractions",
+    "format": "markdown",
+    "contenu": "**Même dénominateur** : on ajoute les numérateurs, on garde le dénominateur.\n\n$$\\dfrac{1}{4} + \\dfrac{2}{4} = \\dfrac{3}{4}$$\n\n**Dénominateurs différents** : on écrit d'abord les fractions avec le même dénominateur.\n\n$$\\dfrac{1}{2} + \\dfrac{1}{4} = \\dfrac{2}{4} + \\dfrac{1}{4} = \\dfrac{3}{4}$$\n\n$$\\dfrac{2}{3} + \\dfrac{1}{6} = \\dfrac{4}{6} + \\dfrac{1}{6} = \\dfrac{5}{6}$$\n\n**Soustraire** : pareil.\n\n$$1 - \\dfrac{1}{4} = \\dfrac{4}{4} - \\dfrac{1}{4} = \\dfrac{3}{4}$$\n\n**Entier × fraction** : on multiplie seulement le numérateur.\n\n$$3 \\times \\dfrac{2}{7} = \\dfrac{6}{7}$$\n\n| Piège | Juste |\n|---|---|\n| $\\dfrac{1}{4} + \\dfrac{1}{4} = \\dfrac{2}{8}$ | $\\dfrac{2}{4} = \\dfrac{1}{2}$ |\n| $3 \\times \\dfrac{2}{7} = \\dfrac{6}{21}$ | $\\dfrac{6}{7}$ |"
+   },
+   {
+    "id": "r-decimaux",
+    "nav": "5. Les nombres décimaux",
+    "titre": "5. Écrire un nombre décimal",
+    "format": "markdown",
+    "contenu": "| Rang | Chiffre de 652,371 |\n|---|---|\n| centaines | 6 |\n| dizaines | 5 |\n| unités | 2 |\n| **virgule** | , |\n| dixièmes | 3 |\n| centièmes | 7 |\n| millièmes | 1 |\n\n- Dans 652,371 : 3 est le chiffre des **dixièmes**, 7 celui des **centièmes**, 1 celui des **millièmes**.\n- Attention : **centaines** (avant la virgule) et **centièmes** (après) ne sont pas la même chose.\n- $\\dfrac{1}{10} = 0{,}1$ ; $\\dfrac{1}{100} = 0{,}01$ ; $\\dfrac{1}{1\\,000} = 0{,}001$.\n- 1 unité = 10 dixièmes = 100 centièmes = 1 000 millièmes.\n- **Fractions décimales** : 2,35 s'écrit aussi de ces façons :\n\n$$2{,}35 = \\dfrac{235}{100} = 2 + \\dfrac{35}{100} = 2 + \\dfrac{3}{10} + \\dfrac{5}{100}$$\n\n- Un zéro à la fin de la partie décimale ne change rien : 3,6 = 3,60. Un zéro au milieu change tout : 3,06 ≠ 3,6."
+   },
+   {
+    "id": "r-comparer",
+    "nav": "6. Comparer, ranger, arrondir",
+    "titre": "6. Comparer, ranger, encadrer, arrondir",
+    "format": "markdown",
+    "contenu": "- **Comparer** : d'abord la partie entière, puis les dixièmes, puis les centièmes…\n- **Astuce** : écris les nombres avec autant de chiffres après la virgule. 2,4 et 2,38 → 2,40 et 2,38. Donc 2,38 < 2,4.\n- Plus de chiffres ne veut pas dire plus grand : 0,698 < 0,7.\n- **Croissant** : du plus petit au plus grand. **Décroissant** : du plus grand au plus petit.\n- **Encadrer** 5,862 : à l'unité, 5 < 5,862 < 6 ; au dixième, 5,8 < 5,862 < 5,9.\n- **Intercaler** : entre 4,5 et 4,6, il y a 4,53 (et beaucoup d'autres).\n- **Arrondir** au dixième : on regarde le chiffre juste après (les centièmes). Si c'est 0, 1, 2, 3 ou 4, on garde ; si c'est 5, 6, 7, 8 ou 9, on monte. 12,68 → 12,7.\n- $\\dfrac{1}{3} = 0{,}333\\ldots$ : arrondi au centième, 0,33.\n- **Demi-droite graduée** : si l'intervalle de 2 à 3 est coupé en 10 parts égales, une graduation vaut 0,1."
+   },
+   {
+    "id": "r-operations",
+    "nav": "7. Calculer avec des décimaux",
+    "titre": "7. Calculer avec des nombres décimaux",
+    "format": "markdown",
+    "contenu": "- **Additionner, soustraire** : on aligne les virgules. On complète avec des zéros : 5 − 0,4 = 5,0 − 0,4 = 4,6.\n- **× 10, × 100, × 1 000** : chaque chiffre prend une valeur 10, 100, 1 000 fois plus grande. 3,6 × 10 = 36.\n- **÷ 10, ÷ 100, ÷ 1 000** : chaque chiffre prend une valeur 10, 100, 1 000 fois plus petite. 45 ÷ 100 = 0,45.\n- **× 0,1** = ÷ 10 ; **× 0,01** = ÷ 100 ; **× 0,001** = ÷ 1 000.\n- **Multiplier deux décimaux** : on calcule sans les virgules, puis on met autant de chiffres après la virgule qu'il y en a en tout dans les deux nombres.\n  $0{,}3 \\times 0{,}2$ : $3 \\times 2 = 6$, deux chiffres après la virgule → 0,06.\n- **Ordre de grandeur** : on arrondit pour vérifier. $4{,}9 \\times 20{,}3 \\approx 5 \\times 20 = 100$.\n- **Division** : 7,2 ÷ 3 = 2,4. Vérifie : 2,4 × 3 = 7,2.\n- **Division euclidienne** : 50 = 6 × 8 + 2. Le reste (2) est toujours plus petit que le diviseur (6)."
+   },
+   {
+    "id": "r-problemes",
+    "nav": "8. Calcul mental et problèmes",
+    "titre": "8. Calcul mental et problèmes",
+    "format": "markdown",
+    "contenu": "**Calcul mental**\n- Multiplier par 0,5, c'est prendre la moitié : 14 × 0,5 = 7.\n- Multiplier par 0,25, c'est prendre le quart : 0,25 × 8 = 2.\n- Regrouper : 2,5 × 3,7 × 4 = (2,5 × 4) × 3,7 = 10 × 3,7 = 37.\n- Compléter à l'unité : 0,75 + 0,25 = 1 ; 6 − 2,75 = 6 − 3 + 0,25 = 3,25.\n\n**Résoudre un problème**\n1. Je lis l'énoncé deux fois. Je repère la question.\n2. Je cherche : addition, soustraction, multiplication, division, fraction ?\n3. Je calcule, en écrivant chaque étape.\n4. Je vérifie : l'**unité** (€, m, L…), l'**ordre de grandeur**, et si la réponse a du sens.\n\n| Exemple | Méthode |\n|---|---|\n| 75 élèves, minibus de 8 places | 75 = 8 × 9 + 3 → il faut 10 minibus |\n| 4 personnes → 0,5 L ; 6 personnes ? | 6 = 4 + 2 → 0,5 + 0,25 = 0,75 L |\n| 36 €, il dépense le tiers | 36 ÷ 3 = 12 € dépensés |\n\n> Ici, les options aident à repérer ses erreurs. Cherche ta réponse **avant** de les lire."
+   }
+  ]
+ },
+ "niveaux": [
+  "Je reconnais",
+  "Je comprends",
+  "Je calcule",
+  "Je résous des problèmes"
+ ],
+ "questions": [
+  {
+   "id": "f0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Une pizza est coupée en 8 parts égales. Léo mange 3 parts. Quelle fraction de la pizza a-t-il mangée ?",
+   "options": [
+    "$\\dfrac{3}{8}$",
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{8}{3}$",
+    "$\\dfrac{5}{8}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{8}$"
+   ],
+   "explication": "La pizza a 8 parts égales : 8 est le dénominateur (en bas). Léo en mange 3 : 3 est le numérateur (en haut). $\\dfrac{8}{3}$ met les nombres à l'envers. $\\dfrac{5}{8}$ est la part qui reste. $\\dfrac{3}{5}$ compare les parts mangées (3) aux parts restantes (5), au lieu du total (8).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes"
+  },
+  {
+   "id": "f0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Dans la fraction $\\dfrac{5}{7}$, quel nombre est le dénominateur ?",
+   "options": [
+    "12",
+    "2",
+    "5",
+    "7"
+   ],
+   "reponses": [
+    "7"
+   ],
+   "explication": "Le dénominateur est le nombre du bas : 7. Il dit en combien de parts égales on partage. « 5 » est le numérateur, le nombre du haut. « 12 » = 5 + 7 et 2 = 7 − 5 : ici, on ne calcule rien.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes"
+  },
+  {
+   "id": "f0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien font $\\dfrac{1}{4} + \\dfrac{1}{4}$ ?",
+   "options": [
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{1}{16}$",
+    "$\\dfrac{1}{2}$",
+    "$\\dfrac{2}{8}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{2}$"
+   ],
+   "explication": "Un quart plus un quart font deux quarts : $\\dfrac{2}{4}$, c'est-à-dire $\\dfrac{1}{2}$. $\\dfrac{2}{8}$ ajoute aussi les dénominateurs : or $\\dfrac{2}{8} = \\dfrac{1}{4}$, autant qu'un seul des deux quarts. $\\dfrac{1}{8}$ ajoute les dénominateurs et garde le 1. $\\dfrac{1}{16}$ multiplie les dénominateurs (4 × 4).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes"
+  },
+  {
+   "id": "f0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est l'écriture décimale de $\\dfrac{1}{4}$ ?",
+   "options": [
+    "0,4",
+    "0,25",
+    "4",
+    "1,4"
+   ],
+   "reponses": [
+    "0,25"
+   ],
+   "explication": "$\\dfrac{1}{4} = 1 \\div 4 = 0{,}25$. Pense à l'argent : un quart d'euro, c'est 25 centimes. « 0,4 » écrit le dénominateur après la virgule. « 1,4 » colle le numérateur et le dénominateur. « 4 », c'est $4 \\div 1$ : la fraction est lue à l'envers.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes"
+  },
+  {
+   "id": "f0-05",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle fraction est plus grande que 1 ?",
+   "options": [
+    "$\\dfrac{7}{4}$",
+    "$\\dfrac{4}{7}$",
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{4}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{7}{4}$"
+   ],
+   "explication": "Une fraction dépasse 1 quand le numérateur est plus grand que le dénominateur : 7 quarts, c'est plus que 4 quarts (une unité). $\\dfrac{3}{4}$ : il manque un quart pour faire 1. $\\dfrac{4}{7}$ : 4 parts sur 7, moins que 1. $\\dfrac{4}{4}$ vaut exactement 1, pas plus.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, comparer des fractions"
+  },
+  {
+   "id": "f0-06",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien font $\\dfrac{1}{3}$ de 12 bonbons ?",
+   "options": [
+    "36 bonbons",
+    "4 bonbons",
+    "3 bonbons",
+    "9 bonbons"
+   ],
+   "reponses": [
+    "4 bonbons"
+   ],
+   "explication": "Un tiers de 12, c'est 12 partagé en 3 parts égales : $12 \\div 3 = 4$. « 36 » multiplie par 3 au lieu de diviser. « 9 », c'est 12 − 3 : on ne retire pas le dénominateur. « 3 » est le nombre de parts, pas le nombre de bonbons dans une part.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, la fraction comme opérateur multiplicatif"
+  },
+  {
+   "id": "d0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Dans le nombre 652,371, quel est le chiffre des centièmes ?",
+   "options": [
+    "6",
+    "1",
+    "7",
+    "3"
+   ],
+   "reponses": [
+    "7"
+   ],
+   "explication": "Après la virgule : 3 est le chiffre des dixièmes, 7 celui des centièmes, 1 celui des millièmes. « 6 » est le chiffre des centaines : « centaines » et « centièmes » se ressemblent, mais les centaines sont avant la virgule. « 3 » est le premier chiffre après la virgule (les dixièmes). « 1 » est au 3e rang (les millièmes).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur des chiffres et écritures d'un décimal"
+  },
+  {
+   "id": "d0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est l'écriture décimale de $\\dfrac{3}{100}$ ?",
+   "options": [
+    "0,3",
+    "0,03",
+    "300",
+    "3,100"
+   ],
+   "reponses": [
+    "0,03"
+   ],
+   "explication": "$\\dfrac{1}{100} = 0{,}01$ (un centième). Donc 3 centièmes : 0,03, avec le 3 au 2e rang après la virgule. « 0,3 », c'est 3 dixièmes, $\\dfrac{3}{10}$. « 3,100 » colle les deux nombres. « 300 », c'est $3 \\times 100$ : on a multiplié au lieu de diviser.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, automatismes"
+  },
+  {
+   "id": "d0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quel nombre est égal à $4 + \\dfrac{7}{10}$ ?",
+   "options": [
+    "4,710",
+    "4,7",
+    "11",
+    "4,07"
+   ],
+   "reponses": [
+    "4,7"
+   ],
+   "explication": "$\\dfrac{7}{10}$ = 7 dixièmes = 0,7. Donc $4 + 0{,}7 = 4{,}7$. « 4,07 » met le 7 au rang des centièmes. « 4,710 » recopie le 7 et le 10 à la suite. « 11 », c'est 4 + 7 : on a oublié que ce sont des dixièmes.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, automatismes"
+  },
+  {
+   "id": "d0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quel est le plus grand de ces nombres ?",
+   "options": [
+    "3,8",
+    "3,15",
+    "3,09",
+    "3,7"
+   ],
+   "reponses": [
+    "3,8"
+   ],
+   "explication": "Les quatre nombres ont 3 unités : on compare les dixièmes. « 3,8 » en a 8 ; 3,7 en a 7 ; 3,15 en a 1 ; 3,09 en a 0. Le piège : croire que 3,15 est plus grand car 15 > 8. Écris 3,80 et 3,15 : 80 centièmes > 15 centièmes. « 3,7 » est proche, mais 7 dixièmes < 8 dixièmes. « 3,09 » n'a aucun dixième : c'est le plus petit.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d0-05",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien fait $3{,}6 \\times 10$ ?",
+   "options": [
+    "0,36",
+    "3,60",
+    "36",
+    "30,6"
+   ],
+   "reponses": [
+    "36"
+   ],
+   "explication": "Multiplier par 10 : chaque chiffre prend une valeur 10 fois plus grande. 6 dixièmes deviennent 6 unités : 36. « 3,60 » ajoute un zéro à la fin : cela ne change pas le nombre (3,60 = 3,6). « 30,6 » glisse un zéro au milieu. « 0,36 » divise par 10 au lieu de multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, automatismes"
+  },
+  {
+   "id": "d0-06",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien fait $45 \\div 100$ ?",
+   "options": [
+    "4,5",
+    "4 500",
+    "0,45",
+    "0,045"
+   ],
+   "reponses": [
+    "0,45"
+   ],
+   "explication": "Diviser par 100 : chaque chiffre prend une valeur 100 fois plus petite. 4 dizaines deviennent 4 dixièmes : 0,45. « 4,5 » divise seulement par 10. « 0,045 » divise par 1 000. « 4 500 » multiplie par 100 au lieu de diviser.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, automatismes"
+  },
+  {
+   "id": "o0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Calcule $2{,}7 + 1{,}5$.",
+   "options": [
+    "4,12",
+    "3,2",
+    "3,12",
+    "4,2"
+   ],
+   "reponses": [
+    "4,2"
+   ],
+   "explication": "On aligne les virgules. 7 dixièmes + 5 dixièmes = 12 dixièmes = 1 unité et 2 dixièmes. Unités : 2 + 1 + 1 de retenue = 4. Résultat : 4,2. « 3,12 » écrit « 12 » après la virgule sans faire la retenue. « 4,12 » fait la retenue mais garde aussi le 12. « 3,2 » oublie la retenue.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "o0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Calcule $5 - 0{,}4$.",
+   "options": [
+    "5,4",
+    "0,1",
+    "4,4",
+    "4,6"
+   ],
+   "reponses": [
+    "4,6"
+   ],
+   "explication": "5 = 5,0 = 50 dixièmes. On retire 4 dixièmes : 46 dixièmes, soit 4,6. « 0,1 » calcule 5 − 4 sans regarder la virgule. « 5,4 » ajoute au lieu de retirer. « 4,4 » retire bien 1 unité mais recopie le 4 : il fallait 10 − 4 = 6 dixièmes.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "o0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien fait $0{,}5 \\times 8$ ?",
+   "options": [
+    "40",
+    "0,4",
+    "8,5",
+    "4"
+   ],
+   "reponses": [
+    "4"
+   ],
+   "explication": "0,5, c'est une demie : $0{,}5 \\times 8$, c'est la moitié de 8, donc 4. « 40 » calcule 5 × 8 et oublie la virgule. « 0,4 » place mal la virgule : 5 × 8 = 40, puis un chiffre après la virgule donne 4,0 = 4. « 8,5 » colle les deux nombres.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "o0-04",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Multiplier un nombre par 0,1, c'est la même chose que :",
+   "options": [
+    "le diviser par 10",
+    "le diviser par 100",
+    "le multiplier par 10",
+    "lui ajouter 0,1"
+   ],
+   "reponses": [
+    "le diviser par 10"
+   ],
+   "explication": "$0{,}1 = \\dfrac{1}{10}$ : prendre un dixième d'un nombre, c'est le diviser par 10. Exemple : $3 \\times 0{,}1 = 0{,}3 = 3 \\div 10$. Multiplier par 10 rend le nombre plus grand : c'est le contraire. Ajouter 0,1 donne 3,1, pas 0,3. Diviser par 100, c'est multiplier par 0,01.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, multiplier par 0,1, 0,01, 0,001"
+  },
+  {
+   "id": "m0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Calcule de tête : $6 \\times 7$.",
+   "options": [
+    "36",
+    "13",
+    "42",
+    "48"
+   ],
+   "reponses": [
+    "42"
+   ],
+   "explication": "6 × 7 = 42 (table de 6 ou de 7). « 48 », c'est 6 × 8. « 36 », c'est 6 × 6. « 13 », c'est 6 + 7.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes (tables de multiplication réactivées)"
+  },
+  {
+   "id": "m0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quel est le double de 3,5 ?",
+   "options": [
+    "1,75",
+    "6,10",
+    "6,5",
+    "7"
+   ],
+   "reponses": [
+    "7"
+   ],
+   "explication": "Le double de 3,5, c'est 3,5 + 3,5 : on fait 3 + 3 = 6 et 0,5 + 0,5 = 1. Total : 7. « 6,10 » double chaque partie à part : 10 dixièmes font 1 unité, pas « 10 » après la virgule. « 1,75 » est la moitié de 3,5, pas le double. « 6,5 » double seulement la partie entière.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "m0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Calcule de tête : $1 - \\dfrac{1}{4}$.",
+   "options": [
+    "0",
+    "$\\dfrac{5}{4}$",
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{4}$"
+   ],
+   "explication": "1 unité = 4 quarts. 4 quarts − 1 quart = 3 quarts : $\\dfrac{3}{4}$. « 0 » vient de « 1 − 1 » : mais on retire un quart, pas une unité. $\\dfrac{1}{3}$ calcule 4 − 1 = 3 en bas. $\\dfrac{5}{4}$ ajoute au lieu de retirer.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes"
+  },
+  {
+   "id": "p0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Lina a 5 € d'argent de poche. Elle achète une glace à 2,30 €. Combien lui reste-t-il ?",
+   "options": [
+    "3,30 €",
+    "7,30 €",
+    "3,70 €",
+    "2,70 €"
+   ],
+   "reponses": [
+    "2,70 €"
+   ],
+   "explication": "5,00 − 2,30 = 2,70. Vérifie : 2,30 + 2,70 = 5,00. « 3,30 € » retire les euros (5 − 2 = 3) mais garde les 30 centimes au lieu de les retirer. « 7,30 € » ajoute au lieu de retirer. « 3,70 € » oublie la retenue : pour retirer 30 centimes, il faut casser un euro.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "p0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Une recette pour 4 personnes demande 200 g de farine. Combien faut-il de farine pour 2 personnes ?",
+   "options": [
+    "100 g",
+    "50 g",
+    "198 g",
+    "400 g"
+   ],
+   "reponses": [
+    "100 g"
+   ],
+   "explication": "2 personnes, c'est la moitié de 4 personnes. Il faut donc la moitié de la farine : 200 ÷ 2 = 100 g. « 400 g » double au lieu de partager. « 198 g » retire 2 g parce qu'il y a 2 personnes de moins : ce n'est pas une recette proportionnelle. « 50 g » divise par 4 : c'est la farine pour 1 personne.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (divisions)"
+  },
+  {
+   "id": "p0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Un ruban mesure 1 m. On en coupe la moitié. Combien mesure le morceau coupé, en centimètres ?",
+   "options": [
+    "5 cm",
+    "50 cm",
+    "200 cm",
+    "0,5 cm"
+   ],
+   "reponses": [
+    "50 cm"
+   ],
+   "explication": "1 m = 100 cm. La moitié de 100 cm : 50 cm. « 0,5 cm » garde « 0,5 » (la moitié de 1 m = 0,5 m) mais oublie de convertir en centimètres. « 5 cm » se trompe de rang : 0,5 m = 50 cm. « 200 cm » double au lieu de partager.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, la fraction comme opérateur multiplicatif"
+  },
+  {
+   "id": "f1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "$\\dfrac{3}{4}$, c'est aussi le résultat de :",
+   "options": [
+    "$3 \\div 4$",
+    "$4 \\div 3$",
+    "$3 \\times 4$",
+    "$4 - 3$"
+   ],
+   "reponses": [
+    "$3 \\div 4$"
+   ],
+   "explication": "Sens quotient : $\\dfrac{3}{4}$ est le quart de 3, c'est-à-dire $3 \\div 4 = 0{,}75$. $4 \\div 3$ lit la fraction à l'envers. $3 \\times 4 = 12$. $4 - 3 = 1$ : la barre de fraction n'est pas un signe moins.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "f1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quel nombre complète l'égalité $5 \\times \\ldots = 2$ ?",
+   "options": [
+    "3",
+    "10",
+    "$\\dfrac{2}{5}$",
+    "$\\dfrac{5}{2}$"
+   ],
+   "reponses": [
+    "$\\dfrac{2}{5}$"
+   ],
+   "explication": "$\\dfrac{2}{5}$ est le nombre qui, multiplié par 5, donne 2 : $5 \\times \\dfrac{2}{5} = 2$. $\\dfrac{5}{2}$ donne $5 \\times 2{,}5 = 12{,}5$. « 3 » répond à « 5 − … = 2 » : ici, c'est une multiplication. « 10 », c'est 5 × 2 : il faut trouver le nombre qui donne 2.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "f1-03",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Quelles fractions sont égales à $\\dfrac{1}{2}$ ?",
+   "options": [
+    "$\\dfrac{1}{4}$",
+    "$\\dfrac{2}{4}$",
+    "$\\dfrac{5}{10}$",
+    "$\\dfrac{2}{3}$",
+    "$\\dfrac{2}{1}$"
+   ],
+   "reponses": [
+    "$\\dfrac{2}{4}$",
+    "$\\dfrac{5}{10}$"
+   ],
+   "explication": "On multiplie le numérateur <b>et</b> le dénominateur par le même nombre : par 2, on obtient $\\dfrac{2}{4}$ ; par 5, $\\dfrac{5}{10}$. $\\dfrac{2}{3}$ ajoute 1 en haut et en bas : ajouter ne donne pas une fraction égale. $\\dfrac{1}{4}$ double seulement le dénominateur : les parts sont deux fois plus petites. $\\dfrac{2}{1}$ est la fraction renversée : elle vaut 2.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, comparer des fractions"
+  },
+  {
+   "id": "f1-04",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Laquelle de ces fractions est égale à un nombre entier ?",
+   "options": [
+    "$\\dfrac{12}{5}$",
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{12}{4}$",
+    "$\\dfrac{4}{12}$"
+   ],
+   "reponses": [
+    "$\\dfrac{12}{4}$"
+   ],
+   "explication": "$\\dfrac{12}{4} = 12 \\div 4 = 3$ : c'est un entier. $\\dfrac{4}{12}$ est plus petit que 1 (c'est $\\dfrac{1}{3}$). $\\dfrac{12}{5} = 2{,}4$ : un décimal, pas un entier. $\\dfrac{3}{4} = 0{,}75$.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "f1-05",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Sur une demi-droite graduée, l'origine est 0. L'unité (de 0 à 1) est partagée en 3 parts égales. Le point A est à la 5e graduation après 0. Quelle est l'abscisse de A ?",
+   "options": [
+    "$\\dfrac{1}{3}$",
+    "5",
+    "$\\dfrac{5}{3}$",
+    "$\\dfrac{3}{5}$"
+   ],
+   "reponses": [
+    "$\\dfrac{5}{3}$"
+   ],
+   "explication": "Une graduation vaut $\\dfrac{1}{3}$. Cinq graduations : $\\dfrac{5}{3}$, un peu plus de 1,5. C'est cohérent : 1 est à la 3e graduation, et A est plus loin. $\\dfrac{3}{5}$ est plus petit que 1, or A est après 1. « 5 » compte chaque graduation comme une unité. $\\dfrac{1}{3}$ est la valeur d'une seule graduation.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "f1-06",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Combien font $\\dfrac{3}{4}$ de 24 billes ?",
+   "options": [
+    "18 billes",
+    "6 billes",
+    "32 billes",
+    "21 billes"
+   ],
+   "reponses": [
+    "18 billes"
+   ],
+   "explication": "Un quart de 24 : $24 \\div 4 = 6$. Trois quarts : $6 \\times 3 = 18$. « 6 » est seulement un quart : il manque le $\\times 3$. « 32 », c'est $24 \\div 3 \\times 4$ : la fraction est prise à l'envers. « 21 », c'est 24 − 3 : on ne retire pas le numérateur.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, la fraction comme opérateur multiplicatif"
+  },
+  {
+   "id": "d1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Dans le nombre 70,409, que vaut le chiffre 9 ?",
+   "options": [
+    "9 unités",
+    "9 centièmes",
+    "9 millièmes",
+    "9 dixièmes"
+   ],
+   "reponses": [
+    "9 millièmes"
+   ],
+   "explication": "Après la virgule : 4 dixièmes, 0 centième, 9 millièmes. Le 9 est au 3e rang : il vaut 9 millièmes, soit 0,009. « 9 centièmes » oublie le 0, qui occupe le rang des centièmes. « 9 dixièmes » prend le 9 pour le premier chiffre après la virgule. « 9 unités » ne tient pas compte de la virgule.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur des chiffres et écritures d'un décimal"
+  },
+  {
+   "id": "d1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelle écriture est égale à 2,35 ?",
+   "options": [
+    "$\\dfrac{235}{100}$",
+    "$2 + \\dfrac{35}{10}$",
+    "$\\dfrac{2}{35}$",
+    "$\\dfrac{235}{10}$"
+   ],
+   "reponses": [
+    "$\\dfrac{235}{100}$"
+   ],
+   "explication": "2,35 = 235 centièmes = $\\dfrac{235}{100}$. $\\dfrac{235}{10} = 23{,}5$ : un rang de trop. $\\dfrac{2}{35}$ met la partie entière en haut et la partie décimale en bas : ce nombre est plus petit que 1. $2 + \\dfrac{35}{10} = 2 + 3{,}5 = 5{,}5$ : il fallait $\\dfrac{35}{100}$.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur des chiffres et écritures d'un décimal"
+  },
+  {
+   "id": "d1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Range dans l'ordre croissant : 2,4 ; 2,38 ; 2,5.",
+   "options": [
+    "2,4 < 2,38 < 2,5",
+    "2,4 < 2,5 < 2,38",
+    "2,5 < 2,4 < 2,38",
+    "2,38 < 2,4 < 2,5"
+   ],
+   "reponses": [
+    "2,38 < 2,4 < 2,5"
+   ],
+   "explication": "Écris-les avec deux chiffres après la virgule : 2,38 ; 2,40 ; 2,50. Donc 2,38 < 2,4 < 2,5. « 2,4 < 2,5 < 2,38 » compare 4, 5 et 38 comme des entiers : c'est l'erreur classique. « 2,5 < 2,4 < 2,38 » range du plus grand au plus petit (ordre décroissant). « 2,4 < 2,38 < 2,5 » fait la même erreur, mais seulement entre 2,4 et 2,38.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d1-04",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quel nombre est compris entre 4,5 et 4,6 ?",
+   "options": [
+    "4,48",
+    "4,65",
+    "4,05",
+    "4,53"
+   ],
+   "reponses": [
+    "4,53"
+   ],
+   "explication": "4,5 = 4,50 et 4,6 = 4,60. Entre 50 et 60 centièmes, il y a 53 centièmes : 4,53 convient. « 4,05 » n'a aucun dixième : il est plus petit que 4,5. « 4,65 » dépasse 4,60. « 4,48 » est juste avant 4,50.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d1-05",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quel est l'arrondi de 12,68 au dixième ?",
+   "options": [
+    "12,6",
+    "13",
+    "12,7"
+   ],
+   "reponses": [
+    "12,7"
+   ],
+   "explication": "Au dixième : un seul chiffre après la virgule. 12,68 est entre 12,6 et 12,7, plus près de 12,7 (le chiffre suivant, 8, vaut 5 ou plus). « 12,6 » coupe le nombre sans regarder le 8 : c'est une troncature, pas un arrondi. « 13 » est l'arrondi à l'unité.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur arrondie"
+  },
+  {
+   "id": "d1-06",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Combien fait $8 \\div 1\\,000$ ?",
+   "options": [
+    "0,08",
+    "0,0008",
+    "8 000",
+    "0,008"
+   ],
+   "reponses": [
+    "0,008"
+   ],
+   "explication": "Diviser par 1 000 : chaque chiffre prend une valeur 1 000 fois plus petite. 8 unités deviennent 8 millièmes : 0,008. « 0,08 » divise seulement par 100. « 8 000 » multiplie au lieu de diviser. « 0,0008 » divise par 10 000 (un zéro de trop).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, automatismes"
+  },
+  {
+   "id": "o1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Calcule $12{,}5 - 3{,}75$.",
+   "options": [
+    "16,25",
+    "9,75",
+    "9,25",
+    "8,75"
+   ],
+   "reponses": [
+    "8,75"
+   ],
+   "explication": "On écrit 12,50 − 3,75 en alignant les virgules : 12,50 − 3,75 = 8,75. Vérifie : 8,75 + 3,75 = 12,50. « 9,25 » calcule 75 − 50 au lieu de 50 − 75 (on ne retire pas le plus petit chiffre du plus grand). « 16,25 » additionne. « 9,75 » retire les unités (12 − 3 = 9) mais recopie les 75 centièmes.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "o1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Calcule $0{,}3 \\times 0{,}2$.",
+   "options": [
+    "0,6",
+    "6",
+    "0,5",
+    "0,06"
+   ],
+   "reponses": [
+    "0,06"
+   ],
+   "explication": "$3 \\times 2 = 6$. Il y a deux chiffres après la virgule en tout (un dans 0,3, un dans 0,2) : 0,06. Contrôle : c'est 3 dixièmes de 0,2, donc moins que 0,2. « 0,6 » ne met qu'un chiffre après la virgule. « 0,5 » additionne. « 6 » oublie les virgules.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "o1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Calcule $2{,}5 \\times 4$.",
+   "options": [
+    "8,20",
+    "10",
+    "100",
+    "6,5"
+   ],
+   "reponses": [
+    "10"
+   ],
+   "explication": "$2{,}5 \\times 4 = 2 \\times 4 + 0{,}5 \\times 4 = 8 + 2 = 10$. « 8,20 » multiplie la partie entière et la partie décimale à part, sans retenue (et 8,20 = 8,2). « 100 » calcule 25 × 4 et oublie la virgule. « 6,5 » ajoute 4 au lieu de multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "o1-04",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Combien fait $35 \\times 0{,}01$ ?",
+   "options": [
+    "0,035",
+    "3,5",
+    "0,35",
+    "3 500"
+   ],
+   "reponses": [
+    "0,35"
+   ],
+   "explication": "Multiplier par 0,01, c'est diviser par 100 : $35 \\div 100 = 0{,}35$. « 3,5 » divise seulement par 10 (c'est × 0,1). « 3 500 » multiplie par 100. « 0,035 » divise par 1 000 (c'est × 0,001).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, multiplier par 0,1, 0,01, 0,001"
+  },
+  {
+   "id": "m1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Calcule de tête : $3{,}7 + 2{,}3$.",
+   "options": [
+    "1,4",
+    "6",
+    "5,10",
+    "6,10"
+   ],
+   "reponses": [
+    "6"
+   ],
+   "explication": "7 dixièmes + 3 dixièmes = 10 dixièmes = 1 unité. 3 + 2 + 1 = 6. « 5,10 » écrit « 10 » après la virgule sans faire la retenue (et 5,10 = 5,1). « 6,10 » fait la retenue mais écrit quand même 10 après la virgule. « 1,4 » soustrait au lieu d'additionner.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "m1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Calcule de tête : $14 \\times 0{,}5$.",
+   "options": [
+    "7",
+    "14,5",
+    "28",
+    "70"
+   ],
+   "reponses": [
+    "7"
+   ],
+   "explication": "Multiplier par 0,5, c'est prendre la moitié : $14 \\times 0{,}5 = 7$. « 70 » calcule 14 × 5 et oublie la virgule. « 28 » double au lieu de prendre la moitié. « 14,5 » colle les deux nombres.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "m1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Calcule de tête : $\\dfrac{1}{2} + \\dfrac{1}{4}$.",
+   "options": [
+    "$\\dfrac{1}{8}$",
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{2}{4}$",
+    "$\\dfrac{2}{6}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{4}$"
+   ],
+   "explication": "$\\dfrac{1}{2} = \\dfrac{2}{4}$. Donc 2 quarts + 1 quart = 3 quarts : $\\dfrac{3}{4}$. $\\dfrac{2}{6}$ ajoute les numérateurs et les dénominateurs. $\\dfrac{2}{4}$ ajoute les numérateurs sans changer $\\dfrac{1}{2}$ en quarts. $\\dfrac{1}{8}$ multiplie les dénominateurs.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, automatismes"
+  },
+  {
+   "id": "p1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Pour faire un gâteau, il faut 0,25 L de lait. Combien de lait faut-il pour 3 gâteaux ?",
+   "options": [
+    "0,28 L",
+    "0,75 L",
+    "75 L",
+    "3,25 L"
+   ],
+   "reponses": [
+    "0,75 L"
+   ],
+   "explication": "$0{,}25 \\times 3 = 0{,}75$ : trois quarts de litre (0,25 L, c'est un quart de litre). « 3,25 L » ajoute 3 au lieu de multiplier. « 75 L » oublie la virgule : bien trop pour 3 gâteaux. « 0,28 L » ajoute 3 centièmes.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (multiplications de décimaux)"
+  },
+  {
+   "id": "p1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Au saut en longueur, Inès saute 3,08 m et Sami 3,8 m. De combien le saut de Sami dépasse-t-il celui d'Inès ?",
+   "options": [
+    "0,72 m",
+    "6,88 m",
+    "0,88 m",
+    "0 m"
+   ],
+   "reponses": [
+    "0,72 m"
+   ],
+   "explication": "3,8 = 3,80. Puis 3,80 − 3,08 = 0,72 m. Vérifie : 3,08 + 0,72 = 3,80. « 0 m » croit que 3,08 et 3,8 sont égaux : or 3,08 a 0 dixième et 3,8 en a 8. « 6,88 m » additionne les deux sauts. « 0,88 m » retire dans chaque colonne le plus petit chiffre du plus grand, sans retenue.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "p1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Un club compte 40 enfants. 25 % d'entre eux font du judo. Combien d'enfants font du judo ?",
+   "options": [
+    "4 enfants",
+    "10 enfants",
+    "25 enfants",
+    "15 enfants"
+   ],
+   "reponses": [
+    "10 enfants"
+   ],
+   "explication": "25 % = $\\dfrac{25}{100} = \\dfrac{1}{4}$. Le quart de 40 : $40 \\div 4 = 10$. « 25 » confond le pourcentage avec le nombre d'enfants. « 15 », c'est 40 − 25 : on ne retire pas un pourcentage comme un nombre. « 4 », c'est 10 % de 40 (40 ÷ 10).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, pourcentages"
+  },
+  {
+   "id": "f2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quelle fraction est la plus grande ?",
+   "options": [
+    "$\\dfrac{5}{9}$",
+    "$\\dfrac{5}{8}$",
+    "$\\dfrac{5}{6}$",
+    "$\\dfrac{5}{7}$"
+   ],
+   "reponses": [
+    "$\\dfrac{5}{6}$"
+   ],
+   "explication": "Même numérateur : on prend 5 parts à chaque fois. Plus les parts sont grandes, plus la fraction est grande. Un sixième est plus grand qu'un septième, un huitième ou un neuvième : $\\dfrac{5}{6}$ est la plus grande. $\\dfrac{5}{9}$ est le piège : 9 > 6, mais les neuvièmes sont les plus petites parts, c'est la plus petite fraction. $\\dfrac{5}{8}$ et $\\dfrac{5}{7}$ : des huitièmes et des septièmes sont plus petits que des sixièmes.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, comparer des fractions"
+  },
+  {
+   "id": "f2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Range dans l'ordre croissant : $\\dfrac{3}{2}$ ; 1 ; $\\dfrac{3}{4}$.",
+   "options": [
+    "$1 < \\dfrac{3}{4} < \\dfrac{3}{2}$",
+    "$\\dfrac{3}{4} < 1 < \\dfrac{3}{2}$",
+    "$\\dfrac{3}{4} < \\dfrac{3}{2} < 1$",
+    "$\\dfrac{3}{2} < 1 < \\dfrac{3}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{4} < 1 < \\dfrac{3}{2}$"
+   ],
+   "explication": "$\\dfrac{3}{4}$ : 3 quarts, moins qu'une unité. $\\dfrac{3}{2}$ : 3 demis, soit 1,5, plus qu'une unité. Donc $\\dfrac{3}{4} < 1 < \\dfrac{3}{2}$. « $\\dfrac{3}{4} < \\dfrac{3}{2} < 1$ » croit qu'une fraction est toujours plus petite que 1. « $\\dfrac{3}{2} < 1 < \\dfrac{3}{4}$ » est l'ordre décroissant. « $1 < \\dfrac{3}{4} < \\dfrac{3}{2}$ » croit que toute fraction dépasse 1.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, comparer des fractions"
+  },
+  {
+   "id": "f2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $\\dfrac{2}{3} + \\dfrac{1}{6}$.",
+   "options": [
+    "$\\dfrac{3}{9}$",
+    "$\\dfrac{5}{6}$",
+    "$\\dfrac{3}{6}$",
+    "$\\dfrac{2}{18}$"
+   ],
+   "reponses": [
+    "$\\dfrac{5}{6}$"
+   ],
+   "explication": "On écrit les deux fractions en sixièmes : $\\dfrac{2}{3} = \\dfrac{4}{6}$. Puis $\\dfrac{4}{6} + \\dfrac{1}{6} = \\dfrac{5}{6}$. $\\dfrac{3}{9}$ ajoute aussi les dénominateurs. $\\dfrac{3}{6}$ ajoute les numérateurs sans changer $\\dfrac{2}{3}$ en sixièmes. $\\dfrac{2}{18}$ multiplie les deux fractions au lieu de les ajouter.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, effectuer des opérations sur les fractions"
+  },
+  {
+   "id": "f2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $3 \\times \\dfrac{2}{7}$.",
+   "options": [
+    "$\\dfrac{2}{21}$",
+    "$\\dfrac{6}{21}$",
+    "$\\dfrac{6}{7}$",
+    "$\\dfrac{5}{7}$"
+   ],
+   "reponses": [
+    "$\\dfrac{6}{7}$"
+   ],
+   "explication": "3 fois 2 septièmes = 6 septièmes : $\\dfrac{6}{7}$. On multiplie seulement le numérateur. $\\dfrac{6}{21}$ multiplie aussi le dénominateur : $\\dfrac{6}{21} = \\dfrac{2}{7}$, on revient au départ. $\\dfrac{5}{7}$ ajoute 3 au numérateur. $\\dfrac{2}{21}$ multiplie le dénominateur : le résultat devient 3 fois plus petit.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, effectuer des opérations sur les fractions"
+  },
+  {
+   "id": "f2-05",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Complète : $\\dfrac{3}{5} = \\dfrac{\\ldots}{20}$.",
+   "options": [
+    "18",
+    "60",
+    "4",
+    "12"
+   ],
+   "reponses": [
+    "12"
+   ],
+   "explication": "Pour passer de 5 à 20, on multiplie par 4. On fait pareil en haut : $3 \\times 4 = 12$. Donc $\\dfrac{3}{5} = \\dfrac{12}{20}$. « 18 » ajoute 15 en haut comme en bas (5 + 15 = 20) : ajouter ne donne pas une fraction égale. « 4 » est le nombre par lequel on multiplie, pas le numérateur. « 60 », c'est 3 × 20.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, comparer des fractions"
+  },
+  {
+   "id": "f2-06",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quelle est la valeur arrondie au centième de $\\dfrac{1}{3}$ ?",
+   "options": [
+    "0,34",
+    "1,3",
+    "0,33",
+    "0,3"
+   ],
+   "reponses": [
+    "0,33"
+   ],
+   "explication": "$1 \\div 3 = 0{,}333\\ldots$ : le 3 se répète sans fin ($\\dfrac{1}{3}$ n'est pas un nombre décimal). Au centième : 0,33, car le chiffre suivant est 3 (moins que 5). « 0,3 » est l'arrondi au dixième. « 0,34 » arrondit vers le haut alors que le chiffre suivant est 3. « 1,3 » colle le numérateur et le dénominateur.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur arrondie"
+  },
+  {
+   "id": "d2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quel nombre est égal à 3 unités et 45 millièmes ?",
+   "options": [
+    "3 045",
+    "3,045",
+    "3,45",
+    "3,0045"
+   ],
+   "reponses": [
+    "3,045"
+   ],
+   "explication": "45 millièmes = 0,045 : le 5 est au rang des millièmes. Donc 3 + 0,045 = 3,045. « 3,45 », c'est 3 unités et 45 centièmes. « 3,0045 » met un zéro de trop (45 dix-millièmes). « 3 045 » oublie la virgule.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur des chiffres et écritures d'un décimal"
+  },
+  {
+   "id": "d2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Entre quels dixièmes qui se suivent se trouve 5,862 ?",
+   "options": [
+    "5,86 et 5,87",
+    "5,9 et 6",
+    "5,7 et 5,8",
+    "5,8 et 5,9"
+   ],
+   "reponses": [
+    "5,8 et 5,9"
+   ],
+   "explication": "5,862 a 8 dixièmes : il est après 5,8 (= 5,800) et avant 5,9 (= 5,900). « 5,9 et 6 » croit que 5,862 > 5,9 parce que 862 > 9. « 5,86 et 5,87 » sont des centièmes, pas des dixièmes. « 5,7 et 5,8 » : 5,862 est plus grand que 5,8, il ne peut pas être avant.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Un livre coûte 19,87 €. Quel est son prix arrondi à l'euro ?",
+   "options": [
+    "19 €",
+    "20 €",
+    "19,8 €",
+    "19,9 €"
+   ],
+   "reponses": [
+    "20 €"
+   ],
+   "explication": "À l'euro, c'est à l'unité : pas de chiffre après la virgule. 19,87 est entre 19 et 20, plus près de 20 (le chiffre des dixièmes, 8, vaut 5 ou plus). « 19 € » coupe la partie décimale sans arrondir. « 19,9 € » est l'arrondi au dixième, pas à l'unité. « 19,8 € » coupe au dixième : ce n'est ni à l'unité ni un arrondi.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur arrondie"
+  },
+  {
+   "id": "d2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Sur une demi-droite graduée, l'intervalle de 2 à 3 est partagé en 10 parts égales. Le point B est à la 4e graduation après 2. Quelle est l'abscisse de B ?",
+   "options": [
+    "6",
+    "2,04",
+    "0,4",
+    "2,4"
+   ],
+   "reponses": [
+    "2,4"
+   ],
+   "explication": "Entre 2 et 3, 10 parts égales : une graduation vaut un dixième, 0,1. Quatre graduations après 2 : 2 + 0,4 = 2,4. « 2,04 » compte des centièmes au lieu de dixièmes. « 6 », c'est 2 + 4 : chaque graduation est prise pour une unité. « 0,4 » oublie de partir de 2.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, repérer un décimal sur une demi-droite graduée"
+  },
+  {
+   "id": "d2-05",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "Quels nombres sont plus grands que 0,7 ?",
+   "options": [
+    "0,698",
+    "0,07",
+    "0,65",
+    "0,8",
+    "0,71"
+   ],
+   "reponses": [
+    "0,71",
+    "0,8"
+   ],
+   "explication": "Compare d'abord les dixièmes. « 0,71 » a 7 dixièmes, comme 0,7, plus 1 centième : il est plus grand. « 0,8 » a 8 dixièmes : plus grand. « 0,698 » a seulement 6 dixièmes : plus petit, même s'il a plus de chiffres. « 0,65 » a 6 dixièmes : plus petit (65 > 7 ne compte pas). « 0,07 » n'a aucun dixième, seulement 7 centièmes.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d2-06",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "1 kg = 1 000 g. Combien de grammes y a-t-il dans 2,5 kg ?",
+   "options": [
+    "2,500 g",
+    "250 g",
+    "2 500 g",
+    "0,0025 g"
+   ],
+   "reponses": [
+    "2 500 g"
+   ],
+   "explication": "$2{,}5 \\times 1\\,000 = 2\\,500$ : 2 kg et demi, c'est 2 000 g + 500 g. « 250 g » multiplie seulement par 100. « 2,500 g » ajoute des zéros après la virgule : le nombre ne change pas (2,500 = 2,5). « 0,0025 g » divise par 1 000 au lieu de multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, automatismes"
+  },
+  {
+   "id": "o2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $1{,}2 \\times 0{,}4$.",
+   "options": [
+    "4,8",
+    "1,6",
+    "0,048",
+    "0,48"
+   ],
+   "reponses": [
+    "0,48"
+   ],
+   "explication": "$12 \\times 4 = 48$. Deux chiffres après la virgule en tout (un dans 1,2, un dans 0,4) : 0,48. Contrôle : $1 \\times 0{,}4 = 0{,}4$, le résultat est proche. « 4,8 » ne met qu'un chiffre après la virgule. « 0,048 » en met trois. « 1,6 » additionne.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "o2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quel est le bon ordre de grandeur de $4{,}9 \\times 20{,}3$ ?",
+   "options": [
+    "1 000",
+    "10",
+    "100",
+    "25"
+   ],
+   "reponses": [
+    "100"
+   ],
+   "explication": "4,9 est proche de 5 et 20,3 est proche de 20 : $5 \\times 20 = 100$. (Le résultat exact, 99,47, est tout près.) 10 a un zéro de moins et 1 000 un zéro de plus : ils se trompent de rang. « 25 » ajoute 5 et 20 au lieu de les multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, contrôler avec un ordre de grandeur"
+  },
+  {
+   "id": "o2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $7{,}2 \\div 3$.",
+   "options": [
+    "2,4",
+    "24",
+    "2,04",
+    "21,6"
+   ],
+   "reponses": [
+    "2,4"
+   ],
+   "explication": "72 dixièmes ÷ 3 = 24 dixièmes = 2,4. Vérifie : 2,4 × 3 = 7,2. « 2,04 » ajoute un zéro : 2,04 × 3 = 6,12. « 24 » oublie la virgule. « 21,6 » multiplie par 3 au lieu de diviser.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, divisions décimales et euclidiennes"
+  },
+  {
+   "id": "o2-04",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "On range 50 œufs dans des boîtes de 6. Combien de boîtes pleines obtient-on, et combien d'œufs restent ?",
+   "options": [
+    "7 boîtes, il reste 8 œufs",
+    "9 boîtes, il ne reste rien",
+    "8,3 boîtes",
+    "8 boîtes, il reste 2 œufs"
+   ],
+   "reponses": [
+    "8 boîtes, il reste 2 œufs"
+   ],
+   "explication": "$6 \\times 8 = 48$ et $50 - 48 = 2$ : 8 boîtes pleines et 2 œufs restants. Le reste, 2, est plus petit que 6 : c'est fini. Avec 8 œufs restants, on remplit encore une boîte : le reste doit être plus petit que 6. Pour 9 boîtes, il faudrait 54 œufs : on n'en a que 50. « 8,3 boîtes » : on cherche des boîtes pleines, pas un nombre décimal.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, divisions décimales et euclidiennes"
+  },
+  {
+   "id": "m2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule de tête : $230 \\times 0{,}1$.",
+   "options": [
+    "230,1",
+    "2,3",
+    "23",
+    "2 300"
+   ],
+   "reponses": [
+    "23"
+   ],
+   "explication": "Multiplier par 0,1, c'est diviser par 10 : $230 \\div 10 = 23$. « 2 300 » multiplie par 10. « 2,3 » divise par 100. « 230,1 » ajoute 0,1 au lieu de multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, multiplier par 0,1, 0,01, 0,001"
+  },
+  {
+   "id": "m2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule de tête : $0{,}25 \\times 8$.",
+   "options": [
+    "200",
+    "0,2",
+    "8,25",
+    "2"
+   ],
+   "reponses": [
+    "2"
+   ],
+   "explication": "0,25, c'est un quart : le quart de 8 est 2. Ou bien : $25 \\times 8 = 200$, puis deux chiffres après la virgule : 2,00 = 2. « 0,2 » met trois chiffres après la virgule (0,200) au lieu de deux. « 200 » oublie la virgule. « 8,25 » colle les deux nombres.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "m2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule de tête : $\\dfrac{3}{4} - \\dfrac{1}{2}$.",
+   "options": [
+    "$\\dfrac{2}{2}$",
+    "$\\dfrac{2}{4}$",
+    "$\\dfrac{5}{4}$",
+    "$\\dfrac{1}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{4}$"
+   ],
+   "explication": "$\\dfrac{1}{2} = \\dfrac{2}{4}$. Donc 3 quarts − 2 quarts = 1 quart : $\\dfrac{1}{4}$. $\\dfrac{2}{2}$ soustrait en haut et en bas (3 − 1 et 4 − 2) : il vaut 1, plus que $\\dfrac{3}{4}$, c'est impossible. $\\dfrac{2}{4}$ retire 1 quart au lieu de 2 : $\\dfrac{1}{2}$ n'a pas été changé en quarts. $\\dfrac{5}{4}$ ajoute au lieu de retirer.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, effectuer des opérations sur les fractions"
+  },
+  {
+   "id": "p2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Tom reçoit 7,50 € d'argent de poche par semaine. Combien reçoit-il en 4 semaines ?",
+   "options": [
+    "1,875 €",
+    "30 €",
+    "28,50 €",
+    "11,50 €"
+   ],
+   "reponses": [
+    "30 €"
+   ],
+   "explication": "$7{,}50 \\times 4 = 7 \\times 4 + 0{,}50 \\times 4 = 28 + 2 = 30$ €. « 28,50 € » multiplie les euros mais oublie de multiplier les 50 centimes. « 11,50 € » ajoute 4 au lieu de multiplier. « 1,875 € » divise par 4 au lieu de multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (multiplications de décimaux)"
+  },
+  {
+   "id": "p2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Une recette demande $\\dfrac{3}{4}$ de litre de jus. Combien cela fait-il de centilitres ? (1 L = 100 cL)",
+   "options": [
+    "25 cL",
+    "75 cL",
+    "34 cL",
+    "0,75 cL"
+   ],
+   "reponses": [
+    "75 cL"
+   ],
+   "explication": "Un quart de 100 cL : $100 \\div 4 = 25$. Trois quarts : $25 \\times 3 = 75$ cL. « 34 cL » colle le numérateur et le dénominateur. « 0,75 cL » oublie de convertir : $\\dfrac{3}{4}$ L = 0,75 L, pas 0,75 cL. « 25 cL » est un seul quart : il manque le × 3.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, la fraction comme opérateur multiplicatif"
+  },
+  {
+   "id": "p2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Sur 10 tirs au but, Maé marque 7 fois. Quelle part de ses tirs est réussie, en pourcentage ?",
+   "options": [
+    "70 %",
+    "30 %",
+    "7 %",
+    "17 %"
+   ],
+   "reponses": [
+    "70 %"
+   ],
+   "explication": "7 sur 10 = $\\dfrac{7}{10} = \\dfrac{70}{100}$ = 70 %. « 7 % » confond « 7 sur 10 » et « 7 sur 100 ». « 30 % » est la part des tirs manqués. « 17 % » ajoute 7 et 10.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, pourcentages"
+  },
+  {
+   "id": "f3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une classe compte 28 élèves. Les $\\dfrac{3}{7}$ des élèves mangent à la cantine. Combien d'élèves ne mangent pas à la cantine ?",
+   "options": [
+    "4 élèves",
+    "16 élèves",
+    "25 élèves",
+    "12 élèves"
+   ],
+   "reponses": [
+    "16 élèves"
+   ],
+   "explication": "Un septième de 28 : $28 \\div 7 = 4$. Trois septièmes : $4 \\times 3 = 12$ élèves à la cantine. Les autres : $28 - 12 = 16$. « 12 » est le nombre d'élèves qui mangent à la cantine : on demande les autres. « 4 » est un seul septième. « 25 », c'est 28 − 3 : on ne retire pas le numérateur.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, résoudre des problèmes avec des fractions"
+  },
+  {
+   "id": "f3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une bouteille de jus est pleine. Lucas boit $\\dfrac{1}{4}$ de la bouteille, puis Jade en boit $\\dfrac{1}{8}$. Quelle fraction de la bouteille reste-t-il ?",
+   "options": [
+    "$\\dfrac{5}{8}$",
+    "$\\dfrac{5}{6}$",
+    "$\\dfrac{2}{12}$",
+    "$\\dfrac{3}{8}$"
+   ],
+   "reponses": [
+    "$\\dfrac{5}{8}$"
+   ],
+   "explication": "$\\dfrac{1}{4} = \\dfrac{2}{8}$. Ils boivent $\\dfrac{2}{8} + \\dfrac{1}{8} = \\dfrac{3}{8}$. Il reste $\\dfrac{8}{8} - \\dfrac{3}{8} = \\dfrac{5}{8}$. $\\dfrac{3}{8}$ est la part bue, pas la part qui reste. $\\dfrac{2}{12}$ ajoute les numérateurs et les dénominateurs (1 + 1 et 4 + 8). $\\dfrac{5}{6}$ fait cette même erreur, puis calcule $1 - \\dfrac{2}{12} = \\dfrac{10}{12} = \\dfrac{5}{6}$.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, résoudre des problèmes avec des fractions"
+  },
+  {
+   "id": "f3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Pour un gâteau, Zoé utilise $\\dfrac{2}{3}$ d'une tablette de chocolat. Adam utilise $\\dfrac{5}{6}$ d'une tablette identique. Qui utilise le plus de chocolat ?",
+   "options": [
+    "Ils en utilisent autant.",
+    "Adam",
+    "Zoé"
+   ],
+   "reponses": [
+    "Adam"
+   ],
+   "explication": "On écrit les deux fractions en sixièmes : $\\dfrac{2}{3} = \\dfrac{4}{6}$. Or $\\dfrac{5}{6} > \\dfrac{4}{6}$ : Adam en utilise plus, d'un sixième de tablette. « Zoé » croit que des tiers sont toujours plus que des sixièmes : c'est vrai pour une part, pas pour 2 parts contre 5. « Autant » : $\\dfrac{4}{6}$ et $\\dfrac{5}{6}$ ne sont pas égaux.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, comparer des fractions"
+  },
+  {
+   "id": "f3-04",
+   "niveau": 3,
+   "multi": true,
+   "enonce": "Quelles écritures sont égales à 0,75 ?",
+   "options": [
+    "7,5 %",
+    "$\\dfrac{7}{5}$",
+    "$\\dfrac{3}{4}$",
+    "75 %",
+    "$\\dfrac{75}{100}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{75}{100}$",
+    "75 %"
+   ],
+   "explication": "0,75 = 75 centièmes = $\\dfrac{75}{100}$ = 75 %. Et $\\dfrac{3}{4} = 3 \\div 4 = 0{,}75$ (trois quarts d'euro = 75 centimes). $\\dfrac{7}{5}$ reprend les chiffres 7 et 5 : il vaut 1,4. « 7,5 % » = 7,5 centièmes = 0,075 : dix fois trop petit.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "f3-05",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On partage 3 pizzas identiques en parts égales entre 4 amis. Quelle quantité de pizza reçoit chaque ami ?",
+   "options": [
+    "$\\dfrac{3}{4}$ de pizza",
+    "$\\dfrac{1}{12}$ de pizza",
+    "$\\dfrac{1}{4}$ de pizza",
+    "$\\dfrac{4}{3}$ de pizza"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{4}$ de pizza"
+   ],
+   "explication": "3 pizzas partagées en 4 : $3 \\div 4 = \\dfrac{3}{4}$ de pizza chacun (sens quotient : le quart de 3). Il y a plus d'amis que de pizzas : chacun a moins d'une pizza. $\\dfrac{4}{3}$ dépasse 1 pizza par ami : impossible. $\\dfrac{1}{4}$ serait la part avec une seule pizza. $\\dfrac{1}{12}$ multiplie 3 par 4 au lieu de diviser.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "f3-06",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Sur une demi-droite graduée, le point C a pour abscisse $\\dfrac{11}{4}$. Entre quels nombres entiers qui se suivent se trouve-t-il ?",
+   "options": [
+    "entre 2 et 3",
+    "entre 3 et 4",
+    "entre 0 et 1",
+    "entre 11 et 12"
+   ],
+   "reponses": [
+    "entre 2 et 3"
+   ],
+   "explication": "$\\dfrac{11}{4} = \\dfrac{8}{4} + \\dfrac{3}{4} = 2 + \\dfrac{3}{4} = 2{,}75$ : entre 2 et 3. « 11 et 12 » prend chaque quart pour une unité. « 0 et 1 » : $\\dfrac{11}{4}$ dépasse 1, car 11 > 4. « 3 et 4 » : 3 = $\\dfrac{12}{4}$, déjà plus que $\\dfrac{11}{4}$.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, le sens quotient d'une fraction"
+  },
+  {
+   "id": "d3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Au 50 m nage libre, voici les temps : Ana 38,5 s ; Ben 38,45 s ; Chloé 38,09 s. Le plus petit temps gagne. Qui gagne ?",
+   "options": [
+    "Ben",
+    "Chloé",
+    "Ana"
+   ],
+   "reponses": [
+    "Chloé"
+   ],
+   "explication": "Avec deux chiffres après la virgule : 38,50 ; 38,45 ; 38,09. Le plus petit est 38,09 : Chloé gagne. « Ana » croit que 38,5 est le plus petit parce que 5 < 45 : or 38,5 = 38,50, c'est le temps le plus long. « Ben » : 38,45 est entre les deux, plus grand que 38,09.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Trois amis partagent le prix d'un cadeau de 25 € en parts égales. Combien paie chacun, arrondi au centime ?",
+   "options": [
+    "75 €",
+    "8,33 €",
+    "8,34 €",
+    "8,3 €"
+   ],
+   "reponses": [
+    "8,33 €"
+   ],
+   "explication": "$25 \\div 3 = 8{,}333\\ldots$ (le 3 se répète). Au centime, c'est au centième : 8,33 €, car le chiffre suivant est 3. « 8,3 € » est l'arrondi au dixième. « 8,34 € » arrondit vers le haut sans raison. « 75 € » multiplie par 3 au lieu de diviser.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur arrondie"
+  },
+  {
+   "id": "d3-03",
+   "niveau": 3,
+   "multi": true,
+   "enonce": "Quels nombres sont compris entre $\\dfrac{1}{2}$ et $\\dfrac{3}{4}$ ?",
+   "options": [
+    "0,25",
+    "0,45",
+    "0,7",
+    "0,8",
+    "0,6"
+   ],
+   "reponses": [
+    "0,6",
+    "0,7"
+   ],
+   "explication": "$\\dfrac{1}{2} = 0{,}5$ et $\\dfrac{3}{4} = 0{,}75$. Les nombres 0,6 et 0,7 sont entre 0,5 et 0,75. « 0,8 » dépasse 0,75. « 0,45 » est plus petit que 0,5. « 0,25 » vaut $\\dfrac{1}{4}$ : plus petit que $\\dfrac{1}{2}$.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, comparer, ordonner, encadrer"
+  },
+  {
+   "id": "d3-04",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Quel nombre a 4 dizaines, 0 unité, 7 dixièmes, 0 centième et 3 millièmes ?",
+   "options": [
+    "4,703",
+    "47,03",
+    "40,703",
+    "40,73"
+   ],
+   "reponses": [
+    "40,703"
+   ],
+   "explication": "Dizaines 4, unités 0, virgule, dixièmes 7, centièmes 0, millièmes 3 : 40,703. « 40,73 » oublie le 0 des centièmes : le 3 devient 3 centièmes. « 47,03 » met le 7 aux unités. « 4,703 » met le 4 aux unités au lieu des dizaines.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, valeur des chiffres et écritures d'un décimal"
+  },
+  {
+   "id": "d3-05",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Sur une demi-droite graduée, A a pour abscisse 1,2 et B a pour abscisse 1,3. Le segment [AB] est partagé en 10 parts égales. Le point M est à la 7e graduation après A. Quelle est l'abscisse de M ?",
+   "options": [
+    "1,207",
+    "1,37",
+    "1,27",
+    "1,9"
+   ],
+   "reponses": [
+    "1,27"
+   ],
+   "explication": "De 1,2 à 1,3, l'écart est 0,1, soit 10 centièmes. Une graduation vaut donc 1 centième. 7 graduations : 1,2 + 0,07 = 1,27. « 1,9 » = 1,2 + 0,7 : ici une graduation ne vaut pas un dixième. « 1,207 » compte des millièmes. « 1,37 » est après B (1,3) : impossible, M est entre A et B.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, repérer un décimal sur une demi-droite graduée"
+  },
+  {
+   "id": "d3-06",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une pile de 100 feuilles mesure 1,2 cm de haut. Quelle est l'épaisseur d'une feuille ?",
+   "options": [
+    "0,0012 cm",
+    "0,12 cm",
+    "0,012 cm",
+    "120 cm"
+   ],
+   "reponses": [
+    "0,012 cm"
+   ],
+   "explication": "$1{,}2 \\div 100 = 0{,}012$ cm. Contrôle : une feuille est très fine, bien moins d'un millimètre (0,1 cm). « 0,12 cm » divise seulement par 10. « 120 cm » multiplie par 100. « 0,0012 cm » divise par 1 000.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (divisions)"
+  },
+  {
+   "id": "o3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Le kilo de pommes coûte 2,40 €. Combien coûtent 1,5 kg de pommes ?",
+   "options": [
+    "3,60 €",
+    "36 €",
+    "3,90 €",
+    "4,80 €"
+   ],
+   "reponses": [
+    "3,60 €"
+   ],
+   "explication": "1,5 kg = 1 kg et un demi-kilo : 2,40 + 1,20 = 3,60 €. (Ou $2{,}4 \\times 1{,}5 = 3{,}6$.) Ordre de grandeur : un peu plus de 2 × 1,5 = 3. « 3,90 € » additionne 2,40 et 1,5. « 36 € » ne met qu'un chiffre après la virgule au lieu de deux (24 × 15 = 360, donc 3,60). « 4,80 € » est le prix de 2 kg.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (multiplications de décimaux)"
+  },
+  {
+   "id": "o3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Mia a 20 €. Elle achète un livre à 7,95 € et un stylo à 2,50 €. Combien lui reste-t-il ?",
+   "options": [
+    "12,05 €",
+    "10,45 €",
+    "30,45 €",
+    "9,55 €"
+   ],
+   "reponses": [
+    "9,55 €"
+   ],
+   "explication": "Elle dépense 7,95 + 2,50 = 10,45 €. Il lui reste 20,00 − 10,45 = 9,55 €. « 10,45 € » est ce qu'elle dépense, pas ce qui reste. « 30,45 € » ajoute tout, même les 20 €. « 12,05 € » = 20 − 7,95 : le stylo est oublié.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "o3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Un ruban de 4,5 m est coupé en 6 morceaux de même longueur. Combien mesure un morceau ?",
+   "options": [
+    "1,33 m",
+    "0,75 m",
+    "7,5 m",
+    "27 m"
+   ],
+   "reponses": [
+    "0,75 m"
+   ],
+   "explication": "$4{,}5 \\div 6 = 0{,}75$ m. Vérifie : $0{,}75 \\times 6 = 4{,}5$. « 27 m » multiplie par 6 : un morceau ne peut pas être plus long que le ruban. « 7,5 m » se trompe de virgule. « 1,33 m » fait la division à l'envers ($6 \\div 4{,}5$).",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (divisions)"
+  },
+  {
+   "id": "o3-04",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Un tour de piste mesure 0,4 km. Sam fait 12 tours. Quelle distance parcourt-il ?",
+   "options": [
+    "48 km",
+    "4,8 km",
+    "0,48 km",
+    "12,4 km"
+   ],
+   "reponses": [
+    "4,8 km"
+   ],
+   "explication": "$0{,}4 \\times 12 = 4{,}8$ km ($4 \\times 12 = 48$, puis un chiffre après la virgule). « 48 km » oublie la virgule. « 0,48 km » met deux chiffres après la virgule au lieu d'un. « 12,4 km » ajoute au lieu de multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (multiplications de décimaux)"
+  },
+  {
+   "id": "m3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule de tête : $2{,}5 \\times 3{,}7 \\times 4$.",
+   "options": [
+    "3,7",
+    "370",
+    "37",
+    "13,7"
+   ],
+   "reponses": [
+    "37"
+   ],
+   "explication": "On regroupe : $2{,}5 \\times 4 = 10$, puis $10 \\times 3{,}7 = 37$. « 370 » multiplie par 100 au lieu de 10. « 3,7 » oublie le × 10. « 13,7 » ajoute 10 et 3,7 au lieu de les multiplier.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, produit de deux décimaux"
+  },
+  {
+   "id": "m3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Combien de minutes y a-t-il dans $\\dfrac{3}{4}$ d'heure ?",
+   "options": [
+    "15 min",
+    "34 min",
+    "75 min",
+    "45 min"
+   ],
+   "reponses": [
+    "45 min"
+   ],
+   "explication": "1 h = 60 min. Un quart d'heure : $60 \\div 4 = 15$ min. Trois quarts : $15 \\times 3 = 45$ min. « 75 min » lit $\\dfrac{3}{4}$ = 0,75 comme « 75 minutes » : une heure n'a pas 100 minutes. « 34 min » colle le numérateur et le dénominateur. « 15 min » est un seul quart d'heure.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, la fraction comme opérateur multiplicatif"
+  },
+  {
+   "id": "m3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Calcule de tête : $6 - 2{,}75$.",
+   "options": [
+    "4,75",
+    "4,25",
+    "3,25",
+    "8,75"
+   ],
+   "reponses": [
+    "3,25"
+   ],
+   "explication": "6 − 2 = 4, puis 4 − 0,75 = 3,25. Vérifie : 3,25 + 2,75 = 6. « 4,75 » retire les unités mais ajoute les 75 centièmes au lieu de les retirer. « 4,25 » calcule bien 1 − 0,75 = 0,25 mais oublie d'enlever cette unité aux 4 unités. « 8,75 » additionne.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, additionner et soustraire des décimaux"
+  },
+  {
+   "id": "p3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une recette pour 4 personnes demande 0,5 L de lait. Combien de lait faut-il pour 6 personnes ?",
+   "options": [
+    "0,75 L",
+    "3 L",
+    "0,25 L",
+    "2,5 L"
+   ],
+   "reponses": [
+    "0,75 L"
+   ],
+   "explication": "6 personnes = 4 personnes + 2 personnes (la moitié de 4). Lait : 0,5 + 0,25 = 0,75 L. « 2,5 L » ajoute 2 L parce qu'il y a 2 personnes de plus. « 3 L », c'est 0,5 × 6 : or 0,5 L sert pour 4 personnes, pas pour 1. « 0,25 L » est le lait pour 2 personnes seulement.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (multiplications de décimaux)"
+  },
+  {
+   "id": "p3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Noé a 36 € d'économies. Il dépense le tiers pour un jeu, puis 4,50 € pour une place de cinéma. Combien lui reste-t-il ?",
+   "options": [
+    "16,50 €",
+    "19,50 €",
+    "7,50 €",
+    "28,50 €"
+   ],
+   "reponses": [
+    "19,50 €"
+   ],
+   "explication": "Le tiers de 36 : $36 \\div 3 = 12$ €. Il dépense 12 + 4,50 = 16,50 €. Il reste 36 − 16,50 = 19,50 €. « 28,50 € » retire 3 € au lieu du tiers. « 7,50 € » retire les deux tiers (24 €) au lieu d'un tiers. « 16,50 € » est ce qu'il dépense, pas ce qui reste.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les fractions, résoudre des problèmes avec des fractions"
+  },
+  {
+   "id": "p3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Pour une sortie, 75 élèves prennent des minibus de 8 places. Combien de minibus faut-il au minimum ?",
+   "options": [
+    "9",
+    "3",
+    "9,375",
+    "10"
+   ],
+   "reponses": [
+    "10"
+   ],
+   "explication": "$75 = 8 \\times 9 + 3$. Avec 9 minibus, on transporte 72 élèves ; il reste 3 élèves, il faut donc un minibus de plus : 10. « 9 » oublie les 3 élèves restants. « 9,375 » : on ne peut pas prendre une partie de minibus. « 3 » est le reste : le nombre d'élèves qui n'ont pas de place dans 9 minibus.",
+   "source": "BO n° 16 du 17/04/2025, cycle 3, 6e : Les nombres entiers et décimaux, problèmes (divisions)"
+  }
+ ],
+ "meta": {
+  "client": "",
+  "date": "2026-12-23",
+  "version": "1",
+  "document_source": "programme de mathématiques du cycle 3 (BO n° 16 du 17/04/2025), appliqué en 6e depuis la rentrée 2025 : « Les nombres entiers et décimaux », « Les fractions »",
+  "licence": "Usage personnel et familial. Reproduction et revente interdites."
+ }
+}

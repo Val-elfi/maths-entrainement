@@ -78,3 +78,10 @@ def test_ponctuation_css_dans_le_gabarit():
     # « inline » pour que la ponctuation reste collée ; les coupures entre les autres blocs restent permises.
     assert (".pp-nb{white-space:nowrap}.pp-nb .katex{white-space:normal}"
             ".pp-nb .katex-html>.base:last-child{display:inline}.pp-ouv .katex-html>.base:first-child{display:inline}") in gabarit
+
+
+def test_tableau_coin_vide_sans_entete_vide():
+    """Coin vide d'un tableau à double entrée : <td>, jamais un <th> sans nom (WCAG 1.3.1, axe empty-table-header)."""
+    h = vers_html("|   | A | B |\n|---|---|---|\n| x | 1 | 2 |")
+    assert "<thead><tr><td></td><th>A</th><th>B</th></tr></thead>" in h
+    assert "<th></th>" not in h

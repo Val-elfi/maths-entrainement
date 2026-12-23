@@ -113,6 +113,20 @@ kbd{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--line);border
 .xerrs{list-style:none;padding:0;margin:0}.xerr{background:var(--panel);padding:clamp(14px,2.5vw,24px);margin:12px 0}
 .xerr .qtext{font-size:clamp(18px,2vw,22px)}
 .xhist{max-width:640px;font-size:14px}
+/* Accessibilité (1.4) : contrastes AA (étiquette en thème sombre, numéro de question sur fond gris), titre de
+   question (rôle heading), état des cases de la carte visible sans la couleur seule, cases à cocher natives. */
+:root{--red-txt:light-dark(#c40f09,#ff5a4f)}
+.meta b{color:var(--red-txt)}
+.tab{background:light-dark(#e3120b,#c0170f)}
+.qtext>p:first-child{margin-top:0}.qtext>p:last-child{margin-bottom:0}
+/* Conteneurs qui défilent = bloc conteneur des boîtes MathML de KaTeX (position:absolute) : sinon elles en sortent et
+   élargissent la page à 320 px alors que le tableau ou la formule défile bien dans son conteneur. */
+.opt,.scroll,.formulas div,.opt .t{position:relative}
+/* Formule centrée ($$…$$) plus large que l'écran (320 px) : elle défile au lieu d'être coupée (WCAG 1.4.10). */
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:2px;position:relative}
+.map button.ok::after{content:"✓";margin-left:1px}.map button.ko::after{content:"✗";margin-left:1px}
+.case{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}.case input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--slate)}
+@media(max-width:560px){html:has(.xbar){scroll-padding-top:130px}}
 .imprimable{display:none}
 @media print{
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--mute:#333;--panel:#f1f1f1;--line:#999;--slate:#1f4e66;--red:#a00;--ok:#1d6b3f;--ko:#a00}
@@ -146,7 +160,7 @@ footer{font-size:10pt;break-before:avoid}
 <section class="view band" id="v-qcm"><div class="wrap">
 <div class="qtop">
 <div><div class="score" id="score">0<small>/ 0 justes</small></div><div class="bar" id="bar"></div></div>
-<div class="legend" style="text-align:right"><span class="clover">☘</span>= plusieurs réponses possibles{{BAREME_COURT}}<br>pas de trèfle = une seule réponse</div>
+<div class="legend" style="text-align:right"><span class="clover" aria-hidden="true">☘</span><span class="sr">Trèfle </span>= plusieurs réponses possibles{{BAREME_COURT}}<br>pas de trèfle = une seule réponse</div>
 </div>
 <div class="lvls" id="lvls"></div>
 <div class="grid">
@@ -162,7 +176,7 @@ footer{font-size:10pt;break-before:avoid}
 <li><kbd>←</kbd> <kbd>→</kbd> : question précédente / suivante</li>
 <li><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd> : passer d'un bouton à l'autre ; <kbd>Espace</kbd> : l'activer</li>
 <li><kbd>Ctrl</kbd>+<kbd>P</kbd> : imprimer résumé, questions et corrigé (ou bouton « Imprimer / PDF »)</li>
-</ul></details>
+</ul><label class="case"><input type="checkbox" id="touches" checked> Touches <kbd>1</kbd> à <kbd>6</kbd> pour cocher (décocher si elles gênent : lecteur d'écran, commande vocale)</label></details>
 <div class="tools">
 <button id="errs" type="button">Revoir mes erreurs</button>
 <button id="reset" type="button">Recommencer</button>
@@ -176,7 +190,7 @@ footer{font-size:10pt;break-before:avoid}
 </div></section>
 
 <section class="view band" id="v-examen" hidden><div class="wrap" id="examen"></div></section>
-<p class="sr" id="x-annonce" aria-live="polite"></p>
+<p class="sr" id="x-annonce" role="status" aria-live="polite"></p>
 
 <section class="imprimable band" id="impression"><div class="wrap">
 {{IMPRESSION}}
@@ -238,11 +252,87 @@ const depuisAns=(s,ans,nq,t)=>{let r=s;for(const[k,a]of Object.entries(objet(ans
 // Fusion : les autres packs sont gardés, sauf une ancienne version de la même page (même chemin, autre clé).
 // null si la valeur stockée n'est pas un index (jamais écrasée).
 const indexer=(idx,cle,e)=>{if(idx===null||idx===undefined)idx={};if(!objet(idx)||(idx.packs!==undefined&&!objet(idx.packs)))return null;const packs={};for(const[k,x]of Object.entries(idx.packs||{}))if(k!==cle&&!(objet(x)&&x.chemin===e.chemin))packs[k]=x;packs[cle]=e;return{...idx,v:1,packs}};
-return{melanger,tirer,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide,JOURS,minuit,suivi,noterSuivi,aRevoir,bilanSuivi,depuisAns,indexer};
+// Réglages communs à toutes les pages, clé « partiel-pret:reglages » : {v:1,touches:bool,tiers:bool}.
+// null si la valeur stockée n'est pas un objet (jamais écrasée).
+const reglages=v=>v===null||v===undefined?{v:1}:objet(v)?{...v,v:1}:null;
+// Formule TeX → texte français à lire (nom accessible des options et des titres de question : Chromium ne compte
+// pas le MathML dans le nom d'un bouton ou d'un titre, une option « $0{,}6$ » serait annoncée « 1, bouton »).
+// Lecture simple, structure dite (« fraction … fin de fraction ») ; commande inconnue → son nom. Jamais affiché.
+const MOTS={alpha:'alpha',beta:'bêta',gamma:'gamma',Gamma:'grand gamma',delta:'delta',Delta:'grand delta',epsilon:'epsilon',varepsilon:'epsilon',zeta:'dzêta',eta:'êta',theta:'thêta',vartheta:'thêta',Theta:'grand thêta',iota:'iota',kappa:'kappa',lambda:'lambda',Lambda:'grand lambda',mu:'mu',nu:'nu',xi:'ksi',Xi:'grand ksi',pi:'pi',Pi:'grand pi',rho:'rhô',varrho:'rhô',sigma:'sigma',Sigma:'grand sigma',tau:'tau',upsilon:'upsilon',phi:'phi',varphi:'phi',Phi:'grand phi',chi:'khi',psi:'psi',Psi:'grand psi',omega:'oméga',Omega:'grand oméga',
+  times:'fois',cdot:'fois',div:'divisé par',pm:'plus ou moins',mp:'moins ou plus',le:'inférieur ou égal à',leq:'inférieur ou égal à',leqslant:'inférieur ou égal à',ge:'supérieur ou égal à',geq:'supérieur ou égal à',geqslant:'supérieur ou égal à',ne:'différent de',neq:'différent de',approx:'environ égal à',simeq:'environ égal à',equiv:'équivalent à',sim:'tilde',propto:'proportionnel à',ll:'très inférieur à',gg:'très supérieur à',
+  in:'appartient à',notin:"n'appartient pas à",ni:'contient',subset:'inclus dans',subseteq:'inclus dans',subsetneq:'inclus strictement dans',supset:'contient',supseteq:'contient',cup:'union',cap:'inter',bigcup:'union',bigcap:'inter',setminus:'privé de',emptyset:'ensemble vide',varnothing:'ensemble vide',forall:'pour tout',exists:'il existe',neg:'non',lnot:'non',land:'et',wedge:'et',lor:'ou',vee:'ou',
+  Rightarrow:'implique',implies:'implique',Leftarrow:'est impliqué par',Leftrightarrow:'équivaut à',iff:'équivaut à',to:'vers',rightarrow:'vers',longrightarrow:'vers',mapsto:'donne',leftarrow:'flèche gauche',infty:"l'infini",partial:'d rond',nabla:'nabla',
+  sum:'somme',prod:'produit',int:'intégrale',iint:'intégrale double',oint:'intégrale',lim:'limite',limsup:'limite supérieure',liminf:'limite inférieure',max:'max',min:'min',sup:'sup',inf:'inf',ln:'ln',log:'log',exp:'exp',sin:'sinus',cos:'cosinus',tan:'tangente',arcsin:'arc sinus',arccos:'arc cosinus',arctan:'arc tangente',sinh:'sinus hyperbolique',cosh:'cosinus hyperbolique',det:'déterminant',dim:'dimension',ker:'noyau',deg:'degré',gcd:'pgcd',
+  ldots:'points de suspension',dots:'points de suspension',cdots:'points de suspension',vdots:'points de suspension',ddots:'points de suspension',prime:'prime',top:'transposée',intercal:'transposée',perp:'orthogonal à',parallel:'parallèle à',angle:'angle',circ:'rond',ast:'étoile',star:'étoile',mid:'barre',vert:'barre',lvert:'barre',rvert:'barre',Vert:'double barre',lVert:'double barre',rVert:'double barre',langle:'chevron',rangle:'fin de chevron',lfloor:'partie entière',rfloor:'fin de partie entière',lceil:'partie entière supérieure',rceil:'fin de partie entière supérieure',ell:'l',hbar:'h barre',bmod:'modulo',mod:'modulo',not:'non',quad:' ',qquad:' ',',':' ',';':' ',':':' ','!':'',' ':' ','{':'accolade','}':'fin d’accolade','%':'pour cent','|':'double barre','\\':',','_':'tiret','&':'et','#':'dièse','$':'dollar'};
+const RIEN=new Set(['left','right','big','Big','bigg','Bigg','bigl','bigr','Bigl','Bigr','biggl','biggr','displaystyle','textstyle','scriptstyle','limits','nolimits','middle']);
+const TEXTE=new Set(['text','textrm','textit','textbf','mbox','mathrm','mathit','mathbf','mathsf','mathtt','boldsymbol','bm','operatorname','mathbb','mathcal','mathscr','mathfrak','boxed','cancel','underline']);
+const ACCENT={hat:'chapeau',widehat:'chapeau',bar:'barre',overline:'barre',tilde:'tilde',widetilde:'tilde',dot:'point',ddot:'deux points',check:'tchèque'};
+const SIGNES={'+':'plus','-':'moins','=':'égale','<':'inférieur à','>':'supérieur à','/':'sur','*':'étoile','|':'barre','(':'parenthèse',')':'fin de parenthèse','[':'crochet',']':'crochet',"'":'prime','!':'factorielle','~':' ','&':',',';':';',':':':'};
+const parler=tex=>{
+  const dire=src=>{
+    const s=String(src).replace(/\{([,.])\}/g,'$1');let i=0;const out=[];let grand=null;
+    const espaces=()=>{while(i<s.length&&/\s/.test(s[i]))i++};
+    const groupe=()=>{espaces();if(s[i]==='{'){let d=1,j=i+1;for(;j<s.length&&d;j++){if(s[j]==='\\'){j++;continue}if(s[j]==='{')d++;else if(s[j]==='}')d--}const g=s.slice(i+1,d?j:j-1);i=j;return g}if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;return m[0]}return s[i++]||''};
+    const option=()=>{espaces();if(s[i]!=='[')return null;const j=s.indexOf(']',i);if(j<0)return null;const o=s.slice(i+1,j);i=j+1;return o};
+    const suite=()=>{const r=s.slice(i).trim();return r!==''&&r!=='}'};
+    const bloc=(mots,debut,fin)=>mots.length>1&&suite()?[debut,...mots,fin]:[debut,...mots];
+    while(i<s.length){
+      const c=s[i];
+      if(/\s/.test(c)){i++;continue}
+      if(/[0-9]/.test(c)){const m=/^[0-9]+(?:[.,][0-9]+)*/.exec(s.slice(i));out.push(m[0]);i+=m[0].length;continue}
+      if(/[a-zA-Z]/.test(c)){out.push(c);i++;continue}
+      if(c==='{'){out.push(...dire(groupe()));continue}
+      if(c==='}'){i++;continue}
+      if(c==='^'||c==='_'){i++;const g=groupe(),m=dire(g),gr=grand;grand=c==='_'?gr:null;
+        if(gr){out.push(c==='_'?(gr==='lim'?'quand':gr==='int'?'de':'pour'):'à',...(gr==='lim'?m.map(x=>x==='vers'?'tend vers':x):m));if(c==='_')grand=gr;continue}
+        if(c==='_'){out.push(...bloc(m,'indice',"fin d'indice"));continue}
+        const g2=g.trim();out.push(...(g2==='2'?['au carré']:g2==='3'?['au cube']:/^(\\prime|'|\\top|\\intercal|T|\\circ|\\ast|\*)$/.test(g2)?[{"'":'prime','\\prime':'prime','\\top':'transposée','\\intercal':'transposée',T:'transposée','\\circ':'degrés','\\ast':'étoile','*':'étoile'}[g2]]:bloc(m,'puissance','fin de puissance')));continue}
+      if(c==='\\'){
+        const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));if(!m){i++;continue}i+=m[0].length;const n=m[1];
+        if(RIEN.has(n)){if(n==='left'||n==='right'||n==='middle'){espaces();if(s[i]==='.')i++}continue}
+        if(n==='frac'||n==='dfrac'||n==='tfrac'||n==='cfrac'){const a=dire(groupe()),b=dire(groupe());out.push(...(a.length<2&&b.length<2?[...a,'sur',...b]:['fraction',...a,'sur',...b,'fin de fraction']));continue}
+        if(n==='sqrt'){const o=option(),a=dire(groupe());out.push(...bloc(a,o===null?'racine carrée de':o.trim()==='3'?'racine cubique de':`racine ${dire(o).join(' ')}-ième de`,'fin de racine'));continue}
+        if(n==='binom'||n==='dbinom'||n==='tbinom'){const a=dire(groupe()),b=dire(groupe());out.push(...b,'parmi',...a);continue}
+        if(n==='vec'||n==='overrightarrow'){out.push('vecteur',...dire(groupe()));continue}
+        if(ACCENT[n]){out.push(...dire(groupe()),ACCENT[n]);continue}
+        if(n==='text'||n==='textrm'||n==='textit'||n==='textbf'||n==='mbox'){out.push(groupe());continue}
+        if(TEXTE.has(n)){const g=groupe();out.push(...(/^[A-Za-zÀ-ÿ]{2,}$/.test(g.trim())&&n!=='mathbb'&&n!=='mathcal'?[g.trim()]:dire(g)));continue}
+        if(n==='overset'||n==='underset'||n==='stackrel'){const a=dire(groupe());out.push(...dire(groupe()),...a);continue}
+        if(n==='pmod'){out.push('modulo',...dire(groupe()));continue}
+        if(n==='begin'){const env=groupe().replace('*','');const fin=s.indexOf('\\end{',i);let corps=fin<0?s.slice(i):s.slice(i,fin);i=fin<0?s.length:s.indexOf('}',fin)+1;
+          if(env==='array'){corps=corps.replace(/^\s*\{[^}]*\}/,'')}
+          const lignes=corps.split(/\\\\/).map(l=>l.split('&').map(x=>dire(x).join(' ')).filter(x=>x)).filter(l=>l.length);
+          const mat=/matrix$/.test(env),nom=env==='vmatrix'?'déterminant':mat?'matrice':env==='cases'?'accolade':'';
+          out.push(...(nom?[nom+(mat?` de ${lignes.length} ligne${lignes.length>1?'s':''}`:'')+',']:[]),lignes.map((l,k)=>(mat?`ligne ${k+1} : `:'')+l.join(mat?', ':' ')).join(' ; ')+(nom?` ; fin ${nom==='accolade'?"d'accolade":'de '+nom}`:''));continue}
+        if(n==='sum'||n==='prod'||n==='bigcup'||n==='bigcap')grand='som';else if(n==='int'||n==='iint'||n==='oint')grand='int';else if(n==='lim'||n==='limsup'||n==='liminf')grand='lim';
+        out.push(MOTS[n]!==undefined?MOTS[n]:n);continue}
+      i++;if(SIGNES[c]!==undefined)out.push(SIGNES[c]);else if(c===',')out.push(',');else out.push(c);
+    }
+    return out.filter(x=>x&&x.trim());
+  };
+  return dire(tex).join(' ').replace(/\s+([,;:])/g,'$1').replace(/\s+/g,' ').trim();
+};
+return{parler,reglages,melanger,tirer,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide,JOURS,minuit,suivi,noterSuivi,aRevoir,bilanSuivi,depuisAns,indexer};
 })();
 /*pur:fin*/
 const $=id=>document.getElementById(id);
-const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}
+  // Formules dans un bouton, un lien, un en-tête de tableau ou un titre : nom lisible en français (le MathML reste pour la lecture détaillée ailleurs).
+  try{for(const m of el.querySelectorAll('.katex-mathml math'))if(!m.hasAttribute('aria-label')&&m.closest('button,a,th,[role=heading],h1,h2,h3,h4')){const a=m.querySelector('annotation');if(a)m.setAttribute('aria-label',PP.parler(a.textContent))}}catch(e){}};
+// Annonce aux lecteurs d'écran (région role=status) ; même texte deux fois de suite : annoncé quand même.
+const annoncer=t=>{const el=$('x-annonce');el.textContent=t+(el.textContent===t?'\u00a0':'')};
+// Focus sur le premier élément présent et actif (après Valider, Suivante, début d'épreuve…) : jamais perdu sur <body>,
+// et amené à l'écran si besoin (sous la barre collante du partiel blanc grâce à scroll-padding-top, WCAG 2.4.11).
+const focaliser=(...ids)=>{for(const id of ids){const e=$(id);if(e&&!e.disabled&&e.getClientRects().length){e.focus();return true}}return false};
+const dansOuCorps=id=>{const a=document.activeElement;return !a||a===document.body||!!$(id)?.contains(a)};
+const KR='partiel-pret:reglages';let R=PP.reglages(PP.lire(KR))||{v:1};
+const regler=(k,v)=>{R={...R,[k]:v};const r=PP.reglages(PP.lire(KR));if(r)PP.ecrire(KR,{...r,[k]:v})};
+const touches=()=>R.touches!==false,facteur=()=>R.tiers?4/3:1;
+const trefle=q=>q.m?'<span class="clover" aria-hidden="true" title="Plusieurs réponses possibles">☘</span><span class="sr">Plusieurs réponses possibles. </span>':'';
+// Option : « Réponse 2 : … » (numéro = touche du clavier), coche et numéro visibles cachés aux lecteurs d'écran ;
+// après correction, l'état est dit en toutes lettres (pas seulement par la couleur et ✓ ✗).
+const etatOpt=(right,picked)=>right&&picked?'ta réponse, juste':!right&&picked?'ta réponse, fausse':right?'bonne réponse, non cochée':'';
+const groupe=q=>`role="group" aria-label="${q.m?'Réponses, plusieurs possibles':'Réponses, une seule possible'}"`;
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fresh=()=>({cur:0,perm:Q.map(q=>shuffle(q.o.length)),ans:{},sel:{},errMode:false});
 let S;
@@ -270,23 +360,23 @@ function top(){
 }
 function map(){
   let last=-1;
-  $('map').innerHTML=Q.map((q,i)=>{const h=q.l!==last?`<h4>${D.levels[q.l]}</h4>`:'';last=q.l;const a=REV&&S.ans[i]&&!(S.ans[i].t>=REVT)?null:S.ans[i];const c=[a?(a.ok?'ok':'ko'):'',i===S.cur?'cur':''].join(' ');const hide=REV?!REV.includes(i):S.errMode&&!(a&&!a.ok);return h+(hide?'':`<button type="button" class="${c}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`)}).join('');
+  $('map').innerHTML=Q.map((q,i)=>{const h=q.l!==last?`<h4>${D.levels[q.l]}</h4>`:'';last=q.l;const a=REV&&S.ans[i]&&!(S.ans[i].t>=REVT)?null:S.ans[i];const c=[a?(a.ok?'ok':'ko'):'',i===S.cur?'cur':''].join(' '),etat=a?(a.ok?', juste':pts(i)>0?', en partie juste':', fausse'):'';const hide=REV?!REV.includes(i):S.errMode&&!(a&&!a.ok);return h+(hide?'':`<button type="button" class="${c}" data-q="${i}" aria-label="Question ${i+1}${etat}"${i===S.cur?' aria-current="true"':''}>${i+1}</button>`)}).join('');
 }
 function card(){
   const L=list();
-  if(REV&&!L.length){$('card').innerHTML=`<p class="qtext">Rien à revoir aujourd’hui.</p><p class="legend">Chaque question revient ici 1 jour après une erreur, puis 3, 7, 14 et 30 jours après chaque bonne réponse d’affilée. ${PP.aRevoir(PP.suivi(PP.lire(KS)),Infinity,Q.length).length} question(s) déjà planifiée(s).</p><div class="actions"><button class="main" type="button" id="exit">Retour à toutes les questions</button></div>`;return}
-  if(S.errMode&&!L.length){$('card').innerHTML=`<p class="qtext">Aucune erreur à revoir.</p><div class="actions"><button class="main" type="button" id="exit">Retour à toutes les questions</button></div>`;return}
+  if(REV&&!L.length){$('card').innerHTML=`<div class="qtext" role="heading" aria-level="2" id="q-titre" tabindex="-1">Rien à revoir aujourd’hui.</div><p class="legend">Chaque question revient ici 1 jour après une erreur, puis 3, 7, 14 et 30 jours après chaque bonne réponse d’affilée. ${PP.aRevoir(PP.suivi(PP.lire(KS)),Infinity,Q.length).length} question(s) déjà planifiée(s).</p><div class="actions"><button class="main" type="button" id="exit">Retour à toutes les questions</button></div>`;return}
+  if(S.errMode&&!L.length){$('card').innerHTML=`<div class="qtext" role="heading" aria-level="2" id="q-titre" tabindex="-1">Aucune erreur à revoir.</div><div class="actions"><button class="main" type="button" id="exit">Retour à toutes les questions</button></div>`;return}
   if(!L.includes(S.cur))S.cur=L[0];
   const i=S.cur,q=Q[i],a=S.ans[i],sel=a?a.sel:(S.sel[i]||[]),pos=L.indexOf(i);
   const opts=S.perm[i].map((o,k)=>{
     let cls='opt';
     if(a){const right=q.a.includes(o),picked=a.sel.includes(o);cls+=right&&picked?' good':!right&&picked?' bad':right?' miss':''}
-    const mark=a?(q.a.includes(o)?'✓':(a.sel.includes(o)?'✗':'')):(sel.includes(o)?'✓':'');
-    return `<button type="button" class="${cls}" data-o="${o}" aria-pressed="${sel.includes(o)}" ${a?'disabled':''}><span class="box">${mark}</span><span class="t">${q.o[o]}</span><span class="k">${k+1}</span></button>`}).join('');
-  const v=a?`<div class="verdict ${a.ok?'ok':'ko'}"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:''):'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
+    const mark=a?(q.a.includes(o)?'✓':(a.sel.includes(o)?'✗':'')):(sel.includes(o)?'✓':''),etat=a?etatOpt(q.a.includes(o),a.sel.includes(o)):'';
+    return `<button type="button" class="${cls}" data-o="${o}" aria-pressed="${sel.includes(o)}"${touches()?` aria-keyshortcuts="${k+1}"`:''} ${a?'disabled':''}><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${mark}</span><span class="t">${q.o[o]}</span>${etat?`<span class="sr"> (${etat})</span>`:''}<span class="k" aria-hidden="true">${k+1}</span></button>`}).join('');
+  const v=a?`<div class="verdict ${a.ok?'ok':'ko'}" id="verdict" tabindex="-1"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:''):'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
   $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${REV?`<span>À revoir aujourd’hui : ${pos+1} sur ${L.length}</span>`:S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
-  <p class="qtext">${q.m?'<span class="clover" title="Plusieurs réponses possibles">☘</span>':''}${q.q}</p>
-  <div class="opts ${q.m?'multi':'single'}">${opts}</div>${v}
+  <div class="qtext" role="heading" aria-level="2" id="q-titre" tabindex="-1">${trefle(q)}${q.q}</div>
+  <div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div>${v}
   <div class="actions"><button type="button" id="prev" ${pos<=0?'disabled':''}>Précédente</button>${a?(S.errMode?`<button type="button" id="retry">Réessayer</button>`:''):`<button type="button" class="main" id="check" ${sel.length?'':'disabled'}>Valider</button>`}<button type="button" ${a?'class="main"':''} id="next" ${pos>=L.length-1?'disabled':''}>Suivante</button></div>
   ${REV?fin():Object.keys(S.ans).length===Q.length&&!S.errMode?bilan():''}`;
   tex($('card'));
@@ -303,15 +393,22 @@ function revoir(){S.errMode=false;REVT=Date.now();REV=dus();draw()}
 function sortirRevoir(){if(!REV)return;REV=null;if(location.hash==='#revoir'){try{history.replaceState(null,'','#qcm')}catch(e){location.hash='#qcm'}}route()}
 function draw(){garder(()=>{frais();top();map();card();majRevoir();$('errs').classList.toggle('on',S.errMode);$('errs').textContent=S.errMode?'Toutes les questions':'Revoir mes erreurs'});save()}
 function toggle(o){const i=S.cur,q=Q[i];if(S.ans[i])return;let s=S.sel[i]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];S.sel[i]=s;draw()}
-function check(){const i=S.cur,s=S.sel[i]||[];if(S.ans[i]||!s.length)return;const t=Date.now(),ok=same(s,Q[i].a);S.ans[i]={sel:s,ok,t};suivre([[i,ok,t]]);draw()}
-function go(d){const L=list(),p=L.indexOf(S.cur)+d;if(p>=0&&p<L.length){S.cur=L[p];draw();$('card').scrollIntoView({block:'nearest'})}}
+// Verdict annoncé (le focus va sur « Suivante », ou sur la correction à la dernière question).
+const numeros=l=>l.length>1?l.slice(0,-1).join(', ')+' et '+l[l.length-1]:String(l[0]);
+function direVerdict(i){const a=S.ans[i],q=Q[i],b=S.perm[i].map((o,k)=>q.a.includes(o)?k+1:0).filter(Boolean);
+  return (a.ok?'Bonne réponse.':q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:'')+'.':'Mauvaise réponse.')+(a.ok?'':` Il fallait ${b.length>1?'les réponses '+numeros(b):'la réponse '+b[0]}.`)+' Explication sous les réponses.'}
+function check(){const i=S.cur,s=S.sel[i]||[];if(S.ans[i]||!s.length)return;const t=Date.now(),ok=same(s,Q[i].a);S.ans[i]={sel:s,ok,t};suivre([[i,ok,t]]);draw();annoncer(direVerdict(i));focaliser('next','verdict')}
+// Question suivante / précédente : le focus va sur le titre de la nouvelle question (lu par les lecteurs d'écran),
+// sauf si on navigue depuis la carte des questions.
+function go(d){const L=list(),p=L.indexOf(S.cur)+d;if(p>=0&&p<L.length){const f=dansOuCorps('card');S.cur=L[p];draw();$('card').scrollIntoView({block:'nearest'});if(f)focaliser('q-titre')}}
 
-$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!==undefined)toggle(+b.dataset.o);else if(b.id==='check')check();else if(b.id==='next')go(1);else if(b.id==='prev')go(-1);else if(b.id==='exit'){S.errMode=false;if(REV)sortirRevoir();draw()}else if(b.id==='retry'){const i=S.cur;delete S.ans[i];delete S.sel[i];S.perm[i]=shuffle(Q[i].o.length);draw()}});
+$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!==undefined)toggle(+b.dataset.o);else if(b.id==='check')check();else if(b.id==='next')go(1);else if(b.id==='prev')go(-1);else if(b.id==='exit'){S.errMode=false;if(REV)sortirRevoir();draw();focaliser('q-titre')}else if(b.id==='retry'){const i=S.cur;delete S.ans[i];delete S.sel[i];S.perm[i]=shuffle(Q[i].o.length);draw();focaliser('q-titre')}});
 $('map').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){S.cur=+b.dataset.q;draw();if(innerWidth<860)$('card').scrollIntoView({block:'start'})}});
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button[data-lvl]');if(b){S.errMode=false;sortirRevoir();const k=+b.dataset.lvl;const i=Q.findIndex((q,j)=>q.l===k&&!S.ans[j]);S.cur=i>=0?i:Q.findIndex(q=>q.l===k);draw()}});
 $('errs').addEventListener('click',()=>{sortirRevoir();S.errMode=!S.errMode;if(S.errMode){const L=list();if(L.length)S.cur=L[0]}draw()});
-$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S=fresh();delete b.dataset.c;b.textContent='Recommencer';draw()}else{b.dataset.c=1;b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Recommencer'},4000)}});
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S=fresh();delete b.dataset.c;b.textContent='Recommencer';draw();annoncer('Progression effacée.')}else{b.dataset.c=1;b.textContent='Confirmer : tout effacer ?';annoncer('Appuie encore sur le bouton pour tout effacer.');setTimeout(()=>{delete b.dataset.c;b.textContent='Recommencer'},4000)}});
 addEventListener('keydown',e=>{if(location.hash==='#resume'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||t==='SUMMARY')return;
+  if(/^[1-6]$/.test(e.key)&&!touches())return; // touches 1 à 6 désactivables (WCAG 2.1.4)
   if(location.hash==='#examen'){xkey(e);return}
   if(/^[1-6]$/.test(e.key)){const o=S.perm[S.cur][+e.key-1];if(o!==undefined)toggle(o)}
   else if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();S.ans[S.cur]?go(1):check()}
@@ -321,7 +418,6 @@ addEventListener('keydown',e=>{if(location.hash==='#resume'||e.ctrlKey||e.metaKe
 const KX=KEY+':chrono',KH=KEY+':partiels';
 const X={n:PP.parDefaut(Q.length),mpq:1};
 let E=null,tic=null,xa=0;
-const trefle=q=>q.m?'<span class="clover" title="Plusieurs réponses possibles">☘</span>':'';
 const bareme=()=>`<p class="legend">${$('bareme').innerHTML}</p>`;
 const fmtDate=d=>{const x=new Date(d);return isNaN(x)?'—':x.toLocaleDateString('fr-FR')+' '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 function xhisto(){const h=PP.histo(PP.lire(KH));if(!h.length)return '<p class="legend">Aucun essai enregistré pour l’instant (les 10 derniers sont gardés sur cet appareil).</p>';
@@ -332,22 +428,23 @@ function xreglage(){const tl=PP.tailles(Q.length);if(!tl.includes(X.n))X.n=PP.pa
 ${bareme()}
 <div class="xreg"><div role="group" aria-labelledby="x-l-n"><p class="xlab" id="x-l-n">Nombre de questions</p>${tl.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===X.n}">${n}</button>`).join('')}</div>
 <div role="group" aria-labelledby="x-l-t"><p class="xlab" id="x-l-t">Temps par question</p>${[[0.5,'30 s'],[1,'1 min'],[2,'2 min']].map(([v,l])=>`<button type="button" data-t="${v}" aria-pressed="${v===X.mpq}">${l}</button>`).join('')}</div></div>
-<div class="actions"><button type="button" class="main" id="x-go">Commencer : ${X.n} questions en ${PP.duree(X.n*X.mpq*60000)}</button></div>
+<label class="case"><input type="checkbox" id="x-tt"${R.tiers?' checked':''}> Tiers-temps : un tiers de temps en plus (aménagement d’examen)</label>
+<div class="actions"><button type="button" class="main" id="x-go">Commencer : ${X.n} questions en ${PP.duree(X.n*X.mpq*60000*facteur())}</button></div>
 ${xhisto()}`}
 function xcopie(){const p=E.cur,i=E.t[p],q=Q[i],sel=E.rep[p]||[],N=E.t.length,nr=E.t.filter((x,k)=>(E.rep[k]||[]).length).length;
-  return `<div class="xbar"><span class="chrono" id="x-reste" role="timer" aria-label="Temps restant">${PP.horloge(E.fin-Date.now())}</span><span class="xinfo" id="x-info">${nr} / ${N} répondues</span><button type="button" id="x-rendre">Rendre la copie</button></div>
+  return `<div class="xbar"><span role="timer" aria-atomic="true"><span class="sr">Temps restant : </span><span class="chrono" id="x-reste">${PP.horloge(E.fin-Date.now())}</span></span><span class="xinfo" id="x-info">${nr} / ${N} répondues</span><button type="button" id="x-rendre">Rendre la copie</button></div>
 <div class="grid"><div class="card" id="x-card" data-i="${i}"><div class="meta"><span><b>Question ${p+1}</b> / ${N}</span><span>${D.levels[q.l]}</span><span>Partiel blanc</span></div>
-<p class="qtext">${trefle(q)}${q.q}</p>
-<div class="opts ${q.m?'multi':'single'}">${E.perm[p].map((o,k)=>`<button type="button" class="opt" data-xo="${o}" aria-pressed="${sel.includes(o)}"><span class="box">${sel.includes(o)?'✓':''}</span><span class="t">${q.o[o]}</span><span class="k">${k+1}</span></button>`).join('')}</div>
+<div class="qtext" role="heading" aria-level="2" id="x-q-titre" tabindex="-1">${trefle(q)}${q.q}</div>
+<div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${E.perm[p].map((o,k)=>`<button type="button" class="opt" data-xo="${o}" aria-pressed="${sel.includes(o)}"${touches()?` aria-keyshortcuts="${k+1}"`:''}><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${sel.includes(o)?'✓':''}</span><span class="t">${q.o[o]}</span><span class="k" aria-hidden="true">${k+1}</span></button>`).join('')}</div>
 <div class="actions"><button type="button" id="x-prev" ${p<=0?'disabled':''}>Précédente</button><button type="button" class="main" id="x-next" ${p>=N-1?'disabled':''}>Suivante</button></div></div>
-<aside><h3>Ta copie</h3><div class="map" id="x-map">${E.t.map((x,k)=>{const f=(E.rep[k]||[]).length;return `<button type="button" class="${f?'fait':''} ${k===p?'cur':''}" data-xp="${k}" aria-label="Question ${k+1}${f?', répondue':''}">${k+1}</button>`}).join('')}</div>
+<aside><h3>Ta copie</h3><div class="map" id="x-map">${E.t.map((x,k)=>{const f=(E.rep[k]||[]).length;return `<button type="button" class="${f?'fait':''} ${k===p?'cur':''}" data-xp="${k}" aria-label="Question ${k+1}${f?', répondue':''}"${k===p?' aria-current="true"':''}>${k+1}</button>`}).join('')}</div>
 <p class="legend">Cases cerclées : questions répondues. Tu peux changer d’avis jusqu’à la fin du temps.<br>Clavier : 1 à 6 pour cocher, Entrée ou → pour la suivante, ← pour la précédente.</p></aside></div>`}
 function xresultat(){const r=E.res,N=E.t.length;
   const vp=p=>r.err.includes(p)?(r.part&&r.part[p])||0:1;
   const lv=D.levels.map((l,k)=>{const ps=E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].l===k);if(!ps.length)return '';const g=Math.round(ps.reduce((t,p)=>t+vp(p),0)*1000)/1000;return `<div class="row"><span>${l}</span><div><i style="width:${g/ps.length*100}%"></i></div><span>${PP.fmtPts(g)}/${ps.length}</span></div>`}).join('');
   const errs=r.err.map(p=>{const i=E.t[p],q=Q[i],s=E.rep[p]||[];
-    const opts=E.perm[p].map(o=>{const right=q.a.includes(o),picked=s.includes(o);return `<button type="button" class="opt${right&&picked?' good':!right&&picked?' bad':right?' miss':''}" disabled><span class="box">${right?'✓':picked?'✗':''}</span><span class="t">${q.o[o]}</span></button>`}).join('');
-    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span><span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><p class="qtext">${trefle(q)}${q.q}</p><div class="opts ${q.m?'multi':'single'}">${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
+    const opts=E.perm[p].map((o,k)=>{const right=q.a.includes(o),picked=s.includes(o),etat=etatOpt(right,picked);return `<button type="button" class="opt${right&&picked?' good':!right&&picked?' bad':right?' miss':''}" disabled><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${right?'✓':picked?'✗':''}</span><span class="t">${q.o[o]}</span>${etat?`<span class="sr"> (${etat})</span>`:''}</button>`}).join('');
+    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span><span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><div class="qtext" role="heading" aria-level="4">${trefle(q)}${q.q}</div><div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
   return `<h2 tabindex="-1" id="x-titre">Résultat du partiel blanc</h2>
 <div class="xres"><div class="score" id="x-note">${PP.fmtNote(r.note)}<small>/ 20</small></div>
 <p>${PP.fmtPts(Number.isFinite(r.pts)?r.pts:r.ok)} point${N>1?'s':''} sur ${N} (${r.ok} entièrement juste${r.ok>1?'s':''}) · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>
@@ -363,13 +460,13 @@ function xsave(){if(E&&E.etat==='encours')PP.ecrire(KX,E);else PP.effacer(KX)}
 function xtic(){clearInterval(tic);xa=0;tic=setInterval(()=>{if(!E||E.etat!=='encours'){clearInterval(tic);return}const r=E.fin-Date.now();if(r<=0){xfin('temps');return}
   const c=$('x-reste');if(c){c.textContent=PP.horloge(r);c.classList.toggle('urgent',r<=60000)}xnav();
   const seuil=r<=60000?1:r<=300000?5:0;if(seuil&&seuil!==xa){xa=seuil;$('x-annonce').textContent=`Partiel blanc : plus que ${seuil} minute${seuil>1?'s':''}.`}},250)}
-function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000)};xsave();xtic();xdraw();$('x-annonce').textContent=`Partiel blanc commencé : ${t.length} questions, ${PP.duree(E.fin-now)}.`;$('x-reste')?.scrollIntoView({block:'nearest'})}
+function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000*facteur())};xsave();xtic();xdraw();annoncer(`Partiel blanc commencé : ${t.length} questions, ${PP.duree(E.fin-now)}.`);$('x-reste')?.scrollIntoView({block:'nearest'});focaliser('x-q-titre')}
 function xfin(cause){if(!E||E.etat!=='encours')return;clearInterval(tic);const now=Math.min(Date.now(),E.fin),res=PP.noter(E.t.map(i=>Q[i].a),E.rep,E.t.map(i=>({n:Q[i].o.length,m:Q[i].m})),BM);
   E={...E,etat:'fini',cause,rendu:now,res};PP.effacer(KX);suivre(E.t.map((i,p)=>[i,!res.err.includes(p),(E.ts&&Number.isFinite(E.ts[p]))?Math.min(E.ts[p],now):now]).filter((x,p)=>(E.rep[p]||[]).length));majRevoir();const old=PP.lire(KH);
   if(PP.libre(old))PP.ecrire(KH,PP.ajouter(old,{d:new Date(now).toISOString(),n:E.t.length,ok:res.ok,pts:res.pts,note:res.note,bareme:BM,t:now-E.debut,max:E.fin-E.debut,cause}));
   $('x-annonce').textContent=cause==='temps'?'Temps écoulé : copie ramassée.':'Copie rendue.';if(location.hash==='#examen'){xdraw();$('x-titre')?.focus()}else xnav()}
 function xtoggle(o){if(!E||E.etat!=='encours')return;if(Date.now()>=E.fin){xfin('temps');return}const p=E.cur,q=Q[E.t[p]];let s=E.rep[p]||[];s=q.m?(s.includes(o)?s.filter(x=>x!==o):[...s,o]):[o];E.rep[p]=s;E.ts={...(E.ts||{}),[p]:Date.now()};xsave();xdraw()}
-function xgo(d){if(!E||E.etat!=='encours')return;const p=E.cur+d;if(p>=0&&p<E.t.length){E.cur=p;xsave();xdraw()}}
+function xgo(d){if(!E||E.etat!=='encours')return;const p=E.cur+d;if(p>=0&&p<E.t.length){const f=dansOuCorps('x-card');E.cur=p;xsave();xdraw();if(f)focaliser('x-q-titre')}}
 function xkey(e){if(!E||E.etat!=='encours')return;
   if(/^[1-6]$/.test(e.key)){const o=E.perm[E.cur][+e.key-1];if(o!==undefined)xtoggle(o)}
   else if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();xgo(1)}
@@ -378,9 +475,11 @@ $('examen').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(d.n!==undefined){X.n=+d.n;xdraw()}else if(d.t!==undefined){X.mpq=+d.t;xdraw()}else if(b.id==='x-go')xstart();
   else if(d.xo!==undefined)xtoggle(+d.xo);else if(d.xp!==undefined){if(E&&E.etat==='encours'){E.cur=+d.xp;xsave();xdraw()}}
   else if(b.id==='x-prev')xgo(-1);else if(b.id==='x-next')xgo(1);
-  else if(b.id==='x-rendre'){if(d.c)xfin('rendu');else{d.c=1;const sans=E.t.filter((x,k)=>!(E.rep[k]||[]).length).length;b.textContent=`Confirmer : rendre la copie${sans?` (${sans} sans réponse)`:''} ?`;setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Rendre la copie'}},4000)}}
+  else if(b.id==='x-rendre'){if(d.c)xfin('rendu');else{d.c=1;const sans=E.t.filter((x,k)=>!(E.rep[k]||[]).length).length;b.textContent=`Confirmer : rendre la copie${sans?` (${sans} sans réponse)`:''} ?`;annoncer(`Appuie encore sur le bouton pour rendre la copie${sans?`, ${sans} question${sans>1?'s':''} sans réponse`:''}.`);setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Rendre la copie'}},4000)}}
   else if(b.id==='x-new'){E=null;xdraw();$('x-titre')?.focus()}
-  else if(d.voir!==undefined){S.errMode=false;S.cur=+d.voir;draw();location.hash='#qcm';$('card').scrollIntoView({block:'start'})}});
+  else if(d.voir!==undefined){S.errMode=false;S.cur=+d.voir;draw();location.hash='#qcm';route();$('card').scrollIntoView({block:'start'});focaliser('q-titre')}});
+$('examen').addEventListener('change',e=>{if(e.target.id==='x-tt'){regler('tiers',e.target.checked);xdraw()}});
+{const c=$('touches');c.checked=touches();c.addEventListener('change',()=>{regler('touches',c.checked);draw();if(E&&E.etat==='encours'&&location.hash==='#examen')xdraw()})}
 {const enc=PP.lire(KX);if(PP.essaiValide(enc,Q.length,i=>Q[i].o.length)){E=enc;if(!Number.isInteger(E.cur)||E.cur<0||E.cur>=E.t.length)E.cur=0;if(Date.now()>=E.fin)xfin('temps');else xtic()}else if(enc!==null)PP.effacer(KX)}
 
 /* ===== Impression : questions + corrigé générés dans la page (section #impression) ===== */
@@ -391,7 +490,8 @@ $('imprimer').addEventListener('click',()=>{imprimerPret();window.print()});
 
 function route(){const h=location.hash,v=h==='#resume'?'resume':h==='#examen'?'examen':'qcm',r=h==='#revoir',onglet=r?'revoir':v;for(const k of ['qcm','resume','examen'])$('v-'+k).hidden=k!==v;for(const k of ['qcm','revoir','resume','examen'])if(k===onglet)$('nav-'+k).setAttribute('aria-current','page');else $('nav-'+k).removeAttribute('aria-current');if(v==='examen')xdraw();
   if(r&&!REV)revoir();else if(!r&&v==='qcm'&&REV){REV=null;draw()}}
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.go).scrollIntoView()}));
+// Liens du résumé : défilement ET focus sur le titre de la section (la tabulation reprend de là).
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(a.dataset.go);s.scrollIntoView();const h=s.querySelector('h2')||s;h.tabIndex=-1;h.focus({preventScroll:true})}));
 addEventListener('hashchange',route);
 tex($('resume'));
 // Réponses d'avant le suivi : reprises une fois dans « :suivi » (rien n'est écrit sur une valeur étrangère).

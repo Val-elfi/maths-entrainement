@@ -44,7 +44,8 @@ def test_mode_cdn(pack_valide):
     page = generer_html(pack_valide, autonome=False)
     assert page.count('integrity="sha384-') == 3 and "fonts.googleapis" in page
     assert "Content-Security-Policy" in page and "'unsafe-inline'" not in page.split("script-src")[1].split(";")[0]
-    assert "https://cdnjs.cloudflare.com" in page.split("script-src")[1].split(";")[0] and len(page) < 60_000
+    # < 80 000 octets : KaTeX et ses polices (~300 Ko) ne sont pas embarqués (1.4 : +14 Ko d'accessibilité).
+    assert "https://cdnjs.cloudflare.com" in page.split("script-src")[1].split(";")[0] and len(page) < 80_000
 
 
 def test_lien_retour(pack_valide):
@@ -184,3 +185,26 @@ def test_meme_css_que_la_reference():
     css_ref = ref[ref.index("<style>"):ref.index("</style>")]
     for ligne in css_ref.splitlines():
         assert ligne in gab
+
+
+def test_tableaux_accessibles():
+    """Tableau HTML brut (résumé, énoncé, explication) : dans un conteneur qui défile, sinon coupé à 320 px (1.4.10)."""
+    from partiel_pret.generer import tableaux_accessibles
+    t = "<table><tr><td>1</td></tr></table>"
+    assert tableaux_accessibles(f"<p>a</p>{t}") == f'<p>a</p><div class="scroll">{t}</div>'
+    assert tableaux_accessibles(f'<div class="scroll">{t}</div>') == f'<div class="scroll">{t}</div>'
+    imbrique = "<table><tr><td><table><tr><td>x</td></tr></table></td></tr></table>"
+    assert tableaux_accessibles(imbrique) == f'<div class="scroll">{imbrique}</div>'
+    assert tableaux_accessibles("<table><tr><td>1") == '<div class="scroll"><table><tr><td>1</div>'
+    assert tableaux_accessibles("<p>sans tableau</p>") == "<p>sans tableau</p>"
+    assert tableaux_accessibles("<table><tr><th></th><th>A</th></tr></table>") == \
+        '<div class="scroll"><table><tr><td></td><th>A</th></tr></table></div>'  # coin vide : pas de <th> sans nom
+
+
+def test_tableau_du_resume_et_des_questions_defilant(pack_valide):
+    pack_valide["resume"]["sections"][0]["contenu"] = "<table><tr><th>x</th><td>1</td></tr></table>"
+    pack_valide["resume"]["sections"][0].pop("format", None)
+    pack_valide["questions"][0]["explication"] = "Voir <table><tr><td>2</td></tr></table>"
+    page = generer_html(pack_valide)
+    assert '<div class="scroll"><table><tr><th>x</th>' in page
+    assert donnees(page)["qs"][0]["e"] == 'Voir <div class="scroll"><table><tr><td>2</td></tr></table></div>'
