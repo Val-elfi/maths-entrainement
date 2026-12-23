@@ -1,5 +1,8 @@
 # 05 — Le test du χ² d'indépendance
 Pilier A · 55 s · écran (tableau qui se remplit) + voix · ~30 min
+**Pack qui prolonge** : « Probas-stats pour l'info (L2-L3) » (gratuit, 120 questions) : fiche 9 « Tests d'hypothèses,
+khi-deux » ; h2-03 (tableau 3 × 4 → 6 degrés de liberté), h3-01 et h3-02 (khi-deux d'adéquation : statistique 2,
+non-rejet à 5 %). Lien : [LIEN PACKS].
 
 ## Accroche (0-2 s)
 - Visuel : un tableau 2×2 avec un gros « ? » entre les deux variables.
@@ -26,5 +29,6 @@ Note : calcul sans correction de continuité de Yates (certains cours l'applique
 ## Légende
 Test du χ² d'indépendance pas à pas : effectifs théoriques, statistique, ddl, décision.
 Exemple : χ² ≈ 16,7 > 3,84 → on rejette H₀ au seuil 5 %. (Sans correction de Yates : vérifie la convention de ton cours.)
+Pour t'entraîner : pack gratuit « Probas-stats pour l'info » (fiche 9), lien en bio.
 
 Hashtags : #khideux #statistiques #testdhypothese #partiels #etudiant

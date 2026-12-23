@@ -162,6 +162,24 @@ def division_euclidienne(a, b):
     return test
 
 
+def ecriture_avec_denominateur(fractions, den):
+    """Option « a/den + b/den » : chaque terme a le dénominateur `den` et est égal à la fraction attendue
+    au même rang (écrire les fractions avec un dénominateur commun, sans changer leur valeur)."""
+    attendues = [F(x) for x in fractions]
+
+    def test(o):
+        termes = [(int(a), int(b)) for a, b in re.findall(r"\\frac\{(\d+)\}\{(\d+)\}", nettoyer(o))]
+        return (len(termes) == len(attendues)
+                and all(b == den and F(a, b) == x for (a, b), x in zip(termes, attendues)))
+    return test
+
+
+def parts_communes(fractions):
+    """Option « n parts » : l'unité coupée en n parts égales permet d'écrire chaque fraction
+    avec un numérateur entier (n est un multiple commun des dénominateurs)."""
+    return pred(lambda n: n.denominator == 1 and n > 0 and all((n * F(x)).denominator == 1 for x in fractions))
+
+
 # --------------------------------------------------------------------------- un test par question
 def plus_grand_que_un(x):
     return x > 1
@@ -263,6 +281,15 @@ TESTS = {
     "p3-01": val(F("0.5") / 4 * 6),
     "p3-02": val(36 - F(36, 3) - F("4.50")),
     "p3-03": val(math.ceil(F(75, 8))),
+    # ajout du 23/12 : additionner, soustraire des fractions de dénominateurs quelconques (cas simples)
+    "f1-07": parts_communes([F(1, 2), F(1, 3)]),
+    "f1-08": ecriture_avec_denominateur([F(3, 4), F(1, 6)], 12),
+    "f2-07": val(F(1, 2) + F(1, 3)),
+    "f2-08": val(F(5, 6) - F(1, 4)),
+    "f2-09": val(F(2, 3) + F(1, 5)),
+    "p3-04": val(F(1, 2) + F(1, 5)),               # L
+    "p3-05": val(F(1, 4) + F(1, 3)),               # fraction d'heure
+    "p3-06": val(1 - F(1, 3) - F(2, 5)),
 }
 
 

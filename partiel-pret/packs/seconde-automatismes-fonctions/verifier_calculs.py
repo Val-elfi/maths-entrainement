@@ -40,7 +40,7 @@ TRANSFO = standard_transformations + (implicit_multiplication_application,)
 R = sp.Rational
 
 # --------------------------------------------------------------------------- lecture des options
-UNITES = r"(m/s|°F|°C|m²|min|€|Go)"
+UNITES = r"(m/s|°F|°C|cm²|cm³|m²|cm|min|€|Go|L|h|m)"
 
 
 def nettoyer(texte: str) -> str:
@@ -57,7 +57,7 @@ def vers_sympy(texte: str) -> sp.Expr:
     s = nettoyer(texte)
     s = re.sub(r"^[a-zA-Z](\([a-z]\))?\s*=\s*", "", s)   # « x = », « y = », « k = »
     s = re.sub(r"\s*" + UNITES + r"\s*$", "", s)
-    s = s.replace("%", "/100").replace(r"\left", "").replace(r"\right", "")
+    s = s.replace("%", "/100").replace(r"\left", "").replace(r"\right", "").replace(r"\pi", " pi ")
     s = re.sub(r"\|([^|]*)\|", r" Abs(\1)", s)
     for _ in range(4):
         s = re.sub(r"\\sqrt\{([^{}]*)\}", r" sqrt(\1)", s)
@@ -222,6 +222,14 @@ def py_variable(nom):
 def py_appel(appel):
     def test(o, q=None):
         return egal(vers_sympy(o), sp.nsimplify(executer(q, appel)[2]))
+    test.avec_question = True
+    return test
+
+
+def py_appel_exact(appel):
+    """L'option doit être écrite exactement comme Python écrit le résultat (12.0 n'est pas 12)."""
+    def test(o, q=None):
+        return nettoyer(o) == repr(executer(q, appel)[2])
     test.avec_question = True
     return test
 
@@ -401,6 +409,56 @@ def racines_f21():
     return sum(1 for (_, u), (_, w) in zip(pts, pts[1:]) if min(u, w) < 0 < max(u, w))
 
 
+# --- ajouts de la relecture tierce (géométrie, statistiques par classes)
+def cos_g03(o):
+    """Triangle témoin rectangle en A : A(0 ; 0), B(4 ; 0), C(0 ; 3). Cosinus de l'angle en B calculé
+    par le produit scalaire (indépendant de la règle « adjacent / hypoténuse »)."""
+    P = {"A": sp.Matrix([0, 0]), "B": sp.Matrix([4, 0]), "C": sp.Matrix([0, 3])}
+    longueur = {a_ + b_: (P[a_] - P[b_]).norm() for a_ in P for b_ in P if a_ != b_}
+    m = re.match(r"\\frac\{(\w\w)\}\{(\w\w)\}$", nettoyer(o))
+    ba, bc = P["A"] - P["B"], P["C"] - P["B"]
+    vrai_cos = ba.dot(bc) / (ba.norm() * bc.norm())
+    return egal(longueur[m.group(1)] / longueur[m.group(2)], vrai_cos)
+
+
+def thales_g11():
+    """A(0 ; 0), B(5 ; 0), C(5 ; 10) : AB = 5, BC = 10. M(3 ; 0) ; N = intersection de (AC) et de la
+    parallèle à (BC) passant par M. Renvoie MN."""
+    A, B, C, M = sp.Point(0, 0), sp.Point(5, 0), sp.Point(5, 10), sp.Point(3, 0)
+    assert A.distance(B) == 5 and B.distance(C) == 10
+    N = sp.Line(A, C).intersection(sp.Line(B, C).parallel_line(M))[0]
+    return M.distance(N)
+
+
+BOITES = {"A": dict(min=4, q1=8, med=11, q3=13, max=18), "B": dict(min=6, q1=10, med=11, q3=12, max=15)}
+ECRAN = [((0, 2), 14), ((2, 4), 10), ((4, 6), 12), ((6, 8), 4)]
+
+
+def classe_mediane_s13(o):
+    total, cumul = sum(e for _, e in ECRAN), 0
+    for (u, w), e in ECRAN:
+        if cumul < total / 2 + 1 <= cumul + e or cumul < total / 2 <= cumul + e:   # 20e et 21e valeurs
+            bonne = (u, w)
+            break
+        cumul += e
+    m = re.match(r"\[(\d+) ; (\d+)\[$", nettoyer(o))
+    return (int(m.group(1)), int(m.group(2))) == bonne
+
+
+def mediane_classes_s23():
+    """Interpolation linéaire sur le polygone des effectifs cumulés, à l'effectif cumulé 20."""
+    cible, cumul = R(sum(e for _, e in ECRAN), 2), 0
+    for (u, w), e in ECRAN:
+        if cumul + e >= cible:
+            return u + (cible - cumul) / e * (w - u)
+        cumul += e
+
+
+def rectangle(a_, b_, c_):
+    a_, b_, c_ = sorted((a_, b_, c_))
+    return a_ ** 2 + b_ ** 2 == c_ ** 2
+
+
 # --------------------------------------------------------------------------- un test par question
 TESTS = {
     # Niveau 0
@@ -493,7 +551,7 @@ TESTS = {
     "b2-01": val(R(18, 50)),
     "b2-02": val((1 - R(6, 10)) * R(5, 10)),
     "a2-01": py_affiche(),
-    "a2-02": py_appel("moyenne(3, 6, 9)"),
+    "a2-02": py_appel_exact("moyenne(3, 6, 9)"),
     "k2-01": reciproque_k21,
     # Niveau 3
     "n3-01": val(sp.Integer(5) ** 3 * sp.Integer(5) ** -5 / sp.Integer(5) ** -4),
@@ -521,7 +579,7 @@ TESTS = {
     "s3-01": val(R(6 * 5 + 10 * 15 + 4 * 25, 20)),
     "s3-02": table_de_sens({   # Ambre : moyenne 15, écart type 2 ; Bilal : moyenne 15, écart type 6
         "Les scores d'Ambre sont plus réguliers que ceux de Bilal": lambda: 2 < 6,
-        "Bilal marque plus que Ambre en moyenne": lambda: 15 > 15,
+        "Bilal marque plus qu'Ambre en moyenne": lambda: 15 > 15,
         "Les scores des deux joueurs sont aussi réguliers": lambda: 2 == 6,
         "Les scores de Bilal sont plus réguliers, car son écart type est plus grand": lambda: 6 < 2,
     }),
@@ -530,6 +588,33 @@ TESTS = {
     "a3-01": py_experience,
     "a3-02": py_appel("plus_grand_multiple(50)"),
     "k3-01": implication_k31,
+    # Ajouts de la relecture tierce
+    "g0-01": val(sp.sqrt(5 ** 2 + 12 ** 2)),
+    "g0-02": val(sp.pi * 3 ** 2),
+    "g0-03": cos_g03,
+    "g1-01": val(thales_g11()),
+    "g1-02": table_de_sens({
+        "Les deux classes ont la même médiane": lambda: BOITES["A"]["med"] == BOITES["B"]["med"],
+        "L'écart interquartile de la classe A est 5": lambda: BOITES["A"]["q3"] - BOITES["A"]["q1"] == 5,
+        "Au moins la moitié des élèves de B ont 11 ou plus": lambda: BOITES["B"]["med"] >= 11,
+        "L'étendue des notes de B est 15": lambda: BOITES["B"]["max"] - BOITES["B"]["min"] == 15,
+        "Les notes de A sont plus regroupées que celles de B":
+            lambda: BOITES["A"]["q3"] - BOITES["A"]["q1"] < BOITES["B"]["q3"] - BOITES["B"]["q1"],
+        "L'écart interquartile de la classe B est 9": lambda: BOITES["B"]["q3"] - BOITES["B"]["q1"] == 9,
+    }),
+    "s1-03": classe_mediane_s13,
+    "g2-01": val(5 * sp.cos(sp.pi / 3)),
+    "g2-02": val(R(50 * 30 * 40, 1000)),          # 1 L = 1 000 cm³
+    "s2-03": val(mediane_classes_s23()),
+    "s3-03": lambda o: (lambda w: abs(w - R(80 * 5, 2 + 5 + 3)) < R(1, 2))(vers_sympy(o)),
+    "g3-01": table_de_sens({
+        "non, car 6^2 + 8^2 \\neq 11^2": lambda: not rectangle(6, 8, 11) and 6 ** 2 + 8 ** 2 != 11 ** 2,
+        "oui, car 6^2 + 8^2 = 10^2": lambda: rectangle(6, 8, 11),
+        "oui, car 6 + 8 > 11": lambda: rectangle(6, 8, 11),
+        "on ne peut pas savoir sans mesurer un angle": lambda: False,   # les trois longueurs suffisent
+    }),
+    "g3-02": lambda o: (egal(vers_sympy(o), R(600, 30) * R(360, 30))
+                        and egal(vers_sympy(o), R(6) * R(36, 10) / (R(3, 10) ** 2))),
 }
 
 # Écritures de même valeur voulues (la forme est ce qui est demandé).

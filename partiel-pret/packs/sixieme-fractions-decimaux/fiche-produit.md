@@ -1,11 +1,11 @@
-# Fiche produit — « 6e — Fractions et nombres décimaux : 88 questions corrigées »
+# Fiche produit — « 6e — Fractions et nombres décimaux : 96 questions corrigées »
 
 Pas de vente pour l'instant (décision de l'utilisateur, 21/12/2026) : cette fiche décrit seulement le contenu.
 Ni prix, ni texte de vente. Le volet commercial sera écrit plus tard, si le projet est lancé.
 
 ## En une phrase
 Une page web en un seul fichier (`sixieme-fractions-decimaux.html`) pour s'entraîner sur les fractions et les
-nombres décimaux de 6e : 8 fiches méthode courtes et 88 questions corrigées, chaque mauvaise réponse expliquée.
+nombres décimaux de 6e : 8 fiches méthode courtes et 96 questions corrigées, chaque mauvaise réponse expliquée.
 
 ## Le programme suivi (état au 23/12/2026)
 - Programme de mathématiques du cycle 3 publié au **BO n° 16 du 17/04/2025** (NOR MENE2504620A), appliqué en
@@ -16,8 +16,10 @@ nombres décimaux de 6e : 8 fiches méthode courtes et 88 questions corrigées, 
   scolaire 2025 au CM1 et en 6ème ») ; la page de l'académie de Bordeaux (« à la rentrée de septembre 2025 […]
   pour les niveaux CM1 et 6ème »). La page du BO elle-même refuse les robots (403) : le numéro et la date
   viennent des pages académiques et du titre de la page officielle relevé par recherche web.
+- Ressource officielle d'accompagnement aussi lue (23/12/2026) : Eduscol, « Exemples pour la mise en œuvre du
+  programme de mathématiques en 6e — Exemples de réussite » (2025), indicatifs, pour préciser les additions de fractions.
 - Rubriques couvertes (6e) : « Les nombres entiers et décimaux » (55 questions) et « Les fractions »
-  (33 questions), avec leurs « Automatismes » et leurs « Connaissances et capacités attendues ».
+  (41 questions), avec leurs « Automatismes » et leurs « Connaissances et capacités attendues ».
 - Hors de ce pack : grands nombres et milliard, algèbre, grandeurs et mesures, géométrie, données et
   probabilités, pensée informatique.
 
@@ -34,13 +36,14 @@ nombres décimaux de 6e : 8 fiches méthode courtes et 88 questions corrigées, 
 1. C'est quoi, une fraction ? (numérateur, dénominateur, partage, quotient, tableau des fractions usuelles)
 2. Prendre une fraction d'une quantité (diviser puis multiplier, heures, pourcentages simples)
 3. Fractions égales, comparer, demi-droite graduée
-4. Ajouter, soustraire des fractions, multiplier une fraction par un entier (avec un petit tableau des pièges)
+4. Ajouter, soustraire des fractions, multiplier une fraction par un entier (dénominateurs égaux, multiples l'un de
+   l'autre, ou quelconques dans des cas simples avec la méthode de la bande décrite en texte ; tableau des pièges)
 5. Écrire un nombre décimal (tableau de numération, fractions décimales)
 6. Comparer, ranger, encadrer, arrondir
 7. Calculer avec des nombres décimaux (+, −, ×, × et ÷ par 10, 100, 1 000, × 0,1, ordre de grandeur, divisions)
 8. Calcul mental et problèmes (astuces de calcul, méthode en 4 étapes, exemples)
 
-**Onglet QCM : 88 questions en 4 niveaux de 22**
+**Onglet QCM : 96 questions en 4 niveaux (22, 24, 25, 25)**
 | Niveau | Nom | Ce qu'on travaille |
 |---|---|---|
 | 1 | Je reconnais | vocabulaire, écritures simples, premiers calculs |
@@ -48,8 +51,11 @@ nombres décimaux de 6e : 8 fiches méthode courtes et 88 questions corrigées, 
 | 3 | Je calcule | opérations sur les fractions et les décimaux, demi-droite, divisions |
 | 4 | Problèmes et défis | problèmes en plusieurs étapes de la vie courante, et questions plus difficiles |
 
-- Par thème : fractions 24, nombres décimaux 24, opérations 16, calcul mental 12, problèmes 12.
-- 84 questions à choix unique, 4 questions à trèfle ☘ (plusieurs bonnes réponses, environ 5 %).
+- Par thème : fractions 29, nombres décimaux 24, opérations 16, calcul mental 12, problèmes 15.
+- 91 questions à choix unique, 5 questions à trèfle ☘ (plusieurs bonnes réponses, environ 5 %).
+- Additions et soustractions de fractions de dénominateurs quelconques « dans des cas simples » (1/2 + 1/3,
+  5/6 − 1/4…), attendu de 6e d'après les « Exemples de réussite » 6e d'Eduscol (2025) : 8 questions, dont
+  3 problèmes (recette, temps, tarte partagée).
 - Les mauvaises réponses proposées sont des erreurs fréquentes (ajouter les dénominateurs, croire que
   3,15 > 3,8, oublier la retenue, se tromper de rang…) ; la correction explique **chaque** piège proposé.
 - Les demi-droites graduées sont décrites en texte (pas de figure).
@@ -60,10 +66,11 @@ optionnel), « Imprimer / PDF » (questions puis corrigé).
 
 ## Qualité et limites (à dire honnêtement)
 - Contenu 100 % original ; aucun manuel, aucun site, aucun exemple du programme recopié.
-- 88 questions sur 88 vérifiées par un script Python en fractions exactes (`verifier_calculs.py`) : la bonne
+- 96 questions sur 96 vérifiées par un script Python en fractions exactes (`verifier_calculs.py`) : la bonne
   réponse est juste, aucun distracteur n'est juste, et chaque réponse faussée exprès est détectée.
 - Relu par un tiers (agent relecteur, 23/12/2026, `packs/RELECTURE-ORIGINAUX.md` § 9) : aucune erreur de calcul,
-  tout le contenu est au programme de 6e. Pas encore relu par un enseignant de 6e ni testé avec des élèves de 11 ans.
+  tout le contenu est au programme de 6e. Les 8 questions d'additions de fractions ajoutées ensuite
+  (23/12/2026) n'ont pas encore été relues par un tiers. Pas encore relu par un enseignant de 6e ni testé avec des élèves de 11 ans.
 - Pas de figure (demi-droites décrites en texte).
 - Le mot « Partiel blanc » de l'onglet vient du moteur commun : il n'est pas adapté au collège (à voir avec
   le moteur, non modifié ici).

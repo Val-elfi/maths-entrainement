@@ -1,6 +1,9 @@
 # 10 — Histoire animée : « Dans ce monde, chaque erreur corrigée devient un bouclier »
 Pilier C · ~65 s · rendu Fredon (style `vif`, voix gratuite) · ~10 min humain + rendu machine
-Fichier : `../histoires/01-erreurs-boucliers.json` (format `histoire/1`, `fredon story check` : **valide**, le 21/12/2026).
+Fichier : `../histoires/01-erreurs-boucliers.json` (format `histoire/1`, `fredon story check` : **valide**, revalidée le 23/12/2026).
+**Pack qui prolonge** : tous les packs gratuits ont le mode « Revoir mes erreurs » et « À revoir aujourd'hui » (les
+questions ratées reviennent les jours suivants) : c'est la règle de l'histoire. La loi normale ratée par Sami :
+« Probas-stats pour l'info », fiche 5 « Lois continues, loi normale ». Lien : [LIEN PACKS].
 
 ## L'histoire en une ligne
 Nora ne se trompe jamais car elle ne s'exerce jamais ; au partiel, zéro bouclier. Sami lui donne ses erreurs corrigées.
@@ -21,6 +24,6 @@ Regarder la vidéo en entier : sous-titres et étiquettes dans la zone utile (y 
 ## Publication
 - Texte et hashtags : générés par Fredon dans `publication.md` (titre, accroche, question « Tu es plutôt Nora ou Sami ? »).
 - Ajouter en 1er commentaire épinglé (pas dans la vidéo) : « Les erreurs, c'est en révisant qu'il faut les faire.
-  Si tu veux ton cours en fiche + QCM corrigé : lien en bio. »
+  Des packs de révision gratuits, de la 6e à la licence : lien en bio. » (lien en bio = [LIEN PACKS])
 - Cocher **contenu généré par IA** (voix de synthèse, images de synthèse). Public : pas pour enfants.
 - Pas de « Roblox » dans le texte (personnages en blocs dessinés par Fredon).

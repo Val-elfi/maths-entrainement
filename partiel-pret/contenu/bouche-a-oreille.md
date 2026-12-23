@@ -1,102 +1,89 @@
-# Bouche-à-oreille : lancer dans ta propre promo sans spammer
+# Bouche-à-oreille : faire connaître les packs gratuits sans spammer
 
-Principe : **un message, au bon endroit, avec l'accord de celui qui gère le groupe, puis on ne relance pas le
-groupe.** Ensuite ce sont les clients satisfaits qui parlent. `[PRIX]`, `[PRIX LANCEMENT]`, `[LIEN]`,
-`[LIEN DÉMO]` : à remplir avec `business/` et `site/`.
+Cap du 21/12 : **rien n'est à vendre**. On partage des packs de révision gratuits (`[LIEN PACKS]` = `packs/index.html`)
+et on demande des retours. Principe inchangé : **un message, au bon endroit, avec l'accord de celui qui gère le groupe,
+puis on ne relance pas le groupe.** Rien n'est envoyé par les agents : ces textes sont des modèles pour l'utilisateur.
 
 ## Les règles (à relire avant chaque message)
 1. Demander d'abord au délégué / à l'admin du groupe ou au modérateur du Discord. S'il dit non : on ne poste pas.
 2. **Un seul message** par groupe. Pas de relance publique. Pas de message privé à des gens qui n'ont rien demandé.
-3. Dire clairement que c'est **payant**, que c'est **fait avec l'aide de l'IA puis relu**, et que c'est **ton** projet.
+3. Dire clairement que c'est **gratuit**, **écrit avec l'aide de l'IA, vérifié par programme, pas encore relu par un
+   enseignant**, et que c'est **ton** projet.
 4. Jamais de promesse de note. Jamais « les réponses du partiel ».
-5. La page est faite **à partir du cours que l'étudiant t'envoie, pour sa révision personnelle** : pas de
-   revente, pas de partage de la page à toute la promo, pas de publication (droit d'auteur de l'enseignant ;
-   point juridique **à vérifier**, voir `recherche/` et `business/`).
-6. **Offre de lancement ≠ avis payé** : la réduction est donnée à tout le monde parmi les 10 premiers, **quel que
-   soit** le contenu de leur retour. Le retour est privé par défaut. On ne demande jamais une note ou un avis
-   positif. Un témoignage public = accord écrit + mention « a bénéficié du tarif de lancement ». (Faux avis et
-   avis non signalés = pratique commerciale trompeuse en France ; règles exactes **à vérifier** avec `business/`.)
-7. Pas le logo ni le nom de la fac dans les visuels.
+5. Les packs sont du **contenu original** (aucun cours de prof dedans) : on ne partage jamais le cours d'un enseignant,
+   ni ses propres cours privés (ils restent hors du dossier publié, voir `../BRIEF.md`).
+6. On demande des **retours honnêtes**, surtout les critiques et les erreurs trouvées. Jamais « mets 5 étoiles ».
+   Un retour cité en public = accord écrit d'une personne majeure.
+7. Pas le logo ni le nom de la fac ou de l'établissement dans les visuels.
 
 ## 1. Message au délégué / à l'admin (avant de poster)
-> Salut [prénom] ! Petite question : j'ai lancé un petit service pour les partiels (je transforme un cours PDF en
-> page de révision : fiche + QCM corrigé). Est-ce que ça te dérange si je poste UN message dans le groupe de
-> promo pour le présenter ? C'est payant, je le dis clairement, et je ne relancerai pas. Si tu préfères pas, aucun
-> souci !
+> Salut [prénom] ! Petite question : je fais des pages de révision de maths gratuites (fiche + QCM corrigé, sans compte,
+> hors connexion). Est-ce que ça te dérange si je poste UN message dans le groupe de promo pour les partager ?
+> Rien à vendre, et je ne relancerai pas. Si tu préfères pas, aucun souci !
 
 ## 2. Message au groupe de promo (WhatsApp / Messenger / Discord)
-> Hello la promo 👋 Pour les partiels, je me suis fait une page de révision à partir du PDF de mon cours de
-> [matière] : fiche résumé + ~100 QCM corrigés sur 4 niveaux, chaque correction renvoie à la diapo, et un mode
-> « revoir mes erreurs ». Ça m'a bien aidé à réviser, donc je le propose :
-> → tu m'envoies le PDF de TON cours, tu reçois ta page en 24 h (un fichier qui s'ouvre dans le navigateur, même
-> hors ligne).
-> C'est fait avec l'aide de l'IA (Claude) puis relu par moi. Exemple : [LIEN DÉMO]
-> **Lancement : les 10 premiers à [PRIX LANCEMENT] au lieu de [PRIX]**, en échange d'un retour honnête (3
-> questions, même si c'est « bof »).
-> Pour commander : [LIEN] ou en MP. Je ne reposterai pas ici, promis 🙂
+> Hello la promo 👋 Pour les partiels, je construis des pages de révision de maths, gratuites : une fiche résumé + un QCM
+> en 4 niveaux où chaque erreur est expliquée, un mode « revoir mes erreurs », un entraînement chronométré. Ça s'ouvre
+> dans le navigateur, même hors connexion, sans compte. Pour nous : Probas-stats (L2-L3) et Algèbre linéaire (L1-L2),
+> 120 questions chacun. → [LIEN PACKS]
+> C'est écrit avec l'aide de l'IA (Claude), les calculs sont revérifiés par programme, mais ce n'est pas encore relu par
+> un enseignant : si vous trouvez une erreur ou un truc pas clair, dites-le moi, ça m'aide vraiment. Je ne reposterai pas ici 🙂
 
-(Vérifier « 24 h », « ~100 » et « hors ligne » avec `moteur/` et `business/` avant d'envoyer.)
+(Chiffres lus dans `packs/index.html` le 23/12/2026.)
 
-## 3. Offre de lancement : les 10 premiers
-- Quoi : [PRIX LANCEMENT] (à décider dans `business/`) pour les 10 premières commandes, sans condition sur le
-  contenu du retour.
-- En échange : un questionnaire court, privé, 3-5 jours après la livraison :
-> Merci encore d'avoir testé ! 3 questions, réponds franchement (même les critiques, surtout les critiques) :
-> 1. Tu as trouvé une erreur dans la fiche ou les QCM ? Laquelle ?
+## 3. Demander un retour (seulement à ceux qui ont utilisé un pack et qui sont d'accord)
+> Merci d'avoir testé ! 3 questions, réponds franchement (surtout les critiques) :
+> 1. Tu as trouvé une erreur dans une fiche ou une question ? Laquelle ?
 > 2. Qu'est-ce qui t'a le plus servi ? Qu'est-ce qui ne t'a servi à rien ?
-> 3. Tu le reprendrais pour un autre cours ? Pourquoi (pas) ?
-- Compteur public honnête possible : « 7 places sur 10 restantes » **seulement si c'est vrai**.
+> 3. Quelle notion manque, pour toi ?
+Toute erreur signalée part vers l'agent packs (correction + revérification par programme).
 
-## 4. Demande de témoignage (seulement si le retour est positif ET spontanément partageable)
-> Ton retour m'a fait plaisir ! Est-ce que je peux le citer sur mon Instagram/TikTok ? Je mettrais [ton prénom /
-> « un étudiant de L3 » / anonyme, comme tu préfères] et je préciserais que tu as eu le tarif de lancement. Tu
-> peux dire non sans problème, et me demander de le retirer quand tu veux.
+## 4. Citer un retour (seulement s'il est spontanément partageable, et d'une personne majeure)
+> Ton retour m'a fait plaisir ! Est-ce que je peux le citer sur mon Instagram/TikTok ? Je mettrais [ton prénom / « un
+> étudiant de L3 » / anonyme, comme tu préfères]. Tu peux dire non sans problème, et me demander de le retirer quand tu veux.
 Garder la réponse écrite (capture) comme preuve de l'accord.
 
-## 5. Partenariat BDE
-Idée : le BDE gagne un avantage pour ses adhérents, sans gérer quoi que ce soit.
-Options (à décider) : (a) code promo adhérents ; (b) une page de révision **démo** gratuite sur une notion
-générale écrite par nous (ex. « stats pour le L2 »), à partager par le BDE pendant la période de révision ;
-(c) plus tard : petite commission au BDE (encaissement par une association : **à vérifier**).
-> Bonjour [BDE], je suis [prénom], en [formation]. J'ai créé un petit service de révision : à partir du PDF d'un
-> cours, je fabrique une page interactive (fiche résumé + QCM corrigés, correction qui renvoie à la diapo). Je
-> voudrais proposer un avantage aux adhérents du BDE pour les partiels : [code promo -X % / une page démo gratuite
-> sur (notion) à partager]. Rien à gérer de votre côté, et je ne demande pas d'exclusivité. Est-ce que ça vous
-> intéresserait d'en parler 10 min ? Voici un exemple : [LIEN DÉMO]. Merci !
+## 5. BDE (gratuit, sans contrepartie)
+Idée : le BDE partage les packs gratuits à ses adhérents pendant les révisions. Pas de code, pas de commission, pas
+d'exclusivité, rien à gérer.
+> Bonjour [BDE], je suis [prénom], en [formation]. Je construis des pages de révision de maths gratuites (fiche résumé +
+> QCM corrigé, hors connexion, sans compte, aucune donnée collectée), dont Probas-stats et Algèbre linéaire pour la licence.
+> Si ça vous semble utile, vous pouvez les partager à vos adhérents pendant les révisions : [LIEN PACKS]. Rien à gérer de
+> votre côté. Et si quelqu'un repère une erreur, je corrige. Merci !
 
 ## 6. Discord (serveur de ta formation, de révision, de MIAGE…)
-- Lire les règles du serveur. Poster seulement dans le salon prévu (#annonces, #pub, #projets-perso) ou
-  demander à un modérateur. Pas de MP aux membres.
-- Mieux que la pub : **aider** dans les salons d'entraide (répondre à une question sur le χ² ou l'ACP), sans
-  lien. Le lien vit dans ton profil Discord (« À propos de moi » : « Je fais des pages de révision : [LIEN] »).
-> (Salon autorisé) Salut ! Étudiant de la promo, j'ai fait un outil pour réviser : je transforme un cours PDF en
-> page interactive (fiche + QCM corrigés, renvoi à la diapo, mode « revoir mes erreurs »). C'est payant
-> ([PRIX]), fait avec l'aide de l'IA et relu à la main. Démo : [LIEN DÉMO]. Questions bienvenues ici ou en MP.
+- Lire les règles du serveur. Poster seulement dans le salon prévu (#ressources, #projets-perso) ou demander à un
+  modérateur. Pas de MP aux membres.
+- Mieux que l'annonce : **aider** dans les salons d'entraide (une question sur le χ² ou l'ACP), sans lien. Le lien vit
+  dans ton profil Discord (« À propos de moi » : « Je fais des pages de révision gratuites : [LIEN PACKS] »).
+> (Salon autorisé) Salut ! Étudiant de la promo, je construis des pages de révision de maths gratuites (fiche + QCM corrigé,
+> 4 niveaux, mode « revoir mes erreurs », hors connexion). Écrit avec l'aide de l'IA et vérifié par programme, pas encore
+> relu par un enseignant. [LIEN PACKS]. Retours et erreurs bienvenus ici.
 
-## 7. Réponses aux objections (copier-coller)
-- **« C'est de la triche ? »** → « Non : c'est un outil pour réviser TON cours, comme des fiches ou des annales.
-  Ça sert avant l'examen, pas pendant, et je ne fais aucun devoir à la place de quelqu'un. »
-- **« C'est juste ChatGPT. »** → « C'est fait avec l'aide de l'IA, oui, je le dis. Ce que j'ajoute : la mise en
-  page interactive, les 4 niveaux, le renvoi à la diapo, les calculs revérifiés par programme et ma relecture. Si
-  tu préfères le faire toi-même, franchement, vas-y, c'est faisable ! »
-- **« Je peux partager la page avec mon groupe ? »** → « Elle est faite pour ta révision perso à partir du cours
-  de ton prof, donc je préfère que chacun ait la sienne. Tes amis peuvent avoir le tarif lancement tant qu'il
-  reste des places. »
-- **« Tu garantis la note ? »** → « Non, personne ne peut. Je garantis une page relue ; si tu trouves une erreur,
-  je la corrige. »
+## 7. Réponses aux questions fréquentes (copier-coller)
+- **« C'est payant ? »** → « Non. Rien à acheter, pas de compte, tes réponses restent sur ton appareil. »
+- **« Pourquoi gratuit ? »** → « Le projet est en construction : je veux d'abord que les pages soient vraiment bonnes,
+  et pour ça j'ai besoin de retours. »
+- **« C'est de la triche ? »** → « Non : c'est pour réviser avant l'examen, comme des fiches ou des annales. »
+- **« C'est juste ChatGPT. »** → « C'est écrit avec l'aide de l'IA, oui, je le dis. Ce que j'ajoute : chaque calcul est
+  refait par un programme, chaque piège est expliqué, et je corrige dès qu'on me signale une erreur. »
+- **« C'est le programme de mon prof ? »** → « Non, c'est du contenu original sur des thèmes courants : vérifie toujours
+  avec ton cours (notations, conventions). »
+- **« Tu garantis la note ? »** → « Non, personne ne peut. »
 
 ## Ce qu'on ne fait jamais
-Ajouter des inconnus en masse, poster dans 15 groupes le même jour, écrire de faux messages « trop bien ce
-service ! » avec un autre compte, promettre une note, partager le cours d'un client, payer pour un avis.
+Ajouter des inconnus en masse, poster dans 15 groupes le même jour, écrire de faux messages « trop bien ! » avec un autre
+compte, promettre une note, partager le cours d'un prof, payer pour un avis.
 
-## 8. Collège et lycée (mise à jour du 21/12) : passer par les parents, jamais par les élèves
-- **Jamais** de message dans un groupe d'élèves mineurs (classe, Discord de lycée), jamais de message privé à un
-  élève. Les vidéos collège/lycée renvoient vers le site, c'est tout.
-- Bouche-à-oreille côté parents : ton entourage (frères, sœurs, cousins en 3e ou en terminale), et les groupes de
-  parents **seulement avec l'accord de l'admin**, un seul message :
-> Bonjour à tous, je suis étudiant en master (informatique, maths appliquées). Je prépare des fiches de révision de
-> maths avec QCM corrigés pour le brevet et la spé maths, écrites par moi et alignées sur le programme officiel.
-> Si ça peut aider vos enfants pour le brevet blanc / bac blanc : [LIEN SITE]. C'est payant ([PRIX]), la commande
-> se fait par un parent, et je ne demande aucune information sur l'enfant. Je ne reposterai pas. Bonne soirée !
-- Ne jamais présenter les packs comme « validés par l'Éducation nationale » : dire « alignés sur le programme
-  officiel (Éduscol / BO) », seulement une fois l'alignement vérifié.
+## 8. Collège et lycée : passer par les parents, jamais par les élèves
+- **Jamais** de message dans un groupe d'élèves mineurs (classe, Discord de lycée), jamais de message privé à un élève.
+  Les vidéos collège/lycée renvoient vers la page des packs, c'est tout.
+- Côté parents : ton entourage (frères, sœurs, cousins en 6e, 3e, 2nde…), et les groupes de parents **seulement avec
+  l'accord de l'admin**, un seul message :
+> Bonjour à tous, je suis étudiant en master (informatique). Je prépare des pages de révision de maths gratuites, de la 6e
+> à la terminale (fractions et décimaux en 6e, brevet, Seconde, Première, spé maths de terminale) : une fiche + un QCM où
+> chaque erreur est expliquée. C'est gratuit, sans compte, sans publicité, et la page ne demande aucune information sur
+> l'enfant : [LIEN PACKS]. Contenu écrit avec l'aide de l'IA et vérifié par programme, pas encore relu par un enseignant.
+> Je ne reposterai pas. Bonne soirée !
+- Ne jamais présenter les packs comme « validés par l'Éducation nationale ». « Alignés sur le programme officiel » : seulement
+  pour les packs dont le `RESUME.md` cite le BO vérifié.

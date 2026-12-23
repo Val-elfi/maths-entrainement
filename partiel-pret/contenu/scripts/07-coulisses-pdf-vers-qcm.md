@@ -1,31 +1,35 @@
-# 07 — Coulisses : un PDF de 40 pages → une page de révision (avant/après)
-Pilier B · 35 s · capture d'écran + voix (ou face caméra en incrustation) · ~25 min
-**Matériel : uniquement le COURS DÉMO écrit par nous** (voir `moteur/` ; sinon une mini-fiche « Pearson et χ² »
-rédigée par toi). Jamais le cours d'un client, jamais un cours de prof avec son nom ou le logo de la fac.
+# 07 — Coulisses : une page de révision gratuite, vue de l'intérieur
+Pilier B · 40 s · capture d'écran (téléphone) + voix (ou face caméra en incrustation) · ~25 min
+(Nom de fichier gardé pour les liens ; l'ancien script « ton PDF → ta page en 24 h » vendait un service mis en pause le 21/12.)
+**Matériel : uniquement nos pages** (`packs/index.html` et la démo). Jamais un cours de prof, jamais un nom ou un logo de fac.
+**Pack montré** : la démo « Régression linéaire et ACP — bases » (gratuite, 4 fiches, 40 questions dont 5 ☘, niveaux
+« Limpide · Propriétés · Formules · Calculs et pièges ») ; la page des packs : 7 packs, 820 questions (chiffres de
+`packs/index.html`). Lien : [LIEN PACKS].
 
 ## Accroche (0-2 s)
-- Visuel : écran partagé — à gauche un PDF qui défile vite, à droite la page de révision avec un QCM coloré.
-- Texte : **« 40 pages de cours → ça, en 24 h. »**
-- Voix : « Je transforme un cours PDF en page de révision. Voilà l'avant, voilà l'après. »
-Variantes : « Ce que je fais d'un PDF de cours que personne ne lit. » · « Mon outil de révision, vu de l'intérieur. »
+- Visuel : la page des packs qui défile vite, puis un QCM avec une correction qui s'ouvre.
+- Texte : **« 7 packs, 820 questions, 0 compte à créer. »**
+- Voix : « Je construis des pages de révision de maths. Gratuites. Voilà à quoi elles ressemblent. »
+Variantes : « Ce que je code le soir au lieu de regarder des séries. » · « Une page de révision, vue de l'intérieur. »
 
 ## Déroulé
 | t | Visuel | Texte à l'écran | Voix |
 |---|---|---|---|
-| 0-2 s | écran partagé avant/après | 40 pages → ça, en 24 h | (accroche) |
-| 2-7 s | le PDF démo qui défile | AVANT : 40 diapos, 0 exercice | « Avant : un cours de 40 diapos. Pas d'exercice, pas de correction. » |
-| 7-13 s | la fiche résumé de la page | APRÈS 1 : la fiche résumé, formules propres | « Après : une fiche résumé, avec les formules bien écrites. » |
-| 13-20 s | clic sur un QCM, réponse fausse → correction | APRÈS 2 : ~100 QCM, 4 niveaux, correction + n° de diapo | « Une centaine de QCM sur 4 niveaux. Chaque correction explique et renvoie à la diapo. » |
-| 20-26 s | bouton « revoir mes erreurs » | APRÈS 3 : « revoir mes erreurs » | « Et un mode qui ne te repose que tes erreurs. » |
-| 26-31 s | toi (ou texte) | Fait avec l'IA (Claude) + relu par un humain | « C'est fabriqué avec l'aide de l'IA, puis je relis tout. » |
-| 31-35 s | page finale | Ton cours à toi ? Lien en bio | « Tu veux la même chose avec TON cours ? Lien en bio. » |
+| 0-2 s | page des packs | 7 packs, 820 questions, 0 compte | (accroche) |
+| 2-8 s | fiche résumé de la démo | 1. Une fiche résumé, formules propres | « D'abord une fiche résumé, avec les formules bien écrites. » |
+| 8-15 s | réponse fausse → explication | 2. QCM en 4 niveaux, chaque erreur expliquée | « Puis un QCM en quatre niveaux. Quand tu te trompes, on t'explique pourquoi la réponse était tentante, et pourquoi elle est fausse. » |
+| 15-21 s | « Revoir mes erreurs » / « À revoir aujourd'hui » | 3. Tes erreurs reviennent les jours suivants | « Les questions ratées reviennent les jours suivants. » |
+| 21-26 s | chrono | 4. Entraînement chronométré, noté /20 | « Et un entraînement chronométré, noté sur 20. » |
+| 26-31 s | mode avion activé, la page marche | Hors connexion · rien à acheter · pas de compte | « Ça marche hors connexion. Rien à acheter, pas de compte : tes réponses restent sur ton téléphone. » |
+| 31-36 s | toi (ou texte) | Contenu original · fait avec l'IA · pas encore relu par un enseignant | « Le contenu est écrit avec l'aide de l'IA et vérifié par programme. Pas encore relu par un enseignant : je le dis. » |
+| 36-40 s | page des packs | De la 6e à la licence · lien en bio | « Il y a des packs de la sixième à la licence. Lien en bio. » |
 
-Ne pas dire : « tu vas valider », « 20/20 ». Le chiffre « 24 h » et « ~100 » seulement si `business/` les confirme.
+Ne pas dire : « tu vas réussir », « 20/20 », « validé par l'Éducation nationale ». Chiffres lus dans `packs/index.html`
+le 23/12/2026 et recontrôlés par `../verifier_calculs.py` : si un pack est ajouté, mettre « 7 » et « 820 » à jour.
 
 ## Légende
-J'ai fait cette page pour mes propres partiels. Maintenant je la fais pour ton cours : fiche résumé + ~100 QCM
-corrigés (n° de diapo à chaque correction) + mode « revoir mes erreurs ». Fait avec l'aide de l'IA, relu par moi.
-Lien en bio. (Cours de la vidéo = cours démo écrit par nous.)
+Je construis des pages de révision de maths gratuites : fiche résumé + QCM en 4 niveaux où chaque erreur est expliquée,
+questions ratées qui reviennent, entraînement chronométré. Hors connexion, sans compte. Contenu original écrit avec l'aide
+de l'IA, vérifié par programme, pas encore relu par un enseignant. Lien en bio.
 
-Hashtags : #revision #partiels #etudiant #QCM #fac
-TikTok : activer « Divulgation du contenu → Votre marque ».
+Hashtags : #revision #maths #etudiant #lycee #QCM

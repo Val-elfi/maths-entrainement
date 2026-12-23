@@ -1,14 +1,12 @@
-# RESUME — agent CONTENU (21/12/2026, mis à jour pour la cible 6e → master)
-**Fait** : `strategie.md` présente 2 publics (étudiants : « ton cours → ta page » ; élèves + parents : packs par niveau) et 3 piliers. TikTok et Reels passent d'abord, Shorts en repost, Facebook en repost pour les parents. Le fichier couvre aussi les CTA, l'anti-spam et les règles pour les mineurs (§ 8).
-**Scripts** : 18 dans `scripts/`. 6 notions du supérieur, 2 collège (Pythagore, proportionnalité), 2 lycée (dérivée, suites), 2 « du collège au master » (Pythagore → ‖u+v‖² → V(X+Y) ; pente → gradient), 3 coulisses et 3 fiches d'histoires.
-**Histoires** : 3 fichiers JSON dans `histoires/`, valides avec `fredon story check` (63 à 68 s). Rien n'a été rendu ni ajouté au registre.
-**Calendrier** : `calendrier-30-jours.md` va du 22/12 au 20/01, ≈ 23 min/jour, les 18 scripts placés. Il suit les fêtes, la rentrée du 04/01, le brevet blanc, les bacs blancs et les partiels.
-**Bouche-à-oreille** : `bouche-a-oreille.md` a 9 messages prêts à copier, dont un pour les groupes de parents. Rien n'est envoyé dans les groupes d'élèves.
-**Mineurs** : aucune collecte de données, aucun message privé vers un mineur, CTA vers le site uniquement, c'est un parent qui paie. Les règles sont alignées sur `site/confidentialite.html` et `site/cgv.html`.
-**Zone utile 1080×1920** : x 120 → 900, y 270 → 1240.
-**Vérifié** : tous les calculs, refaits en Python. Exemples : r = 6/√60, λ = 1,8/0,2, χ² = 16,67, f'(3) = 6 avec la tangente y = 6x − 9, 100 × 1,05¹⁰ ≈ 162,89, 5-6-8 non rectangle.
-**Pas vérifié (1/2)** : les marges des zones sûres (sites tiers) ; le seuil d'abonnés pour avoir un lien sur TikTok ; les réglages des comptes ados sur TikTok et Instagram.
-**Pas vérifié (2/2)** : les dates du brevet blanc, des bacs blancs et des partiels (elles changent d'un établissement à l'autre) ; le calendrier de l'épreuve anticipée de maths de 1re ; la tolérance de Meta pour « commente COURS ».
-**Dépend des autres agents** : `[PRIX]`, `[LIEN]` et `[LIEN DÉMO]`. business/ et site/ ne donnent pas encore les mêmes prix (19 € ou 15 €). Il faut aussi le cours démo de moteur/ et confirmer « 24 h » et « ~100 QCM ».
-**À décider** : le prix de lancement ; la formule BDE ; face caméra ou voix off ; le pseudo ; vérifier les packs brevet/bac contre Éduscol avant de dire « alignés sur le programme ».
-**Aucun outil payant utilisé** : la voix des histoires est gratuite (`ff_siwis`).
+# RESUME — agent CONTENU VIDÉO (23/12/2026, aligné sur le CAP du 21/12 : pas de vente, on construit le produit)
+**Fait** : tout `contenu/` renvoie vers les packs gratuits (`[LIEN PACKS]` = `packs/index.html`, pas `site/` qui montre encore l'ancienne offre). Plus de prix, d'achat, de paiement, de « commente COURS », de message privé type, d'offre « 10 premiers », de code ou commission BDE, de « c'est un parent qui paie ». Règles mineurs gardées (aucune collecte, aucun MP, CTA page seulement).
+**Scripts** : 24 dans `scripts/`. Chacun cite le pack qui prolonge la notion (ou dit qu'aucun pack ne la couvre : gradient, logistique, Ridge/Lasso, Al-Kashi), avec fiches et identifiants de questions. Coulisses 07-09 réécrites autour des packs réels.
+**Nouveaux (19-24)** : 6e 0,25 ou 0,3 ; 6e ajouter des fractions ; Seconde valeur absolue = distance ; Seconde image/antécédent ; fraction → probabilité → espérance ; pourcentage → coefficient → matrice de transition (exemple du pack Algèbre linéaire). 45-60 s, ton rassurant pour les 11-15 ans.
+**Calendrier** : 24/12/2026 → 22/01/2027, 24 scripts publiés (E 7, M 8, T 9), ≈ 11 h 45 (≈ 24 min/jour).
+**Stratégie, bouche-à-oreille** : but = faire connaître, recueillir erreurs et notions demandées ; mesure sans mouchard (stats des plateformes).
+**Histoires** : 3 JSON sans CTA de vente (rien à retirer) ; `fredon story check` le 23/12 : valides, 67, 63 et 68 s. Rien rendu.
+**Vérifié** : `python3 contenu/verifier_calculs.py` (stdlib) : calculs des 24 scripts (fractions exactes, simulation à graine fixe), 45 questions de packs citées (41 par identifiant + 4 de la démo), chiffres écrits dans contenu/ = pack.json (lus à chaque lancement), aucun mot de vente, calendrier (dates, jours, 24 scripts, total).
+**Attention** : les packs bougent (6e 88 → 96, Seconde 112 → 124, total 820 le 23/12) : relancer le vérificateur avant chaque tournage.
+**Pas vérifié** : zones sûres (sites tiers) ; seuil du lien en bio TikTok ; réglages des comptes ados ; dates des brevets/bacs blancs et partiels ; [N] erreurs du script 09 (à mesurer en vrai).
+**À décider** : face caméra ou voix off ; pseudo ; URL publique de la page des packs (remplace `[LIEN PACKS]`).
+**Aucun outil payant** : ni vidIQ, ni ElevenLabs, ni génération vidéo/voix ; rien publié, rien envoyé.

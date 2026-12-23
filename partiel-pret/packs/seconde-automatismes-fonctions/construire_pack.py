@@ -1,4 +1,4 @@
-"""Construit pack.json pour « Seconde — automatismes et fonctions : 112 questions corrigées ».
+"""Construit pack.json pour « Seconde — automatismes et fonctions : 124 questions corrigées ».
 
 Contenu 100 % original (aucun manuel, aucune annale, aucun site, aucun cours d'enseignant recopié).
 Périmètre : programme de mathématiques de la classe de seconde générale et technologique,
@@ -31,6 +31,7 @@ SRC = {
     "af": f"{BO}, Automatismes : fonctions et représentations",
     "as": f"{BO}, Automatismes : statistiques",
     "ab": f"{BO}, Automatismes : probabilités",
+    "ag": f"{BO}, Automatismes : géométrie",
     "ar": f"{BO}, Nombres et calculs, algèbre : arithmétique",
     "re": f"{BO}, Nombres et calculs, algèbre : nombres réels (intervalles, valeur absolue)",
     "al": f"{BO}, Nombres et calculs, algèbre : algèbre",
@@ -59,7 +60,7 @@ def typo(t: str) -> str:
         m = re.sub(r" ([?!:;%€»])", NBSP + r"\1", m)
         m = m.replace("« ", "«" + NBSP)
         m = re.sub(r"(\d) (\d{3})\b", r"\1" + NBSP + r"\2", m)
-        m = re.sub(r"(\d) (Go|km/h|m/s|km|m²|m|min|h|°C|°F|ans|élèves)\b", r"\1" + NBSP + r"\2", m)
+        m = re.sub(r"(\d) (Go|km/h|m/s|km|cm|dm|m²|m|min|h|°C|°F|ans|élèves|L)\b", r"\1" + NBSP + r"\2", m)
         morceaux[i] = m
     return "".join(morceaux)
 
@@ -120,7 +121,7 @@ TAB_CLASSES = ("<table><tr><th>Durée (en minutes)</th><th>Effectif</th></tr>"
                "<tr><td>[20 ; 30[</td><td>4</td></tr></table>")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 0 — Je reconnais (28)
+# NIVEAU 0 — Je reconnais (28 + 3 ajoutées en fin de fichier)
 # ---------------------------------------------------------------------------
 Q("n0-01", 0, "an", r"$3^{2} \times 3^{5}$ est égal à :",
   r"$3^{7}$", [r"$3^{10}$", r"$9^{7}$", r"$3^{3}$"],
@@ -266,7 +267,7 @@ Q("k0-01", 0, "lo", "Quelle est la négation de la phrase « Léa a 15 ans et L�
   r"« Léa a 15 ans et ne joue pas au foot » oublie le cas d'une Léa de 14 ans qui joue au foot.")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 1 — Je comprends (28)
+# NIVEAU 1 — Je comprends (28 + 3 ajoutées en fin de fichier)
 # ---------------------------------------------------------------------------
 Q("n1-01", 1, "al", r"Combien vaut $\sqrt{9 + 16}$ ?",
   "5", ["7", "25", "12,5"],
@@ -413,7 +414,7 @@ Q("k1-01", 1, "lo", "La phrase « Pour tout réel $x$, $x^2 \\geq x$ » est faus
   r"Pour 0 et pour 1 : $x^2 = x$, et l'inégalité large $\geq$ est vraie.")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 2 — Je calcule (28)
+# NIVEAU 2 — Je calcule (28 + 3 ajoutées en fin de fichier)
 # ---------------------------------------------------------------------------
 Q("n2-01", 2, "an", r"Calcule $\frac{2}{3} - \frac{3}{4} \times \frac{2}{9}$.",
   r"$\frac{1}{2}$", [r"$-\frac{1}{54}$", r"$\frac{1}{6}$", r"$\frac{2}{9}$"],
@@ -552,9 +553,10 @@ Q("a2-01", 2, "py", "Qu'affiche ce programme Python ?<br>"
 Q("a2-02", 2, "pf", "Ce programme Python devait calculer une moyenne :<br>"
   + code("def moyenne(a, b, c):", "    return a + b + c / 3")
   + "<br>Que renvoie <code>moyenne(3, 6, 9)</code> ?",
-  "12", ["6", "18", "3"],
+  "12.0", ["6.0", "18", "3.0"],
   r"Python respecte les priorités : seule <code>c</code> est divisée par 3. On obtient $3 + 6 + \frac{9}{3} = 12$. Il fallait écrire <code>(a + b + c) / 3</code>. "
-  r"« 6 » est la vraie moyenne, que la fonction ne calcule pas. « 18 » oublie la division. « 3 » donne seulement $\frac{9}{3}$.")
+  r"La division <code>/</code> donne toujours un flottant : <code>9 / 3</code> vaut <code>3.0</code>, donc la fonction renvoie <code>12.0</code> (et non <code>12</code>). "
+  r"« 6.0 » est la vraie moyenne, que la fonction ne calcule pas. « 18 » oublie la division (sans division, le résultat serait l'entier 18). « 3.0 » donne seulement <code>c / 3</code>.")
 Q("k2-01", 2, "lo", "On donne la phrase vraie : « Si un entier est multiple de 6, alors il est pair. » Quelle est sa réciproque, et est-elle vraie ?",
   "« Si un entier est pair, alors il est multiple de 6 » : elle est fausse",
   ["« Si un entier est pair, alors il est multiple de 6 » : elle est vraie",
@@ -565,7 +567,7 @@ Q("k2-01", 2, "lo", "On donne la phrase vraie : « Si un entier est multiple de 
   r"« Si un entier n'est pas multiple de 6… » ajoute deux négations sans échanger : ce n'est pas la réciproque (et 4 la rend fausse).")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 3 — Je résous des problèmes (28)
+# NIVEAU 3 — Problèmes et défis (28 + 3 ajoutées en fin de fichier)
 # ---------------------------------------------------------------------------
 Q("n3-01", 3, "al", r"$\frac{5^{3} \times 5^{-5}}{5^{-4}}$ est égal à :",
   r"$5^{2}$", [r"$5^{-6}$", r"$5^{-2}$", r"$5^{12}$"],
@@ -680,7 +682,7 @@ Q("s3-01", 3, "ic", "Durée du trajet de 20 élèves, regroupée en classes :" +
   r"« 15 min » fait la moyenne des trois centres sans tenir compte des effectifs.")
 Q("s3-02", 3, "ic", "Deux basketteurs ont joué 10 matchs. Ambre a marqué 15 points en moyenne, avec un écart type de 2 points. Bilal a marqué 15 points en moyenne, avec un écart type de 6 points. Quelle phrase est juste ?",
   "Les scores d'Ambre sont plus réguliers que ceux de Bilal",
-  ["Bilal marque plus que Ambre en moyenne", "Les scores des deux joueurs sont aussi réguliers",
+  ["Bilal marque plus qu'Ambre en moyenne", "Les scores des deux joueurs sont aussi réguliers",
    "Les scores de Bilal sont plus réguliers, car son écart type est plus grand"],
   r"L'écart type mesure la dispersion autour de la moyenne : plus il est petit, plus les valeurs sont regroupées. 2 < 6 : Ambre est plus régulière. "
   r"« Bilal marque plus » : les moyennes sont égales (15 et 15). « aussi réguliers » regarde seulement les moyennes. "
@@ -720,7 +722,109 @@ Q("k3-01", 3, "lo", "Laquelle de ces implications est vraie pour tous les réels
   r"« Si $x^2 = 9$, alors $x = 3$ » oublie $x = -3$. « Si $x > -3$… » est fausse pour $x = 0$ ($0 > 9$ est faux).")
 
 # ---------------------------------------------------------------------------
-# RÉSUMÉ : 9 fiches méthode
+# AJOUTS DE LA RELECTURE TIERCE (23/12/2026) : géométrie des automatismes (Pythagore, Thalès,
+# trigonométrie, aires, volumes, conversions) et statistiques par classes (histogramme, classe
+# médiane, quartiles). Écrites en fin de fichier pour ne pas changer la place des bonnes réponses
+# des 112 premières questions ; le moteur les range dans leur niveau.
+# ---------------------------------------------------------------------------
+TAB_ECRAN = ("<table><tr><th>Durée (en heures)</th><th>Effectif</th></tr>"
+             "<tr><td>[0 ; 2[</td><td>14</td></tr><tr><td>[2 ; 4[</td><td>10</td></tr>"
+             "<tr><td>[4 ; 6[</td><td>12</td></tr><tr><td>[6 ; 8[</td><td>4</td></tr></table>")
+TAB_BOITES = ("<table><tr><th></th><th>Min</th><th>Q1</th><th>Méd.</th><th>Q3</th><th>Max</th></tr>"
+              "<tr><th>A</th><td>4</td><td>8</td><td>11</td><td>13</td><td>18</td></tr>"
+              "<tr><th>B</th><td>6</td><td>10</td><td>11</td><td>12</td><td>15</td></tr></table>")
+
+Q("g0-01", 0, "ag", "Un triangle est rectangle. Les deux côtés de l'angle droit mesurent 5 cm et 12 cm. Combien mesure l'hypoténuse ?",
+  "13 cm", ["17 cm", "169 cm", r"$\sqrt{119}$ cm"],
+  r"Théorème de Pythagore : le carré de l'hypoténuse est la somme des carrés des deux autres côtés. $5^2 + 12^2 = 25 + 144 = 169$, et $\sqrt{169} = 13$. "
+  r"Contrôle : l'hypoténuse est le plus long côté, et $13 > 12$. « 17 cm » ajoute les longueurs sans passer par les carrés. "
+  r"« 169 cm » oublie la racine carrée : 169 est le carré de l'hypoténuse. "
+  r"« $\sqrt{119}$ cm » soustrait les carrés ($144 - 25$) : on ne soustrait que pour trouver un côté de l'angle droit.")
+Q("g0-02", 0, "ag", "Un disque a un rayon de 3 cm. Quelle est son aire ?",
+  r"$9\pi$ cm²", [r"$6\pi$ cm²", r"$3\pi$ cm²", r"$36\pi$ cm²"],
+  r"Aire d'un disque : $\pi r^2 = \pi \times 3^2 = 9\pi$ cm², soit environ 28,3 cm². "
+  r"« $6\pi$ » utilise la formule du périmètre, $2\pi r$ : c'est une longueur (en cm), pas une aire. "
+  r"« $3\pi$ » oublie le carré du rayon. « $36\pi$ » met le diamètre (6 cm) à la place du rayon : $\pi \times 6^2$.")
+Q("g0-03", 0, "ag", r"Le triangle $ABC$ est rectangle en $A$. Que vaut le cosinus de l'angle $\widehat{ABC}$ ?",
+  r"$\frac{AB}{BC}$", [r"$\frac{AC}{BC}$", r"$\frac{AC}{AB}$", r"$\frac{BC}{AB}$"],
+  r"Rectangle en $A$ : l'hypoténuse est $[BC]$, le côté opposé à l'angle droit. Pour l'angle de sommet $B$, le côté adjacent est $[AB]$ et le côté opposé est $[AC]$. "
+  r"Cosinus = adjacent ÷ hypoténuse $= \frac{AB}{BC}$. « $\frac{AC}{BC}$ » est le sinus (opposé ÷ hypoténuse). "
+  r"« $\frac{AC}{AB}$ » est la tangente (opposé ÷ adjacent). « $\frac{BC}{AB}$ » met la fraction à l'envers : elle dépasse 1, "
+  r"or le cosinus d'un angle aigu est entre 0 et 1.")
+Q("g1-01", 1, "ag", r"Dans le triangle $ABC$, le point $M$ est sur le segment $[AB]$, le point $N$ est sur le segment $[AC]$, et les droites $(MN)$ et $(BC)$ sont parallèles. "
+  r"On sait que $AM = 3$ cm, $AB = 5$ cm et $BC = 10$ cm. Combien mesure $MN$ ?",
+  "6 cm", ["8 cm", "4 cm", r"$\frac{50}{3}$ cm"],
+  r"Théorème de Thalès : le triangle $AMN$ est une réduction du triangle $ABC$, donc $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$. "
+  r"Ici $\frac{MN}{10} = \frac{3}{5}$, donc $MN = 10 \times \frac{3}{5} = 6$ cm. "
+  r"« 8 cm » enlève à $BC$ l'écart $AB - AM = 2$ : Thalès parle de rapports (on multiplie), pas de différences. "
+  r"« 4 cm » utilise $MB = 2$ au lieu de $AM$ ($10 \times \frac{2}{5}$) : $[MN]$ correspond à $[BC]$ dans les triangles de sommet $A$. "
+  r"« $\frac{50}{3}$ cm » écrit le rapport à l'envers ($10 \times \frac{5}{3}$) : $MN$ serait plus long que $BC$, alors que $AMN$ est une réduction.")
+Q("g1-02", 1, "as", "Deux classes ont eu le même contrôle (notes sur 20). Voici, pour chaque classe, les cinq nombres de la boîte à moustaches "
+  "(Q1 et Q3 : premier et troisième quartiles ; Méd. : médiane) :" + TAB_BOITES + "Quelles phrases sont justes ?",
+  ["Les deux classes ont la même médiane", "L'écart interquartile de la classe A est 5",
+   "Au moins la moitié des élèves de B ont 11 ou plus"],
+  ["L'étendue des notes de B est 15", "Les notes de A sont plus regroupées que celles de B",
+   "L'écart interquartile de la classe B est 9"],
+  r"Médiane : 11 dans les deux classes. Écart interquartile $= Q_3 - Q_1$ : $13 - 8 = 5$ pour A, $12 - 10 = 2$ pour B. "
+  r"Au moins la moitié des valeurs sont supérieures ou égales à la médiane : c'est sa définition. "
+  r"« L'étendue de B est 15 » donne le maximum ; l'étendue est max − min $= 15 - 6 = 9$. "
+  r"« A plus regroupée » se trompe : l'écart interquartile (5 contre 2) et l'étendue (14 contre 9) de A sont plus grands, ses notes sont donc plus dispersées. "
+  r"« L'écart interquartile de B est 9 » donne l'étendue de B, pas $Q_3 - Q_1$.")
+Q("s1-03", 1, "ic", "Temps d'écran quotidien de 40 élèves, regroupé en classes de même amplitude :" + TAB_ECRAN
+  + "Quelle est la classe médiane ?",
+  r"$[2 ; 4[$", [r"$[0 ; 2[$", r"$[4 ; 6[$", r"$[6 ; 8[$"],
+  r"La médiane partage les 40 élèves, rangés par durée croissante, en deux moitiés de 20. Effectifs cumulés : 14 à la fin de la 1re classe, puis $14 + 10 = 24$. "
+  r"Le 20e et le 21e élève sont donc dans $[2 ; 4[$. « $[0 ; 2[$ » est la classe du plus grand effectif ; elle ne contient que 14 élèves, moins de la moitié. "
+  r"« $[4 ; 6[$ » prend le milieu des durées ($\frac{0 + 8}{2} = 4$) : la médiane partage les élèves, pas l'axe des durées. "
+  r"« $[6 ; 8[$ » est la classe où l'effectif cumulé atteint 40, le total, et non 20, la moitié.")
+Q("g2-01", 2, "ag", r"Une échelle de 5 m est posée contre un mur vertical, sur un sol horizontal. Elle fait avec le sol un angle de 60°. "
+  r"On donne $\cos 60° = 0{,}5$. À quelle distance du mur se trouve le pied de l'échelle ?",
+  "2,5 m", ["10 m", "0,1 m", "4,5 m"],
+  r"Le mur, le sol et l'échelle forment un triangle rectangle (l'angle droit est au pied du mur) ; l'échelle est l'hypoténuse. "
+  r"Le côté adjacent à l'angle de 60° est la distance $d$ au mur : $\cos 60° = \frac{d}{5}$, donc $d = 5 \times 0{,}5 = 2{,}5$ m. "
+  r"« 10 m » divise par le cosinus : $d$ serait plus long que l'échelle, c'est impossible. "
+  r"« 0,1 m » calcule $\frac{0{,}5}{5}$ : de $\frac{d}{5} = 0{,}5$, on tire $d$ en multipliant par 5. "
+  r"« 4,5 m » soustrait le cosinus à la longueur : un cosinus est un rapport de longueurs, il se multiplie.")
+Q("g2-02", 2, "ag", "Un aquarium a la forme d'un pavé droit de 50 cm de long, 30 cm de large et 40 cm de haut. Combien de litres contient-il quand il est plein ?",
+  "60 L", ["6 L", "600 L", "60 000 L"],
+  r"Volume : $50 \times 30 \times 40 = 60\,000$ cm³. Or 1 L = 1 dm³ = 1 000 cm³ (un cube de 10 cm de côté). Donc $60\,000 \div 1\,000 = 60$ L. "
+  r"Contrôle en dm : $5 \times 3 \times 4 = 60$ dm³. « 6 L » divise par 10 000, comme si 1 L valait 10 000 cm³. "
+  r"« 600 L » divise par 100, comme pour passer de cm² à dm² ; pour des volumes, c'est 1 000. « 60 000 L » oublie de convertir : ce sont des cm³.")
+Q("s2-03", 2, "ic", "Temps d'écran quotidien de 40 élèves :" + TAB_ECRAN
+  + "On suppose que, dans chaque classe, les durées sont réparties de façon uniforme. On estime la médiane par la durée "
+    "à laquelle l'effectif cumulé vaut 20 (la moitié de 40). Quelle est cette estimation ?",
+  "3,2 h", ["3 h", "4 h", "6 h"],
+  r"La classe médiane est $[2 ; 4[$ : l'effectif cumulé passe de 14 à 24. Il faut avancer de $20 - 14 = 6$ élèves sur les 10 de la classe, "
+  r"soit $\frac{6}{10}$ de l'amplitude de 2 h : $2 + \frac{6}{10} \times 2 = 3{,}2$ h. "
+  r"« 3 h » prend le centre de la classe médiane, sans tenir compte de la place du 20e élève dans la classe. "
+  r"« 4 h » prend le milieu des durées (0 et 8) : la médiane partage les élèves, pas les durées. "
+  r"« 6 h » avance de 20 élèves dans la classe au lieu de 6 : les 14 élèves de la 1re classe sont oubliés.")
+Q("s3-03", 3, "ic", r"Les temps de trajet de 80 élèves sont représentés par un histogramme. Les classes $[0 ; 5[$, $[5 ; 10[$ et $[10 ; 15[$ (en minutes) "
+  r"ont la même amplitude, et leurs rectangles mesurent 2 cm, 5 cm et 3 cm de haut. Combien d'élèves mettent entre 5 et 10 minutes (classe $[5 ; 10[$) ?",
+  "40", ["5", "27", "50"],
+  r"Quand les classes ont la même amplitude, la hauteur des rectangles est proportionnelle à l'effectif. Hauteur totale : $2 + 5 + 3 = 10$ cm pour 80 élèves, "
+  r"soit 8 élèves par cm. Classe $[5 ; 10[$ : $5 \times 8 = 40$ élèves. "
+  r"« 5 » lit la hauteur comme un effectif : l'histogramme n'est pas gradué en élèves. "
+  r"« 27 » partage les 80 élèves également entre les 3 classes ($80 \div 3 \approx 26{,}7$) : les rectangles n'ont pas la même hauteur. "
+  r"« 50 » suppose 10 élèves par cm : il y aurait alors 100 élèves en tout, pas 80.")
+Q("g3-01", 3, "ag", "Un triangle a des côtés de 6 cm, 8 cm et 11 cm. Est-il rectangle ?",
+  r"non, car $6^2 + 8^2 \neq 11^2$", [r"oui, car $6^2 + 8^2 = 10^2$", r"oui, car $6 + 8 > 11$",
+                                       "on ne peut pas savoir sans mesurer un angle"],
+  r"S'il était rectangle, l'hypoténuse serait le plus long côté, 11 cm, et on aurait $6^2 + 8^2 = 11^2$. "
+  r"Or $6^2 + 8^2 = 36 + 64 = 100$ et $11^2 = 121$ : $100 \neq 121$, il n'est donc pas rectangle. "
+  r"« $6^2 + 8^2 = 10^2$ » est une égalité vraie, mais aucun côté ne mesure 10 cm : c'est à $11^2$ qu'il faut comparer. "
+  r"« $6 + 8 > 11$ » montre seulement que le triangle existe (le plus long côté est plus court que la somme des deux autres). "
+  r"« on ne peut pas savoir » : si, le calcul avec Pythagore suffit, que la réponse soit oui ou non.")
+Q("g3-02", 3, "ag", "On carrelle le sol d'une pièce rectangulaire de 6 m sur 3,6 m avec des carreaux carrés de 30 cm de côté, "
+  "posés bord à bord, sans en couper aucun. Combien de carreaux faut-il ?",
+  "240", ["24", "2 400", "64"],
+  r"Aire de la pièce : $6 \times 3{,}6 = 21{,}6$ m². Un carreau : $0{,}3 \times 0{,}3 = 0{,}09$ m². $21{,}6 \div 0{,}09 = 240$. "
+  r"Contrôle par rangées : $600 \div 30 = 20$ carreaux sur la longueur, $360 \div 30 = 12$ sur la largeur, et $20 \times 12 = 240$. "
+  r"« 24 » écrit $0{,}3^2 = 0{,}9$ : or $0{,}3 \times 0{,}3 = 0{,}09$. « 2 400 » prend 0,009 m² pour un carreau (un zéro de trop). "
+  r"« 64 » compte les carreaux le long des murs (périmètre $19{,}2$ m ÷ 0,3 m) : c'est une longueur, pas une aire.")
+
+# ---------------------------------------------------------------------------
+# RÉSUMÉ : 10 fiches méthode
 # ---------------------------------------------------------------------------
 SECTIONS = [
     ("r-num", "1. Calcul numérique", "1. Calcul numérique : fractions, puissances, racines", r"""
@@ -751,7 +855,7 @@ SECTIONS = [
 - **Équation du 1er degré** : on regroupe les $x$ d'un côté, les nombres de l'autre. Puis on **teste** la solution.
 - **Inéquation** : multiplier ou diviser par un nombre **négatif** change le sens. $-2x > -6 \iff x < 3$.
 - **Produit nul** : $AB = 0 \iff A = 0$ ou $B = 0$. **Quotient** $\frac{A}{B} = k$ : d'abord les valeurs interdites ($B = 0$).
-- **Intervalles** : dans ce pack, on écrit $[a ; b]$ (le programme écrit aussi $[a, b]$). Crochet tourné vers le nombre : il est compris ; tourné vers l'extérieur : il est exclu. Toujours ouvert en $\pm\infty$.
+- **Intervalles** : le programme écrit $[a, b]$ ; dans ce pack, on écrit $[a ; b]$, autre écriture courante, de même sens. Crochet tourné vers le nombre : il est compris ; tourné vers l'extérieur : il est exclu. Toujours ouvert en $\pm\infty$.
 - $A \cap B$ : dans $A$ **et** dans $B$. $A \cup B$ : dans $A$ **ou** dans $B$.
 - **Valeur absolue** : $|a|$ est la distance de $a$ à 0 ; $|a - b|$ est la distance entre $a$ et $b$.
 - $|x - a| \leq r \iff x \in [a - r ; a + r]$. Exemple : $|x - 4| \leq 1 \iff x \in [3 ; 5]$.
@@ -786,6 +890,7 @@ SECTIONS = [
 - **Inverse** $x \mapsto \frac{1}{x}$ : définie sur $\mathbb{R}$ privé de 0 ; décroissante sur $]-\infty ; 0[$ et sur $]0 ; +\infty[$ ; du signe de $x$.
 - **Racine carrée** $x \mapsto \sqrt{x}$ : définie sur $[0 ; +\infty[$ ; croissante. $\sqrt{x} < 3 \iff 0 \leq x < 9$.
 - **Cube** $x \mapsto x^3$ : définie sur $\mathbb{R}$ ; croissante ; du signe de $x$. $x^3 = -8 \iff x = -2$.
+- Racine carrée et cube : le programme de 2026 demande surtout de **résoudre** $f(x) = k$ et $f(x) < k$ avec elles ; leur étude complète n'est plus au programme de Seconde.
 - **Valeur absolue** $x \mapsto |x|$ : définie sur $\mathbb{R}$ ; décroissante sur $]-\infty ; 0]$, croissante sur $[0 ; +\infty[$. $|x| = 5 \iff x = 5$ ou $x = -5$.
 
 - **Fonction croissante** : elle garde l'ordre ; **décroissante** : elle le renverse. $2 \leq x \leq 5 \Rightarrow \frac{1}{5} \leq \frac{1}{x} \leq \frac{1}{2}$.
@@ -799,21 +904,41 @@ SECTIONS = [
 - **Norme** : $\|\vec{u}\| = \sqrt{x^2 + y^2}$.
 - **Déterminant** : $\det(\vec{u}, \vec{v}) = xy' - yx'$. Colinéaires $\iff \det = 0$ $\iff$ coordonnées proportionnelles.
 - **Alignement** : $A$, $B$, $C$ alignés $\iff \overrightarrow{AB}$ et $\overrightarrow{AC}$ colinéaires.
-- **Droite** $y = mx + p$ : pente $m = \frac{y_B - y_A}{x_B - x_A}$, puis $p$ avec un point, puis contrôle avec l'autre.
+- **Droite** $y = mx + p$ : pente (ou coefficient directeur) $m = \frac{y_B - y_A}{x_B - x_A}$, puis $p$ avec un point, puis contrôle avec l'autre.
 - **Parallèles** : même pente. **Intersection** : on résout $m_1 x + p_1 = m_2 x + p_2$, puis on calcule $y$.
 """),
-    ("r-sta", "8. Stats et probas", "8. Statistiques et probabilités", r"""
+    ("r-geo", "8. Géométrie", "8. Géométrie : Pythagore, Thalès, trigonométrie, aires et volumes", r"""
+> Pas de figure fournie ? On en fait une à main levée, avec les longueurs connues : c'est le premier réflexe.
+
+- **Pythagore** : dans un triangle rectangle, l'**hypoténuse** est le côté opposé à l'angle droit (le plus long). Son carré est la somme des carrés des deux autres côtés : $5^2 + 12^2 = 13^2$.
+- Pour un **côté de l'angle droit**, on soustrait : $\text{côté}^2 = \text{hypoténuse}^2 - \text{autre côté}^2$.
+- **Est-il rectangle ?** On compare le carré du plus long côté à la somme des carrés des deux autres. Égalité : rectangle ; sinon : pas rectangle ($6^2 + 8^2 = 100 \neq 11^2$).
+- **Thalès** : $M$ sur $[AB]$, $N$ sur $[AC]$, $(MN) \parallel (BC)$. Alors $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$ : on **multiplie** par un rapport, on ne soustrait jamais.
+- **Trigonométrie** (triangle rectangle, angle aigu) : $\cos = \frac{\text{adjacent}}{\text{hypoténuse}}$ ; $\sin = \frac{\text{opposé}}{\text{hypoténuse}}$ ; $\tan = \frac{\text{opposé}}{\text{adjacent}}$. Le cosinus et le sinus sont entre 0 et 1.
+- **Périmètres** : cercle $2\pi r$. **Aires** : rectangle $L \times \ell$ ; triangle $\frac{\text{base} \times \text{hauteur}}{2}$ ; disque $\pi r^2$ (en cm², m²…).
+- **Volumes** : pavé droit $L \times \ell \times h$ ; prisme et cylindre : aire de la base $\times h$ ; pyramide et cône : $\frac{1}{3} \times$ aire de la base $\times h$ ; boule $\frac{4}{3}\pi r^3$.
+- **Conversions** : 1 m = 100 cm, mais 1 m² = 10 000 cm² et 1 m³ = 1 000 000 cm³. **1 L = 1 dm³ = 1 000 cm³** ; 1 m³ = 1 000 L.
+
+| Piège | Correct |
+|---|---|
+| $0{,}3^2 = 0{,}9$ | $0{,}09$ |
+| aire du disque $= 2\pi r$ | $\pi r^2$ ($2\pi r$ est le périmètre) |
+"""),
+    ("r-sta", "9. Stats et probas", "9. Statistiques et probabilités", r"""
 - **Moyenne pondérée** : $\frac{\sum n_i x_i}{\sum n_i}$. Classes : on prend le **centre** de chaque classe.
 - **Linéarité** : si chaque valeur devient $ax + b$, la moyenne devient $a\bar{x} + b$.
 - **Ajouter une valeur** : recalculer la somme (moyenne × effectif), puis rediviser.
 - **Médiane** : série **rangée** ; effectif pair → moyenne des deux valeurs du milieu.
 - **Écart type** : mesure la dispersion autour de la moyenne. Petit écart type = valeurs régulières.
+- **Quartiles** : $Q_1$ est la plus petite valeur telle qu'au moins 25 % des valeurs lui sont inférieures ou égales ; $Q_3$, pareil avec 75 %. **Écart interquartile** : $Q_3 - Q_1$ ; **étendue** : max − min.
+- **Boîte à moustaches** : min, $Q_1$, médiane, $Q_3$, max. Boîte plus courte (écart interquartile plus petit) = valeurs plus regroupées autour de la médiane.
+- **Classes de même amplitude** : dans l'histogramme, la hauteur des rectangles est proportionnelle à l'effectif. **Classe médiane** : celle où l'effectif cumulé atteint la moitié de l'effectif total. Avec une répartition uniforme, on estime la médiane en avançant dans la classe à proportion.
 - **Probabilités** : entre 0 et 1 ; $P(\overline{A}) = 1 - P(A)$ ; équiprobabilité : $P(A) = \frac{\text{Card}(A)}{\text{Card}(\Omega)}$.
 - **Tableau croisé** : $P(A \cap B)$ → on divise par le **total** ; $P_A(B)$ → on divise par l'effectif de $A$ ; $P_B(A)$ → par l'effectif de $B$.
 - **Arbre** : on multiplie le long d'un chemin, $P(A \cap B) = P(A) \times P_A(B)$.
 - **Faux positifs** : $P_M(T)$ et $P_T(M)$ sont très différents. Toujours se demander « parmi qui ? ».
 """),
-    ("r-log", "9. Logique, Python", "9. Logique, ensembles et Python", r"""
+    ("r-log", "10. Logique, Python", "10. Logique, ensembles et Python", r"""
 - **Négation** : non (P et Q) = (non P) **ou** (non Q) ; non (P ou Q) = (non P) **et** (non Q).
 - **Contre-exemple** : un seul cas où la phrase est fausse suffit à la réfuter. $x^2 \geq x$ est faux pour $x = \frac{1}{2}$.
 - « Si P, alors Q » : **réciproque** « si Q, alors P » (pas toujours vraie) ; **contraposée** « si non Q, alors non P » (vraie en même temps que la phrase).
@@ -830,21 +955,23 @@ def construire() -> dict:
                 for i, n, t, c in SECTIONS]
     return {
         "format": "partiel-pret/pack@1",
-        "titre": "Seconde — automatismes et fonctions : 112 questions corrigées",
-        "sous_titre": "Calculs, pourcentages, équations, fonctions, vecteurs, statistiques, probabilités et Python "
-                      "du nouveau programme de Seconde : 9 fiches méthode et 112 questions, chaque erreur expliquée.",
+        "titre": "Seconde — automatismes et fonctions : 124 questions corrigées",
+        "sous_titre": "Calculs, pourcentages, équations, fonctions, vecteurs, géométrie, statistiques, probabilités et Python "
+                      "du nouveau programme de Seconde : 10 fiches méthode et 124 questions, chaque erreur expliquée.",
         "matiere": "Maths",
         "niveau_etudes": "2nde générale et technologique",
         "niveau_scolaire": "2nde",
         "etiquette": "Maths 2nde · Automatismes et fonctions",
         "type_source": "programme",
         "resume": {"sections": sections},
-        "niveaux": ["Je reconnais", "Je comprends", "Je calcule", "Je résous des problèmes"],
-        "questions": QUESTIONS,
+        "niveaux": ["Je reconnais", "Je comprends", "Je calcule", "Problèmes et défis"],
+        # Tri stable par niveau : les ajouts écrits en fin de fichier rejoignent leur niveau ; les positions
+        # des bonnes réponses, fixées au moment de chaque Q(…), ne bougent pas.
+        "questions": sorted(QUESTIONS, key=lambda q: q["niveau"]),
         "meta": {
             "client": "",
             "date": "2026-12-23",
-            "version": "1",
+            "version": "2",
             "document_source": "programme de mathématiques de la classe de seconde générale et technologique "
                                "(arrêté du 26/02/2026, BO n° 14 du 02/04/2026), appliqué à la rentrée 2026",
             "licence": "Usage personnel et familial. Reproduction et revente interdites.",

@@ -1,5 +1,8 @@
 # 03 — La descente de gradient (et le pas qui fait tout exploser)
 Pilier A · 45 s · tableau blanc + voix · ~25 min
+**Pack qui prolonge** : aucun pack ne traite encore le gradient (à noter pour la gamme). Les briques sont dans
+« Automatismes de Première » (fiche 8 : dérivées, tangente) et « Bac spé maths Tle » (fiche 1 « Suites » ; su0-01 :
+5 × 0,8ⁿ → 0, le même mécanisme que xₙ = 3 × 0,8ⁿ ici). Lien : [LIEN PACKS].
 
 ## Accroche (0-2 s)
 - Visuel : une balle sur une parabole qui rebondit de plus en plus haut d'un bord à l'autre.
@@ -25,5 +28,6 @@ Note honnête : la condition 0 < η < 1 est propre à f(x) = x² (en général :
 ## Légende
 Descente de gradient sur f(x) = x² : pourquoi η = 0,1 converge, η = 1 oscille et η > 1 diverge.
 Exercice classique des cours de machine learning. Sauvegarde 📌
+Ici xₙ = 3 × 0,8ⁿ : une suite géométrique qui tend vers 0 (pack gratuit Bac spé maths Tle, lien en bio).
 
 Hashtags : #machinelearning #maths #partiels #optimisation #etudiant

@@ -1,4 +1,4 @@
-"""Construit pack.json pour « 6e — Fractions et nombres décimaux : 88 questions corrigées ».
+"""Construit pack.json pour « 6e — Fractions et nombres décimaux : 96 questions corrigées ».
 
 Contenu 100 % original (aucun manuel, aucun site, aucun cours d'enseignant recopié).
 Périmètre : programme de mathématiques du cycle 3, BO n° 16 du 17/04/2025 (NOR MENE2504620A),
@@ -74,8 +74,10 @@ def guillemets(explication: str, options: list[str]) -> str:
     return explication
 
 
-def Q(id_, niveau, src, enonce, bonnes, fausses, explication):
-    """bonnes : texte (choix unique) ou liste de textes (trèfle ☘, plusieurs bonnes réponses)."""
+def Q(id_, niveau, src, enonce, bonnes, fausses, explication, place=None):
+    """bonnes : texte (choix unique) ou liste de textes (trèfle ☘, plusieurs bonnes réponses).
+    place : (choix unique, facultatif) rang voulu de la bonne réponse après le mélange, pour garder les
+    positions équilibrées ; utilisé seulement pour les questions ajoutées le 23/12 (additions de fractions)."""
     multi = isinstance(bonnes, list)
     bonnes = bonnes if multi else [bonnes]
     explication = guillemets(explication, bonnes + fausses)
@@ -85,6 +87,9 @@ def Q(id_, niveau, src, enonce, bonnes, fausses, explication):
     options = bonnes + fausses
     rnd = random.Random(id_)
     rnd.shuffle(options)
+    if place is not None and not multi:
+        options.remove(bonnes[0])
+        options.insert(place - 1, bonnes[0])
     QUESTIONS.append({
         "id": id_, "niveau": niveau, "multi": multi, "enonce": typo(enonce), "options": options,
         "reponses": bonnes, "explication": typo(explication), "source": SRC[src],
@@ -209,7 +214,7 @@ Q("p0-03", 0, "fo", "Un ruban mesure 1 m. On en coupe la moitié. Combien mesure
   "5 cm se trompe de rang : 0,5 m = 50 cm. 200 cm double au lieu de partager.")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 1 — Je comprends (22)
+# NIVEAU 1 — Je comprends (22 + 2 ajoutées plus bas)
 # ---------------------------------------------------------------------------
 Q("f1-01", 1, "fq", r"$\frac{3}{4}$, c'est aussi le résultat de :",
   r"$3 \div 4$", [r"$4 \div 3$", r"$3 \times 4$", r"$4 - 3$"],
@@ -327,7 +332,7 @@ Q("p1-03", 1, "pct", "Un club compte 40 enfants. 25 % d'entre eux font du judo. 
   "4, c'est 10 % de 40 (40 ÷ 10).")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 2 — Je calcule (22)
+# NIVEAU 2 — Je calcule (22 + 3 ajoutées plus bas)
 # ---------------------------------------------------------------------------
 Q("f2-01", 2, "fc", "Quelle fraction est la plus grande ?",
   r"$\frac{5}{6}$", [r"$\frac{5}{9}$", r"$\frac{5}{8}$", r"$\frac{5}{7}$"],
@@ -445,7 +450,7 @@ Q("p2-03", 2, "pct", "Sur 10 tirs au but, Maé marque 7 fois. Quelle part de ses
   "7 % confond « 7 sur 10 » et « 7 sur 100 ». 30 % est la part des tirs manqués. 17 % ajoute 7 et 10.")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 3 — Problèmes et défis (22)
+# NIVEAU 3 — Problèmes et défis (22 + 3 ajoutées plus bas)
 # ---------------------------------------------------------------------------
 Q("f3-01", 3, "pbf", r"Une classe compte 28 élèves. Les $\frac{3}{7}$ des élèves mangent à la cantine. Combien d'élèves ne mangent pas à la cantine ?",
   "16 élèves", ["12 élèves", "4 élèves", "25 élèves"],
@@ -561,6 +566,82 @@ Q("p3-03", 3, "pbd", "Pour une sortie, 75 élèves prennent des minibus de 8 pla
   "3 est le reste : le nombre d'élèves qui n'ont pas de place dans 9 minibus.")
 
 # ---------------------------------------------------------------------------
+# AJOUT du 23/12/2026 — additionner, soustraire des fractions de dénominateurs quelconques, dans des cas simples
+# (8 questions : niveau 1 : 2, niveau 2 : 3, niveau 3 : 3). Attendu de 6e : Eduscol, « Exemples pour la mise en
+# œuvre du programme de mathématiques en 6e — Exemples de réussite » (2025), p. 8 : « Il sait additionner et
+# soustraire des fractions de dénominateurs quelconques dans des cas simples ». Au CM2, seulement l'un des
+# dénominateurs multiple de l'autre. Exemples officiels non repris.
+# ---------------------------------------------------------------------------
+Q("f1-07", 1, "fop", r"Pour ajouter $\frac{1}{2}$ et $\frac{1}{3}$, on coupe l'unité en parts égales qui servent aux deux fractions. "
+  "Quels nombres de parts conviennent ?",
+  ["6 parts", "12 parts"], ["5 parts", "3 parts", "8 parts"],
+  r"Il faut des parts qui font exactement une moitié et exactement un tiers : un nombre de parts de la table de 2 et de la table de 3. "
+  r"Avec 6 parts : $\frac{1}{2} = \frac{3}{6}$ et $\frac{1}{3} = \frac{2}{6}$. "
+  r"Avec 12 parts aussi : $\frac{1}{2} = \frac{6}{12}$ et $\frac{1}{3} = \frac{4}{12}$. Le plus simple est de prendre 6 parts. "
+  "Avec 5 parts, on a ajouté les dénominateurs (2 + 3) : avec des cinquièmes, on ne peut pas faire exactement une moitié. "
+  "Avec 3 parts (des tiers), on ne peut pas faire exactement une moitié. "
+  "Avec 8 parts (des huitièmes), on fait une moitié (4 huitièmes), mais pas exactement un tiers.")
+Q("f1-08", 1, "fop", r"Pour calculer $\frac{3}{4} + \frac{1}{6}$, on écrit les deux fractions en douzièmes. Quelle ligne est juste ?",
+  r"$\frac{9}{12} + \frac{2}{12}$", [r"$\frac{3}{12} + \frac{1}{12}$", r"$\frac{9}{12} + \frac{1}{12}$", r"$\frac{11}{12} + \frac{7}{12}$"],
+  r"De 4 à 12, on multiplie par 3. On fait pareil en haut : $\frac{3}{4} = \frac{9}{12}$. "
+  r"De 6 à 12, on multiplie par 2 : $\frac{1}{6} = \frac{2}{12}$. "
+  r"« $\frac{3}{12} + \frac{1}{12}$ » change les dénominateurs mais oublie de multiplier les numérateurs : $\frac{3}{12}$ est bien plus petit que $\frac{3}{4}$. "
+  r"« $\frac{9}{12} + \frac{1}{12}$ » multiplie le premier numérateur, mais oublie le second (1 × 2 = 2). "
+  r"« $\frac{11}{12} + \frac{7}{12}$ » ajoute le même nombre en haut et en bas (3 + 8, 4 + 8) : cela ne donne pas une fraction égale.",
+  place=1)
+
+Q("f2-07", 2, "fop", r"Calcule $\frac{1}{2} + \frac{1}{3}$.",
+  r"$\frac{5}{6}$", [r"$\frac{2}{5}$", r"$\frac{2}{6}$", r"$\frac{1}{6}$"],
+  r"Une moitié, c'est 3 sixièmes : $\frac{1}{2} = \frac{3}{6}$. Un tiers, c'est 2 sixièmes : $\frac{1}{3} = \frac{2}{6}$. "
+  r"Donc $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$. "
+  r"$\frac{2}{5}$ ajoute les numérateurs et les dénominateurs : il est plus petit que $\frac{1}{2}$, alors qu'on a ajouté quelque chose à $\frac{1}{2}$. "
+  r"$\frac{2}{6}$ prend le bon dénominateur, mais oublie de multiplier les numérateurs (1 + 1) : c'est autant que $\frac{1}{3}$ tout seul. "
+  r"$\frac{1}{6}$ multiplie les deux fractions au lieu de les ajouter.")
+Q("f2-08", 2, "fop", r"Calcule $\frac{5}{6} - \frac{1}{4}$.",
+  r"$\frac{7}{12}$", [r"$\frac{4}{2}$", r"$\frac{4}{12}$", r"$\frac{4}{10}$"],
+  r"12 est dans la table de 6 et dans la table de 4. $\frac{5}{6} = \frac{10}{12}$ (× 2 en haut et en bas) et "
+  r"$\frac{1}{4} = \frac{3}{12}$ (× 3 en haut et en bas). Donc $\frac{10}{12} - \frac{3}{12} = \frac{7}{12}$. "
+  r"$\frac{4}{2}$ soustrait les numérateurs et les dénominateurs : il vaut 2, plus que $\frac{5}{6}$ du départ. Impossible après une soustraction. "
+  r"$\frac{4}{12}$ prend le bon dénominateur, mais oublie de multiplier les numérateurs (5 − 1). "
+  r"$\frac{4}{10}$ prend 10 = 6 + 4 comme dénominateur commun : 10 n'est pas dans la table de 6. Il faut un nombre des deux tables.",
+  place=1)
+Q("f2-09", 2, "fop", r"Calcule $\frac{2}{3} + \frac{1}{5}$.",
+  r"$\frac{13}{15}$", [r"$\frac{3}{8}$", r"$\frac{3}{15}$", r"$\frac{11}{15}$"],
+  r"15 est dans la table de 3 et dans la table de 5. $\frac{2}{3} = \frac{10}{15}$ (× 5 en haut et en bas) et "
+  r"$\frac{1}{5} = \frac{3}{15}$ (× 3 en haut et en bas). Donc $\frac{10}{15} + \frac{3}{15} = \frac{13}{15}$. "
+  r"$\frac{3}{8}$ ajoute les numérateurs et les dénominateurs : il est plus petit que $\frac{2}{3}$, impossible quand on ajoute. "
+  r"$\frac{3}{15}$ oublie de multiplier les numérateurs (2 + 1). "
+  r"$\frac{11}{15}$ multiplie le premier numérateur, mais garde le 1 de $\frac{1}{5}$ : il fallait 1 × 3 = 3.")
+
+Q("p3-04", 3, "pbf", r"Pour une pâte à crêpes, Maël verse $\frac{1}{2}$ litre de lait, puis encore $\frac{1}{5}$ de litre. "
+  "Combien de lait a-t-il versé en tout ?",
+  r"$\frac{7}{10}$ L", [r"$\frac{2}{7}$ L", r"$\frac{2}{10}$ L", r"$\frac{1}{10}$ L"],
+  r"On compte en dixièmes de litre : $\frac{1}{2} = \frac{5}{10}$ et $\frac{1}{5} = \frac{2}{10}$. "
+  r"Donc $\frac{5}{10} + \frac{2}{10} = \frac{7}{10}$ L. Vérifie avec les décimaux : 0,5 L + 0,2 L = 0,7 L. "
+  r"$\frac{2}{7}$ L ajoute les numérateurs et les dénominateurs : c'est moins que le premier demi-litre. "
+  r"$\frac{2}{10}$ L oublie de multiplier les numérateurs : c'est seulement le deuxième versement ($\frac{2}{10} = \frac{1}{5}$). "
+  r"$\frac{1}{10}$ L multiplie les deux fractions au lieu de les ajouter.",
+  place=2)
+Q("p3-05", 3, "pbf", r"Mercredi, Inès lit pendant $\frac{1}{4}$ d'heure, puis joue du piano pendant $\frac{1}{3}$ d'heure. "
+  "Combien de temps cela fait-il en tout, en fraction d'heure ?",
+  r"$\frac{7}{12}$ d'heure", [r"$\frac{2}{7}$ d'heure", r"$\frac{2}{12}$ d'heure", r"$\frac{1}{12}$ d'heure"],
+  r"12 est dans la table de 4 et dans la table de 3 : $\frac{1}{4} = \frac{3}{12}$ et $\frac{1}{3} = \frac{4}{12}$. "
+  r"En tout : $\frac{3}{12} + \frac{4}{12} = \frac{7}{12}$ d'heure. "
+  r"Vérifie en minutes : 15 min + 20 min = 35 min, et $\frac{7}{12}$ d'heure = $60 \div 12 \times 7 = 35$ min. "
+  r"$\frac{2}{7}$ ajoute les numérateurs et les dénominateurs : un peu plus de 17 min, moins que les 20 min de piano. "
+  r"$\frac{2}{12}$ oublie de multiplier les numérateurs : 10 min seulement. "
+  r"$\frac{1}{12}$ multiplie les deux fractions : 5 min.",
+  place=1)
+Q("p3-06", 3, "pbf", r"Au goûter, Lou mange $\frac{1}{3}$ d'une tarte et Nils en mange $\frac{2}{5}$. Quelle fraction de la tarte reste-t-il ?",
+  r"$\frac{4}{15}$", [r"$\frac{11}{15}$", r"$\frac{5}{8}$", r"$\frac{12}{15}$"],
+  r"On compte en quinzièmes (15 est dans la table de 3 et dans la table de 5) : $\frac{1}{3} = \frac{5}{15}$ et $\frac{2}{5} = \frac{6}{15}$. "
+  r"Ils mangent $\frac{5}{15} + \frac{6}{15} = \frac{11}{15}$. Il reste $\frac{15}{15} - \frac{11}{15} = \frac{4}{15}$. "
+  r"$\frac{11}{15}$ est la part mangée, pas la part qui reste. "
+  r"$\frac{5}{8}$ ajoute les numérateurs et les dénominateurs (1 + 2 et 3 + 5 donnent $\frac{3}{8}$), puis calcule $1 - \frac{3}{8}$. "
+  r"$\frac{12}{15}$ oublie de multiplier les numérateurs : on croit qu'ils ont mangé $\frac{3}{15}$, c'est-à-dire $\frac{1}{5}$, "
+  r"moins que la part de Lou toute seule.")
+
+# ---------------------------------------------------------------------------
 # Fiches méthode (8)
 # ---------------------------------------------------------------------------
 SECTIONS = [
@@ -609,6 +690,22 @@ $$\frac{1}{2} + \frac{1}{4} = \frac{2}{4} + \frac{1}{4} = \frac{3}{4}$$
 
 $$\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$$
 
+**Aucun dénominateur n'est dans la table de l'autre** (par exemple 2 et 3) : on cherche des parts qui servent aux deux fractions.
+
+- **Avec une bande** : dessine une bande de papier, c'est l'unité. Pour $\frac{1}{2}$, il faudrait la couper en 2 ; pour $\frac{1}{3}$, en 3.
+- Coupe-la plutôt en **6** parts égales (6 est dans la table de 2 et dans la table de 3).
+- La moitié de la bande, c'est 3 parts sur 6. Le tiers de la bande, c'est 2 parts sur 6.
+- Mets-les bout à bout : 3 parts + 2 parts = 5 parts sur 6.
+
+$$\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}$$
+
+- **Trouver le dénominateur commun** : récite la table du plus grand dénominateur et arrête-toi au premier nombre qui est aussi dans l'autre table. Pour 6 et 4 : 6 (pas dans la table de 4), 12 (oui).
+- **Changer de dénominateur** : ce qu'on fait en bas, on le fait aussi en haut. $\frac{5}{6} = \frac{10}{12}$ : on multiplie par 2 en haut et en bas. $\frac{1}{4} = \frac{3}{12}$ : on multiplie par 3.
+
+$$\frac{5}{6} - \frac{1}{4} = \frac{10}{12} - \frac{3}{12} = \frac{7}{12}$$
+
+- **Vérifie** : quand on ajoute, le résultat est plus grand que chaque fraction de départ. $\frac{1}{2} + \frac{1}{3}$ ne peut pas valoir $\frac{2}{5}$, qui est plus petit que $\frac{1}{2}$.
+
 **Soustraire** : pareil.
 
 $$1 - \frac{1}{4} = \frac{4}{4} - \frac{1}{4} = \frac{3}{4}$$
@@ -621,6 +718,8 @@ $$3 \times \frac{2}{7} = \frac{6}{7}$$
 |---|---|
 | $\frac{1}{4} + \frac{1}{4} = \frac{2}{8}$ | $\frac{2}{4} = \frac{1}{2}$ |
 | $3 \times \frac{2}{7} = \frac{6}{21}$ | $\frac{6}{7}$ |
+| $\frac{1}{2} + \frac{1}{3} = \frac{2}{5}$ | $\frac{5}{6}$ |
+| $\frac{1}{2} = \frac{1}{6}$ | $\frac{1}{2} = \frac{3}{6}$ |
 """),
     ("r-decimaux", "5. Les nombres décimaux", "5. Écrire un nombre décimal", r"""
 | Rang | Chiffre de 652,371 |
@@ -695,9 +794,9 @@ def construire() -> dict:
                 for i, n, t, c in SECTIONS]
     return {
         "format": "partiel-pret/pack@1",
-        "titre": "6e — Fractions et nombres décimaux : 88 questions corrigées",
+        "titre": "6e — Fractions et nombres décimaux : 96 questions corrigées",
         "sous_titre": "Fractions, nombres décimaux, calculs et petits problèmes de la vie de tous les jours : "
-                      "8 fiches méthode et 88 questions, chaque erreur expliquée.",
+                      "8 fiches méthode et 96 questions, chaque erreur expliquée.",
         "matiere": "Maths",
         "niveau_etudes": "6e",
         "niveau_scolaire": "6e",
@@ -705,7 +804,7 @@ def construire() -> dict:
         "type_source": "programme",
         "resume": {"sections": sections},
         "niveaux": ["Je reconnais", "Je comprends", "Je calcule", "Problèmes et défis"],
-        "questions": QUESTIONS,
+        "questions": sorted(QUESTIONS, key=lambda q: q["niveau"]),  # ajouts du 23/12 rangés dans leur niveau
         "meta": {
             "client": "",
             "date": "2026-12-23",

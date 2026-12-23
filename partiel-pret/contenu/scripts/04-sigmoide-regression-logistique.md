@@ -1,5 +1,8 @@
 # 04 — Sigmoïde et régression logistique
 Pilier A · 50 s · écran + voix · ~25 min
+**Pack qui prolonge** : aucun pack ne traite la régression logistique ni le maximum de vraisemblance. Briques :
+« Automatismes de Première », fiche 8 (exponentielle : eᵃ eᵇ = eᵃ⁺ᵇ) ; « Bac spé maths Tle », fiche 4 (logarithme,
+pour le logit) ; « Probas-stats pour l'info », fiche 3 (variables aléatoires). Lien : [LIEN PACKS].
 
 ## Accroche (0-2 s)
 - Visuel : la courbe en S qui se dessine.
@@ -17,7 +20,7 @@ Variantes : « La régression logistique n'est pas une régression comme les aut
 | 23-33 s | exemple | β₀ = −4, β₁ = 2 · x = 2 → z = 0 → p = 0,5 · x = 3 → z = 2 → p ≈ 0,88 | « Exemple : bêta zéro moins 4, bêta un égal 2. À x = 2, z = 0, p = 0,5. À x = 3, p ≈ 0,88. » |
 | 33-42 s | formule logit | ln(p / (1−p)) = β₀ + β₁x · e^β₁ = rapport de cotes | « Le vrai sens : le log de la cote est linéaire en x. Et exponentielle de bêta un, c'est le rapport de cotes pour +1 sur x. » |
 | 42-47 s | barre « pas de formule fermée » | Estimation : maximum de vraisemblance (log-loss) | « On l'estime par maximum de vraisemblance, pas par moindres carrés. » |
-| 47-50 s | S | Commente COURS | « Ton cours de logistique en QCM corrigé ? Commente COURS. » |
+| 47-50 s | S | Sauvegarde pour ton partiel | « Sauvegarde pour ton partiel. » |
 
 Vérification (21/12/2026) : σ(2) = 0,8808 ; σ(0) = 0,5 ; σ'(z) = σ(z)(1 − σ(z)), maximum 0,25 en z = 0 (à dire en légende).
 Piège : e^β₁ est un rapport de **cotes** (odds), pas un rapport de probabilités.

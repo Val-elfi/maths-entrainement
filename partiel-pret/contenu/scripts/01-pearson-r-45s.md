@@ -1,6 +1,10 @@
 # 01 — Le coefficient de Pearson en 45 s
 Pilier A · 45 s · tableau blanc ou écran + voix · ~25 min (tournage + montage + publication)
 Zones sûres : formule et chiffres entre y = 270 et y = 1240, x = 120 à 900 (voir `../strategie.md`).
+**Pack qui prolonge** : la démo « Régression linéaire et ACP — bases » (gratuite, 40 questions, 4 fiches) reprend ces
+données telles quelles : x = (1, …, 5), y = (2, 4, 5, 4, 5) (pente 0,6 ; R² = 0,6 ; r ≈ 0,77) et x = (−2, …, 2), y = x²
+(r = 0). Puis « Probas-stats pour l'info (L2-L3) » (120 questions) : fiche 7 « Statistique descriptive, corrélation,
+régression » ; s1-03 (trois points alignés → r = −1). Lien : [LIEN PACKS].
 
 ## Accroche (0-2 s) — en couches
 - Visuel : un nuage en forme de U (parabole) parfaite.
@@ -25,5 +29,6 @@ Vérification (faite le 21/12/2026, Python) : r(x, x²) sur x = -2…2 vaut 0 ; 
 ## Légende
 r = 0 ne veut pas dire « pas de lien ». Le piège de Pearson en 45 s (formule + exemple calculé à la main).
 Tu révises les stats pour janvier ? Sauvegarde 📌
+Le même exemple est corrigé dans la démo gratuite (40 questions) : lien en bio.
 
 Hashtags : #statistiques #partiels #etudiant #maths #revision

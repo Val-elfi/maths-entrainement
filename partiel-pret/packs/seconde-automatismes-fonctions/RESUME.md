@@ -1,14 +1,15 @@
-# RÉSUMÉ — pack « Seconde — automatismes et fonctions » (23/12/2026)
+# RÉSUMÉ — pack « Seconde — automatismes et fonctions » (23/12/2026, relu le même jour)
 **Choix** : rang 9 de `catalogue/gamme.md` ; public de 15 ans (tutoiement, phrases courtes, forfaits, soldes, sport, trajets ; aucun lien, aucune collecte, aucune consigne par couleur).
 **Programme (vérifié le 23/12)** : programme de 2nde GT, arrêté du 26/02/2026 (JO 27/03/2026, NOR MENE2602914A), BO n° 14 du 02/04/2026, appliqué en 2nde à la rentrée 2026 (pages des académies de Bordeaux et Toulouse ; NOR et BO : titre de la page officielle via recherche). Annexe PDF officielle (education.gouv.fr) lue en entier. Page BO : 403 aux robots.
-**Fait** : `construire_pack.py` → `pack.json` 100 % original : 9 fiches, 112 questions (4 × 28), 9 trèfles ☘ (8 %). Thèmes : calcul 12, littéral 12, équations/intervalles/valeur absolue 12, pourcentages 12, fonctions 12, fonctions de référence 12, vecteurs/droites 12, stats 8, probas 8, Python 8, logique 4.
-**Fait** : chaque piège expliqué (une phrase par distracteur) ; conventions écrites dans les énoncés ; positions de la bonne réponse équilibrées (26/26/26/25) ; programmes Python affichés ligne par ligne.
-**Fait** : page autonome `seconde-automatismes-fonctions.html` (« ← Accueil » vers ../index.html, sans prénom), `fiche-produit.md` (contenu seul), pack ajouté à `PAGES` entre Brevet et Première, `index.html` régénéré (7 packs, 800 questions).
-**Vérifié (calculs)** : `verifier_calculs.py` : 112/112 questions recalculées option par option (sympy exact ; Python des énoncés exécuté ; logique par table de vérité ou grille), aucune « à relire » ; mutation 337/337 ; `--fausser a2-01` le montre.
-**Vérifié (moteur)** : `valider --strict` : 0 erreur, 0 « à vérifier » ; `verifier_page.mjs … captures hors-ligne` : 102/102 (génération finale du 23/12).
+**Fait** : `construire_pack.py` → `pack.json` 100 % original : 10 fiches, 124 questions (4 × 31), 10 trèfles ☘ (8 %). Thèmes : calcul 12, littéral 12, équations/intervalles/valeur absolue 12, pourcentages 12, fonctions 12, fonctions de référence 12, vecteurs/droites 12, géométrie (Pythagore, Thalès, trigonométrie, aires, volumes) 8, stats 12, probas 8, Python 8, logique 4.
+**Fait** : chaque piège expliqué (une phrase par distracteur) ; conventions écrites dans les énoncés ; positions de la bonne réponse équilibrées (28/29/29/28) ; programmes Python affichés ligne par ligne.
+**Fait** : page autonome `seconde-automatismes-fonctions.html` (« ← Accueil » vers ../index.html, sans prénom), `fiche-produit.md` (contenu seul), pack ajouté à `PAGES` entre Brevet et Première, `index.html` régénéré (7 packs, 820 questions après la relecture).
+**Vérifié (calculs)** : `verifier_calculs.py` : 124/124 questions recalculées option par option (sympy exact ; Python des énoncés exécuté ; logique par table de vérité ou grille), aucune « à relire » ; mutation 373/373 (relecture du 23/12) ; `--fausser g1-01` le montre.
+**Vérifié (moteur)** : `valider --strict` : 0 erreur, 0 « à vérifier » ; `verifier_page.mjs … captures hors-ligne` : 102/102 (après relecture tierce, PDF 43 pages).
 **Captures regardées** : QCM bureau et mobile, chrono mobile, PDF p. 1, code Python, tableaux de variations, tableaux croisés, fiches 6 et 9 sur mobile.
 **Corrigé après captures** : tableaux croisés trop larges sur téléphone (en-têtes raccourcis), tableau des classes mis à la verticale, fiche 6 passée d'un tableau à une liste, deux bonnes réponses trop longues (signalées par `valider`).
 **Pas vérifié** : arrêté lui-même (403) ; ni professeur de 2nde ni élèves ; Firefox/Safari ; axe-core absent.
-**Limite** : pas de figure (courbes décrites en texte) ; géométrie classique (Pythagore, aires) et histogrammes hors pack ; écart type interprété, pas calculé.
+**Limite** : pas de figure (courbes, triangles et histogramme décrits en texte) ; écart type interprété, pas calculé ; pas de question sur les ensembles de nombres (ℕ, ℤ, 𝔻, ℚ), l'encadrement décimal ni la comparaison par différence ou par quotient.
 **Règles respectées** : aucun cours privé ni dossier privé lu ; aucun manuel ni exemple officiel repris ; ni prix ni texte de vente.
-**À décider** : relecture tierce comme les autres packs ; figures SVG de courbes ; mode « réponse courte » côté moteur.
+**Relecture tierce** : faite le 23/12/2026 (`../RELECTURE-ORIGINAUX.md` § 10) : 0 bloquant, 1 important (automatismes de géométrie et statistiques par classes absents : 12 questions et une fiche ajoutées), mineurs corrigés (a2-02 `12.0`, s3-02, fiches 3, 6, 7, nom du niveau 4 « Problèmes et défis »).
+**À décider** : figures SVG de courbes et de triangles ; mode « réponse courte » côté moteur ; relecture par un professeur de Seconde en exercice.
