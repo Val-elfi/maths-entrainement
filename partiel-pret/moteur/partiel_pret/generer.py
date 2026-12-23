@@ -14,7 +14,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from . import __version__, katex
+from . import __version__, figures, katex
 from . import pack as P
 from .markdown import vers_html
 from .surete import analyser, echapper, nettoyer, texte_seul
@@ -44,8 +44,9 @@ def _json_pour_script(donnees: Any) -> str:
 
 def cle_stockage(pack: dict[str, Any]) -> str:
     """Clé localStorage propre au pack : change si les questions changent (progression remise à zéro)."""
-    # « groupe » exclu : ranger des questions en chapitres ne remet pas la progression à zéro.
-    questions = [{k: v for k, v in q.items() if k != "groupe"} for q in pack["questions"]]
+    # « groupe » et « figure » exclus : ranger des questions en chapitres ou ajouter une figure qui illustre
+    # l'énoncé ne remet pas la progression à zéro.
+    questions = [{k: v for k, v in q.items() if k not in ("groupe", "figure")} for q in pack["questions"]]
     empreinte = hashlib.sha256(
         json.dumps([questions, pack["meta"].get("version")], sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()[:10]
@@ -123,6 +124,10 @@ def donnees_qcm(pack: dict[str, Any], groupes: list[str] | None = None) -> dict[
         d["gr"] = [echapper(g) for g in noms]
         for q, dq in zip(pack["questions"], d["qs"]):
             dq["g"] = noms.index(P.groupe(q) or P.GROUPE_SANS)
+    # Figure (1.6) : SVG écrit par figures.py (textes du pack échappés), seulement si la question en a une valide.
+    for q, dq in zip(pack["questions"], d["qs"]):
+        if "figure" in q and (f := figures.html(q["figure"])):
+            dq["f"] = f
     return d
 
 
@@ -160,7 +165,7 @@ def html_impression(donnees: dict[str, Any]) -> str:
             niveau = q["l"]
             parties.append(f"<h3>{niveaux[niveau]}</h3>")
         options = "".join(f"<li>{o}</li>" for o in q["o"])
-        parties.append(f'<div class="imp-q"><div class="imp-enonce"><b>{k}.</b> {trefle if q["m"] else ""}{q["q"]}</div>'
+        parties.append(f'<div class="imp-q"><div class="imp-enonce"><b>{k}.</b> {trefle if q["m"] else ""}{q["q"]}</div>{q.get("f", "")}'
                        f'<ol class="imp-opts">{options}</ol></div>')
     parties.append('<div class="imp-corrige"><h2>Corrigé</h2>')
     for k, q in enumerate(qs, 1):
@@ -183,6 +188,9 @@ def html_resume(pack: dict[str, Any]) -> str:
         # Contenu HTML du résumé : seul endroit où <a href="chemin relatif"> est permis (surete.lien_permis).
         contenu = (vers_html(s["contenu"]) if s.get("format") == "markdown"
                    else tableaux_accessibles(nettoyer(s["contenu"], liens=True)))
+        if isinstance(s.get("figures"), list) or figures.renvois(contenu):
+            # Figures (1.6) : [[figure:1]] / [[figure:id]] remplacés APRÈS nettoyage par le SVG du moteur.
+            contenu = figures.placer(contenu, s.get("figures") if isinstance(s.get("figures"), list) else [])
         corps.append(f'<section id="{sid}">\n<h2>{nettoyer(s["titre"])}</h2>\n{contenu}\n</section>')
     return f'<div class="secnav scroll">{nav}</div>\n' + "\n\n".join(corps)
 

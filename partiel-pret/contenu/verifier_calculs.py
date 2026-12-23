@@ -48,6 +48,7 @@ NOMS = {  # nom affiché dans les scripts -> dossier
     "Bac spé maths Tle": "terminale-spe",
     "Algèbre linéaire pour l'info": "algebre-lineaire-info",
     "Probas-stats pour l'info": "probas-stats-info",
+    "1re sans spé — automatismes et modèles": "premiere-sans-spe-automatismes",
     "Régression linéaire et ACP — bases": "demo",
 }
 DEMO = RACINE / "moteur" / "exemples" / "demo-pack.json"
@@ -64,13 +65,16 @@ for nom in NOMS.values():
     d = charger(nom)
     CHIFFRES[nom] = (len(d["questions"]), len(d["resume"]["sections"]), sum(1 for x in d["questions"] if x.get("multi")))
     print(f"       {nom} : {CHIFFRES[nom][0]} questions, {CHIFFRES[nom][1]} fiches, {CHIFFRES[nom][2]} ☘")
+DOSSIERS = sorted(d.parent.name for d in (RACINE / "packs").glob("*/pack.json"))
+ok(set(DOSSIERS) == set(NOMS.values()) - {"demo"}, f"packs présents {DOSSIERS} : tous connus de NOMS")
+NB = len(DOSSIERS)
 total = sum(v[0] for k, v in CHIFFRES.items() if k != "demo")
 index = (RACINE / "packs" / "index.html").read_text(encoding="utf-8")
-ok(f"7 packs, {total} questions" in index, f"packs/index.html annonce « 7 packs, {total} questions »")
+ok(f"{NB} packs, {total} questions" in index, f"packs/index.html annonce « {NB} packs, {total} questions »")
 textes = {p: p.read_text(encoding="utf-8") for p in sorted(ICI.rglob("*.md"))}
 for p, t in textes.items():
     for m in re.finditer(r"(\d+) packs, (\d+) questions", t):
-        ok((int(m.group(1)), int(m.group(2))) == (7, total), f"{p.name} : « {m.group(0)} » (attendu 7 packs, {total} questions)")
+        ok((int(m.group(1)), int(m.group(2))) == (NB, total), f"{p.name} : « {m.group(0)} » (attendu {NB} packs, {total} questions)")
     for affiche, nom in NOMS.items():
         for m in re.finditer("« " + re.escape(affiche) + r"(?: \([^)]*\))? » \((?:gratuite?, )?([^)]*)\)", t):
             inside = m.group(1)

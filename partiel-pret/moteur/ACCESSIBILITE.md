@@ -1,4 +1,4 @@
-# Accessibilité des pages générées (moteur 1.5.0, 23/12/2026 ; audit complet en 1.4.0)
+# Accessibilité des pages générées (moteur 1.6.0, 23/12/2026 ; audit complet en 1.4.0)
 
 Public : élèves dès le collège et étudiants, dont certains utilisent un lecteur d'écran, le clavier seul, le
 zoom à 200 % ou plus, ou ont des troubles DYS. Référence : WCAG 2.2 niveau AA.
@@ -47,6 +47,29 @@ Tout est dans `partiel_pret/gabarit/page.html` (CSS + l'unique script de page, C
   du lien est obligatoire (lien vide refusé par le validateur : un lecteur d'écran ne pourrait pas le nommer).
 - axe-core : 0 violation sur la démo (groupes + lien interne), `site/demo.html`, les 7 packs régénérés (5 de collège/lycée : onglet « Entraînement chronométré »).
 
+## Ajouts 1.6 : figures (vérifiés)
+
+- **Nom** : chaque figure est `<svg role="img" aria-label="…">` + `<title>` ; le texte vient du champ `alt`
+  **obligatoire** du pack (validé non vide, ≤ 400 caractères, sans `$`) ; le dessin (nombres, lettres) est dans
+  un `<g aria-hidden="true">` : le lecteur d'écran lit l'alt, pas « 0 1 2 A B ». La figure est hors du titre de la
+  question (titre = énoncé seul), juste dessous. Légende visible facultative (`<figcaption>`, formules lues).
+  Consigne aux auteurs : l'alt donne les données utiles pour répondre, jamais la réponse (FIGURES.md).
+- **Pas la couleur seule** (1.4.1) : courbes en trait plein / tirets / pointillés / mixte et nommées sur la figure
+  (attention `FIGURE_COURBE_SANS_NOM` sinon), points nommés, valeurs écrites au-dessus des barres et des classes,
+  angle droit marqué d'un carré, longueurs égales codées par des traits.
+- **Contrastes** (1.4.3, 1.4.11) : couleurs par variables du thème (`currentColor`, `--slate`, `--red-txt`, `--ok`)
+  sur le fond de la figure (`--bg`) : tracés ≥ 3:1, textes ≥ 4,5:1, contrôlés par `verifier_page.mjs` en clair et
+  en sombre ; halo de la couleur du fond derrière chaque nombre posé sur le quadrillage ou une courbe.
+- **390 px et zoom** (1.4.4, 1.4.10) : SVG à 100 % de la colonne (460 px au plus), viewBox de 340 unités,
+  police 14,5 → texte réel ≥ 13 px dès 305 px de large (315 px dans la carte d'une question à 390 px : 13,4 px ;
+  vérifié pour chaque figure du résumé et des questions) ; rien ne déborde à 390, 640 (200 %) et 320 px.
+- **Impression** : figures vectorielles (nettes dans le PDF), 9 cm de large, jamais coupées entre deux pages,
+  couleurs du thème d'impression.
+- axe-core : 0 violation sur la démo (2 figures dans le résumé, 1 dans une question), en clair et en sombre.
+- **Limites** : une figure complexe (4 courbes, 20 points) reste résumée par une phrase : pas de tableau de
+  données équivalent généré automatiquement ; noms de courbes placés par une heuristique (ils évitent les points,
+  pas toujours les autres courbes) ; Firefox / Safari / lecteurs d'écran réels non testés (comme 1.4).
+
 ## Conforme (vérifié)
 
 - Langue `lang="fr"` ; titre de page ; repères `header`, `nav`, `main`, `footer` ; onglet courant `aria-current="page"`.
@@ -87,13 +110,13 @@ Tout est dans `partiel_pret/gabarit/page.html` (CSS + l'unique script de page, C
 
 ```bash
 cd moteur
-python -m pytest -q                                   # 462 tests (formules lues, contrastes, structure, tableaux)
-node outils/verifier_page.mjs page.html captures hors-ligne   # 102 à 104 vérifications (selon groupes et liens internes), dont 14 d’accessibilité 1.4
-# avec axe-core (facultatif, hors du projet) : 8 passages de plus (110 à 112)
+python -m pytest -q                                   # 590 tests (formules lues, contrastes, structure, tableaux, figures)
+node outils/verifier_page.mjs page.html captures hors-ligne   # 103 à 110 vérifications (selon groupes, liens internes et figures), dont 14 d’accessibilité 1.4 et 6 de figures
+# avec axe-core (facultatif, hors du projet) : 8 passages de plus (111 à 118)
 mkdir -p /tmp/axe && (cd /tmp/axe && npm install axe-core)
 AXE_CORE=/tmp/axe/node_modules/axe-core/axe.min.js node outils/verifier_page.mjs page.html captures hors-ligne
 ```
-Captures : `13-sombre-qcm.png` (thème sombre), `14-zoom-200.png` (début d'épreuve à 640 px).
+Captures : `13-sombre-qcm.png` (thème sombre), `14-zoom-200.png` (début d'épreuve à 640 px), `15-figure-resume-390.png`, `16-figure-question-390.png`, `17-figure-sombre.png` (figures, 1.6).
 
 À la main (10 min) :
 1. Clavier seul, sans souris : Tab jusqu'à une réponse, Espace, Tab jusqu'à « Valider », Entrée → le focus est sur

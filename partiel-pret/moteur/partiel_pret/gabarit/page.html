@@ -128,6 +128,23 @@ kbd{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--line);border
 .map button.ok::after{content:"✓";margin-left:1px}.map button.ko::after{content:"✗";margin-left:1px}
 .case{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}.case input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--slate)}
 @media(max-width:560px){html:has(.xbar){scroll-padding-top:130px}}
+/* Figures (1.6) : SVG écrit par le moteur (figures.py), jamais par le pack. Couleurs du thème (clair, sombre,
+   impression) ; texte 14,5 unités dans un viewBox de 340 → ≥ 13 px dès 305 px de large ; jamais la couleur seule
+   (traits différents, noms, valeurs écrites). Contour sombre des barres et courbes : contraste ≥ 3:1. */
+.pp-fig{margin:0 0 18px;max-width:460px;break-inside:avoid}
+.pp-fig svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--line);font:400 14.5px/1 Inter,system-ui,sans-serif;color:var(--ink)}
+.pp-fig text{fill:currentColor}.pp-fig .pp-nom{font-weight:700}.pp-fig .pp-val{font-weight:600}
+.pp-fig .pp-h{stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+.pp-fig line,.pp-fig path{fill:none;stroke:currentColor;stroke-width:1.5}
+.pp-fig .pp-q,.pp-fig .pp-cadre{fill:none;stroke:var(--line);stroke-width:1}
+.pp-fig .pp-pl,.pp-fig .pp-pt{fill:currentColor;stroke:none}
+.pp-fig .pp-c1,.pp-fig .pp-c2,.pp-fig .pp-c3,.pp-fig .pp-c4{stroke-width:2.5;stroke-linecap:round}
+.pp-fig .pp-c1{stroke:var(--slate)}.pp-fig .pp-c2{stroke:var(--red-txt)}.pp-fig .pp-c3{stroke:var(--ok)}.pp-fig .pp-c4{stroke:currentColor}
+.pp-fig .pp-poly{fill:var(--panel);stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pp-fig .pp-barre{fill:var(--slate);stroke:currentColor;stroke-width:1}
+.pp-fig .pp-boite{fill:var(--panel);stroke:currentColor;stroke-width:1.5}.pp-fig .pp-med{stroke-width:3.5}
+.pp-fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.card .pp-fig svg{max-width:100%}
 .imprimable{display:none}
 @media print{
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--mute:#333;--panel:#f1f1f1;--line:#999;--slate:#1f4e66;--red:#a00;--ok:#1d6b3f;--ko:#a00}
@@ -148,6 +165,7 @@ a{color:inherit;text-decoration:none}
 #impression,.imp-corrige{break-before:page}
 .imp-c{break-inside:avoid;margin:0 0 6pt;font-size:10.5pt}.imp-c p{margin:0}.imp-e{color:#222}.imp-e p{margin:2pt 0}.imp-e small{color:#444;font-size:10pt}
 footer{font-size:10pt;break-before:avoid}
+.pp-fig{max-width:9cm;margin:4pt 0 6pt}.pp-fig figcaption{font-size:10pt}
 }
 </style></head><body>
 <header class="band"><div class="wrap">
@@ -399,6 +417,7 @@ function card(){
   const v=a?`<div class="verdict ${a.ok?'ok':'ko'}" id="verdict" tabindex="-1"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:''):'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
   $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${gspan(q)}${REV?`<span>À revoir aujourd’hui : ${pos+1} sur ${L.length}</span>`:S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
   <div class="qtext" role="heading" aria-level="2" id="q-titre" tabindex="-1">${trefle(q)}${q.q}</div>
+  ${q.f||''}
   <div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div>${v}
   <div class="actions"><button type="button" id="prev" ${pos<=0?'disabled':''}>Précédente</button>${a?(S.errMode?`<button type="button" id="retry">Réessayer</button>`:''):`<button type="button" class="main" id="check" ${sel.length?'':'disabled'}>Valider</button>`}<button type="button" ${a?'class="main"':''} id="next" ${pos>=L.length-1?'disabled':''}>Suivante</button></div>
   ${REV?fin():Object.keys(S.ans).length===Q.length&&!S.errMode?bilan():''}`;
@@ -458,6 +477,7 @@ function xcopie(){const p=E.cur,i=E.t[p],q=Q[i],sel=E.rep[p]||[],N=E.t.length,nr
   return `<div class="xbar"><span role="timer" aria-atomic="true"><span class="sr">Temps restant : </span><span class="chrono" id="x-reste">${PP.horloge(E.fin-Date.now())}</span></span><span class="xinfo" id="x-info">${nr} / ${N} répondues</span><button type="button" id="x-rendre">Rendre la copie</button></div>
 <div class="grid"><div class="card" id="x-card" data-i="${i}"><div class="meta"><span><b>Question ${p+1}</b> / ${N}</span><span>${D.levels[q.l]}</span>${gspan(q)}<span>${EX.nom}</span></div>
 <div class="qtext" role="heading" aria-level="2" id="x-q-titre" tabindex="-1">${trefle(q)}${q.q}</div>
+${q.f||''}
 <div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${E.perm[p].map((o,k)=>`<button type="button" class="opt" data-xo="${o}" aria-pressed="${sel.includes(o)}"${touches()?` aria-keyshortcuts="${k+1}"`:''}><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${sel.includes(o)?'✓':''}</span><span class="t">${q.o[o]}</span><span class="k" aria-hidden="true">${k+1}</span></button>`).join('')}</div>
 <div class="actions"><button type="button" id="x-prev" ${p<=0?'disabled':''}>Précédente</button><button type="button" class="main" id="x-next" ${p>=N-1?'disabled':''}>Suivante</button></div></div>
 <aside><h3>Ta copie</h3><div class="map" id="x-map">${E.t.map((x,k)=>{const f=(E.rep[k]||[]).length;return `<button type="button" class="${f?'fait':''} ${k===p?'cur':''}" data-xp="${k}" aria-label="Question ${k+1}${f?', répondue':''}"${k===p?' aria-current="true"':''}>${k+1}</button>`}).join('')}</div>
@@ -470,7 +490,7 @@ function xresultat(){const r=E.res,N=E.t.length;
   const gv=GR?`<h3 id="x-h-gr">Par thème</h3>${GR.map((l,k)=>ligne(l,E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].g===k))).join('')}<h3 id="x-h-lv">Par niveau</h3>`:'';
   const errs=r.err.map(p=>{const i=E.t[p],q=Q[i],s=E.rep[p]||[];
     const opts=E.perm[p].map((o,k)=>{const right=q.a.includes(o),picked=s.includes(o),etat=etatOpt(right,picked);return `<button type="button" class="opt${right&&picked?' good':!right&&picked?' bad':right?' miss':''}" disabled><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${right?'✓':picked?'✗':''}</span><span class="t">${q.o[o]}</span>${etat?`<span class="sr"> (${etat})</span>`:''}</button>`}).join('');
-    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span>${gspan(q)}<span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><div class="qtext" role="heading" aria-level="4">${trefle(q)}${q.q}</div><div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
+    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span>${gspan(q)}<span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><div class="qtext" role="heading" aria-level="4">${trefle(q)}${q.q}</div>${q.f||''}<div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
   return `<h2 tabindex="-1" id="x-titre">${EX.resultat}</h2>
 <div class="xres"><div class="score" id="x-note">${PP.fmtNote(r.note)}<small>/ 20</small></div>
 <p>${PP.fmtPts(Number.isFinite(r.pts)?r.pts:r.ok)} point${(Number.isFinite(r.pts)?r.pts:r.ok)>=2?'s':''} sur ${N} (${r.ok} entièrement juste${r.ok>1?'s':''}) · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>

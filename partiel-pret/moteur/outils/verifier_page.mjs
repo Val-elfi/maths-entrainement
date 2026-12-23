@@ -5,7 +5,7 @@
 // clavier, onglet Résumé, rendu KaTeX, absence d'erreur console ; prend des captures.
 // Puis : partiel blanc chronométré (horloge accélérée page.clock), version imprimable
 // (emulateMedia print + page.pdf → impression.pdf), accessibilité (focus visible, texte ≥ 13 px,
-// 390 px sans débordement sur chaque vue ; 1.4 : nom accessible de chaque option y compris les formules seules,
+// 390 px sans débordement sur chaque vue ; 1.6 : figures nommées, dans l'écran à 390 px, texte ≥ 13 px, contrastes ; 1.4 : nom accessible de chaque option y compris les formules seules,
 // titre de question, focus après Valider / Suivante / début d'épreuve, annonces, touches 1 à 6 désactivables,
 // thème sombre, zoom 200 % et 320 px).
 // axe-core (facultatif) : si `AXE_CORE=/chemin/axe.min.js` ou si `axe-core` se trouve depuis le dossier courant,
@@ -137,6 +137,29 @@ const petitsTextes = page => page.evaluate(() => {
     if (fs < 12.95) out.push(`${el.tagName.toLowerCase()}.${el.className} ${fs}px « ${n.textContent.trim().slice(0, 20)} »`);
   }
   return out.slice(0, 5);
+});
+// Figures (1.6) : SVG écrit par le moteur. Nom (alt), rôle, dessin caché aux lecteurs d'écran, largeur, taille réelle
+// du texte (14,5 unités du viewBox × échelle d'affichage).
+const examinerFigures = (p, sel) => p.$$eval(sel, l => l.filter(s => s.getClientRects().length).map(s => {
+  const r = s.getBoundingClientRect(), vb = s.viewBox.baseVal;
+  return { nom: s.getAttribute('aria-label') || '', role: s.getAttribute('role'), titre: s.querySelector('title')?.textContent || '',
+           cache: s.querySelector(':scope > g')?.getAttribute('aria-hidden'), droite: r.right, W: document.documentElement.clientWidth,
+           fs: vb && vb.width ? 14.5 * r.width / vb.width : 0 }; }));
+// Contraste des tracés (≥ 3:1, WCAG 1.4.11) et des textes (≥ 4,5:1) des figures avec le fond de la figure.
+const contrastesFigures = p => p.evaluate(() => {
+  const rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+  const lum = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((t, v, k) => t + v * [0.2126, 0.7152, 0.0722][k], 0);
+  const cr = (a, b) => { const l1 = lum(rgb(a)), l2 = lum(rgb(b)); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+  const out = [];
+  for (const s of document.querySelectorAll('.pp-fig svg')) {
+    if (!s.getClientRects().length) continue;
+    const fond = getComputedStyle(s).backgroundColor;
+    for (const e of s.querySelectorAll('text, .pp-c1, .pp-c2, .pp-c3, .pp-c4, .pp-barre, .pp-t, .pp-poly, .pp-boite, .pp-pt, .pp-seg, .pp-mq')) {
+      const st = getComputedStyle(e), texte = e.tagName === 'text', c = cr(texte || e.matches('.pp-barre, .pp-pt') ? st.fill : st.stroke, fond);
+      if (c < (texte ? 4.5 : 3)) out.push(`${e.tagName}.${e.getAttribute('class')} ${c.toFixed(1)}:1`);
+    }
+  }
+  return [...new Set(out)].slice(0, 5);
 });
 // Partiel blanc : position → indice de la question du pack (attribut data-i de la carte).
 async function xrepondre(page, juste) {
@@ -298,6 +321,34 @@ try {
   }
   ok(seules.length === 0, 'mobile 390 px, résumé et question : aucune ponctuation seule en début ou fin de ligne contre une formule' + (seules.length ? ' : ' + seules.slice(0, 5).join(' | ') : ''));
 
+  // ===== Figures (1.6) : présentes, nommées (alt du pack), dans l'écran à 390 px, texte ≥ 13 px, contrastées =====
+  const nbFigResume = (resumeSource.match(/<figure class="pp-fig">/g) || []).length;
+  const qFig = D.qs.map((q, i) => (q.f ? i : -1)).filter(i => i >= 0);
+  const bonneFigure = f => f.role === 'img' && f.nom.trim().length > 0 && f.titre === f.nom && f.cache === 'true';
+  if (nbFigResume || qFig.length) {
+    await pm.click('#nav-resume');
+    const fr = await examinerFigures(pm, '#resume .pp-fig svg');
+    ok(fr.length === nbFigResume && fr.every(bonneFigure), `figures du résumé : ${fr.length}/${nbFigResume}, role=img, nom (alt) non vide, dessin caché aux lecteurs d’écran`);
+    if (fr.length) await pm.locator('#resume .pp-fig').first().screenshot({ path: `${captures}/15-figure-resume-390.png` });
+    const frMal = fr.filter(f => f.droite > f.W + 1 || f.fs < 13);
+    ok(frMal.length === 0, 'mobile 390 px, figures du résumé : dans l’écran, texte ≥ 13 px' + (frMal.length ? ' : ' + frMal.map(f => `« ${f.nom.slice(0, 20)} » ${Math.round(f.droite)} px, ${f.fs.toFixed(1)} px`).join(' | ') : ''));
+    const fq = [];
+    await pm.click('#nav-qcm');
+    for (const i of qFig.slice(0, 6)) {
+      await pm.click(`.map button[data-q="${i}"]`);
+      fq.push(...(await examinerFigures(pm, '#card .pp-fig svg')).map(f => ({ ...f, i })));
+    }
+    if (fq.length) await pm.locator('#card').screenshot({ path: `${captures}/16-figure-question-390.png` });
+    const sousTitre = qFig.length ? await pm.evaluate(() => !!document.querySelector('#q-titre + .pp-fig')) : true;
+    const fqMal = fq.filter(f => !bonneFigure(f) || f.droite > f.W + 1 || f.fs < 13);
+    ok(fq.length === Math.min(6, qFig.length) && sousTitre && fqMal.length === 0,
+       `figures des questions (${qFig.length}) : sous l’énoncé, nommées, dans l’écran à 390 px, texte ≥ 13 px` + (fqMal.length ? ' : ' + fqMal.map(f => `Q${f.i + 1} ${f.fs.toFixed(1)} px`).join(' | ') : ''));
+    await page.click('#nav-resume');
+    const cc = await contrastesFigures(page);
+    ok(cc.length === 0, 'figures (thème clair) : tracés ≥ 3:1 et textes ≥ 4,5:1 sur leur fond' + (cc.length ? ' : ' + cc.join(' | ') : ''));
+    await page.click('#nav-qcm');
+  } else ok(true, 'figures : aucune dans ce pack');
+
   // ===== Accessibilité 1.4 : noms, titres, focus, annonces, touches désactivables =====
   // Nom accessible de chaque option de CHAQUE question : « Réponse k : … » non vide (formules seules comprises :
   // Chromium ne compte pas le MathML dans le nom d'un bouton), sans ✓ ✗ ni numéro de touche.
@@ -370,6 +421,7 @@ try {
   await pd.screenshot({ path: `${captures}/13-sombre-qcm.png` });
   await passageAxe(pd, 'QCM, thème sombre');
   await pd.click('#nav-resume'); await passageAxe(pd, 'résumé, thème sombre');
+  if (nbFigResume) { await pd.locator('#resume .pp-fig').last().screenshot({ path: `${captures}/17-figure-sombre.png` }); const cs = await contrastesFigures(pd); ok(cs.length === 0, 'figures (thème sombre) : tracés ≥ 3:1 et textes ≥ 4,5:1 sur leur fond' + (cs.length ? ' : ' + cs.join(' | ') : '')); }
   await pd.click('#nav-examen'); await passageAxe(pd, 'partiel blanc (réglages), thème sombre');
   for (const [w, h, nom] of [[640, 450, 'zoom 200 %'], [320, 640, '320 px']]) {
     const cz = await navigateur.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, offline: horsLigne });
@@ -535,6 +587,9 @@ try {
   ok(await page.locator('nav').isHidden() && await page.locator('#v-qcm').isHidden() && await page.locator('#v-examen').isHidden(), 'impression : navigation et QCM interactif masqués');
   ok(await page.locator('.imp-q').count() === D.qs.length && await page.locator('.imp-c').count() === D.qs.length, `impression : ${D.qs.length} questions numérotées + ${D.qs.length} corrections`);
   ok(await page.$eval('.imp-corrige', e => getComputedStyle(e).breakBefore) === 'page', 'impression : le corrigé commence sur une nouvelle page');
+  if (nbFigResume || qFig.length) ok(await page.locator('#impression .imp-q .pp-fig svg[role=img]').count() === qFig.length && await page.locator('#v-resume .pp-fig svg').count() === nbFigResume
+     && await page.$$eval('#v-resume .pp-fig svg, #impression .pp-fig svg', l => l.every(s => s.getBoundingClientRect().width > 100)),
+     `impression : figures (vectorielles) du résumé (${nbFigResume}) et des questions (${qFig.length}) imprimées`);
   const avecFormules = D.qs.some(q => /\$/.test(q.q + q.o.join('') + q.e));
   ok(!avecFormules || await page.locator('#impression .katex').count() > 0, `impression : formules KaTeX rendues (${await page.locator('#impression .katex').count()})`);
   ok(await page.locator('#impression .katex-error').count() === 0, 'impression : aucune formule en erreur');

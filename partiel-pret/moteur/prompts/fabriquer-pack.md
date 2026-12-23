@@ -45,6 +45,12 @@ SORTIE : un seul objet JSON, rien autour, avec :
    "reponses": [texte EXACT de chaque bonne option, copié-collé], "explication", "source"}.
   Facultatif : "groupe" (texte court ≤ 40 caractères, ex. « Chapitre 2 · Limites ») quand le cours a plusieurs
   chapitres ; alors TOUTES les questions en ont un. Le partiel blanc tire une part de chaque chapitre.
+  Facultatif : "figure" quand un dessin aide vraiment (droite graduée, courbe, triangle, diagramme) : un objet
+  DÉCRIT, jamais du SVG ni une image : {"type": "droite_graduee" | "repere" | "triangle" | "polygone" | "barres"
+  | "histogramme" | "boite_moustaches", "alt": …, puis les nombres} (exemples exacts : FIGURES.md). "alt"
+  OBLIGATOIRE : ce que montre la figure en 1 ou 2 phrases, avec les données utiles mais SANS la réponse. Textes
+  de la figure sans $ (écrire x², π, 1/2) ; plusieurs courbes → un "nom" chacune. L'énoncé dit « la figure
+  ci-dessous ». Résumé : "figures": [...] dans la section et [[figure:1]] seul sur sa ligne dans "contenu".
   OBLIGATOIRE : « reponses » contient le TEXTE de l'option, jamais son numéro. Avec des options
   ["1", "2", "3", "4"], la réponse « 3 » s'écrit "3" (texte), pas 2 ni 3 (indices) : le validateur
   refuse ou signale toute réponse en indice sur des options numériques.
@@ -135,7 +141,7 @@ Chronomètre en main. Ouvrir la page générée **et** le PDF du cours côte à 
 | Minute | Action | Si problème |
 |---|---|---|
 | 0 – 1 | `valider --strict` : zéro erreur. Lire chaque ligne « À VÉRIFIER » et décider. | Corriger le JSON, régénérer. |
-| 1 – 3 | Onglet Résumé : survoler toutes les sections. Formules lisibles (pas de `$` brut, pas de rouge), rien d'inventé, chapitres dans le bon ordre. | Corriger la section. |
+| 1 – 3 | Onglet Résumé : survoler toutes les sections. Formules lisibles (pas de `$` brut, pas de rouge), rien d'inventé, chapitres dans le bon ordre. Figures : le dessin correspond au texte (points, longueurs, valeurs) et son « alt » le décrit sans donner la réponse. | Corriger la section ou la figure. |
 | 3 – 7 | QCM, niveau 4 (le plus risqué) : faire 8 questions de calcul au brouillon. Le résultat doit tomber sur la bonne réponse **et** l'explication doit refaire le même calcul. | Une seule erreur de calcul → refaire **toutes** les questions de calcul. |
 | 7 – 9 | 6 questions tirées au hasard dans les niveaux 1 à 3 : ouvrir la page/diapo citée, vérifier que la réponse y est. Vérifier 2 questions à trèfle : toutes les bonnes cochées sont justes. | Source fausse sur 2 questions ou plus → revoir toutes les sources. |
 | 9 – 10 | « Revoir mes erreurs » marche (répondre faux exprès une fois), score cohérent, pied de page : bon prénom, mention « Vérifie toujours avec ton cours ». Ouvrir sur téléphone. | Régénérer avec `--pour`. |

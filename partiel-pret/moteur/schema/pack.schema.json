@@ -5,56 +5,166 @@
   "description": "Données d'une page de révision : résumé du cours + QCM corrigé. Les textes sont du HTML léger ; formules entre $…$ (en ligne) ou $$…$$ (centrées). Les contrôles de fond (réponses, LaTeX, longueurs…) sont faits par `python -m partiel_pret valider`.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "titre", "matiere", "niveau_etudes", "resume", "niveaux", "questions", "meta"],
+  "required": [
+    "format",
+    "titre",
+    "matiere",
+    "niveau_etudes",
+    "resume",
+    "niveaux",
+    "questions",
+    "meta"
+  ],
   "properties": {
-    "format": { "const": "partiel-pret/pack@1" },
-    "titre": { "type": "string", "minLength": 1, "description": "Titre de la page (h1)." },
-    "sous_titre": { "type": "string", "description": "Une phrase sous le titre." },
-    "matiere": { "type": "string", "minLength": 1, "examples": ["Maths", "Statistiques"] },
-    "niveau_etudes": { "type": "string", "minLength": 1, "description": "Texte libre affiché.", "examples": ["M1 MIAGE", "L2 – L3"] },
+    "format": {
+      "const": "partiel-pret/pack@1"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Titre de la page (h1)."
+    },
+    "sous_titre": {
+      "type": "string",
+      "description": "Une phrase sous le titre."
+    },
+    "matiere": {
+      "type": "string",
+      "minLength": 1,
+      "examples": [
+        "Maths",
+        "Statistiques"
+      ]
+    },
+    "niveau_etudes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Texte libre affiché.",
+      "examples": [
+        "M1 MIAGE",
+        "L2 – L3"
+      ]
+    },
     "niveau_scolaire": {
       "description": "Niveau normalisé, de la 6e au master. Au collège (6e–3e), le validateur signale le LaTeX trop lourd.",
-      "enum": ["6e", "5e", "4e", "3e", "2nde", "1re", "Tle", "L1", "L2", "L3", "M1", "M2"]
+      "enum": [
+        "6e",
+        "5e",
+        "4e",
+        "3e",
+        "2nde",
+        "1re",
+        "Tle",
+        "L1",
+        "L2",
+        "L3",
+        "M1",
+        "M2"
+      ]
     },
-    "etiquette": { "type": "string", "description": "Pastille rouge au-dessus du titre. Par défaut : « niveau_etudes · matiere »." },
+    "etiquette": {
+      "type": "string",
+      "description": "Pastille rouge au-dessus du titre. Par défaut : « niveau_etudes · matiere »."
+    },
     "type_source": {
       "description": "Nature des sources citées : page ou diapo d'un cours, section du résumé (packs de démo), ou partie du programme officiel (packs originaux).",
-      "enum": ["page", "diapo", "section", "programme"],
+      "enum": [
+        "page",
+        "diapo",
+        "section",
+        "programme"
+      ],
       "default": "page"
     },
     "resume": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sections"],
+      "required": [
+        "sections"
+      ],
       "properties": {
-        "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/section" } }
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        }
       }
     },
     "niveaux": {
       "type": "array",
       "minItems": 1,
       "maxItems": 8,
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "description": "Noms des niveaux, du plus simple au plus difficile. La page affiche « Niveau k · nom ».",
-      "examples": [["Limpide", "Propriétés", "Formules", "Calculs et pièges"]]
+      "examples": [
+        [
+          "Limpide",
+          "Propriétés",
+          "Formules",
+          "Calculs et pièges"
+        ]
+      ]
     },
-    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
     "meta": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["date", "version"],
+      "required": [
+        "date",
+        "version"
+      ],
       "properties": {
-        "client": { "type": "string", "description": "Prénom affiché : « Fait pour … — usage personnel ». Vide = pas de mention." },
-        "date": { "type": "string", "format": "date" },
-        "version": { "type": "string", "minLength": 1 },
-        "document_source": { "type": "string", "description": "Nom du cours d'origine, cité en pied de page." },
-        "nb_pages": { "type": "integer", "minimum": 1 },
-        "auteur": { "type": "string" },
-        "licence": { "type": "string" },
-        "libelle_source": { "type": "string", "description": "Libellé devant la source de chaque correction (texte simple), ex. « Maquette : ». Par défaut : « Cours : p. », « Cours : diapo », « Résumé : section » ; pour type_source « programme » : « Programme officiel : » (6e → Tle) ou « Référence : » (niveau_scolaire L1 → M2)." },
-        "libelle_examen": { "type": "string", "maxLength": 40, "description": "Nom de l'épreuve chronométrée (onglet, titres, annonces), texte simple de 40 caractères au plus, ex. « Brevet blanc ». Par défaut : « Entraînement chronométré » pour niveau_scolaire 6e → Tle, « Partiel blanc » sinon (L1 → M2 ou niveau absent)." },
+        "client": {
+          "type": "string",
+          "description": "Prénom affiché : « Fait pour … — usage personnel ». Vide = pas de mention."
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_source": {
+          "type": "string",
+          "description": "Nom du cours d'origine, cité en pied de page."
+        },
+        "nb_pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "auteur": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "libelle_source": {
+          "type": "string",
+          "description": "Libellé devant la source de chaque correction (texte simple), ex. « Maquette : ». Par défaut : « Cours : p. », « Cours : diapo », « Résumé : section » ; pour type_source « programme » : « Programme officiel : » (6e → Tle) ou « Référence : » (niveau_scolaire L1 → M2)."
+        },
+        "libelle_examen": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Nom de l'épreuve chronométrée (onglet, titres, annonces), texte simple de 40 caractères au plus, ex. « Brevet blanc ». Par défaut : « Entraînement chronométré » pour niveau_scolaire 6e → Tle, « Partiel blanc » sinon (L1 → M2 ou niveau absent)."
+        },
         "bareme_multi": {
-          "enum": ["partiel", "tout_ou_rien"],
+          "enum": [
+            "partiel",
+            "tout_ou_rien"
+          ],
           "default": "partiel",
           "description": "Notation des questions ☘ (plusieurs bonnes réponses), score du QCM et partiel blanc. « partiel » : avec k bonnes options et f fausses, +1/k par bonne case cochée, −1/f par fausse case cochée, minimum 0 (tout cocher rapporte 0). « tout_ou_rien » : 1 point seulement si toutes les bonnes cases, et elles seules, sont cochées."
         }
@@ -65,49 +175,872 @@
     "section": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["titre", "contenu"],
+      "required": [
+        "titre",
+        "contenu"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[A-Za-z][\\w-]*$", "description": "Ancre ; par défaut r-1, r-2…" },
-        "nav": { "type": "string", "description": "Libellé court dans le menu du résumé." },
-        "titre": { "type": "string", "minLength": 1 },
-        "format": { "enum": ["html", "markdown"], "default": "html" },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][\\w-]*$",
+          "description": "Ancre ; par défaut r-1, r-2…"
+        },
+        "nav": {
+          "type": "string",
+          "description": "Libellé court dans le menu du résumé."
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "html",
+            "markdown"
+          ],
+          "default": "html"
+        },
         "contenu": {
           "type": "string",
           "minLength": 1,
           "description": "HTML (classes utiles : lead, steps, formulas, scroll) ou Markdown simple (##, -, 1., tableaux, >, **gras**). En HTML seulement : liens <a href=\"…\"> vers un chemin relatif simple (lettres, chiffres, . _ / # -, sans « // » ni « / » au début ; ex. ../chapitre-2/chapitre-2.html, #r-3), href seul."
+        },
+        "figures": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/figure"
+          },
+          "description": "Facultatif : figures de la section, placées dans le contenu par [[figure:1]] (numéro) ou [[figure:id]], seul sur sa ligne ; celles qui ne sont appelées nulle part vont à la fin de la section."
         }
       }
     },
     "question": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["niveau", "multi", "enonce", "options", "reponses", "explication", "source"],
+      "required": [
+        "niveau",
+        "multi",
+        "enonce",
+        "options",
+        "reponses",
+        "explication",
+        "source"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "niveau": { "type": "integer", "minimum": 0, "description": "Indice dans « niveaux » (0 = le plus simple)." },
-        "multi": { "type": "boolean", "description": "true = trèfle ☘, plusieurs réponses possibles." },
-        "enonce": { "type": "string", "minLength": 1 },
-        "options": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string", "minLength": 1 } },
+        "id": {
+          "type": "string"
+        },
+        "niveau": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Indice dans « niveaux » (0 = le plus simple)."
+        },
+        "multi": {
+          "type": "boolean",
+          "description": "true = trèfle ☘, plusieurs réponses possibles."
+        },
+        "enonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "reponses": {
           "type": "array",
           "minItems": 1,
           "items": {
             "oneOf": [
-              { "type": "integer", "minimum": 0, "description": "Indice de l'option (0 = première). Déconseillé : interdit d'usage si les options sont des nombres (ambiguïté)." },
-              { "type": "string", "description": "Texte exact de l'option (plus sûr quand un modèle écrit le pack)." }
+              {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Indice de l'option (0 = première). Déconseillé : interdit d'usage si les options sont des nombres (ambiguïté)."
+              },
+              {
+                "type": "string",
+                "description": "Texte exact de l'option (plus sûr quand un modèle écrit le pack)."
+              }
             ]
           }
         },
-        "explication": { "type": "string", "minLength": 1 },
+        "explication": {
+          "type": "string",
+          "minLength": 1
+        },
         "groupe": {
-          "type": "string", "minLength": 1, "maxLength": 40,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
           "description": "Facultatif : groupe de la question (texte simple court, ex. « Chapitre 3 · Suites »). Si des groupes existent, le partiel blanc tire d'abord une part par groupe (proportionnelle à sa taille, au moins une question par groupe si le partiel en a assez), puis par niveau dans chaque groupe ; le résultat donne le score par thème et par niveau. Questions sans groupe : groupe « Autres questions ». Ne change pas la clé de progression."
         },
         "source": {
-          "type": ["string", "integer"],
+          "type": [
+            "string",
+            "integer"
+          ],
           "description": "Page(s) ou diapo(s) : « 12 », « 12-13 », « 5, 9 ». Avec type_source « programme » : référence libre (« BO 2019, 1re spé, Second degré »)."
+        },
+        "figure": {
+          "$ref": "#/$defs/figure",
+          "description": "Facultatif : figure sous l'énoncé (droite graduée, repère, triangle, polygone, barres, histogramme, boîte à moustaches). Ne change pas la clé de progression."
         }
       }
+    },
+    "nombre": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\s*[-−]?\\s*\\d{1,7}([.,]\\d{1,6})?\\s*(/\\s*\\d{1,4})?\\s*$"
+        }
+      ],
+      "description": "Nombre fini, |valeur| ≤ 1 000 000 : 3, -2.5, \"0,25\", \"1/3\" (fraction exacte)."
+    },
+    "sommet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nom",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6
+        },
+        "x": {
+          "$ref": "#/$defs/nombre"
+        },
+        "y": {
+          "$ref": "#/$defs/nombre"
+        }
+      }
+    },
+    "longueurs": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cote",
+          "texte"
+        ],
+        "properties": {
+          "cote": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ],
+            "description": "« AB » ou [\"A\", \"B\"] : deux sommets consécutifs."
+          },
+          "texte": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        }
+      }
+    },
+    "noms_sommets": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6
+      },
+      "description": "Sommets où un angle droit est marqué (petit carré)."
+    },
+    "angles": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sommet"
+        ],
+        "properties": {
+          "sommet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6
+          },
+          "texte": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        }
+      },
+      "description": "Arcs d'angle, avec un texte facultatif (« 60° », « ? »)."
+    },
+    "egaux": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": "Codage des longueurs égales : [[\"AB\", \"AC\"]] → un trait sur AB et AC ; 2e groupe → deux traits…"
+    },
+    "figure": {
+      "description": "Figure dessinée par le moteur en SVG (aucun SVG dans le pack). Guide et exemples : FIGURES.md.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt",
+            "min",
+            "max",
+            "pas"
+          ],
+          "properties": {
+            "type": {
+              "const": "droite_graduee"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "min": {
+              "$ref": "#/$defs/nombre"
+            },
+            "max": {
+              "$ref": "#/$defs/nombre"
+            },
+            "pas": {
+              "$ref": "#/$defs/nombre"
+            },
+            "etiquettes": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "auto",
+                    "aucune"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "maxItems": 61,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/nombre"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "x",
+                          "texte"
+                        ],
+                        "properties": {
+                          "x": {
+                            "$ref": "#/$defs/nombre"
+                          },
+                          "texte": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 24
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "default": "auto",
+              "description": "auto : nombres entiers (ou toutes les graduations si le pas est entier), espacés pour rester lisibles ; aucune ; ou liste de valeurs (\"1/3\" s'écrit en fraction) et de {x, texte} (ex. {\"x\": 0, \"texte\": \"O\"})."
+            },
+            "points": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "nom"
+                ],
+                "properties": {
+                  "x": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "nom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6
+                  }
+                }
+              }
+            }
+          },
+          "description": "Droite graduée de min à max, une graduation tous les « pas » (60 au plus). Nombres : 3, -2.5, \"0,25\", \"1/3\"."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "type": {
+              "const": "repere"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "x": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nombre"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "y": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nombre"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "pas_x": {
+              "$ref": "#/$defs/nombre"
+            },
+            "pas_y": {
+              "$ref": "#/$defs/nombre"
+            },
+            "quadrillage": {
+              "type": "boolean",
+              "default": true
+            },
+            "nom_x": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6
+            },
+            "nom_y": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6
+            },
+            "courbes": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "expression": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "Fonction de x : nombres, x, pi, e, + - * / ^, parenthèses, multiplication implicite (2x), sqrt racine abs exp ln log sin cos tan. Ex. « x^2 - 2x + 1 », « 2sin(x) »."
+                  },
+                  "de": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "a": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 200,
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/nombre"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "description": "Ligne brisée [[x, y], …] (à la place de « expression »)."
+                  },
+                  "nom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  }
+                }
+              }
+            },
+            "points": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "y": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "nom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6
+                  }
+                }
+              }
+            },
+            "segments": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "de",
+                  "a"
+                ],
+                "properties": {
+                  "de": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/nombre"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "a": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/nombre"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "pointille": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "description": "Repère : fenêtre x = [xmin, xmax], y = [ymin, ymax] ; courbes (4 au plus, trait plein, tirets, pointillés, mixte), points nommés, segments."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt",
+            "sommets"
+          ],
+          "properties": {
+            "type": {
+              "const": "triangle"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "sommets": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6
+                  },
+                  {
+                    "$ref": "#/$defs/sommet"
+                  }
+                ]
+              }
+            },
+            "cotes": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/nombre"
+              },
+              "description": "Longueurs AB, BC, CA (sommets donnés par leurs seuls noms) : le moteur construit le triangle."
+            },
+            "longueurs": {
+              "$ref": "#/$defs/longueurs"
+            },
+            "angles_droits": {
+              "$ref": "#/$defs/noms_sommets"
+            },
+            "angles": {
+              "$ref": "#/$defs/angles"
+            },
+            "egaux": {
+              "$ref": "#/$defs/egaux"
+            }
+          },
+          "description": "Triangle : 3 sommets {nom, x, y}, ou 3 noms + « cotes »."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt",
+            "sommets"
+          ],
+          "properties": {
+            "type": {
+              "const": "polygone"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "sommets": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/sommet"
+              }
+            },
+            "longueurs": {
+              "$ref": "#/$defs/longueurs"
+            },
+            "angles_droits": {
+              "$ref": "#/$defs/noms_sommets"
+            },
+            "angles": {
+              "$ref": "#/$defs/angles"
+            },
+            "egaux": {
+              "$ref": "#/$defs/egaux"
+            }
+          },
+          "description": "Polygone de 3 à 8 sommets {nom, x, y}, dans l'ordre du tour."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt",
+            "categories"
+          ],
+          "properties": {
+            "type": {
+              "const": "barres"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "categories": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "nom",
+                  "valeur"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  },
+                  "valeur": {
+                    "$ref": "#/$defs/nombre"
+                  }
+                }
+              }
+            },
+            "titre_x": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            },
+            "titre_y": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            }
+          },
+          "description": "Diagramme en barres (valeurs ≥ 0 écrites au-dessus) ; barres horizontales si plus de 8 catégories ou noms longs."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt",
+            "classes"
+          ],
+          "properties": {
+            "type": {
+              "const": "histogramme"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "classes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 15,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "de",
+                  "a",
+                  "effectif"
+                ],
+                "properties": {
+                  "de": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "a": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "effectif": {
+                    "$ref": "#/$defs/nombre"
+                  }
+                }
+              }
+            },
+            "titre_x": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            },
+            "titre_y": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            }
+          },
+          "description": "Histogramme : classes [de ; a[ contiguës. Amplitudes égales : hauteur = effectif (axe gradué) ; inégales : aire proportionnelle à l'effectif (effectif écrit sur chaque barre)."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "alt"
+          ],
+          "properties": {
+            "type": {
+              "const": "boite_moustaches"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "description": "OBLIGATOIRE. Ce que montre la figure, en une ou deux phrases, pour qui ne la voit pas (lecteur d'écran) : les données utiles pour répondre, pas la réponse. Texte simple, sans $…$."
+            },
+            "legende": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Facultatif : légende visible sous la figure (HTML léger, formules $…$ permises, 200 caractères visibles au plus)."
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][\\w-]*$",
+              "maxLength": 40,
+              "description": "Figures d'une section du résumé : nom utilisé dans [[figure:id]] (sinon [[figure:1]], [[figure:2]]…)."
+            },
+            "min": {
+              "$ref": "#/$defs/nombre"
+            },
+            "q1": {
+              "$ref": "#/$defs/nombre"
+            },
+            "mediane": {
+              "$ref": "#/$defs/nombre"
+            },
+            "q3": {
+              "$ref": "#/$defs/nombre"
+            },
+            "max": {
+              "$ref": "#/$defs/nombre"
+            },
+            "nom": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            },
+            "boites": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "min",
+                  "q1",
+                  "mediane",
+                  "q3",
+                  "max"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  },
+                  "min": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "q1": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "mediane": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "q3": {
+                    "$ref": "#/$defs/nombre"
+                  },
+                  "max": {
+                    "$ref": "#/$defs/nombre"
+                  }
+                }
+              }
+            },
+            "axe": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nombre"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "pas": {
+              "$ref": "#/$defs/nombre"
+            }
+          },
+          "description": "Boîte à moustaches : min, q1, mediane, q3, max (une boîte) ou « boites » (3 au plus, avec « nom ») ; axe et pas facultatifs."
+        }
+      ]
     }
   }
 }

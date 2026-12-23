@@ -76,6 +76,11 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
   donne le score **par thème** et **par niveau**. Sur 20 000 tirages simulés (7 chapitres, 306 questions),
   aucun chapitre ne manque à 10, 20 ou 40 questions (sans groupe : un chapitre manquait dans 89 %, 29 % et
   1,3 % des partiels). Ajouter des groupes ne remet pas la progression à zéro.
+- **Figures** (1.6, facultatif) : droite graduée, repère avec courbes (`"expression": "x^2 - 1"`, sans eval),
+  triangle, polygone, barres, histogramme, boîte à moustaches. Le pack les **décrit** (`"figure": {…}` dans une
+  question, `"figures": […]` + `[[figure:1]]` dans une section du résumé), le moteur les **dessine** en SVG à la
+  génération (aucun script ajouté, aucun SVG venu du pack). Texte alternatif `alt` obligatoire, lisible à 390 px,
+  thème clair et sombre, imprimé net. Guide avec un exemple par type : `FIGURES.md`.
 - **À revoir aujourd'hui** (onglet, ou lien direct `page.html#revoir`) : révision espacée simple (boîtes de
   Leitner). Chaque réponse corrigée (QCM, « Revoir mes erreurs », partiel blanc ; les questions laissées sans
   réponse au partiel blanc ne comptent pas) est notée sur l'appareil : une question revient 1 jour après une

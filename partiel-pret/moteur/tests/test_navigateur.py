@@ -32,8 +32,13 @@ def mini_pack() -> dict:
     qs.append({"niveau": 0, "multi": True, "enonce": "Lesquelles ont l'indice 1 ?",
                "options": ["$x_1$", "$x_2$", "$y_1$", "$y_2$"], "reponses": ["$x_1$", "$y_1$"],
                "explication": "$x_1$ et $y_1$ portent l'indice 1.", "source": "1"})
+    # 1.6 : une figure dans une question et une dans le résumé (présence, nom, 390 px, contrastes, impression).
+    qs[0]["figure"] = {"type": "repere", "alt": "Droite passant par A(1 ; 2).", "x": [-1, 3], "y": [-1, 4],
+                       "courbes": [{"expression": "2x", "nom": "D"}], "points": [{"x": 1, "y": 2, "nom": "A"}]}
+    fig = {"type": "droite_graduee", "alt": "Droite graduée de 0 à 1, pas 1/4.", "min": 0, "max": 1, "pas": "1/4"}
     return {"format": "partiel-pret/pack@1", "titre": "Mini focus", "matiere": "Maths", "niveau_etudes": "L1",
-            "resume": {"sections": [{"titre": "Partie", "contenu": "<p>Coordonnées $x_1$, $y_1$.</p>"}]},
+            "resume": {"sections": [{"titre": "Partie", "contenu": "<p>Coordonnées $x_1$, $y_1$.</p>\n<p>[[figure:1]]</p>",
+                                     "figures": [fig]}]},
             "niveaux": ["Seul"], "questions": qs, "meta": {"date": "2026-12-22", "version": "1"}}
 
 
@@ -47,3 +52,6 @@ def test_mini_pack_formules_indices_focus_visible(tmp_path):
     assert "OK   focus clavier visible sur 8 éléments successifs" in r.stdout
     assert "OK   vue qcm : focus visible" in r.stdout
     assert "OK   ☘ points partiels : 1 bonne case sur 2 → 0,5 point (verdict)" in r.stdout
+    assert "OK   figures du résumé : 1/1, role=img" in r.stdout
+    assert "OK   figures des questions (1) : sous l’énoncé" in r.stdout
+    assert "OK   impression : figures (vectorielles) du résumé (1) et des questions (1) imprimées" in r.stdout

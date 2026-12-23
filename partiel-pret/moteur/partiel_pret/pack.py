@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterator
 
+from . import figures
+
 FORMAT = "partiel-pret/pack@1"
 MAX_OPTIONS = 6  # le clavier de la page gère les touches 1 à 6
 # type_source → libellé affiché sous chaque correction. « programme » : packs originaux alignés sur
@@ -35,13 +37,14 @@ CHAMPS_PACK = {
 }
 OBLIGATOIRES_PACK = ("format", "titre", "matiere", "niveau_etudes", "resume", "niveaux", "questions", "meta")
 
-CHAMPS_SECTION = {"id": str, "nav": str, "titre": str, "format": str, "contenu": str}
+CHAMPS_SECTION = {"id": str, "nav": str, "titre": str, "format": str, "contenu": str, "figures": list}
 OBLIGATOIRES_SECTION = ("titre", "contenu")
 FORMATS_SECTION = ("html", "markdown")
 
 CHAMPS_QUESTION = {
     "id": str, "niveau": int, "multi": bool, "enonce": str, "options": list,
     "reponses": list, "explication": str, "source": (str, int), "groupe": str,
+    "figure": dict,
 }
 OBLIGATOIRES_QUESTION = ("niveau", "multi", "enonce", "options", "reponses", "explication", "source")
 
@@ -167,6 +170,9 @@ def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]
         if "nav" in s:
             yield ou, "nav", s["nav"], HTML
         yield ou, "contenu", s["contenu"], MARKDOWN if s.get("format") == "markdown" else HTML_LIENS
+        for j, fig in enumerate(s.get("figures") if isinstance(s.get("figures"), list) else []):
+            for nom, valeur, nature in figures.textes(fig):
+                yield ou, nom.replace("figure", f"figure {j + 1}", 1), valeur, nature
     for i, q in enumerate(pack["questions"]):
         ou = f"question {i + 1}"
         yield ou, "énoncé", q["enonce"], HTML
@@ -176,6 +182,8 @@ def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]
         yield ou, "source", str(q["source"]), LIBELLE
         if isinstance(q.get("groupe"), str):
             yield ou, "groupe", q["groupe"], LIBELLE
+        if "figure" in q:
+            yield from ((ou, nom, valeur, nature) for nom, valeur, nature in figures.textes(q["figure"]))
 
 
 class PackIllisible(Exception):

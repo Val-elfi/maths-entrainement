@@ -7,6 +7,7 @@ Pour en ajouter un : écrire la fonction, l'ajouter à la liste, ajouter un test
 from __future__ import annotations
 
 import html
+import json
 import re
 import subprocess
 from collections import Counter
@@ -14,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Callable, Iterable, Iterator
 
-from . import latex
+from . import figures, latex
 from . import pack as P
 from .surete import analyser, probleme_libelle
 from .texte import compter_dollars, decouper, formules, longueur_visible, normaliser
@@ -452,6 +453,8 @@ def controle_doublons(ctx: Contexte) -> Iterator[Probleme]:
     vus: dict[str, int] = {}
     for i, q in _questions(ctx):
         cle = normaliser(q["enonce"]) + "|" + "|".join(sorted(normaliser(o) for o in q["options"]))
+        if "figure" in q:  # même énoncé, autre figure (« Quelle est l'abscisse de A ? ») : pas un doublon
+            cle += "|" + json.dumps(q["figure"], sort_keys=True, ensure_ascii=False)
         if cle in vus:
             yield Probleme("QUESTION_EN_DOUBLE", ATTENTION, f"identique à la question {vus[cle] + 1}.", _q_ou(i, q))
         else:
@@ -636,6 +639,8 @@ def renvoi_au_cours(enonce: str) -> str | None:
 
 def controle_enonce_autonome(ctx: Contexte) -> Iterator[Probleme]:
     for i, q in _questions(ctx):
+        if isinstance(q.get("figure"), dict):  # la figure redonne les données (droite, courbe, triangle…)
+            continue
         if amorce := enonce_dependant(q["enonce"]):
             yield Probleme("ENONCE_DEPENDANT", ATTENTION,
                            f"l'énoncé commence par « {amorce} » sans redonner les données : insoluble en partiel "
@@ -686,10 +691,44 @@ def controle_groupes(ctx: Contexte) -> Iterator[Probleme]:
                            "(elle sera posée à chaque partiel blanc).")
 
 
+FIGURES_PAR_SECTION = 12
+
+
+def controle_figures(ctx: Contexte) -> Iterator[Probleme]:
+    """Figures (1.6) : même lecture que la génération (figures.lire) ; repères [[figure:…]] du résumé."""
+    for i, q in _questions(ctx):
+        if "figure" in q:
+            for gravite, code, message in figures.lire(q["figure"])[1]:
+                yield Probleme(code, gravite, message, _q_ou(i, q))
+    for k, s in enumerate(ctx.pack["resume"]["sections"]):
+        ou = f"résumé, section {k + 1}"
+        figs = s.get("figures", [])
+        if len(figs) > FIGURES_PAR_SECTION:
+            yield Probleme("FIGURE_TAILLE", ERREUR, f"{len(figs)} figures, {FIGURES_PAR_SECTION} au plus par section.", ou)
+        noms: dict[str, int] = {}
+        for j, fig in enumerate(figs):
+            for gravite, code, message in figures.lire(fig, f"figure {j + 1}")[1]:
+                yield Probleme(code, gravite, message, ou)
+            for nom in {str(j + 1), figures.cle(fig, j)}:
+                if nom in noms and noms[nom] != j:
+                    yield Probleme("FIGURE_RENVOI", ERREUR, f"deux figures s'appellent « {nom} ».", ou)
+                noms[nom] = j
+        vus: set[str] = set()
+        for r in figures.renvois(s["contenu"]):
+            if r not in noms:
+                yield Probleme("FIGURE_RENVOI", ERREUR, f"[[figure:{r}]] : aucune figure n° {r} ni d'« id » {r} "
+                               f"dans « figures » de cette section ({len(figs)} figure(s)).", ou)
+            elif noms[r] in vus:
+                yield Probleme("FIGURE_RENVOI", ATTENTION, f"[[figure:{r}]] placée deux fois.", ou)
+            else:
+                vus.add(noms[r])
+
+
 CONTROLES: list[Callable[[Contexte], Iterable[Probleme]]] = [
     controle_entete, controle_resume, controle_niveaux, controle_questions,
     controle_latex, controle_html, controle_longueurs, controle_positions, controle_doublons,
     controle_niveau_scolaire, controle_renvoi_de_place, controle_enonce_autonome, controle_groupes,
+    controle_figures,
 ]
 
 

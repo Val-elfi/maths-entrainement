@@ -572,22 +572,22 @@ Q("p3-03", 3, "pbd", "Pour une sortie, 75 élèves prennent des minibus de 8 pla
 # soustraire des fractions de dénominateurs quelconques dans des cas simples ». Au CM2, seulement l'un des
 # dénominateurs multiple de l'autre. Exemples officiels non repris.
 # ---------------------------------------------------------------------------
-Q("f1-07", 1, "fop", r"Pour ajouter $\frac{1}{2}$ et $\frac{1}{3}$, on coupe l'unité en parts égales qui servent aux deux fractions. "
-  "Quels nombres de parts conviennent ?",
+Q("f1-07", 1, "fop", r"Pour ajouter $\frac{1}{2}$ et $\frac{1}{3}$, on coupe l'unité en parts égales. Avec ces parts, "
+  "on doit pouvoir faire exactement une moitié et exactement un tiers. Quels nombres de parts conviennent ?",
   ["6 parts", "12 parts"], ["5 parts", "3 parts", "8 parts"],
-  r"Il faut des parts qui font exactement une moitié et exactement un tiers : un nombre de parts de la table de 2 et de la table de 3. "
+  r"Il faut des parts qui font exactement une moitié et exactement un tiers : un nombre qui est à la fois dans la table de 2 et dans la table de 3. "
   r"Avec 6 parts : $\frac{1}{2} = \frac{3}{6}$ et $\frac{1}{3} = \frac{2}{6}$. "
   r"Avec 12 parts aussi : $\frac{1}{2} = \frac{6}{12}$ et $\frac{1}{3} = \frac{4}{12}$. Le plus simple est de prendre 6 parts. "
   "Avec 5 parts, on a ajouté les dénominateurs (2 + 3) : avec des cinquièmes, on ne peut pas faire exactement une moitié. "
   "Avec 3 parts (des tiers), on ne peut pas faire exactement une moitié. "
   "Avec 8 parts (des huitièmes), on fait une moitié (4 huitièmes), mais pas exactement un tiers.")
-Q("f1-08", 1, "fop", r"Pour calculer $\frac{3}{4} + \frac{1}{6}$, on écrit les deux fractions en douzièmes. Quelle ligne est juste ?",
+Q("f1-08", 1, "fop", r"Pour calculer $\frac{3}{4} + \frac{1}{6}$, on écrit les deux fractions en douzièmes. Quelle écriture est juste ?",
   r"$\frac{9}{12} + \frac{2}{12}$", [r"$\frac{3}{12} + \frac{1}{12}$", r"$\frac{9}{12} + \frac{1}{12}$", r"$\frac{11}{12} + \frac{7}{12}$"],
   r"De 4 à 12, on multiplie par 3. On fait pareil en haut : $\frac{3}{4} = \frac{9}{12}$. "
   r"De 6 à 12, on multiplie par 2 : $\frac{1}{6} = \frac{2}{12}$. "
   r"« $\frac{3}{12} + \frac{1}{12}$ » change les dénominateurs mais oublie de multiplier les numérateurs : $\frac{3}{12}$ est bien plus petit que $\frac{3}{4}$. "
   r"« $\frac{9}{12} + \frac{1}{12}$ » multiplie le premier numérateur, mais oublie le second (1 × 2 = 2). "
-  r"« $\frac{11}{12} + \frac{7}{12}$ » ajoute le même nombre en haut et en bas (3 + 8, 4 + 8) : cela ne donne pas une fraction égale.",
+  r"« $\frac{11}{12} + \frac{7}{12}$ » ajoute le même nombre en haut et en bas (3 + 8 et 4 + 8, puis 1 + 6 et 6 + 6) : cela ne donne pas une fraction égale.",
   place=1)
 
 Q("f2-07", 2, "fop", r"Calcule $\frac{1}{2} + \frac{1}{3}$.",
@@ -603,7 +603,7 @@ Q("f2-08", 2, "fop", r"Calcule $\frac{5}{6} - \frac{1}{4}$.",
   r"$\frac{1}{4} = \frac{3}{12}$ (× 3 en haut et en bas). Donc $\frac{10}{12} - \frac{3}{12} = \frac{7}{12}$. "
   r"$\frac{4}{2}$ soustrait les numérateurs et les dénominateurs : il vaut 2, plus que $\frac{5}{6}$ du départ. Impossible après une soustraction. "
   r"$\frac{4}{12}$ prend le bon dénominateur, mais oublie de multiplier les numérateurs (5 − 1). "
-  r"$\frac{4}{10}$ prend 10 = 6 + 4 comme dénominateur commun : 10 n'est pas dans la table de 6. Il faut un nombre des deux tables.",
+  r"$\frac{4}{10}$ prend 10 = 6 + 4 comme dénominateur commun et soustrait les numérateurs sans les changer (5 − 1) : 10 n'est même pas dans la table de 6. Il faut un nombre des deux tables.",
   place=1)
 Q("f2-09", 2, "fop", r"Calcule $\frac{2}{3} + \frac{1}{5}$.",
   r"$\frac{13}{15}$", [r"$\frac{3}{8}$", r"$\frac{3}{15}$", r"$\frac{11}{15}$"],
@@ -699,10 +699,10 @@ $$\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$$
 
 $$\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}$$
 
-- **Trouver le dénominateur commun** : récite la table du plus grand dénominateur et arrête-toi au premier nombre qui est aussi dans l'autre table. Pour 6 et 4 : 6 (pas dans la table de 4), 12 (oui).
-- **Changer de dénominateur** : ce qu'on fait en bas, on le fait aussi en haut. $\frac{5}{6} = \frac{10}{12}$ : on multiplie par 2 en haut et en bas. $\frac{1}{4} = \frac{3}{12}$ : on multiplie par 3.
+- **Trouver le dénominateur commun** : récite la table du plus grand dénominateur et arrête-toi au premier nombre qui est aussi dans l'autre table. Pour 4 et 3 : 4 (pas dans la table de 3), 8 (non plus), 12 (oui).
+- **Changer de dénominateur** : ce qu'on fait en bas, on le fait aussi en haut. $\frac{3}{4} = \frac{9}{12}$ : on multiplie par 3 en haut et en bas. $\frac{2}{3} = \frac{8}{12}$ : on multiplie par 4.
 
-$$\frac{5}{6} - \frac{1}{4} = \frac{10}{12} - \frac{3}{12} = \frac{7}{12}$$
+$$\frac{3}{4} - \frac{2}{3} = \frac{9}{12} - \frac{8}{12} = \frac{1}{12}$$
 
 - **Vérifie** : quand on ajoute, le résultat est plus grand que chaque fraction de départ. $\frac{1}{2} + \frac{1}{3}$ ne peut pas valoir $\frac{2}{5}$, qui est plus petit que $\frac{1}{2}$.
 

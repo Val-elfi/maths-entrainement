@@ -25,6 +25,7 @@ PAGES = [
     (ICI / "brevet-automatismes" / "pack.json", "brevet-automatismes/brevet-automatismes.html", False),
     (ICI / "seconde-automatismes-fonctions" / "pack.json", "seconde-automatismes-fonctions/seconde-automatismes-fonctions.html", False),
     (ICI / "premiere-automatismes" / "pack.json", "premiere-automatismes/premiere-automatismes.html", False),
+    (ICI / "premiere-sans-spe-automatismes" / "pack.json", "premiere-sans-spe-automatismes/premiere-sans-spe-automatismes.html", False),
     (ICI / "terminale-spe" / "pack.json", "terminale-spe/terminale-spe.html", False),
     (ICI / "algebre-lineaire-info" / "pack.json", "algebre-lineaire-info/algebre-lineaire-info.html", False),
     (ICI / "probas-stats-info" / "pack.json", "probas-stats-info/probas-stats-info.html", False),

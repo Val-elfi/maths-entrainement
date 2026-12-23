@@ -795,7 +795,7 @@ Q("s2-03", 2, "ic", "Temps d'écran quotidien de 40 élèves :" + TAB_ECRAN
     "à laquelle l'effectif cumulé vaut 20 (la moitié de 40). Quelle est cette estimation ?",
   "3,2 h", ["3 h", "4 h", "6 h"],
   r"La classe médiane est $[2 ; 4[$ : l'effectif cumulé passe de 14 à 24. Il faut avancer de $20 - 14 = 6$ élèves sur les 10 de la classe, "
-  r"soit $\frac{6}{10}$ de l'amplitude de 2 h : $2 + \frac{6}{10} \times 2 = 3{,}2$ h. "
+  r"soit $\frac{6}{10}$ de l'amplitude de 2 h : $2 + \frac{6}{10} \times 2 = 3{,}2$ h, c'est-à-dire 3 h 12 min ($0{,}2 \times 60 = 12$). "
   r"« 3 h » prend le centre de la classe médiane, sans tenir compte de la place du 20e élève dans la classe. "
   r"« 4 h » prend le milieu des durées (0 et 8) : la médiane partage les élèves, pas les durées. "
   r"« 6 h » avance de 20 élèves dans la classe au lieu de 6 : les 14 élèves de la 1re classe sont oubliés.")
@@ -821,7 +821,7 @@ Q("g3-02", 3, "ag", "On carrelle le sol d'une pièce rectangulaire de 6 m sur 3,
   r"Aire de la pièce : $6 \times 3{,}6 = 21{,}6$ m². Un carreau : $0{,}3 \times 0{,}3 = 0{,}09$ m². $21{,}6 \div 0{,}09 = 240$. "
   r"Contrôle par rangées : $600 \div 30 = 20$ carreaux sur la longueur, $360 \div 30 = 12$ sur la largeur, et $20 \times 12 = 240$. "
   r"« 24 » écrit $0{,}3^2 = 0{,}9$ : or $0{,}3 \times 0{,}3 = 0{,}09$. « 2 400 » prend 0,009 m² pour un carreau (un zéro de trop). "
-  r"« 64 » compte les carreaux le long des murs (périmètre $19{,}2$ m ÷ 0,3 m) : c'est une longueur, pas une aire.")
+  r"« 64 » divise le périmètre de la pièce ($19{,}2$ m) par 0,3 m : le périmètre est une longueur, c'est l'aire qu'il faut couvrir.")
 
 # ---------------------------------------------------------------------------
 # RÉSUMÉ : 10 fiches méthode
@@ -930,9 +930,9 @@ SECTIONS = [
 - **Ajouter une valeur** : recalculer la somme (moyenne × effectif), puis rediviser.
 - **Médiane** : série **rangée** ; effectif pair → moyenne des deux valeurs du milieu.
 - **Écart type** : mesure la dispersion autour de la moyenne. Petit écart type = valeurs régulières.
-- **Quartiles** : $Q_1$ est la plus petite valeur telle qu'au moins 25 % des valeurs lui sont inférieures ou égales ; $Q_3$, pareil avec 75 %. **Écart interquartile** : $Q_3 - Q_1$ ; **étendue** : max − min.
+- **Quartiles** : $Q_1$ est la plus petite valeur de la série telle qu'au moins 25 % des valeurs lui sont inférieures ou égales ; $Q_3$, pareil avec 75 %. **Écart interquartile** : $Q_3 - Q_1$ ; **étendue** : max − min.
 - **Boîte à moustaches** : min, $Q_1$, médiane, $Q_3$, max. Boîte plus courte (écart interquartile plus petit) = valeurs plus regroupées autour de la médiane.
-- **Classes de même amplitude** : dans l'histogramme, la hauteur des rectangles est proportionnelle à l'effectif. **Classe médiane** : celle où l'effectif cumulé atteint la moitié de l'effectif total. Avec une répartition uniforme, on estime la médiane en avançant dans la classe à proportion.
+- **Classes de même amplitude** : dans l'histogramme, la hauteur des rectangles est proportionnelle à l'effectif. **Classe médiane** : la première classe où l'effectif cumulé atteint ou dépasse la moitié de l'effectif total. Avec une répartition uniforme, on estime la médiane en avançant dans la classe à proportion.
 - **Probabilités** : entre 0 et 1 ; $P(\overline{A}) = 1 - P(A)$ ; équiprobabilité : $P(A) = \frac{\text{Card}(A)}{\text{Card}(\Omega)}$.
 - **Tableau croisé** : $P(A \cap B)$ → on divise par le **total** ; $P_A(B)$ → on divise par l'effectif de $A$ ; $P_B(A)$ → par l'effectif de $B$.
 - **Arbre** : on multiplie le long d'un chemin, $P(A \cap B) = P(A) \times P_A(B)$.

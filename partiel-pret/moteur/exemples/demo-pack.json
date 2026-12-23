@@ -1,745 +1,906 @@
 {
- "format": "partiel-pret/pack@1",
- "titre": "Régression linéaire et ACP — bases",
- "sous_titre": "Démo : droite des moindres carrés, corrélation, R², ACP normée et lecture des axes. Contenu original écrit pour la démonstration.",
- "matiere": "Maths",
- "niveau_etudes": "L2 – L3",
- "niveau_scolaire": "L2",
- "etiquette": "Démo · Maths L2–L3",
- "type_source": "section",
- "resume": {
-  "sections": [
-   {
-    "id": "r-reg",
-    "nav": "1. Régression",
-    "titre": "1. Régression linéaire simple",
-    "format": "markdown",
-    "contenu": "> On observe $n$ couples $(x_i, y_i)$. On cherche la droite $\\hat y = a + b\\,x$ qui passe « au plus près » des points.\n\n- $y$ est la variable **à expliquer** (la cible) ; $x$ est la variable **explicative**.\n- Le **résidu** du point $i$ est $e_i = y_i - \\hat y_i$ : l'écart *vertical* entre le point et la droite.\n- **Moindres carrés** : on choisit $a$ et $b$ qui rendent la somme $\\sum_i e_i^2$ la plus petite possible.\n- Solution : $b = \\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$ (la **pente**) et $a = \\bar y - b\\,\\bar x$ (l'**ordonnée à l'origine**).\n- Conséquences : la droite passe toujours par le **point moyen** $(\\bar x, \\bar y)$, et la somme des résidus vaut $0$.\n- Prédire : pour une nouvelle valeur $x_0$, on calcule $\\hat y_0 = a + b\\,x_0$.\n- Convention de cette page : variances et covariances avec $\\frac1n$, soit $\\operatorname{var}(x)=\\frac1n\\sum_i(x_i-\\bar x)^2$ et $\\operatorname{cov}(x,y)=\\frac1n\\sum_i(x_i-\\bar x)(y_i-\\bar y)$.\n\n### Exemple fil rouge\n\n| $x_i$ | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $y_i$ | 1 | 3 | 2 | 4 |\n\nOn trouve $\\bar x = \\bar y = 2{,}5$, $\\operatorname{var}(x) = 1{,}25$ et $\\operatorname{cov}(x,y) = 1$. Donc $b = \\dfrac{1}{1{,}25} = 0{,}8$ et $a = 2{,}5 - 0{,}8 \\times 2{,}5 = 0{,}5$ : la droite est $\\hat y = 0{,}5 + 0{,}8\\,x$."
-   },
-   {
-    "id": "r-qual",
-    "nav": "2. Qualité et pièges",
-    "titre": "2. Qualité de l'ajustement et pièges",
-    "format": "markdown",
-    "contenu": "- Le **coefficient de corrélation** $r = \\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\,\\sigma_y}$ est toujours entre $-1$ et $1$. Il mesure la force et le sens d'une liaison **linéaire**.\n- $|r| = 1$ : points exactement alignés. $r = 0$ : aucune liaison **linéaire** (une liaison courbe reste possible).\n- Lien avec la pente : $b = r\\,\\dfrac{\\sigma_y}{\\sigma_x}$. Donc $b$ et $r$ ont toujours le même signe.\n- Trois sommes de carrés : $SCT = \\sum_i (y_i - \\bar y)^2$ (totale), $SCE = \\sum_i (\\hat y_i - \\bar y)^2$ (expliquée), $SCR = \\sum_i e_i^2$ (résiduelle). On a $SCT = SCE + SCR$, et $SCT = n\\,\\operatorname{var}(y)$.\n- **Coefficient de détermination** : $R^2 = \\dfrac{SCE}{SCT} = 1 - \\dfrac{SCR}{SCT}$, la part de la variation de $y$ expliquée par la droite. En régression simple, $R^2 = r^2$.\n- Changer d'unité (mètres → centimètres) change la pente et la covariance, mais **pas** $r$ ni $R^2$.\n- Fil rouge : $\\sigma_x = \\sigma_y = \\sqrt{1{,}25}$, donc $r = 0{,}8$ et $R^2 = 0{,}64$.\n\n### Pièges classiques\n\n| Piège | Ce qu'il faut retenir |\n|---|---|\n| Corrélation et causalité | Une forte corrélation ne dit pas qui cause quoi (ni s'il y a une cause commune). |\n| $r = 0$ | Pas de liaison *linéaire* : $y = x^2$ sur des $x$ symétriques autour de 0 donne $r = 0$. |\n| Extrapolation | La droite n'est fiable que dans la plage des $x$ observés. |\n| Point atypique | Un seul point extrême peut tirer la droite et changer fortement $r$. |"
-   },
-   {
-    "id": "r-acp",
-    "nav": "3. ACP",
-    "titre": "3. ACP : principe et calcul",
-    "format": "html",
-    "contenu": "<p class=\"lead\">On a $n$ individus décrits par $p$ variables numériques. L'ACP cherche de <b>nouveaux axes</b>, combinaisons des variables, qui résument au mieux la dispersion du nuage de points.</p>\n<ul>\n<li>Tableau de données : $n$ lignes = <b>individus</b>, $p$ colonnes = <b>variables</b>.</li>\n<li><b>Centrer-réduire</b> chaque variable : $z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$ (moyenne 0, écart-type 1). Ainsi aucune variable ne pèse plus que les autres à cause de son unité : c'est l'ACP <b>normée</b>.</li>\n<li>Calculer la <b>matrice des corrélations</b> $R$ : taille $p\\times p$, des 1 sur la diagonale.</li>\n<li>Ses <b>valeurs propres</b> $\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_p\\ge0$ mesurent l'inertie (la variance) portée par chaque axe ; ses <b>vecteurs propres</b> donnent la direction des axes.</li>\n<li><b>Composante principale</b> $c_k$ : coordonnées des individus sur l'axe $k$. Sa variance vaut $\\lambda_k$, et les composantes sont <b>non corrélées</b> entre elles.</li>\n<li>En ACP normée, l'inertie totale vaut $\\lambda_1+\\dots+\\lambda_p=p$ (la somme des 1 de la diagonale de $R$).</li>\n</ul>\n<div class=\"steps\">\n<div><b>1</b><span>Centrer-réduire</span><small>chaque colonne : moyenne 0, écart-type 1</small></div>\n<div><b>2</b><span>Matrice $R$</span><small>corrélations entre variables</small></div>\n<div><b>3</b><span>Éléments propres</span><small>valeurs propres rangées, vecteurs propres</small></div>\n<div><b>4</b><span>Projeter</span><small>composantes $c_1, c_2,\\dots$</small></div>\n</div>\n<h3>Exemple : deux variables</h3>\n<p>Avec deux variables centrées-réduites de corrélation $r$, la matrice $R=\\begin{pmatrix}1&r\\\\r&1\\end{pmatrix}$ a pour valeurs propres $1+r$ et $1-r$. Pour $r=0{,}6$ : $\\lambda_1=1{,}6$ et $\\lambda_2=0{,}4$ ; le premier axe porte $\\frac{1{,}6}{2}=80$ % de l'inertie.</p>"
-   },
-   {
-    "id": "r-lire",
-    "nav": "4. Lire une ACP",
-    "titre": "4. Lire une ACP",
-    "format": "html",
-    "contenu": "<p>Valeurs propres et variables centrées-réduites : voir <a href=\"#r-acp\">3. ACP : principe et calcul</a>.</p>\n<ul>\n<li><b>Part d'inertie</b> de l'axe $k$ : $\\dfrac{\\lambda_k}{\\lambda_1+\\dots+\\lambda_p}$. Celle du premier plan : $\\dfrac{\\lambda_1+\\lambda_2}{\\lambda_1+\\dots+\\lambda_p}$.</li>\n<li>Combien d'axes garder ? Règle de <b>Kaiser</b> (ACP normée) : les axes dont la valeur propre est $>1$, car ils résument plus qu'une variable de départ. On peut aussi chercher le « coude » du diagramme des valeurs propres.</li>\n<li><b>Premier plan principal</b> : les axes 1 et 2. On y projette les individus pour repérer groupes et tendances.</li>\n<li><b>Cercle des corrélations</b> : la variable $x^j$ y est le point $\\big(r(x^j,c_1)\\,;\\,r(x^j,c_2)\\big)$. Le carré de sa distance au centre vaut $r(x^j,c_1)^2+r(x^j,c_2)^2\\le1$.</li>\n<li>Près du cercle de rayon 1 : variable <b>bien représentée</b>. Près du centre : mal représentée, on ne l'interprète pas.</li>\n<li>Deux variables bien représentées et proches sur le cercle sont corrélées positivement ; opposées, négativement ; à angle droit, peu corrélées.</li>\n<li>Piège : un individu projeté près du centre du plan n'est pas forcément « moyen » ; il peut être loin du plan et donc mal représenté.</li>\n</ul>\n<h3>Formules à retenir</h3>\n<div class=\"formulas\">\n<div><b>Pente</b>$b=\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$</div>\n<div><b>Ordonnée à l'origine</b>$a=\\bar y-b\\,\\bar x$</div>\n<div><b>Corrélation</b>$r=\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$</div>\n<div><b>Détermination</b>$R^2=1-\\dfrac{SCR}{SCT}=r^2$</div>\n<div><b>Centrer-réduire</b>$z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$</div>\n<div><b>Inertie totale (normée)</b>$\\lambda_1+\\dots+\\lambda_p=p$</div>\n<div><b>Part du 1er plan</b>$\\dfrac{\\lambda_1+\\lambda_2}{\\sum_k\\lambda_k}$</div>\n<div><b>Règle de Kaiser</b><span>garder les axes où $\\lambda_k>1$</span></div>\n</div>"
-   }
-  ]
- },
- "niveaux": [
-  "Limpide",
-  "Propriétés",
-  "Formules",
-  "Calculs et pièges"
- ],
- "questions": [
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Dans la droite $\\hat y=a+b\\,x$, comment appelle-t-on $y$ ?",
-   "options": [
-    "la variable à expliquer",
-    "la variable explicative",
-    "le coefficient directeur",
-    "l'ordonnée à l'origine"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "$y$ est la cible, la variable à expliquer ; $x$ est la variable explicative.",
-   "source": "1",
-   "groupe": "Régression"
+  "format": "partiel-pret/pack@1",
+  "titre": "Régression linéaire et ACP — bases",
+  "sous_titre": "Démo : droite des moindres carrés, corrélation, R², ACP normée et lecture des axes. Contenu original écrit pour la démonstration.",
+  "matiere": "Maths",
+  "niveau_etudes": "L2 – L3",
+  "niveau_scolaire": "L2",
+  "etiquette": "Démo · Maths L2–L3",
+  "type_source": "section",
+  "resume": {
+    "sections": [
+      {
+        "id": "r-reg",
+        "nav": "1. Régression",
+        "titre": "1. Régression linéaire simple",
+        "format": "markdown",
+        "contenu": "> On observe $n$ couples $(x_i, y_i)$. On cherche la droite $\\hat y = a + b\\,x$ qui passe « au plus près » des points.\n\n- $y$ est la variable **à expliquer** (la cible) ; $x$ est la variable **explicative**.\n- Le **résidu** du point $i$ est $e_i = y_i - \\hat y_i$ : l'écart *vertical* entre le point et la droite.\n- **Moindres carrés** : on choisit $a$ et $b$ qui rendent la somme $\\sum_i e_i^2$ la plus petite possible.\n- Solution : $b = \\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$ (la **pente**) et $a = \\bar y - b\\,\\bar x$ (l'**ordonnée à l'origine**).\n- Conséquences : la droite passe toujours par le **point moyen** $(\\bar x, \\bar y)$, et la somme des résidus vaut $0$.\n- Prédire : pour une nouvelle valeur $x_0$, on calcule $\\hat y_0 = a + b\\,x_0$.\n- Convention de cette page : variances et covariances avec $\\frac1n$, soit $\\operatorname{var}(x)=\\frac1n\\sum_i(x_i-\\bar x)^2$ et $\\operatorname{cov}(x,y)=\\frac1n\\sum_i(x_i-\\bar x)(y_i-\\bar y)$.\n\n### Exemple fil rouge\n\n| $x_i$ | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| $y_i$ | 1 | 3 | 2 | 4 |\n\nOn trouve $\\bar x = \\bar y = 2{,}5$, $\\operatorname{var}(x) = 1{,}25$ et $\\operatorname{cov}(x,y) = 1$. Donc $b = \\dfrac{1}{1{,}25} = 0{,}8$ et $a = 2{,}5 - 0{,}8 \\times 2{,}5 = 0{,}5$ : la droite est $\\hat y = 0{,}5 + 0{,}8\\,x$.\n\n[[figure:nuage]]",
+        "figures": [
+          {
+            "id": "nuage",
+            "type": "repere",
+            "alt": "Repère : nuage des 4 points (1 ; 1), (2 ; 3), (3 ; 2) et (4 ; 4), droite ŷ = 0,5 + 0,8x qui passe par le point moyen G (2,5 ; 2,5) ; les résidus sont les écarts verticaux, en pointillés, entre chaque point et la droite.",
+            "legende": "Fil rouge : la droite $\\hat y = 0{,}5 + 0{,}8\\,x$, les résidus en pointillés et le point moyen $G$.",
+            "x": [
+              0,
+              5
+            ],
+            "y": [
+              0,
+              5
+            ],
+            "nom_x": "x",
+            "nom_y": "y",
+            "courbes": [
+              {
+                "expression": "0,5 + 0,8x",
+                "nom": "ŷ = 0,5 + 0,8x"
+              }
+            ],
+            "points": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 2.5,
+                "y": 2.5,
+                "nom": "G"
+              }
+            ],
+            "segments": [
+              {
+                "de": [
+                  1,
+                  1
+                ],
+                "a": [
+                  1,
+                  1.3
+                ],
+                "pointille": true
+              },
+              {
+                "de": [
+                  2,
+                  3
+                ],
+                "a": [
+                  2,
+                  2.1
+                ],
+                "pointille": true
+              },
+              {
+                "de": [
+                  3,
+                  2
+                ],
+                "a": [
+                  3,
+                  2.9
+                ],
+                "pointille": true
+              },
+              {
+                "de": [
+                  4,
+                  4
+                ],
+                "a": [
+                  4,
+                  3.7
+                ],
+                "pointille": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "r-qual",
+        "nav": "2. Qualité et pièges",
+        "titre": "2. Qualité de l'ajustement et pièges",
+        "format": "markdown",
+        "contenu": "- Le **coefficient de corrélation** $r = \\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\,\\sigma_y}$ est toujours entre $-1$ et $1$. Il mesure la force et le sens d'une liaison **linéaire**.\n- $|r| = 1$ : points exactement alignés. $r = 0$ : aucune liaison **linéaire** (une liaison courbe reste possible).\n- Lien avec la pente : $b = r\\,\\dfrac{\\sigma_y}{\\sigma_x}$. Donc $b$ et $r$ ont toujours le même signe.\n- Trois sommes de carrés : $SCT = \\sum_i (y_i - \\bar y)^2$ (totale), $SCE = \\sum_i (\\hat y_i - \\bar y)^2$ (expliquée), $SCR = \\sum_i e_i^2$ (résiduelle). On a $SCT = SCE + SCR$, et $SCT = n\\,\\operatorname{var}(y)$.\n- **Coefficient de détermination** : $R^2 = \\dfrac{SCE}{SCT} = 1 - \\dfrac{SCR}{SCT}$, la part de la variation de $y$ expliquée par la droite. En régression simple, $R^2 = r^2$.\n- Changer d'unité (mètres → centimètres) change la pente et la covariance, mais **pas** $r$ ni $R^2$.\n- Fil rouge : $\\sigma_x = \\sigma_y = \\sqrt{1{,}25}$, donc $r = 0{,}8$ et $R^2 = 0{,}64$.\n\n### Pièges classiques\n\n| Piège | Ce qu'il faut retenir |\n|---|---|\n| Corrélation et causalité | Une forte corrélation ne dit pas qui cause quoi (ni s'il y a une cause commune). |\n| $r = 0$ | Pas de liaison *linéaire* : $y = x^2$ sur des $x$ symétriques autour de 0 donne $r = 0$. |\n| Extrapolation | La droite n'est fiable que dans la plage des $x$ observés. |\n| Point atypique | Un seul point extrême peut tirer la droite et changer fortement $r$. |"
+      },
+      {
+        "id": "r-acp",
+        "nav": "3. ACP",
+        "titre": "3. ACP : principe et calcul",
+        "format": "html",
+        "contenu": "<p class=\"lead\">On a $n$ individus décrits par $p$ variables numériques. L'ACP cherche de <b>nouveaux axes</b>, combinaisons des variables, qui résument au mieux la dispersion du nuage de points.</p>\n<ul>\n<li>Tableau de données : $n$ lignes = <b>individus</b>, $p$ colonnes = <b>variables</b>.</li>\n<li><b>Centrer-réduire</b> chaque variable : $z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$ (moyenne 0, écart-type 1). Ainsi aucune variable ne pèse plus que les autres à cause de son unité : c'est l'ACP <b>normée</b>.</li>\n<li>Calculer la <b>matrice des corrélations</b> $R$ : taille $p\\times p$, des 1 sur la diagonale.</li>\n<li>Ses <b>valeurs propres</b> $\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_p\\ge0$ mesurent l'inertie (la variance) portée par chaque axe ; ses <b>vecteurs propres</b> donnent la direction des axes.</li>\n<li><b>Composante principale</b> $c_k$ : coordonnées des individus sur l'axe $k$. Sa variance vaut $\\lambda_k$, et les composantes sont <b>non corrélées</b> entre elles.</li>\n<li>En ACP normée, l'inertie totale vaut $\\lambda_1+\\dots+\\lambda_p=p$ (la somme des 1 de la diagonale de $R$).</li>\n</ul>\n<div class=\"steps\">\n<div><b>1</b><span>Centrer-réduire</span><small>chaque colonne : moyenne 0, écart-type 1</small></div>\n<div><b>2</b><span>Matrice $R$</span><small>corrélations entre variables</small></div>\n<div><b>3</b><span>Éléments propres</span><small>valeurs propres rangées, vecteurs propres</small></div>\n<div><b>4</b><span>Projeter</span><small>composantes $c_1, c_2,\\dots$</small></div>\n</div>\n<h3>Exemple : deux variables</h3>\n<p>Avec deux variables centrées-réduites de corrélation $r$, la matrice $R=\\begin{pmatrix}1&r\\\\r&1\\end{pmatrix}$ a pour valeurs propres $1+r$ et $1-r$. Pour $r=0{,}6$ : $\\lambda_1=1{,}6$ et $\\lambda_2=0{,}4$ ; le premier axe porte $\\frac{1{,}6}{2}=80$ % de l'inertie.</p>"
+      },
+      {
+        "id": "r-lire",
+        "nav": "4. Lire une ACP",
+        "titre": "4. Lire une ACP",
+        "format": "html",
+        "contenu": "<p>Valeurs propres et variables centrées-réduites : voir <a href=\"#r-acp\">3. ACP : principe et calcul</a>.</p>\n<ul>\n<li><b>Part d'inertie</b> de l'axe $k$ : $\\dfrac{\\lambda_k}{\\lambda_1+\\dots+\\lambda_p}$. Celle du premier plan : $\\dfrac{\\lambda_1+\\lambda_2}{\\lambda_1+\\dots+\\lambda_p}$.</li>\n<li>Combien d'axes garder ? Règle de <b>Kaiser</b> (ACP normée) : les axes dont la valeur propre est $>1$, car ils résument plus qu'une variable de départ. On peut aussi chercher le « coude » du diagramme des valeurs propres.</li>\n<li><b>Premier plan principal</b> : les axes 1 et 2. On y projette les individus pour repérer groupes et tendances.</li>\n<li><b>Cercle des corrélations</b> : la variable $x^j$ y est le point $\\big(r(x^j,c_1)\\,;\\,r(x^j,c_2)\\big)$. Le carré de sa distance au centre vaut $r(x^j,c_1)^2+r(x^j,c_2)^2\\le1$.</li>\n<li>Près du cercle de rayon 1 : variable <b>bien représentée</b>. Près du centre : mal représentée, on ne l'interprète pas.</li>\n<li>Deux variables bien représentées et proches sur le cercle sont corrélées positivement ; opposées, négativement ; à angle droit, peu corrélées.</li>\n<li>Piège : un individu projeté près du centre du plan n'est pas forcément « moyen » ; il peut être loin du plan et donc mal représenté.</li>\n</ul>\n<p>[[figure:eboulis]]</p>\n<h3>Formules à retenir</h3>\n<div class=\"formulas\">\n<div><b>Pente</b>$b=\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$</div>\n<div><b>Ordonnée à l'origine</b>$a=\\bar y-b\\,\\bar x$</div>\n<div><b>Corrélation</b>$r=\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$</div>\n<div><b>Détermination</b>$R^2=1-\\dfrac{SCR}{SCT}=r^2$</div>\n<div><b>Centrer-réduire</b>$z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$</div>\n<div><b>Inertie totale (normée)</b>$\\lambda_1+\\dots+\\lambda_p=p$</div>\n<div><b>Part du 1er plan</b>$\\dfrac{\\lambda_1+\\lambda_2}{\\sum_k\\lambda_k}$</div>\n<div><b>Règle de Kaiser</b><span>garder les axes où $\\lambda_k>1$</span></div>\n</div>",
+        "figures": [
+          {
+            "id": "eboulis",
+            "type": "barres",
+            "alt": "Diagramme en barres des valeurs propres d'une ACP normée sur 5 variables : axe 1 : 2,1 ; axe 2 : 1,4 ; axe 3 : 0,8 ; axe 4 : 0,5 ; axe 5 : 0,2. Seuls les axes 1 et 2 dépassent 1 ; le coude est après l'axe 2.",
+            "legende": "Diagramme des valeurs propres (éboulis) : somme $=5$ ; Kaiser garde les axes dont $\\lambda_k>1$.",
+            "titre_y": "Valeur propre",
+            "categories": [
+              {
+                "nom": "Axe 1",
+                "valeur": 2.1
+              },
+              {
+                "nom": "Axe 2",
+                "valeur": 1.4
+              },
+              {
+                "nom": "Axe 3",
+                "valeur": 0.8
+              },
+              {
+                "nom": "Axe 4",
+                "valeur": 0.5
+              },
+              {
+                "nom": "Axe 5",
+                "valeur": 0.2
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "La méthode des moindres carrés rend minimale :",
-   "options": [
-    "la somme des résidus",
-    "le plus grand des résidus",
-    "la somme des carrés des $y_i$",
-    "la somme des carrés des résidus"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "On minimise $\\sum_i e_i^2$. La somme des résidus, elle, vaut toujours 0.",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Le résidu $e_i$ du point $i$ est :",
-   "options": [
-    "$y_i-\\bar y$",
-    "$x_i-\\bar x$",
-    "$y_i-\\hat y_i$",
-    "$\\hat y_i-\\bar y$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "Résidu = valeur observée moins valeur prédite par la droite.",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Le coefficient de corrélation $r$ est toujours compris entre :",
-   "options": [
-    "$-n$ et $n$",
-    "$-1$ et $1$",
-    "$0$ et $1$",
-    "$0$ et $100$"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "$-1\\le r\\le1$ ; le signe donne le sens de la liaison.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Que signifie le sigle ACP ?",
-   "options": [
-    "Analyse en composantes principales",
-    "Analyse des corrélations partielles",
-    "Ajustement par carrés pondérés",
-    "Approximation des classes probables"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "ACP = Analyse en Composantes Principales.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "À quoi sert d'abord une ACP ?",
-   "options": [
-    "prédire une variable cible à partir des autres",
-    "ranger les individus dans des classes connues",
-    "tester l'égalité de deux moyennes",
-    "résumer de nombreuses variables en peu d'axes"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "L'ACP réduit la dimension : quelques axes résument la dispersion du nuage.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Dans le tableau de données d'une ACP, que représente une ligne ?",
-   "options": [
-    "une composante",
-    "une valeur propre",
-    "un individu",
-    "une variable"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "Lignes = individus, colonnes = variables.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Quand le $R^2$ d'une régression simple vaut-il 1 ?",
-   "options": [
-    "quand $x$ et $y$ ont la même moyenne",
-    "quand tous les points sont sur la droite",
-    "quand la pente de la droite vaut 1",
-    "quand l'ordonnée à l'origine est nulle"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "$R^2=1-\\frac{SCR}{SCT}=1$ exige $SCR=0$ : tous les résidus sont nuls.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 0,
-   "multi": false,
-   "enonce": "Dans une ACP, le cercle des corrélations représente :",
-   "options": [
-    "les variables",
-    "les individus",
-    "les résidus",
-    "les valeurs propres"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "Chaque variable y devient un point ; les individus vont sur le plan principal.",
-   "source": "4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 0,
-   "multi": true,
-   "enonce": "Lesquels de ces éléments sont produits par une ACP ?",
-   "options": [
-    "une droite de régression",
-    "un résidu par individu",
-    "des valeurs propres",
-    "des composantes principales",
-    "un cercle des corrélations"
-   ],
-   "reponses": [
-    2,
-    3,
-    4
-   ],
-   "explication": "Valeurs propres, composantes et cercle des corrélations viennent de l'ACP ; droite et résidus viennent de la régression.",
-   "source": "3, 4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "La droite des moindres carrés passe toujours par :",
-   "options": [
-    "l'origine $(0,0)$ du repère",
-    "le premier point du nuage",
-    "le point le plus éloigné",
-    "le point moyen $(\\bar x,\\bar y)$"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "Comme $a=\\bar y-b\\,\\bar x$, on a $\\hat y(\\bar x)=\\bar y$.",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "Que vaut la somme des résidus d'une droite des moindres carrés ?",
-   "options": [
-    "$n$",
-    "$R^2$",
-    "$0$",
-    "$1$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "Les écarts positifs et négatifs se compensent exactement : $\\sum_i e_i=0$.",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "$r=0$ signifie :",
-   "options": [
-    "que les points sont parfaitement alignés",
-    "qu'il n'y a pas de liaison linéaire",
-    "qu'il n'y a aucune liaison possible",
-    "que la pente de la droite vaut 1"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "$r$ ne mesure que la liaison linéaire : une liaison courbe reste possible.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "Le signe de la pente $b$ est :",
-   "options": [
-    "toujours celui de $r$",
-    "toujours l'opposé de celui de $r$",
-    "toujours positif",
-    "sans lien avec celui de $r$"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "$b=r\\,\\frac{\\sigma_y}{\\sigma_x}$ et $\\frac{\\sigma_y}{\\sigma_x}>0$.",
-   "source": "1, 2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": true,
-   "enonce": "On exprime $x$ en centimètres au lieu de mètres. Quelles grandeurs changent ?",
-   "options": [
-    "la covariance $\\operatorname{cov}(x,y)$",
-    "le coefficient $r$",
-    "le coefficient $R^2$",
-    "la pente $b$"
-   ],
-   "reponses": [
-    0,
-    3
-   ],
-   "explication": "$x$ est multiplié par 100 : la covariance aussi, la pente est divisée par 100 ; $r$ et $R^2$ n'ont pas d'unité.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "En régression linéaire simple, $R^2$ est égal à :",
-   "options": [
-    "$\\sqrt{r}$",
-    "$2r$",
-    "$r^2$",
-    "$r$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "En régression simple, le coefficient de détermination est le carré de $r$.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "Pourquoi centrer-réduire les variables avant une ACP ?",
-   "options": [
-    "pour retirer les individus atypiques",
-    "pour qu'aucune unité ne fasse peser une variable",
-    "pour rendre les variables indépendantes",
-    "pour que les valeurs propres soient égales"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "Sans réduction, une variable en grandes unités (des euros face à des milliers d'euros) domine les axes.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "Les composantes principales sont :",
-   "options": [
-    "non corrélées entre elles",
-    "toutes de même variance",
-    "égales aux variables de départ",
-    "toujours à valeurs positives"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "Elles sont non corrélées ; la variance de $c_k$ vaut $\\lambda_k$, qui décroît.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 1,
-   "multi": false,
-   "enonce": "Une forte corrélation entre $x$ et $y$ montre :",
-   "options": [
-    "que $x$ est la cause de $y$",
-    "que $y$ est la cause de $x$",
-    "que la droite vaut pour tout $x$",
-    "une liaison linéaire dans ces données"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "Corrélation n'est pas causalité, et la droite n'est fiable que dans la plage observée.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 1,
-   "multi": true,
-   "enonce": "Sur le cercle des corrélations, quand une variable est-elle bien représentée sur le premier plan ?",
-   "options": [
-    "son point est proche du centre du cercle",
-    "sa moyenne est la plus grande du tableau",
-    "son point est proche du cercle de rayon 1",
-    "$r(x^j,c_1)^2+r(x^j,c_2)^2$ est proche de 1"
-   ],
-   "reponses": [
-    2,
-    3
-   ],
-   "explication": "Distance au centre proche de 1 ⇔ somme des carrés des deux corrélations proche de 1.",
-   "source": "4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "Quelle est la formule de la pente $b$ ?",
-   "options": [
-    "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$",
-    "$\\dfrac{\\operatorname{var}(x)}{\\operatorname{cov}(x,y)}$",
-    "$\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$",
-    "$\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(y)}$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "$b=\\frac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$. Avec $\\sigma_x\\sigma_y$ au dénominateur, c'est $r$.",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "Quelle est la formule de l'ordonnée à l'origine $a$ ?",
-   "options": [
-    "$b\\,\\bar x-\\bar y$",
-    "$\\bar y-b\\,\\bar x$",
-    "$\\bar x-b\\,\\bar y$",
-    "$\\bar y+b\\,\\bar x$"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "La droite passe par $(\\bar x,\\bar y)$ : $\\bar y=a+b\\,\\bar x$.",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "Quelle est la formule de $r$ ?",
-   "options": [
-    "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$",
-    "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x^2}$",
-    "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x+\\sigma_y}$",
-    "$\\dfrac{\\sigma_x\\sigma_y}{\\operatorname{cov}(x,y)}$"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "$r=\\frac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$ ; la version $\\frac{\\operatorname{cov}}{\\sigma_x^2}$ est la pente.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "Le coefficient de détermination s'écrit :",
-   "options": [
-    "$R^2=\\dfrac{SCR}{SCT}$",
-    "$R^2=1-\\dfrac{SCT}{SCR}$",
-    "$R^2=SCT-SCR$",
-    "$R^2=1-\\dfrac{SCR}{SCT}$"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "$R^2=\\frac{SCE}{SCT}=1-\\frac{SCR}{SCT}$ : part de variation expliquée.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "Centrer-réduire la valeur $x_i$ donne :",
-   "options": [
-    "$z_i=\\dfrac{x_i}{\\sigma_x}-\\bar x$",
-    "$z_i=(x_i-\\bar x)\\,\\sigma_x$",
-    "$z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$",
-    "$z_i=\\dfrac{x_i-\\sigma_x}{\\bar x}$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "On retire la moyenne (centrer) puis on divise par l'écart-type (réduire).",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "La pente peut aussi s'écrire :",
-   "options": [
-    "$b=\\dfrac{r}{\\sigma_x\\,\\sigma_y}$",
-    "$b=r\\,\\dfrac{\\sigma_y}{\\sigma_x}$",
-    "$b=r\\,\\dfrac{\\sigma_x}{\\sigma_y}$",
-    "$b=r\\,\\sigma_x\\,\\sigma_y$"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "$b=\\frac{\\operatorname{cov}}{\\sigma_x^2}=\\frac{r\\,\\sigma_x\\sigma_y}{\\sigma_x^2}=r\\,\\frac{\\sigma_y}{\\sigma_x}$.",
-   "source": "1, 2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "En ACP normée sur $p$ variables, la somme des valeurs propres vaut :",
-   "options": [
-    "$p$",
-    "$1$",
-    "$n$",
-    "$p^2$"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "C'est la trace de $R$ : $p$ fois le 1 de la diagonale.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "La part d'inertie portée par le premier axe vaut :",
-   "options": [
-    "$\\dfrac{\\lambda_p}{\\lambda_1+\\dots+\\lambda_p}$",
-    "$\\dfrac{\\lambda_1+\\dots+\\lambda_p}{\\lambda_1}$",
-    "$\\dfrac{\\lambda_1}{\\lambda_2}$",
-    "$\\dfrac{\\lambda_1}{\\lambda_1+\\dots+\\lambda_p}$"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "Inertie de l'axe divisée par l'inertie totale.",
-   "source": "4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 2,
-   "multi": false,
-   "enonce": "Sur le cercle des corrélations, l'abscisse de la variable $x^j$ est :",
-   "options": [
-    "$\\lambda_1\\,\\overline{x^j}$",
-    "$r(x^j,c_2)$",
-    "$r(x^j,c_1)$",
-    "$\\operatorname{cov}(x^j,c_1)$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "Abscisse : corrélation avec $c_1$ ; ordonnée : corrélation avec $c_2$.",
-   "source": "4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 2,
-   "multi": true,
-   "enonce": "Quelles expressions sont égales à $SCT=\\sum_i(y_i-\\bar y)^2$ ?",
-   "options": [
-    "$n\\,\\bar y^2$",
-    "$SCE+SCR$",
-    "$n\\,\\operatorname{var}(y)$",
-    "$SCE-SCR$"
-   ],
-   "reponses": [
-    1,
-    2
-   ],
-   "explication": "$SCT=SCE+SCR$, et $\\operatorname{var}(y)=\\frac1n SCT$ avec la convention en $\\frac1n$.",
-   "source": "1, 2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut la pente $b$ ?",
-   "options": [
-    "$2{,}2$",
-    "$0{,}6$",
-    "$1{,}2$",
-    "$0{,}77$"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "$\\bar x=3$, $\\bar y=4$, $\\operatorname{var}(x)=2$, $\\operatorname{cov}(x,y)=1{,}2$, donc $b=\\frac{1{,}2}{2}=0{,}6$. ($1{,}2$ est la covariance.)",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut l'ordonnée à l'origine $a$ ?",
-   "options": [
-    "$2{,}2$",
-    "$4$",
-    "$1{,}8$",
-    "$3{,}4$"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "$a=\\bar y-b\\,\\bar x=4-0{,}6\\times3=2{,}2$. ($1{,}8=b\\,\\bar x$, à retrancher.)",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, quelle valeur la droite prédit-elle pour $x=6$ ?",
-   "options": [
-    "$5{,}2$",
-    "$6$",
-    "$9{,}4$",
-    "$5{,}8$"
-   ],
-   "reponses": [
-    3
-   ],
-   "explication": "$\\hat y=2{,}2+0{,}6\\times6=5{,}8$. ($9{,}4$ vient de la covariance prise pour pente.) Attention : $x=6$ sort de la plage observée.",
-   "source": "1, 2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut le résidu du point $(2\\,;4)$ ?",
-   "options": [
-    "$3{,}4$",
-    "$0$",
-    "$0{,}6$",
-    "$-0{,}6$"
-   ],
-   "reponses": [
-    2
-   ],
-   "explication": "$\\hat y=2{,}2+0{,}6\\times2=3{,}4$ et $e=4-3{,}4=0{,}6$ (observé moins prédit).",
-   "source": "1",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut $R^2$ ?",
-   "options": [
-    "$0{,}4$",
-    "$0{,}6$",
-    "$0{,}77$",
-    "$0{,}36$"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "$SCT=6$ et $SCR=2{,}4$, donc $R^2=1-\\frac{2{,}4}{6}=0{,}6$ ; on retrouve $r^2$ avec $r\\approx0{,}77$.",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "$\\operatorname{cov}(x,y)=-4$, $\\sigma_x=2$, $\\sigma_y=4$. Que vaut $r$ ?",
-   "options": [
-    "$-0{,}5$",
-    "$0{,}5$",
-    "$-1$",
-    "$-2$"
-   ],
-   "reponses": [
-    0
-   ],
-   "explication": "$r=\\frac{-4}{2\\times4}=-0{,}5$. ($-1=\\frac{-4}{2^2}$ est la pente.)",
-   "source": "2",
-   "groupe": "Régression"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "ACP normée sur 5 variables, valeurs propres $2{,}1$ ; $1{,}4$ ; $0{,}8$ ; $0{,}5$ ; $0{,}2$. Quelle part d'inertie le premier plan porte-t-il ?",
-   "options": [
-    "42 %",
-    "60 %",
-    "35 %",
-    "70 %"
-   ],
-   "reponses": [
-    "70 %"
-   ],
-   "explication": "$\\frac{2{,}1+1{,}4}{5}=0{,}7$. ($42$ % ne compte que l'axe 1.)",
-   "source": "3, 4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Avec les mêmes valeurs propres ($2{,}1$ ; $1{,}4$ ; $0{,}8$ ; $0{,}5$ ; $0{,}2$), combien d'axes la règle de Kaiser garde-t-elle ?",
-   "options": [
-    "1",
-    "5",
-    "2",
-    "3"
-   ],
-   "reponses": [
-    "2"
-   ],
-   "explication": "Kaiser garde $\\lambda>1$ : seuls $2{,}1$ et $1{,}4$ dépassent 1.",
-   "source": "4",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 3,
-   "multi": false,
-   "enonce": "Deux variables centrées-réduites ont une corrélation $r=0{,}8$. Quelles sont les valeurs propres de leur matrice des corrélations ?",
-   "options": [
-    "$1{,}6$ et $0{,}4$",
-    "$1{,}8$ et $0{,}2$",
-    "$1$ et $1$",
-    "$0{,}8$ et $0{,}2$"
-   ],
-   "reponses": [
-    1
-   ],
-   "explication": "Valeurs propres $1+r$ et $1-r$ ; leur somme vaut bien $p=2$.",
-   "source": "3",
-   "groupe": "ACP"
-  },
-  {
-   "niveau": 3,
-   "multi": true,
-   "enonce": "On prend $x=(-2,-1,0,1,2)$ et $y=x^2$. Quelles affirmations sont vraies ?",
-   "options": [
-    "$r=0$",
-    "$y$ est entièrement déterminé par $x$",
-    "$x$ et $y$ sont sans aucun lien",
-    "la droite des moindres carrés a pour pente $1$"
-   ],
-   "reponses": [
-    0,
-    1
-   ],
-   "explication": "$\\operatorname{cov}(x,y)=\\frac15\\sum_i x_i^3=0$ donc $r=0$ et la pente est nulle, alors que $y=x^2$ : liaison courbe, pas linéaire.",
-   "source": "2",
-   "groupe": "Régression"
+  "niveaux": [
+    "Limpide",
+    "Propriétés",
+    "Formules",
+    "Calculs et pièges"
+  ],
+  "questions": [
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Dans la droite $\\hat y=a+b\\,x$, comment appelle-t-on $y$ ?",
+      "options": [
+        "la variable à expliquer",
+        "la variable explicative",
+        "le coefficient directeur",
+        "l'ordonnée à l'origine"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "$y$ est la cible, la variable à expliquer ; $x$ est la variable explicative.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "La méthode des moindres carrés rend minimale :",
+      "options": [
+        "la somme des résidus",
+        "le plus grand des résidus",
+        "la somme des carrés des $y_i$",
+        "la somme des carrés des résidus"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "On minimise $\\sum_i e_i^2$. La somme des résidus, elle, vaut toujours 0.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Le résidu $e_i$ du point $i$ est :",
+      "options": [
+        "$y_i-\\bar y$",
+        "$x_i-\\bar x$",
+        "$y_i-\\hat y_i$",
+        "$\\hat y_i-\\bar y$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "Résidu = valeur observée moins valeur prédite par la droite.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Le coefficient de corrélation $r$ est toujours compris entre :",
+      "options": [
+        "$-n$ et $n$",
+        "$-1$ et $1$",
+        "$0$ et $1$",
+        "$0$ et $100$"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "$-1\\le r\\le1$ ; le signe donne le sens de la liaison.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Que signifie le sigle ACP ?",
+      "options": [
+        "Analyse en composantes principales",
+        "Analyse des corrélations partielles",
+        "Ajustement par carrés pondérés",
+        "Approximation des classes probables"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "ACP = Analyse en Composantes Principales.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "À quoi sert d'abord une ACP ?",
+      "options": [
+        "prédire une variable cible à partir des autres",
+        "ranger les individus dans des classes connues",
+        "tester l'égalité de deux moyennes",
+        "résumer de nombreuses variables en peu d'axes"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "L'ACP réduit la dimension : quelques axes résument la dispersion du nuage.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Dans le tableau de données d'une ACP, que représente une ligne ?",
+      "options": [
+        "une composante",
+        "une valeur propre",
+        "un individu",
+        "une variable"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "Lignes = individus, colonnes = variables.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Quand le $R^2$ d'une régression simple vaut-il 1 ?",
+      "options": [
+        "quand $x$ et $y$ ont la même moyenne",
+        "quand tous les points sont sur la droite",
+        "quand la pente de la droite vaut 1",
+        "quand l'ordonnée à l'origine est nulle"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "$R^2=1-\\frac{SCR}{SCT}=1$ exige $SCR=0$ : tous les résidus sont nuls.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 0,
+      "multi": false,
+      "enonce": "Dans une ACP, le cercle des corrélations représente :",
+      "options": [
+        "les variables",
+        "les individus",
+        "les résidus",
+        "les valeurs propres"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "Chaque variable y devient un point ; les individus vont sur le plan principal.",
+      "source": "4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 0,
+      "multi": true,
+      "enonce": "Lesquels de ces éléments sont produits par une ACP ?",
+      "options": [
+        "une droite de régression",
+        "un résidu par individu",
+        "des valeurs propres",
+        "des composantes principales",
+        "un cercle des corrélations"
+      ],
+      "reponses": [
+        2,
+        3,
+        4
+      ],
+      "explication": "Valeurs propres, composantes et cercle des corrélations viennent de l'ACP ; droite et résidus viennent de la régression.",
+      "source": "3, 4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "La droite des moindres carrés passe toujours par :",
+      "options": [
+        "l'origine $(0,0)$ du repère",
+        "le premier point du nuage",
+        "le point le plus éloigné",
+        "le point moyen $(\\bar x,\\bar y)$"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "Comme $a=\\bar y-b\\,\\bar x$, on a $\\hat y(\\bar x)=\\bar y$.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "Que vaut la somme des résidus d'une droite des moindres carrés ?",
+      "options": [
+        "$n$",
+        "$R^2$",
+        "$0$",
+        "$1$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "Les écarts positifs et négatifs se compensent exactement : $\\sum_i e_i=0$.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "$r=0$ signifie :",
+      "options": [
+        "que les points sont parfaitement alignés",
+        "qu'il n'y a pas de liaison linéaire",
+        "qu'il n'y a aucune liaison possible",
+        "que la pente de la droite vaut 1"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "$r$ ne mesure que la liaison linéaire : une liaison courbe reste possible.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "Le signe de la pente $b$ est :",
+      "options": [
+        "toujours celui de $r$",
+        "toujours l'opposé de celui de $r$",
+        "toujours positif",
+        "sans lien avec celui de $r$"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "$b=r\\,\\frac{\\sigma_y}{\\sigma_x}$ et $\\frac{\\sigma_y}{\\sigma_x}>0$.",
+      "source": "1, 2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": true,
+      "enonce": "On exprime $x$ en centimètres au lieu de mètres. Quelles grandeurs changent ?",
+      "options": [
+        "la covariance $\\operatorname{cov}(x,y)$",
+        "le coefficient $r$",
+        "le coefficient $R^2$",
+        "la pente $b$"
+      ],
+      "reponses": [
+        0,
+        3
+      ],
+      "explication": "$x$ est multiplié par 100 : la covariance aussi, la pente est divisée par 100 ; $r$ et $R^2$ n'ont pas d'unité.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "En régression linéaire simple, $R^2$ est égal à :",
+      "options": [
+        "$\\sqrt{r}$",
+        "$2r$",
+        "$r^2$",
+        "$r$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "En régression simple, le coefficient de détermination est le carré de $r$.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "Pourquoi centrer-réduire les variables avant une ACP ?",
+      "options": [
+        "pour retirer les individus atypiques",
+        "pour qu'aucune unité ne fasse peser une variable",
+        "pour rendre les variables indépendantes",
+        "pour que les valeurs propres soient égales"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "Sans réduction, une variable en grandes unités (des euros face à des milliers d'euros) domine les axes.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "Les composantes principales sont :",
+      "options": [
+        "non corrélées entre elles",
+        "toutes de même variance",
+        "égales aux variables de départ",
+        "toujours à valeurs positives"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "Elles sont non corrélées ; la variance de $c_k$ vaut $\\lambda_k$, qui décroît.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 1,
+      "multi": false,
+      "enonce": "Une forte corrélation entre $x$ et $y$ montre :",
+      "options": [
+        "que $x$ est la cause de $y$",
+        "que $y$ est la cause de $x$",
+        "que la droite vaut pour tout $x$",
+        "une liaison linéaire dans ces données"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "Corrélation n'est pas causalité, et la droite n'est fiable que dans la plage observée.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 1,
+      "multi": true,
+      "enonce": "Sur le cercle des corrélations, quand une variable est-elle bien représentée sur le premier plan ?",
+      "options": [
+        "son point est proche du centre du cercle",
+        "sa moyenne est la plus grande du tableau",
+        "son point est proche du cercle de rayon 1",
+        "$r(x^j,c_1)^2+r(x^j,c_2)^2$ est proche de 1"
+      ],
+      "reponses": [
+        2,
+        3
+      ],
+      "explication": "Distance au centre proche de 1 ⇔ somme des carrés des deux corrélations proche de 1.",
+      "source": "4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "Quelle est la formule de la pente $b$ ?",
+      "options": [
+        "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$",
+        "$\\dfrac{\\operatorname{var}(x)}{\\operatorname{cov}(x,y)}$",
+        "$\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$",
+        "$\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(y)}$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "$b=\\frac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$. Avec $\\sigma_x\\sigma_y$ au dénominateur, c'est $r$.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "Quelle est la formule de l'ordonnée à l'origine $a$ ?",
+      "options": [
+        "$b\\,\\bar x-\\bar y$",
+        "$\\bar y-b\\,\\bar x$",
+        "$\\bar x-b\\,\\bar y$",
+        "$\\bar y+b\\,\\bar x$"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "La droite passe par $(\\bar x,\\bar y)$ : $\\bar y=a+b\\,\\bar x$.",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "Quelle est la formule de $r$ ?",
+      "options": [
+        "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$",
+        "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x^2}$",
+        "$\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x+\\sigma_y}$",
+        "$\\dfrac{\\sigma_x\\sigma_y}{\\operatorname{cov}(x,y)}$"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "$r=\\frac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$ ; la version $\\frac{\\operatorname{cov}}{\\sigma_x^2}$ est la pente.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "Le coefficient de détermination s'écrit :",
+      "options": [
+        "$R^2=\\dfrac{SCR}{SCT}$",
+        "$R^2=1-\\dfrac{SCT}{SCR}$",
+        "$R^2=SCT-SCR$",
+        "$R^2=1-\\dfrac{SCR}{SCT}$"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "$R^2=\\frac{SCE}{SCT}=1-\\frac{SCR}{SCT}$ : part de variation expliquée.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "Centrer-réduire la valeur $x_i$ donne :",
+      "options": [
+        "$z_i=\\dfrac{x_i}{\\sigma_x}-\\bar x$",
+        "$z_i=(x_i-\\bar x)\\,\\sigma_x$",
+        "$z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$",
+        "$z_i=\\dfrac{x_i-\\sigma_x}{\\bar x}$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "On retire la moyenne (centrer) puis on divise par l'écart-type (réduire).",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "La pente peut aussi s'écrire :",
+      "options": [
+        "$b=\\dfrac{r}{\\sigma_x\\,\\sigma_y}$",
+        "$b=r\\,\\dfrac{\\sigma_y}{\\sigma_x}$",
+        "$b=r\\,\\dfrac{\\sigma_x}{\\sigma_y}$",
+        "$b=r\\,\\sigma_x\\,\\sigma_y$"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "$b=\\frac{\\operatorname{cov}}{\\sigma_x^2}=\\frac{r\\,\\sigma_x\\sigma_y}{\\sigma_x^2}=r\\,\\frac{\\sigma_y}{\\sigma_x}$.",
+      "source": "1, 2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "En ACP normée sur $p$ variables, la somme des valeurs propres vaut :",
+      "options": [
+        "$p$",
+        "$1$",
+        "$n$",
+        "$p^2$"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "C'est la trace de $R$ : $p$ fois le 1 de la diagonale.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "La part d'inertie portée par le premier axe vaut :",
+      "options": [
+        "$\\dfrac{\\lambda_p}{\\lambda_1+\\dots+\\lambda_p}$",
+        "$\\dfrac{\\lambda_1+\\dots+\\lambda_p}{\\lambda_1}$",
+        "$\\dfrac{\\lambda_1}{\\lambda_2}$",
+        "$\\dfrac{\\lambda_1}{\\lambda_1+\\dots+\\lambda_p}$"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "Inertie de l'axe divisée par l'inertie totale.",
+      "source": "4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 2,
+      "multi": false,
+      "enonce": "Sur le cercle des corrélations, l'abscisse de la variable $x^j$ est :",
+      "options": [
+        "$\\lambda_1\\,\\overline{x^j}$",
+        "$r(x^j,c_2)$",
+        "$r(x^j,c_1)$",
+        "$\\operatorname{cov}(x^j,c_1)$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "Abscisse : corrélation avec $c_1$ ; ordonnée : corrélation avec $c_2$.",
+      "source": "4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 2,
+      "multi": true,
+      "enonce": "Quelles expressions sont égales à $SCT=\\sum_i(y_i-\\bar y)^2$ ?",
+      "options": [
+        "$n\\,\\bar y^2$",
+        "$SCE+SCR$",
+        "$n\\,\\operatorname{var}(y)$",
+        "$SCE-SCR$"
+      ],
+      "reponses": [
+        1,
+        2
+      ],
+      "explication": "$SCT=SCE+SCR$, et $\\operatorname{var}(y)=\\frac1n SCT$ avec la convention en $\\frac1n$.",
+      "source": "1, 2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut la pente $b$ ?",
+      "options": [
+        "$2{,}2$",
+        "$0{,}6$",
+        "$1{,}2$",
+        "$0{,}77$"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "$\\bar x=3$, $\\bar y=4$, $\\operatorname{var}(x)=2$, $\\operatorname{cov}(x,y)=1{,}2$, donc $b=\\frac{1{,}2}{2}=0{,}6$. ($1{,}2$ est la covariance.)",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut l'ordonnée à l'origine $a$ ?",
+      "options": [
+        "$2{,}2$",
+        "$4$",
+        "$1{,}8$",
+        "$3{,}4$"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "$a=\\bar y-b\\,\\bar x=4-0{,}6\\times3=2{,}2$. ($1{,}8=b\\,\\bar x$, à retrancher.)",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, quelle valeur la droite prédit-elle pour $x=6$ ?",
+      "options": [
+        "$5{,}2$",
+        "$6$",
+        "$9{,}4$",
+        "$5{,}8$"
+      ],
+      "reponses": [
+        3
+      ],
+      "explication": "$\\hat y=2{,}2+0{,}6\\times6=5{,}8$. ($9{,}4$ vient de la covariance prise pour pente.) Attention : $x=6$ sort de la plage observée.",
+      "source": "1, 2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut le résidu du point $(2\\,;4)$ ?",
+      "figure": {
+        "type": "repere",
+        "alt": "Nuage des 5 points (1 ; 2), (2 ; 4), (3 ; 5), (4 ; 4) et (5 ; 5) ; le point M est le point (2 ; 4).",
+        "x": [
+          0,
+          6
+        ],
+        "y": [
+          0,
+          6
+        ],
+        "nom_x": "x",
+        "nom_y": "y",
+        "points": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "nom": "M"
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 5
+          }
+        ]
+      },
+      "options": [
+        "$3{,}4$",
+        "$0$",
+        "$0{,}6$",
+        "$-0{,}6$"
+      ],
+      "reponses": [
+        2
+      ],
+      "explication": "$\\hat y=2{,}2+0{,}6\\times2=3{,}4$ et $e=4-3{,}4=0{,}6$ (observé moins prédit).",
+      "source": "1",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Avec les données $x=(1,2,3,4,5)$ et $y=(2,4,5,4,5)$, que vaut $R^2$ ?",
+      "options": [
+        "$0{,}4$",
+        "$0{,}6$",
+        "$0{,}77$",
+        "$0{,}36$"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "$SCT=6$ et $SCR=2{,}4$, donc $R^2=1-\\frac{2{,}4}{6}=0{,}6$ ; on retrouve $r^2$ avec $r\\approx0{,}77$.",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "$\\operatorname{cov}(x,y)=-4$, $\\sigma_x=2$, $\\sigma_y=4$. Que vaut $r$ ?",
+      "options": [
+        "$-0{,}5$",
+        "$0{,}5$",
+        "$-1$",
+        "$-2$"
+      ],
+      "reponses": [
+        0
+      ],
+      "explication": "$r=\\frac{-4}{2\\times4}=-0{,}5$. ($-1=\\frac{-4}{2^2}$ est la pente.)",
+      "source": "2",
+      "groupe": "Régression"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "ACP normée sur 5 variables, valeurs propres $2{,}1$ ; $1{,}4$ ; $0{,}8$ ; $0{,}5$ ; $0{,}2$. Quelle part d'inertie le premier plan porte-t-il ?",
+      "options": [
+        "42 %",
+        "60 %",
+        "35 %",
+        "70 %"
+      ],
+      "reponses": [
+        "70 %"
+      ],
+      "explication": "$\\frac{2{,}1+1{,}4}{5}=0{,}7$. ($42$ % ne compte que l'axe 1.)",
+      "source": "3, 4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Avec les mêmes valeurs propres ($2{,}1$ ; $1{,}4$ ; $0{,}8$ ; $0{,}5$ ; $0{,}2$), combien d'axes la règle de Kaiser garde-t-elle ?",
+      "options": [
+        "1",
+        "5",
+        "2",
+        "3"
+      ],
+      "reponses": [
+        "2"
+      ],
+      "explication": "Kaiser garde $\\lambda>1$ : seuls $2{,}1$ et $1{,}4$ dépassent 1.",
+      "source": "4",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 3,
+      "multi": false,
+      "enonce": "Deux variables centrées-réduites ont une corrélation $r=0{,}8$. Quelles sont les valeurs propres de leur matrice des corrélations ?",
+      "options": [
+        "$1{,}6$ et $0{,}4$",
+        "$1{,}8$ et $0{,}2$",
+        "$1$ et $1$",
+        "$0{,}8$ et $0{,}2$"
+      ],
+      "reponses": [
+        1
+      ],
+      "explication": "Valeurs propres $1+r$ et $1-r$ ; leur somme vaut bien $p=2$.",
+      "source": "3",
+      "groupe": "ACP"
+    },
+    {
+      "niveau": 3,
+      "multi": true,
+      "enonce": "On prend $x=(-2,-1,0,1,2)$ et $y=x^2$. Quelles affirmations sont vraies ?",
+      "options": [
+        "$r=0$",
+        "$y$ est entièrement déterminé par $x$",
+        "$x$ et $y$ sont sans aucun lien",
+        "la droite des moindres carrés a pour pente $1$"
+      ],
+      "reponses": [
+        0,
+        1
+      ],
+      "explication": "$\\operatorname{cov}(x,y)=\\frac15\\sum_i x_i^3=0$ donc $r=0$ et la pente est nulle, alors que $y=x^2$ : liaison courbe, pas linéaire.",
+      "source": "2",
+      "groupe": "Régression"
+    }
+  ],
+  "meta": {
+    "client": "",
+    "date": "2026-12-21",
+    "version": "1.0",
+    "auteur": "Partiel Prêt",
+    "document_source": "Régression linéaire et ACP — bases (fiche de démonstration)",
+    "licence": "contenu original, démonstration"
   }
- ],
- "meta": {
-  "client": "",
-  "date": "2026-12-21",
-  "version": "1.0",
-  "auteur": "Partiel Prêt",
-  "document_source": "Régression linéaire et ACP — bases (fiche de démonstration)",
-  "licence": "contenu original, démonstration"
- }
 }

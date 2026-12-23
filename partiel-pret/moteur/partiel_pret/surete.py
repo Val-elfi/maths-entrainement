@@ -15,6 +15,10 @@ Exception unique : `nettoyer(s, liens=True)` (contenu des sections HTML du résu
 `<a href="…">` quand `href` est un chemin relatif simple (`lien_permis` : caractères [A-Za-z0-9._/#-],
 ni schéma, ni « // », ni « / » au début), href seul (aucun autre attribut, pas même class).
 
+Figures (1.6) : elles ne passent PAS par ici. Le pack ne fournit que des nombres et des textes courts ; le SVG est
+écrit par figures.py (balises et attributs fixes : figures.BALISES_SVG / ATTRIBUTS_SVG), chaque texte du pack y
+entre par `echapper` (la légende par `nettoyer`). BALISES n'est donc pas élargie : `<svg>` venu du pack reste jeté.
+
 `analyser(s)` fait le même travail que `nettoyer` et renvoie en plus la liste des problèmes (messages en
 français) : c'est ce que lit le validateur. Validateur et générateur partagent donc exactement le même code.
 """
