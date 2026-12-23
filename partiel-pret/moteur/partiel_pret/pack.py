@@ -41,19 +41,37 @@ FORMATS_SECTION = ("html", "markdown")
 
 CHAMPS_QUESTION = {
     "id": str, "niveau": int, "multi": bool, "enonce": str, "options": list,
-    "reponses": list, "explication": str, "source": (str, int),
+    "reponses": list, "explication": str, "source": (str, int), "groupe": str,
 }
 OBLIGATOIRES_QUESTION = ("niveau", "multi", "enonce", "options", "reponses", "explication", "source")
 
 CHAMPS_META = {
     "client": str, "date": str, "version": str, "document_source": str,
     "nb_pages": int, "auteur": str, "licence": str, "bareme_multi": str, "libelle_source": str,
+    "libelle_examen": str,
 }
 OBLIGATOIRES_META = ("date", "version")
 
 # Notation des questions ☘ (plusieurs bonnes réponses), dans le score du QCM et au partiel blanc.
 # « partiel » : k bonnes options et f fausses → +1/k par bonne case cochée, −1/f par fausse case cochée,
 # plancher 0 (tout cocher rapporte 0). « tout_ou_rien » : 1 point seulement si exactement les bonnes cases.
+# Groupe facultatif d'une question (ex. chapitre) : libellé court. Quand des groupes existent, le partiel blanc
+# tire d'abord par groupe puis, dans chaque groupe, par niveau ; le résultat donne le score par groupe.
+GROUPE_MAX = 40
+GROUPE_SANS = "Autres questions"  # groupe des questions sans « groupe » quand d'autres en ont un
+LIBELLE_EXAMEN_MAX = 40
+
+# Nom de l'épreuve chronométrée (onglet, titres, annonces). Collège et lycée : « Entraînement chronométré » ;
+# supérieur ou niveau non précisé : « Partiel blanc » ; meta.libelle_examen force un libellé.
+# Chaque entrée : nom (onglet, titre), min (dans une phrase), resultat, nouveau, commence.
+EXAMENS = {
+    "partiel": {"nom": "Partiel blanc", "min": "partiel blanc", "resultat": "Résultat du partiel blanc",
+                "nouveau": "Nouveau partiel blanc", "commence": "Partiel blanc commencé"},
+    "entrainement": {"nom": "Entraînement chronométré", "min": "entraînement chronométré",
+                     "resultat": "Résultat de l’entraînement chronométré",
+                     "nouveau": "Nouvel entraînement chronométré", "commence": "Entraînement chronométré commencé"},
+}
+
 BAREMES = ("partiel", "tout_ou_rien")
 BAREME_DEFAUT = "partiel"
 
@@ -84,10 +102,47 @@ def libelle_source(pack: dict[str, Any]) -> str:
     return TYPES_SOURCE.get(type_source, TYPES_SOURCE["page"])
 
 
+def libelles_examen(pack: dict[str, Any]) -> dict[str, str]:
+    """Textes bruts (à échapper) qui nomment l'épreuve chronométrée selon le public du pack."""
+    propre = pack.get("meta", {}).get("libelle_examen")
+    if isinstance(propre, str) and propre.strip():
+        nom = " ".join(propre.split())
+        return {"nom": nom, "min": nom, "resultat": f"Résultat : {nom}", "nouveau": f"Recommencer : {nom}",
+                "commence": f"Épreuve commencée ({nom})"}
+    scolaire = pack.get("niveau_scolaire") in NIVEAUX_SCOLAIRES and not superieur(pack)
+    return dict(EXAMENS["entrainement" if scolaire else "partiel"])
+
+
+def groupes(pack: dict[str, Any]) -> list[str]:
+    """Noms des groupes dans l'ordre de leur première apparition (espaces réduits) ; [] si aucun.
+
+    Si certaines questions seulement ont un groupe, les autres forment GROUPE_SANS (en dernier)."""
+    noms: list[str] = []
+    sans = False
+    for q in pack["questions"]:
+        g = groupe(q)
+        if g is None:
+            sans = True
+        elif g not in noms:
+            noms.append(g)
+    if noms and sans and GROUPE_SANS not in noms:
+        noms.append(GROUPE_SANS)
+    return noms
+
+
+def groupe(q: dict[str, Any]) -> str | None:
+    """Groupe d'une question, espaces réduits ; None si absent ou vide."""
+    g = q.get("groupe")
+    if isinstance(g, str) and g.strip():
+        return " ".join(g.split())
+    return None
+
+
 # Nature d'un champ affiché : « libelle » (texte simple, échappé), « html » (liste blanche, surete.py),
-# « markdown » (converti par markdown.py, qui échappe tout).
-LIBELLE, HTML, MARKDOWN = "libelle", "html", "markdown"
-META_AFFICHES = ("document_source", "client", "version", "date", "libelle_source")
+# « markdown » (converti par markdown.py, qui échappe tout) ; « html_liens » : comme « html », plus <a href>
+# vers un chemin relatif simple (contenu des sections du résumé seulement, surete.lien_permis).
+LIBELLE, HTML, MARKDOWN, HTML_LIENS = "libelle", "html", "markdown", "html_liens"
+META_AFFICHES = ("document_source", "client", "version", "date", "libelle_source", "libelle_examen")
 
 
 def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]:
@@ -111,7 +166,7 @@ def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]
         yield ou, "titre", s["titre"], HTML
         if "nav" in s:
             yield ou, "nav", s["nav"], HTML
-        yield ou, "contenu", s["contenu"], MARKDOWN if s.get("format") == "markdown" else HTML
+        yield ou, "contenu", s["contenu"], MARKDOWN if s.get("format") == "markdown" else HTML_LIENS
     for i, q in enumerate(pack["questions"]):
         ou = f"question {i + 1}"
         yield ou, "énoncé", q["enonce"], HTML
@@ -119,6 +174,8 @@ def champs_affiches(pack: dict[str, Any]) -> Iterator[tuple[str, str, str, str]]
             yield ou, f"option {k + 1}", o, HTML
         yield ou, "explication", q["explication"], HTML
         yield ou, "source", str(q["source"]), LIBELLE
+        if isinstance(q.get("groupe"), str):
+            yield ou, "groupe", q["groupe"], LIBELLE
 
 
 class PackIllisible(Exception):

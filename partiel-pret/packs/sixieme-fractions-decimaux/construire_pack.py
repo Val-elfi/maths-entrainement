@@ -168,7 +168,8 @@ Q("o0-02", 0, "op", r"Calcule $5 - 0{,}4$.",
 Q("o0-03", 0, "mul", r"Combien fait $0{,}5 \times 8$ ?",
   "4", ["40", "0,4", "8,5"],
   r"0,5, c'est une demie : $0{,}5 \times 8$, c'est la moitié de 8, donc 4. "
-  "40 calcule 5 × 8 et oublie la virgule. 0,4 place mal la virgule : 5 × 8 = 40, puis un chiffre après la virgule donne 4,0 = 4. "
+  "40 calcule 5 × 8 et oublie la virgule. 0,4 met deux chiffres après la virgule (0,40) : il n'y en a qu'un en tout, "
+  "celui de 0,5. Donc 5 × 8 = 40 devient 4,0, c'est-à-dire 4. "
   "8,5 colle les deux nombres.")
 Q("o0-04", 0, "x01", r"Multiplier un nombre par 0,1, c'est la même chose que :",
   "le diviser par 10", ["le multiplier par 10", "lui ajouter 0,1", "le diviser par 100"],
@@ -198,7 +199,8 @@ Q("p0-01", 0, "op", "Lina a 5 € d'argent de poche. Elle achète une glace à 2
 Q("p0-02", 0, "pbd", "Une recette pour 4 personnes demande 200 g de farine. Combien faut-il de farine pour 2 personnes ?",
   "100 g", ["400 g", "198 g", "50 g"],
   "2 personnes, c'est la moitié de 4 personnes. Il faut donc la moitié de la farine : 200 ÷ 2 = 100 g. "
-  "400 g double au lieu de partager. 198 g retire 2 g parce qu'il y a 2 personnes de moins : ce n'est pas une recette proportionnelle. "
+  "400 g double au lieu de partager. 198 g retire 2 g parce qu'il y a 2 personnes de moins : "
+  "dans une recette, quand on a deux fois moins de personnes, on prend deux fois moins de chaque ingrédient. "
   "50 g divise par 4 : c'est la farine pour 1 personne.")
 Q("p0-03", 0, "fo", "Un ruban mesure 1 m. On en coupe la moitié. Combien mesure le morceau coupé, en centimètres ?",
   "50 cm", ["0,5 cm", "5 cm", "200 cm"],
@@ -267,7 +269,7 @@ Q("d1-05", 1, "dr", "Quel est l'arrondi de 12,68 au dixième ?",
   "12,7", ["12,6", "13"],
   "Au dixième : un seul chiffre après la virgule. 12,68 est entre 12,6 et 12,7, plus près de 12,7 "
   "(le chiffre suivant, 8, vaut 5 ou plus). "
-  "12,6 coupe le nombre sans regarder le 8 : c'est une troncature, pas un arrondi. 13 est l'arrondi à l'unité.")
+  "12,6 coupe le nombre sans regarder le 8 : couper, ce n'est pas arrondir. 13 est l'arrondi à l'unité.")
 Q("d1-06", 1, "da", r"Combien fait $8 \div 1\,000$ ?",
   "0,008", ["0,08", "8 000", "0,0008"],
   "Diviser par 1 000 : chaque chiffre prend une valeur 1 000 fois plus petite. 8 unités deviennent 8 millièmes : 0,008. "
@@ -276,7 +278,7 @@ Q("d1-06", 1, "da", r"Combien fait $8 \div 1\,000$ ?",
 Q("o1-01", 1, "op", r"Calcule $12{,}5 - 3{,}75$.",
   "8,75", ["9,25", "16,25", "9,75"],
   "On écrit 12,50 − 3,75 en alignant les virgules : 12,50 − 3,75 = 8,75. Vérifie : 8,75 + 3,75 = 12,50. "
-  "9,25 calcule 75 − 50 au lieu de 50 − 75 (on ne retire pas le plus petit chiffre du plus grand). "
+  "9,25 calcule 75 − 50 au lieu de 50 − 75 : on n'a pas le droit d'échanger les nombres, il fallait casser une unité. "
   "16,25 additionne. 9,75 retire les unités (12 − 3 = 9) mais recopie les 75 centièmes.")
 Q("o1-02", 1, "mul", r"Calcule $0{,}3 \times 0{,}2$.",
   "0,06", ["0,6", "0,5", "6"],
@@ -365,9 +367,9 @@ Q("d2-01", 2, "dn", "Quel nombre est égal à 3 unités et 45 millièmes ?",
   "3,045", ["3,45", "3,0045", "3 045"],
   "45 millièmes = 0,045 : le 5 est au rang des millièmes. Donc 3 + 0,045 = 3,045. "
   "3,45, c'est 3 unités et 45 centièmes. 3,0045 met un zéro de trop (45 dix-millièmes). 3 045 oublie la virgule.")
-Q("d2-02", 2, "dc", "Entre quels dixièmes qui se suivent se trouve 5,862 ?",
+Q("d2-02", 2, "dc", "Encadre 5,862 au dixième. Entre quels nombres se trouve-t-il ?",
   "5,8 et 5,9", ["5,9 et 6", "5,86 et 5,87", "5,7 et 5,8"],
-  "5,862 a 8 dixièmes : il est après 5,8 (= 5,800) et avant 5,9 (= 5,900). "
+  "Au dixième : avec un seul chiffre après la virgule. 5,862 a 8 dixièmes : il est après 5,8 (= 5,800) et avant 5,9 (= 5,900). "
   "« 5,9 et 6 » croit que 5,862 > 5,9 parce que 862 > 9. "
   "« 5,86 et 5,87 » sont des centièmes, pas des dixièmes. "
   "« 5,7 et 5,8 » : 5,862 est plus grand que 5,8, il ne peut pas être avant.")
@@ -443,7 +445,7 @@ Q("p2-03", 2, "pct", "Sur 10 tirs au but, Maé marque 7 fois. Quelle part de ses
   "7 % confond « 7 sur 10 » et « 7 sur 100 ». 30 % est la part des tirs manqués. 17 % ajoute 7 et 10.")
 
 # ---------------------------------------------------------------------------
-# NIVEAU 3 — Je résous des problèmes (22)
+# NIVEAU 3 — Problèmes et défis (22)
 # ---------------------------------------------------------------------------
 Q("f3-01", 3, "pbf", r"Une classe compte 28 élèves. Les $\frac{3}{7}$ des élèves mangent à la cantine. Combien d'élèves ne mangent pas à la cantine ?",
   "16 élèves", ["12 élèves", "4 élèves", "25 élèves"],
@@ -471,7 +473,8 @@ Q("f3-05", 3, "fq", "On partage 3 pizzas identiques en parts égales entre 4 ami
   r"3 pizzas partagées en 4 : $3 \div 4 = \frac{3}{4}$ de pizza chacun (sens quotient : le quart de 3). "
   "Il y a plus d'amis que de pizzas : chacun a moins d'une pizza. "
   r"$\frac{4}{3}$ dépasse 1 pizza par ami : impossible. "
-  r"$\frac{1}{4}$ serait la part avec une seule pizza. $\frac{1}{12}$ multiplie 3 par 4 au lieu de diviser.")
+  r"$\frac{1}{4}$ serait la part avec une seule pizza. $\frac{1}{12}$ : si on coupe chaque pizza en 4, il y a 12 parts, "
+  r"mais chaque ami en reçoit 3, et chaque part est un quart de pizza, pas un douzième.")
 Q("f3-06", 3, "fq", r"Sur une demi-droite graduée, le point C a pour abscisse $\frac{11}{4}$. Entre quels nombres entiers qui se suivent se trouve-t-il ?",
   "entre 2 et 3", ["entre 11 et 12", "entre 0 et 1", "entre 3 et 4"],
   r"$\frac{11}{4} = \frac{8}{4} + \frac{3}{4} = 2 + \frac{3}{4} = 2{,}75$ : entre 2 et 3. "
@@ -510,7 +513,7 @@ Q("d3-06", 3, "pbd", "Une pile de 100 feuilles mesure 1,2 cm de haut. Quelle est
 Q("o3-01", 3, "pbm", "Le kilo de pommes coûte 2,40 €. Combien coûtent 1,5 kg de pommes ?",
   "3,60 €", ["3,90 €", "36 €", "4,80 €"],
   r"1,5 kg = 1 kg et un demi-kilo : 2,40 + 1,20 = 3,60 €. (Ou $2{,}4 \times 1{,}5 = 3{,}6$.) Ordre de grandeur : un peu plus de 2 × 1,5 = 3. "
-  "3,90 € additionne 2,40 et 1,5. 36 € ne met qu'un chiffre après la virgule au lieu de deux (24 × 15 = 360, donc 3,60). 4,80 € est le prix de 2 kg.")
+  "3,90 € additionne 2,40 et 1,5. 36 € : 24 × 15 = 360, mais il faut deux chiffres après la virgule (3,60), pas un seul (36,0). 4,80 € est le prix de 2 kg.")
 Q("o3-02", 3, "op", "Mia a 20 €. Elle achète un livre à 7,95 € et un stylo à 2,50 €. Combien lui reste-t-il ?",
   "9,55 €", ["10,45 €", "30,45 €", "12,05 €"],
   "Elle dépense 7,95 + 2,50 = 10,45 €. Il lui reste 20,00 − 10,45 = 9,55 €. "
@@ -595,7 +598,7 @@ SECTIONS = [
 - **Demi-droite graduée** : si l'unité (de 0 à 1) est coupée en 3 parts égales, une graduation vaut $\frac{1}{3}$. Le point à la 5e graduation a pour abscisse $\frac{5}{3}$.
 - $\frac{11}{4} = \frac{8}{4} + \frac{3}{4} = 2 + \frac{3}{4}$ : le point est entre 2 et 3.
 """),
-    ("r-calculs-fractions", "4. Calculer avec des fractions", "4. Ajouter, soustraire, multiplier des fractions", r"""
+    ("r-calculs-fractions", "4. Calculer avec des fractions", "4. Ajouter, soustraire des fractions, multiplier par un entier", r"""
 **Même dénominateur** : on ajoute les numérateurs, on garde le dénominateur.
 
 $$\frac{1}{4} + \frac{2}{4} = \frac{3}{4}$$
@@ -648,6 +651,7 @@ $$2{,}35 = \frac{235}{100} = 2 + \frac{35}{100} = 2 + \frac{3}{10} + \frac{5}{10
 - **Encadrer** 5,862 : à l'unité, 5 < 5,862 < 6 ; au dixième, 5,8 < 5,862 < 5,9.
 - **Intercaler** : entre 4,5 et 4,6, il y a 4,53 (et beaucoup d'autres).
 - **Arrondir** au dixième : on regarde le chiffre juste après (les centièmes). Si c'est 0, 1, 2, 3 ou 4, on garde ; si c'est 5, 6, 7, 8 ou 9, on monte. 12,68 → 12,7.
+- Couper sans regarder le chiffre suivant n'est pas arrondir : 12,68 coupé au dixième donne 12,6, mais l'arrondi est 12,7.
 - $\frac{1}{3} = 0{,}333\ldots$ : arrondi au centième, 0,33.
 - **Demi-droite graduée** : si l'intervalle de 2 à 3 est coupé en 10 parts égales, une graduation vaut 0,1.
 """),
@@ -700,7 +704,7 @@ def construire() -> dict:
         "etiquette": "Maths 6e · Fractions et décimaux",
         "type_source": "programme",
         "resume": {"sections": sections},
-        "niveaux": ["Je reconnais", "Je comprends", "Je calcule", "Je résous des problèmes"],
+        "niveaux": ["Je reconnais", "Je comprends", "Je calcule", "Problèmes et défis"],
         "questions": QUESTIONS,
         "meta": {
             "client": "",

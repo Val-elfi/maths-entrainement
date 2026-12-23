@@ -52,6 +52,7 @@
         "auteur": { "type": "string" },
         "licence": { "type": "string" },
         "libelle_source": { "type": "string", "description": "Libellé devant la source de chaque correction (texte simple), ex. « Maquette : ». Par défaut : « Cours : p. », « Cours : diapo », « Résumé : section » ; pour type_source « programme » : « Programme officiel : » (6e → Tle) ou « Référence : » (niveau_scolaire L1 → M2)." },
+        "libelle_examen": { "type": "string", "maxLength": 40, "description": "Nom de l'épreuve chronométrée (onglet, titres, annonces), texte simple de 40 caractères au plus, ex. « Brevet blanc ». Par défaut : « Entraînement chronométré » pour niveau_scolaire 6e → Tle, « Partiel blanc » sinon (L1 → M2 ou niveau absent)." },
         "bareme_multi": {
           "enum": ["partiel", "tout_ou_rien"],
           "default": "partiel",
@@ -73,7 +74,7 @@
         "contenu": {
           "type": "string",
           "minLength": 1,
-          "description": "HTML (classes utiles : lead, steps, formulas, scroll) ou Markdown simple (##, -, 1., tableaux, >, **gras**)."
+          "description": "HTML (classes utiles : lead, steps, formulas, scroll) ou Markdown simple (##, -, 1., tableaux, >, **gras**). En HTML seulement : liens <a href=\"…\"> vers un chemin relatif simple (lettres, chiffres, . _ / # -, sans « // » ni « / » au début ; ex. ../chapitre-2/chapitre-2.html, #r-3), href seul."
         }
       }
     },
@@ -98,6 +99,10 @@
           }
         },
         "explication": { "type": "string", "minLength": 1 },
+        "groupe": {
+          "type": "string", "minLength": 1, "maxLength": 40,
+          "description": "Facultatif : groupe de la question (texte simple court, ex. « Chapitre 3 · Suites »). Si des groupes existent, le partiel blanc tire d'abord une part par groupe (proportionnelle à sa taille, au moins une question par groupe si le partiel en a assez), puis par niveau dans chaque groupe ; le résultat donne le score par thème et par niveau. Questions sans groupe : groupe « Autres questions ». Ne change pas la clé de progression."
+        },
         "source": {
           "type": ["string", "integer"],
           "description": "Page(s) ou diapo(s) : « 12 », « 12-13 », « 5, 9 ». Avec type_source « programme » : référence libre (« BO 2019, 1re spé, Second degré »)."

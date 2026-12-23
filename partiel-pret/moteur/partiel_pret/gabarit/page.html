@@ -86,6 +86,7 @@ footer{color:var(--mute);font-size:13px}
 footer p{margin:4px 0;max-width:90ch}footer .verif{color:var(--ink);font-weight:600}footer a{color:var(--slate);font-weight:600}
 
 /* Ajouts moteur : partiel blanc, impression, accessibilité (les lignes d'origine ci-dessus restent intactes) */
+#resume section a[href]{color:var(--slate);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
 /* Tout élément focalisé (y compris un conteneur qui défile, que Chromium rend focalisable) : contour de 3 px.
    Options : une formule seule (x_1, racine, \dfrac) débordait de 1 à 5 px de .t (overflow-x:auto), ce qui en
@@ -153,7 +154,7 @@ footer{font-size:10pt;break-before:avoid}
 <span class="tab">{{ETIQUETTE}}</span>
 <h1>{{TITRE}}</h1>
 <p>{{SOUS_TITRE}}</p>
-<nav><a href="#qcm" id="nav-qcm">QCM</a><a href="#revoir" id="nav-revoir" title="Questions dont la date de révision est arrivée">À revoir aujourd’hui</a><a href="#resume" id="nav-resume">Résumé</a><a href="#examen" id="nav-examen">Partiel blanc</a><button type="button" id="imprimer" class="imp">Imprimer / PDF</button></nav>
+<nav><a href="#qcm" id="nav-qcm">QCM</a><a href="#revoir" id="nav-revoir" title="Questions dont la date de révision est arrivée">À revoir aujourd’hui</a><a href="#resume" id="nav-resume">Résumé</a><a href="#examen" id="nav-examen">{{EXAMEN_NOM}}</a><button type="button" id="imprimer" class="imp">Imprimer / PDF</button></nav>
 </div></header>
 
 <main>
@@ -171,8 +172,8 @@ footer{font-size:10pt;break-before:avoid}
 <p class="legend">Clavier : 1 à 6 pour cocher, Entrée pour valider puis passer, flèches pour naviguer.</p>
 <p class="legend" id="bareme">{{BAREME}}</p>
 <details class="aide"><summary>Raccourcis clavier</summary><ul>
-<li><kbd>1</kbd> à <kbd>6</kbd> : cocher / décocher une réponse (QCM et partiel blanc)</li>
-<li><kbd>Entrée</kbd> : valider, puis question suivante (partiel blanc : suivante)</li>
+<li><kbd>1</kbd> à <kbd>6</kbd> : cocher / décocher une réponse (QCM et {{EXAMEN_MIN}})</li>
+<li><kbd>Entrée</kbd> : valider, puis question suivante ({{EXAMEN_MIN}} : suivante)</li>
 <li><kbd>←</kbd> <kbd>→</kbd> : question précédente / suivante</li>
 <li><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd> : passer d'un bouton à l'autre ; <kbd>Espace</kbd> : l'activer</li>
 <li><kbd>Ctrl</kbd>+<kbd>P</kbd> : imprimer résumé, questions et corrigé (ou bouton « Imprimer / PDF »)</li>
@@ -205,11 +206,33 @@ footer{font-size:10pt;break-before:avoid}
 {
 const D={{DONNEES}};
 const Q=D.qs, KEY=D.key, BM=D.bm||'partiel';
+// Nom de l'épreuve chronométrée selon le public (générateur : « Partiel blanc » au supérieur, « Entraînement chronométré » au collège et au lycée, ou meta.libelle_examen), échappé ; groupes facultatifs D.gr.
+const EX=D.ex||{nom:'Partiel blanc',min:'partiel blanc',resultat:'Résultat du partiel blanc',nouveau:'Nouveau partiel blanc',commence:'Partiel blanc commencé'},GR=Array.isArray(D.gr)&&D.gr.length?D.gr:null;
+const gspan=q=>GR?`<span>${GR[q.g]}</span>`:'';
 /*pur:debut*/
 const PP=(()=>{
 const melanger=(a,alea=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(alea()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // n questions prises à tour de rôle dans chaque niveau (tous représentés), puis mélangées.
-const tirer=(niveaux,n,alea=Math.random)=>{const par=new Map();niveaux.forEach((l,i)=>{if(!par.has(l))par.set(l,[]);par.get(l).push(i)});const files=[...par.keys()].sort((a,b)=>a-b).map(l=>melanger(par.get(l),alea));const out=[];const m=Math.min(Math.max(0,Math.floor(n)||0),niveaux.length);while(out.length<m)for(const f of files)if(f.length&&out.length<m)out.push(f.pop());return melanger(out,alea)};
+// Avec des groupes (groupes[i] = groupe de la question i, ex. chapitre) : d'abord une part par groupe (quotas),
+// puis, dans chaque groupe, à tour de rôle par niveau (le niveau le moins tiré dans tout le partiel passe devant).
+const tirer=(niveaux,n,alea=Math.random,groupes)=>{if(Array.isArray(groupes)&&groupes.length===niveaux.length)return tirerGroupes(niveaux,n,alea,groupes);const par=new Map();niveaux.forEach((l,i)=>{if(!par.has(l))par.set(l,[]);par.get(l).push(i)});const files=[...par.keys()].sort((a,b)=>a-b).map(l=>melanger(par.get(l),alea));const out=[];const m=Math.min(Math.max(0,Math.floor(n)||0),niveaux.length);while(out.length<m)for(const f of files)if(f.length&&out.length<m)out.push(f.pop());return melanger(out,alea)};
+// Part de chaque groupe (t = tailles) dans un tirage de m questions, au plus juste : proportionnelle à la taille
+// (plus forts restes, ex aequo départagés au hasard), au moins 1 par groupe si m ≥ nombre de groupes, jamais plus
+// que la taille ; si m < nombre de groupes, m groupes au hasard, 1 question chacun.
+const quotas=(t,m,alea=Math.random)=>{const G=t.length,tot=t.reduce((a,b)=>a+b,0);m=Math.min(Math.max(0,Math.floor(m)||0),tot);const q=t.map(()=>0);if(!m)return q;const ordre=melanger(t.map((x,g)=>g),alea);
+  if(m<G){for(const g of ordre.slice(0,m))q[g]=1;return q}
+  const e=t.map(x=>m*x/tot);let s=0;for(let g=0;g<G;g++){q[g]=Math.min(t[g],Math.max(1,Math.floor(e[g])));s+=q[g]}
+  while(s<m){let b=-1;for(const g of ordre)if(q[g]<t[g]&&(b<0||e[g]-q[g]>e[b]-q[b]))b=g;q[b]++;s++}
+  while(s>m){let b=-1;for(const g of ordre)if(q[g]>1&&(b<0||e[g]-q[g]<e[b]-q[b]))b=g;q[b]--;s--}
+  return q};
+const tirerGroupes=(niveaux,n,alea,groupes)=>{const ids=new Map();groupes.forEach((g,i)=>{if(!ids.has(g))ids.set(g,[]);ids.get(g).push(i)});const gs=[...ids.keys()].sort((a,b)=>a-b);
+  const q=quotas(gs.map(g=>ids.get(g).length),n,alea),glob=new Map(),out=[],nb=l=>glob.get(l)||0;
+  for(const k of melanger(gs.map((g,k)=>k),alea)){const par=new Map();for(const i of ids.get(gs[k])){const l=niveaux[i];if(!par.has(l))par.set(l,[]);par.get(l).push(i)}
+    const files=melanger([...par.keys()],alea).map(l=>({l,f:melanger(par.get(l),alea),c:0}));
+    for(let r=0;r<q[k];r++){let b=null;for(const x of files)if(x.f.length&&(!b||x.c<b.c||(x.c===b.c&&nb(x.l)<nb(b.l))))b=x;out.push(b.f.pop());b.c++;glob.set(b.l,nb(b.l)+1)}}
+  return melanger(out,alea)};
+// Texte échappé par le générateur (html.escape) → texte brut, pour textContent (onglet, annonces).
+const brut=s=>String(s??'').replace(/&(amp|lt|gt|quot|#x27);/g,(m,e)=>({amp:'&',lt:'<',gt:'>',quot:'"','#x27':"'"})[e]);
 const memes=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
 // Points d'une question, de 0 à 1 : 1 si toutes les bonnes cases, et elles seules, sont cochées.
 // ☘ au barème « partiel » (meta.bareme_multi) : k bonnes options, f fausses → +1/k par bonne case cochée,
@@ -312,7 +335,7 @@ const parler=tex=>{
   };
   return dire(tex).join(' ').replace(/\s+([,;:])/g,'$1').replace(/\s+/g,' ').trim();
 };
-return{parler,reglages,melanger,tirer,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide,JOURS,minuit,suivi,noterSuivi,aRevoir,bilanSuivi,depuisAns,indexer};
+return{parler,reglages,melanger,tirer,quotas,brut,memes,points,noter,fmtNote,fmtPts,horloge,duree,tailles,parDefaut,histo,ajouter,libre,lire,ecrire,effacer,essaiValide,JOURS,minuit,suivi,noterSuivi,aRevoir,bilanSuivi,depuisAns,indexer};
 })();
 /*pur:fin*/
 const $=id=>document.getElementById(id);
@@ -374,7 +397,7 @@ function card(){
     const mark=a?(q.a.includes(o)?'✓':(a.sel.includes(o)?'✗':'')):(sel.includes(o)?'✓':''),etat=a?etatOpt(q.a.includes(o),a.sel.includes(o)):'';
     return `<button type="button" class="${cls}" data-o="${o}" aria-pressed="${sel.includes(o)}"${touches()?` aria-keyshortcuts="${k+1}"`:''} ${a?'disabled':''}><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${mark}</span><span class="t">${q.o[o]}</span>${etat?`<span class="sr"> (${etat})</span>`:''}<span class="k" aria-hidden="true">${k+1}</span></button>`}).join('');
   const v=a?`<div class="verdict ${a.ok?'ok':'ko'}" id="verdict" tabindex="-1"><strong>${a.ok?'Bonne réponse':(q.m?'Pas tout à fait'+(BM==='partiel'?` : ${PP.fmtPts(pts(i))} point sur 1`:''):'Mauvaise réponse')}</strong>${q.e}<small>${D.src} ${q.s}</small></div>`:'';
-  $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${REV?`<span>À revoir aujourd’hui : ${pos+1} sur ${L.length}</span>`:S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
+  $('card').innerHTML=`<div class="meta"><span><b>Question ${i+1}</b> / ${Q.length}</span><span>${D.levels[q.l]}</span>${gspan(q)}${REV?`<span>À revoir aujourd’hui : ${pos+1} sur ${L.length}</span>`:S.errMode?`<span>Erreur ${pos+1} sur ${L.length}</span>`:''}</div>
   <div class="qtext" role="heading" aria-level="2" id="q-titre" tabindex="-1">${trefle(q)}${q.q}</div>
   <div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div>${v}
   <div class="actions"><button type="button" id="prev" ${pos<=0?'disabled':''}>Précédente</button>${a?(S.errMode?`<button type="button" id="retry">Réessayer</button>`:''):`<button type="button" class="main" id="check" ${sel.length?'':'disabled'}>Valider</button>`}<button type="button" ${a?'class="main"':''} id="next" ${pos>=L.length-1?'disabled':''}>Suivante</button></div>
@@ -423,8 +446,8 @@ const fmtDate=d=>{const x=new Date(d);return isNaN(x)?'—':x.toLocaleDateString
 function xhisto(){const h=PP.histo(PP.lire(KH));if(!h.length)return '<p class="legend">Aucun essai enregistré pour l’instant (les 10 derniers sont gardés sur cet appareil).</p>';
   return `<h3>Derniers essais (${h.length} sur 10 gardés)</h3><div class="scroll"><table class="xhist"><thead><tr><th>Date</th><th>Questions</th><th>Note</th><th>Temps passé</th></tr></thead><tbody>${h.map(e=>`<tr><td>${fmtDate(e.d)}</td><td>${e.n}</td><td>${PP.fmtNote(e.note)} / 20${e.bareme!==BM?(e.bareme==='partiel'?' (☘ points partiels)':' (☘ tout ou rien)'):''}</td><td>${PP.duree(e.t)} sur ${PP.duree(e.max)}${e.cause==='temps'?' (temps écoulé)':''}</td></tr>`).join('')}</tbody></table></div>`}
 function xreglage(){const tl=PP.tailles(Q.length);if(!tl.includes(X.n))X.n=PP.parDefaut(Q.length);
-  return `<h2 tabindex="-1" id="x-titre">Partiel blanc</h2>
-<p class="lead">Des questions tirées au hasard dans tous les niveaux, dans le désordre, avec un compte à rebours. Rien n’est corrigé avant la fin. Quand le temps est écoulé, les réponses sont verrouillées et la copie est ramassée.</p>
+  return `<h2 tabindex="-1" id="x-titre">${EX.nom}</h2>
+<p class="lead">Des questions tirées au hasard dans ${GR?'tous les thèmes et ':''}tous les niveaux, dans le désordre, avec un compte à rebours. Rien n’est corrigé avant la fin. Quand le temps est écoulé, les réponses sont verrouillées et la copie est ramassée.</p>
 ${bareme()}
 <div class="xreg"><div role="group" aria-labelledby="x-l-n"><p class="xlab" id="x-l-n">Nombre de questions</p>${tl.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===X.n}">${n}</button>`).join('')}</div>
 <div role="group" aria-labelledby="x-l-t"><p class="xlab" id="x-l-t">Temps par question</p>${[[0.5,'30 s'],[1,'1 min'],[2,'2 min']].map(([v,l])=>`<button type="button" data-t="${v}" aria-pressed="${v===X.mpq}">${l}</button>`).join('')}</div></div>
@@ -433,7 +456,7 @@ ${bareme()}
 ${xhisto()}`}
 function xcopie(){const p=E.cur,i=E.t[p],q=Q[i],sel=E.rep[p]||[],N=E.t.length,nr=E.t.filter((x,k)=>(E.rep[k]||[]).length).length;
   return `<div class="xbar"><span role="timer" aria-atomic="true"><span class="sr">Temps restant : </span><span class="chrono" id="x-reste">${PP.horloge(E.fin-Date.now())}</span></span><span class="xinfo" id="x-info">${nr} / ${N} répondues</span><button type="button" id="x-rendre">Rendre la copie</button></div>
-<div class="grid"><div class="card" id="x-card" data-i="${i}"><div class="meta"><span><b>Question ${p+1}</b> / ${N}</span><span>${D.levels[q.l]}</span><span>Partiel blanc</span></div>
+<div class="grid"><div class="card" id="x-card" data-i="${i}"><div class="meta"><span><b>Question ${p+1}</b> / ${N}</span><span>${D.levels[q.l]}</span>${gspan(q)}<span>${EX.nom}</span></div>
 <div class="qtext" role="heading" aria-level="2" id="x-q-titre" tabindex="-1">${trefle(q)}${q.q}</div>
 <div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${E.perm[p].map((o,k)=>`<button type="button" class="opt" data-xo="${o}" aria-pressed="${sel.includes(o)}"${touches()?` aria-keyshortcuts="${k+1}"`:''}><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${sel.includes(o)?'✓':''}</span><span class="t">${q.o[o]}</span><span class="k" aria-hidden="true">${k+1}</span></button>`).join('')}</div>
 <div class="actions"><button type="button" id="x-prev" ${p<=0?'disabled':''}>Précédente</button><button type="button" class="main" id="x-next" ${p>=N-1?'disabled':''}>Suivante</button></div></div>
@@ -441,26 +464,29 @@ function xcopie(){const p=E.cur,i=E.t[p],q=Q[i],sel=E.rep[p]||[],N=E.t.length,nr
 <p class="legend">Cases cerclées : questions répondues. Tu peux changer d’avis jusqu’à la fin du temps.<br>Clavier : 1 à 6 pour cocher, Entrée ou → pour la suivante, ← pour la précédente.</p></aside></div>`}
 function xresultat(){const r=E.res,N=E.t.length;
   const vp=p=>r.err.includes(p)?(r.part&&r.part[p])||0:1;
-  const lv=D.levels.map((l,k)=>{const ps=E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].l===k);if(!ps.length)return '';const g=Math.round(ps.reduce((t,p)=>t+vp(p),0)*1000)/1000;return `<div class="row"><span>${l}</span><div><i style="width:${g/ps.length*100}%"></i></div><span>${PP.fmtPts(g)}/${ps.length}</span></div>`}).join('');
+  const ligne=(l,ps)=>{if(!ps.length)return '';const g=Math.round(ps.reduce((t,p)=>t+vp(p),0)*1000)/1000;return `<div class="row"><span>${l}</span><div><i style="width:${g/ps.length*100}%"></i></div><span>${PP.fmtPts(g)}/${ps.length}</span></div>`};
+  const lv=D.levels.map((l,k)=>ligne(l,E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].l===k))).join('');
+  // Avec des groupes : score par groupe (thème) puis par niveau ; sans groupe : inchangé.
+  const gv=GR?`<h3 id="x-h-gr">Par thème</h3>${GR.map((l,k)=>ligne(l,E.t.map((x,p)=>p).filter(p=>Q[E.t[p]].g===k))).join('')}<h3 id="x-h-lv">Par niveau</h3>`:'';
   const errs=r.err.map(p=>{const i=E.t[p],q=Q[i],s=E.rep[p]||[];
     const opts=E.perm[p].map((o,k)=>{const right=q.a.includes(o),picked=s.includes(o),etat=etatOpt(right,picked);return `<button type="button" class="opt${right&&picked?' good':!right&&picked?' bad':right?' miss':''}" disabled><span class="sr">Réponse ${k+1} : </span><span class="box" aria-hidden="true">${right?'✓':picked?'✗':''}</span><span class="t">${q.o[o]}</span>${etat?`<span class="sr"> (${etat})</span>`:''}</button>`}).join('');
-    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span><span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><div class="qtext" role="heading" aria-level="4">${trefle(q)}${q.q}</div><div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
-  return `<h2 tabindex="-1" id="x-titre">Résultat du partiel blanc</h2>
+    return `<li class="xerr"><div class="meta"><span><b>Question ${p+1}</b> (n° ${i+1} du QCM)</span><span>${D.levels[q.l]}</span>${gspan(q)}<span>${!s.length?'Sans réponse':vp(p)?`Réponse partielle : ${PP.fmtPts(vp(p))} point sur 1`:'Réponse fausse'}</span></div><div class="qtext" role="heading" aria-level="4">${trefle(q)}${q.q}</div><div class="opts ${q.m?'multi':'single'}" ${groupe(q)}>${opts}</div><div class="verdict ko"><strong>Explication</strong>${q.e}<small>${D.src} ${q.s}</small></div><div class="actions"><button type="button" data-voir="${i}">Revoir la question ${i+1} dans le QCM</button></div></li>`}).join('');
+  return `<h2 tabindex="-1" id="x-titre">${EX.resultat}</h2>
 <div class="xres"><div class="score" id="x-note">${PP.fmtNote(r.note)}<small>/ 20</small></div>
-<p>${PP.fmtPts(Number.isFinite(r.pts)?r.pts:r.ok)} point${N>1?'s':''} sur ${N} (${r.ok} entièrement juste${r.ok>1?'s':''}) · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>
+<p>${PP.fmtPts(Number.isFinite(r.pts)?r.pts:r.ok)} point${(Number.isFinite(r.pts)?r.pts:r.ok)>=2?'s':''} sur ${N} (${r.ok} entièrement juste${r.ok>1?'s':''}) · temps passé : <b id="x-temps">${PP.duree(E.rendu-E.debut)}</b> sur ${PP.duree(E.fin-E.debut)}</p>
 ${E.cause==='temps'?'<p><b>Temps écoulé : copie ramassée, réponses verrouillées.</b></p>':''}${bareme()}</div>
-<div class="done">${lv}</div>
-<div class="actions"><button type="button" class="main" id="x-new">Nouveau partiel blanc</button></div>
+<div class="done">${gv}${lv}</div>
+<div class="actions"><button type="button" class="main" id="x-new">${EX.nouveau}</button></div>
 <h3 id="x-h-err">${r.err.length?`Erreurs et questions sans réponse (${r.err.length})`:'Aucune erreur : bravo.'}</h3>
 <ol class="xerrs">${errs}</ol>
 ${xhisto()}`}
 function xdraw(){garder(()=>{const el=$('examen');el.innerHTML=!E?xreglage():E.etat==='encours'?xcopie():xresultat();tex(el)});xnav()}
-function xnav(){$('nav-examen').textContent=E&&E.etat==='encours'?'Partiel blanc · '+PP.horloge(E.fin-Date.now()):'Partiel blanc'}
+function xnav(){const n=PP.brut(EX.nom);$('nav-examen').textContent=E&&E.etat==='encours'?n+' · '+PP.horloge(E.fin-Date.now()):n}
 function xsave(){if(E&&E.etat==='encours')PP.ecrire(KX,E);else PP.effacer(KX)}
 function xtic(){clearInterval(tic);xa=0;tic=setInterval(()=>{if(!E||E.etat!=='encours'){clearInterval(tic);return}const r=E.fin-Date.now();if(r<=0){xfin('temps');return}
   const c=$('x-reste');if(c){c.textContent=PP.horloge(r);c.classList.toggle('urgent',r<=60000)}xnav();
-  const seuil=r<=60000?1:r<=300000?5:0;if(seuil&&seuil!==xa){xa=seuil;$('x-annonce').textContent=`Partiel blanc : plus que ${seuil} minute${seuil>1?'s':''}.`}},250)}
-function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000*facteur())};xsave();xtic();xdraw();annoncer(`Partiel blanc commencé : ${t.length} questions, ${PP.duree(E.fin-now)}.`);$('x-reste')?.scrollIntoView({block:'nearest'});focaliser('x-q-titre')}
+  const seuil=r<=60000?1:r<=300000?5:0;if(seuil&&seuil!==xa){xa=seuil;$('x-annonce').textContent=`${PP.brut(EX.nom)} : plus que ${seuil} minute${seuil>1?'s':''}.`}},250)}
+function xstart(){const t=PP.tirer(Q.map(q=>q.l),X.n,Math.random,GR?Q.map(q=>q.g):undefined),now=Date.now();E={etat:'encours',t,perm:t.map(i=>shuffle(Q[i].o.length)),rep:{},cur:0,debut:now,fin:now+Math.round(t.length*X.mpq*60000*facteur())};xsave();xtic();xdraw();annoncer(`${PP.brut(EX.commence)} : ${t.length} questions, ${PP.duree(E.fin-now)}.`);$('x-reste')?.scrollIntoView({block:'nearest'});focaliser('x-q-titre')}
 function xfin(cause){if(!E||E.etat!=='encours')return;clearInterval(tic);const now=Math.min(Date.now(),E.fin),res=PP.noter(E.t.map(i=>Q[i].a),E.rep,E.t.map(i=>({n:Q[i].o.length,m:Q[i].m})),BM);
   E={...E,etat:'fini',cause,rendu:now,res};PP.effacer(KX);suivre(E.t.map((i,p)=>[i,!res.err.includes(p),(E.ts&&Number.isFinite(E.ts[p]))?Math.min(E.ts[p],now):now]).filter((x,p)=>(E.rep[p]||[]).length));majRevoir();const old=PP.lire(KH);
   if(PP.libre(old))PP.ecrire(KH,PP.ajouter(old,{d:new Date(now).toISOString(),n:E.t.length,ok:res.ok,pts:res.pts,note:res.note,bareme:BM,t:now-E.debut,max:E.fin-E.debut,cause}));
@@ -492,6 +518,9 @@ function route(){const h=location.hash,v=h==='#resume'?'resume':h==='#examen'?'e
   if(r&&!REV)revoir();else if(!r&&v==='qcm'&&REV){REV=null;draw()}}
 // Liens du résumé : défilement ET focus sur le titre de la section (la tabulation reprend de là).
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(a.dataset.go);s.scrollIntoView();const h=s.querySelector('h2')||s;h.tabIndex=-1;h.focus({preventScroll:true})}));
+// Liens écrits dans le résumé (chemins relatifs, surete.lien_permis) : « #id-de-section » reste dans le résumé
+// (défilement + focus sur le titre) ; #qcm, #examen… changent d'onglet ; « page.html » ouvre la page.
+$('resume').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]:not([data-go])');if(!a||!a.closest('#resume section'))return;let id='';try{id=decodeURIComponent(a.getAttribute('href').slice(1))}catch(x){}const s=id&&$(id);if(!s||s===$('resume')||!$('resume').contains(s))return;e.preventDefault();s.scrollIntoView();const h=(s.tagName==='SECTION'&&s.querySelector('h2'))||s;h.tabIndex=-1;h.focus({preventScroll:true})});
 addEventListener('hashchange',route);
 tex($('resume'));
 // Réponses d'avant le suivi : reprises une fois dans « :suivi » (rien n'est écrit sur une valeur étrangère).

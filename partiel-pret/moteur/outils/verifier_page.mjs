@@ -48,6 +48,10 @@ async function passageAxe(page, vue) {
 }
 
 const verifs = [];
+// 1.5 : nom de l'épreuve chronométrée (« Partiel blanc », « Entraînement chronométré » ou meta.libelle_examen), échappé.
+const brut = t => String(t ?? '').replace(/&(amp|lt|gt|quot|#x27);/g, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'" })[e]);
+const EX = Object.fromEntries(Object.entries(D.ex || { nom: 'Partiel blanc', commence: 'Partiel blanc commencé', resultat: 'Résultat du partiel blanc' }).map(([k, v]) => [k, brut(v)]));
+const GR = Array.isArray(D.gr) && D.gr.length ? D.gr : null;
 const ok = (cond, msg) => { verifs.push([!!cond, msg]); if (!cond) console.error('ÉCHEC : ' + msg); };
 
 const proxy = process.env.HTTPS_PROXY && !horsLigne ? { server: process.env.HTTPS_PROXY } : undefined;
@@ -346,6 +350,16 @@ try {
   await page.click('#nav-resume');
   await page.click('.secnav [data-go]');
   ok(await page.evaluate(() => { const a = document.activeElement; return a?.tagName === 'H2' && !!a.closest('section[id]'); }), 'résumé : lien de section → focus sur son titre');
+  // 1.5 : liens écrits dans le résumé : chemins relatifs simples seulement ; « #section » reste dans le résumé.
+  const liensResume = await page.$$eval('#resume section a', l => l.map(a => a.getAttribute('href')));
+  ok(liensResume.every(h => h !== null && /^[A-Za-z0-9._\/#-]+$/.test(h) && !h.includes('//') && !h.startsWith('/')),
+     `résumé : ${liensResume.length} lien(s) écrit(s), tous relatifs simples` + (liensResume.length ? ' : ' + liensResume.slice(0, 3).join(', ') : ''));
+  const interne = await page.$$eval('#resume section a[href^="#"]', l => l.map(a => a.getAttribute('href')).find(h => { const e = document.getElementById(h.slice(1)); return e && e.closest('#resume') && e.id !== 'resume'; }));
+  if (interne) {
+    await page.click(`#resume section a[href="${interne}"]`);
+    ok(await page.locator('#v-resume').isVisible() && await page.evaluate(() => { const a = document.activeElement; return !!a && !!a.closest('#resume'); }),
+       `résumé : lien interne ${interne} → reste dans le résumé, focus sur la cible`);
+  }
   await passageAxe(page, 'résumé');
   await page.click('#nav-qcm');
   await passageAxe(page, 'QCM (question répondue)');
@@ -381,13 +395,15 @@ try {
   await pc.evaluate(() => localStorage.setItem('autre-cle', 'à garder'));
   await pc.click('#nav-examen');
   await pc.waitForSelector('#x-go');
+  ok((await pc.textContent('#nav-examen')).trim() === EX.nom && (await pc.textContent('#x-titre')).trim() === EX.nom,
+     `épreuve chronométrée nommée « ${EX.nom} » (onglet et titre)`);
   const n10 = D.qs.length >= 10 ? 10 : D.qs.length;
   if (await pc.locator(`#examen [data-n="${n10}"]`).count()) await pc.click(`#examen [data-n="${n10}"]`);
   ok(await pc.locator('#examen [data-t="1"][aria-pressed="true"]').count() === 1, 'partiel blanc : 1 min par question par défaut');
   ok(await pc.locator('#examen [data-n]').count() >= 1, 'partiel blanc : choix du nombre de questions (10/20/40)');
   await pc.click('#x-go');
   ok(await pc.evaluate(() => document.activeElement?.id) === 'x-q-titre', 'partiel blanc : au début, focus sur le titre de la question 1');
-  ok(await pc.locator('[role=timer] .sr').count() === 1 && /^Partiel blanc commencé/.test(await pc.textContent('#x-annonce')), 'partiel blanc : minuteur nommé « Temps restant », début annoncé');
+  ok(await pc.locator('[role=timer] .sr').count() === 1 && (await pc.textContent('#x-annonce')).startsWith(EX.commence + ' : '), 'partiel blanc : minuteur nommé « Temps restant », début annoncé');
   const N = await pc.locator('#x-map button').count();
   ok(N === n10, `partiel blanc : ${n10} questions tirées (${N})`);
   const reste0 = await pc.textContent('#x-reste');
@@ -397,6 +413,10 @@ try {
   ok(new Set(tirage).size === N, 'partiel blanc : aucune question en double');
   const niveauxTires = new Set(tirage.map(i => D.qs[i].l)), niveauxPack = new Set(D.qs.map(q => q.l));
   ok(niveauxTires.size === Math.min(niveauxPack.size, N), `partiel blanc : tous les niveaux représentés (${niveauxTires.size}/${niveauxPack.size})`);
+  if (GR) {
+    const groupesTires = new Set(tirage.map(i => D.qs[i].g));
+    ok(groupesTires.size === Math.min(GR.length, N), `partiel blanc : tous les groupes représentés (${groupesTires.size}/${GR.length})`);
+  }
   await pc.click('#x-map [data-xp="0"]');
   await xrepondre(pc, true);
   ok(await pc.locator('#examen .verdict').count() === 0, 'partiel blanc : aucune correction pendant l’épreuve');
@@ -435,6 +455,11 @@ try {
   ok(nbErr >= N - 2 && nbErr <= N - 1, `liste des erreurs : ${nbErr} (dont questions sans réponse)`);
   ok(await pc.locator('.xerr .verdict').count() === nbErr && await pc.locator('.xerr [data-voir]').count() === nbErr,
      'chaque erreur a son explication et un renvoi vers le QCM');
+  ok((await pc.textContent('#x-titre')).trim() === EX.resultat, `résultat titré « ${EX.resultat} »`);
+  ok(GR ? await pc.locator('#x-h-gr').count() === 1 && await pc.locator('#x-h-lv').count() === 1
+          && await pc.locator('.xres + .done .row').count() === new Set(tirage.map(i => D.qs[i].g)).size + new Set(tirage.map(i => D.qs[i].l)).size
+        : await pc.locator('#x-h-gr').count() === 0,
+     GR ? 'résultat : score par thème ET par niveau' : 'résultat : score par niveau (pack sans groupe, inchangé)');
   await pc.screenshot({ path: `${captures}/7-chrono-resultat.png`, fullPage: false });
   await passageAxe(pc, 'résultat du partiel blanc');
   const h1 = await pc.evaluate(k => JSON.parse(localStorage.getItem(k + ':partiels')), cle);

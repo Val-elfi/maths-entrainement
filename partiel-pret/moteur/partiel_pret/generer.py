@@ -44,8 +44,10 @@ def _json_pour_script(donnees: Any) -> str:
 
 def cle_stockage(pack: dict[str, Any]) -> str:
     """Clé localStorage propre au pack : change si les questions changent (progression remise à zéro)."""
+    # « groupe » exclu : ranger des questions en chapitres ne remet pas la progression à zéro.
+    questions = [{k: v for k, v in q.items() if k != "groupe"} for q in pack["questions"]]
     empreinte = hashlib.sha256(
-        json.dumps([pack["questions"], pack["meta"].get("version")], sort_keys=True, ensure_ascii=False).encode()
+        json.dumps([questions, pack["meta"].get("version")], sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()[:10]
     return f"partiel-pret:{slug(pack['titre'])}:{empreinte}"
 
@@ -86,9 +88,14 @@ def tableaux_accessibles(fragment: str) -> str:
     return "".join(morceaux)
 
 
-def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
-    """Format compact attendu par le JavaScript de la page (identique à la référence)."""
-    return {
+def donnees_qcm(pack: dict[str, Any], groupes: list[str] | None = None) -> dict[str, Any]:
+    """Format compact attendu par le JavaScript de la page (identique à la référence).
+
+    Ajouts : `gr` (noms des groupes, échappés) et `g` (indice du groupe de chaque question) seulement si le pack a
+    des groupes, dans l'ordre de `groupes` (ordre du pack avant normalisation) ; `ex` (noms de l'épreuve
+    chronométrée selon le public, échappés)."""
+    noms = P.groupes(pack) if groupes is None else groupes
+    d = {
         "levels": [f"Niveau {k + 1} · {echapper(n)}" for k, n in enumerate(pack["niveaux"])],
         "qs": [
             {
@@ -110,7 +117,13 @@ def donnees_qcm(pack: dict[str, Any]) -> dict[str, Any]:
         else f"{pack['niveau_etudes']} · {pack['matiere']}",
         "src": echapper(P.libelle_source(pack)),
         "bm": P.bareme(pack),
+        "ex": {k: echapper(v) for k, v in P.libelles_examen(pack).items()},
     }
+    if noms:
+        d["gr"] = [echapper(g) for g in noms]
+        for q, dq in zip(pack["questions"], d["qs"]):
+            dq["g"] = noms.index(P.groupe(q) or P.GROUPE_SANS)
+    return d
 
 
 # Barème des questions ☘ affiché dans la page (textes fixes : aucun texte du pack). (court, complet)
@@ -167,7 +180,9 @@ def html_resume(pack: dict[str, Any]) -> str:
     )
     corps = []
     for sid, s in zip(ids, sections):
-        contenu = vers_html(s["contenu"]) if s.get("format") == "markdown" else tableaux_accessibles(nettoyer(s["contenu"]))
+        # Contenu HTML du résumé : seul endroit où <a href="chemin relatif"> est permis (surete.lien_permis).
+        contenu = (vers_html(s["contenu"]) if s.get("format") == "markdown"
+                   else tableaux_accessibles(nettoyer(s["contenu"], liens=True)))
         corps.append(f'<section id="{sid}">\n<h2>{nettoyer(s["titre"])}</h2>\n{contenu}\n</section>')
     return f'<div class="secnav scroll">{nav}</div>\n' + "\n\n".join(corps)
 
@@ -229,13 +244,14 @@ def generer_html(pack: dict[str, Any], *, pour: str | None = None, forcer: bool 
     rapport = valider(pack, options)
     if rapport.erreurs and not forcer:
         raise PackInvalide(rapport)
+    groupes = P.groupes(pack) if isinstance(pack.get("questions"), list) else []  # ordre du pack, avant le tri par niveau
     pack = P.normaliser(pack)
     if pack.get("etiquette"):
         etiquette = nettoyer(pack["etiquette"])
     else:
         etiquette = f"{echapper(pack['niveau_etudes'])} · {echapper(pack['matiere'])}"
     gabarit = _gabarit()
-    qcm = donnees_qcm(pack)
+    qcm = donnees_qcm(pack, groupes)
     donnees = _json_pour_script(qcm)
     scripts_katex = katex.scripts(autonome)
     # CSP : empreinte sha256 de chaque script inline (KaTeX + script de la page), calculée ici.
@@ -256,6 +272,8 @@ def generer_html(pack: dict[str, Any], *, pour: str | None = None, forcer: bool 
         "DONNEES": donnees,
         "BAREME_COURT": TEXTES_BAREME[qcm["bm"]][0],
         "BAREME": TEXTES_BAREME[qcm["bm"]][1],
+        "EXAMEN_NOM": qcm["ex"]["nom"],
+        "EXAMEN_MIN": qcm["ex"]["min"],
     }
     # Remplacement en une passe : un {{NOM}} écrit dans le contenu n’est jamais réinterprété.
     page = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valeurs[m.group(1)], gabarit)

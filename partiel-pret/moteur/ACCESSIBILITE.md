@@ -1,4 +1,4 @@
-# Accessibilité des pages générées (moteur 1.4.0, 23/12/2026)
+# Accessibilité des pages générées (moteur 1.5.0, 23/12/2026 ; audit complet en 1.4.0)
 
 Public : élèves dès le collège et étudiants, dont certains utilisent un lecteur d'écran, le clavier seul, le
 zoom à 200 % ou plus, ou ont des troubles DYS. Référence : WCAG 2.2 niveau AA.
@@ -31,6 +31,21 @@ Tout est dans `partiel_pret/gabarit/page.html` (CSS + l'unique script de page, C
 | `<th>` vide (coin d'un tableau à double entrée), Markdown et HTML | mineur (1.3.1) | devient `<td>` |
 | Au zoom 200 %, le titre focalisé au début de l'épreuve restait hors de l'écran | modéré (2.4.11) | focus avec défilement, `scroll-padding-top` agrandi sous la barre collante du chrono à ≤ 560 px |
 | Pas d'aménagement de temps au partiel blanc | 2.2.1 (temps essentiel à un examen blanc) | case « Tiers-temps : un tiers de temps en plus », gardée dans `partiel-pret:reglages` |
+
+## Ajouts 1.5 (vérifiés)
+
+- **Nom de l'épreuve selon le public** : « Entraînement chronométré » (6e → Tle) ou « Partiel blanc » (supérieur),
+  ou `meta.libelle_examen`. Le même nom est dans l'onglet (nom accessible du lien, avec le temps restant pendant
+  l'épreuve), le titre `h2`, la méta de chaque question, le titre du résultat, le bouton « Nouvel… » et les
+  annonces `role=status` (« Entraînement chronométré commencé : 20 questions, 20 min 00 s. », « … : plus que
+  5 minutes. »). `verifier_page.mjs` contrôle onglet, titre, annonce et résultat. À 390 px l'onglet passe sur
+  une 2e ligne de la barre (rien ne déborde, vérifié).
+- **Groupes** : nom du groupe dans la méta de la question (texte) ; résultat : titres `h3` « Par thème » et
+  « Par niveau » avant leurs barres (le score est aussi écrit « 1/6 », pas seulement la longueur de la barre).
+- **Liens du résumé** : soulignés et en couleur (pas la couleur seule, 1.4.1), même contour de focus 3 px ;
+  un lien `#section` déplace le focus sur le titre de la section (comme les liens du menu du résumé) ; le texte
+  du lien est obligatoire (lien vide refusé par le validateur : un lecteur d'écran ne pourrait pas le nommer).
+- axe-core : 0 violation sur la démo (groupes + lien interne), `site/demo.html`, les 7 packs régénérés (5 de collège/lycée : onglet « Entraînement chronométré »).
 
 ## Conforme (vérifié)
 
@@ -72,9 +87,9 @@ Tout est dans `partiel_pret/gabarit/page.html` (CSS + l'unique script de page, C
 
 ```bash
 cd moteur
-python -m pytest -q                                   # 394 tests (formules lues, contrastes, structure, tableaux)
-node outils/verifier_page.mjs page.html captures hors-ligne   # 98 vérifications, dont 14 d'accessibilité 1.4
-# avec axe-core (facultatif, hors du projet) : 8 passages de plus (106)
+python -m pytest -q                                   # 462 tests (formules lues, contrastes, structure, tableaux)
+node outils/verifier_page.mjs page.html captures hors-ligne   # 102 à 104 vérifications (selon groupes et liens internes), dont 14 d’accessibilité 1.4
+# avec axe-core (facultatif, hors du projet) : 8 passages de plus (110 à 112)
 mkdir -p /tmp/axe && (cd /tmp/axe && npm install axe-core)
 AXE_CORE=/tmp/axe/node_modules/axe-core/axe.min.js node outils/verifier_page.mjs page.html captures hors-ligne
 ```

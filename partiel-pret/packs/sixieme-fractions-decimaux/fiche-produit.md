@@ -34,7 +34,7 @@ nombres décimaux de 6e : 8 fiches méthode courtes et 88 questions corrigées, 
 1. C'est quoi, une fraction ? (numérateur, dénominateur, partage, quotient, tableau des fractions usuelles)
 2. Prendre une fraction d'une quantité (diviser puis multiplier, heures, pourcentages simples)
 3. Fractions égales, comparer, demi-droite graduée
-4. Ajouter, soustraire, multiplier des fractions (avec un petit tableau des pièges)
+4. Ajouter, soustraire des fractions, multiplier une fraction par un entier (avec un petit tableau des pièges)
 5. Écrire un nombre décimal (tableau de numération, fractions décimales)
 6. Comparer, ranger, encadrer, arrondir
 7. Calculer avec des nombres décimaux (+, −, ×, × et ÷ par 10, 100, 1 000, × 0,1, ordre de grandeur, divisions)
@@ -46,7 +46,7 @@ nombres décimaux de 6e : 8 fiches méthode courtes et 88 questions corrigées, 
 | 1 | Je reconnais | vocabulaire, écritures simples, premiers calculs |
 | 2 | Je comprends | sens quotient, fractions égales, valeur des chiffres, ranger, arrondir |
 | 3 | Je calcule | opérations sur les fractions et les décimaux, demi-droite, divisions |
-| 4 | Je résous des problèmes | problèmes en plusieurs étapes de la vie courante |
+| 4 | Problèmes et défis | problèmes en plusieurs étapes de la vie courante, et questions plus difficiles |
 
 - Par thème : fractions 24, nombres décimaux 24, opérations 16, calcul mental 12, problèmes 12.
 - 84 questions à choix unique, 4 questions à trèfle ☘ (plusieurs bonnes réponses, environ 5 %).
@@ -62,7 +62,8 @@ optionnel), « Imprimer / PDF » (questions puis corrigé).
 - Contenu 100 % original ; aucun manuel, aucun site, aucun exemple du programme recopié.
 - 88 questions sur 88 vérifiées par un script Python en fractions exactes (`verifier_calculs.py`) : la bonne
   réponse est juste, aucun distracteur n'est juste, et chaque réponse faussée exprès est détectée.
-- Pas encore relu par un enseignant de 6e ni testé avec des élèves de 11 ans.
+- Relu par un tiers (agent relecteur, 23/12/2026, `packs/RELECTURE-ORIGINAUX.md` § 9) : aucune erreur de calcul,
+  tout le contenu est au programme de 6e. Pas encore relu par un enseignant de 6e ni testé avec des élèves de 11 ans.
 - Pas de figure (demi-droites décrites en texte).
 - Le mot « Partiel blanc » de l'onglet vient du moteur commun : il n'est pas adapté au collège (à voir avec
   le moteur, non modifié ici).

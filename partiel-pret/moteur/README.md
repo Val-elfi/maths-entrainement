@@ -66,6 +66,16 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
   temps passé, réussite par niveau, chaque erreur avec son explication et un bouton « Revoir dans le QCM ».
   Les 10 derniers essais restent sur l'appareil (localStorage, rien n'est envoyé). Un rechargement de la
   page en pleine épreuve la reprend avec le même temps limite.
+  **Nom selon le public** (1.5) : « Entraînement chronométré » pour un pack de collège ou de lycée
+  (`niveau_scolaire` 6e → Tle), « Partiel blanc » au supérieur ; on peut l'imposer avec
+  `"meta": {"libelle_examen": "Brevet blanc"}` (texte simple, 40 caractères au plus). « Copie » et note /20
+  sont gardées (vocabulaire du collège et du lycée aussi).
+- **Chapitres** (1.5, facultatif) : `"groupe": "Chapitre 2 · Limites"` dans chaque question (texte court).
+  Le partiel blanc tire alors une part de chaque groupe, proportionnelle à sa taille (au moins une question
+  par groupe dès que le partiel en a assez), puis, dans chaque groupe, les niveaux à tour de rôle ; le résultat
+  donne le score **par thème** et **par niveau**. Sur 20 000 tirages simulés (7 chapitres, 306 questions),
+  aucun chapitre ne manque à 10, 20 ou 40 questions (sans groupe : un chapitre manquait dans 89 %, 29 % et
+  1,3 % des partiels). Ajouter des groupes ne remet pas la progression à zéro.
 - **À revoir aujourd'hui** (onglet, ou lien direct `page.html#revoir`) : révision espacée simple (boîtes de
   Leitner). Chaque réponse corrigée (QCM, « Revoir mes erreurs », partiel blanc ; les questions laissées sans
   réponse au partiel blanc ne comptent pas) est notée sur l'appareil : une question revient 1 jour après une
@@ -82,7 +92,7 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
 - **Clavier** : 1 à 6 cocher ; Entrée valider puis suivante ; ← → précédente / suivante ; Tab et Espace
   pour tous les boutons (contour de focus visible) ; Ctrl+P imprimer. Liste dans « Raccourcis clavier »
   sous la carte des questions, avec une case pour couper les touches 1 à 6 (commande vocale, lecteur d'écran).
-- **Accessibilité** (version 1.4, WCAG 2.2 AA visé) : chaque question est un titre, chaque réponse est lue
+- **Accessibilité** (depuis 1.4, WCAG 2.2 AA visé) : chaque question est un titre, chaque réponse est lue
   « Réponse 2 : … » (formules dites en français : « x au carré plus 1 »), le verdict est annoncé, le focus suit
   (Valider → Suivante → question suivante), contrastes AA en clair et en sombre, rien n'est coupé au zoom 400 %
   (tableaux et formules larges défilent). Partiel blanc : case **Tiers-temps** (un tiers de temps en plus).
@@ -101,6 +111,10 @@ Puis la **relecture humaine de 10 minutes** (fin de `prompts/fabriquer-pack.md`)
 - Sécurité : le pack peut être écrit par une IA à partir d'un document reçu. Tout texte passe par
   `partiel_pret/surete.py` (liste blanche : quelques balises, aucun attribut sauf `class`), et la page
   n'exécute que ses propres scripts (CSP à empreintes sha256).
+- Liens dans le résumé (1.5) : dans une section `"format": "html"` seulement,
+  `<a href="../chapitre-2/chapitre-2.html">…</a>` ou `<a href="#r-3">…</a>` : chemin relatif simple (lettres,
+  chiffres, `. _ / # -`), `href` seul. Refusés : `http://`, `//site`, `/chemin`, `javascript:`, `data:`, espaces,
+  entités… Un lien `#section` reste dans le résumé ; `#examen`, `#qcm` changent d'onglet.
 - Vérifier une page dans Chromium : `node outils/verifier_page.mjs page.html captures/ hors-ligne`
   (Playwright ; marche pour tout pack ; teste aussi le partiel blanc avec une horloge accélérée,
   l'impression avec un vrai PDF `captures/impression.pdf`, le focus, les tailles de texte, le mobile et

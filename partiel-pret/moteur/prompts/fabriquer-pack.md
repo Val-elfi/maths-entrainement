@@ -35,12 +35,16 @@ SORTIE : un seul objet JSON, rien autour, avec :
 - "resume": {"sections": [...]} : 4 à 6 sections, chacune {"id","nav","titre","format","contenu"}.
   "format": "markdown" (conseillé) : ## Titre, listes « - », tableaux |a|b|, « > » pour la phrase clé,
   **gras**. Ou "html" avec les classes lead, steps, formulas, scroll. Dernière section : « Formules à
-  retenir » (ou « À retenir » au collège).
+  retenir » (ou « À retenir » au collège). En "html" seulement : lien vers une autre section
+  <a href="#id-de-la-section">…</a> ou une page voisine <a href="../dossier/page.html">…</a> (chemin relatif,
+  href seul ; jamais http://, // ni javascript:).
 - "niveaux": ["Limpide", "Propriétés", "Formules", "Calculs et pièges"]
   (au collège : ["Je reconnais", "Je comprends", "Je sais la règle", "Je calcule"]).
 - "questions": environ 100 (25 par niveau ; collège : 15 à 20 par niveau). Chaque question :
   {"niveau": 0-3, "multi": true|false, "enonce", "options": [3 à 5 textes, 6 max],
    "reponses": [texte EXACT de chaque bonne option, copié-collé], "explication", "source"}.
+  Facultatif : "groupe" (texte court ≤ 40 caractères, ex. « Chapitre 2 · Limites ») quand le cours a plusieurs
+  chapitres ; alors TOUTES les questions en ont un. Le partiel blanc tire une part de chaque chapitre.
   OBLIGATOIRE : « reponses » contient le TEXTE de l'option, jamais son numéro. Avec des options
   ["1", "2", "3", "4"], la réponse « 3 » s'écrit "3" (texte), pas 2 ni 3 (indices) : le validateur
   refuse ou signale toute réponse en indice sur des options numériques.

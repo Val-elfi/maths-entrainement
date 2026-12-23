@@ -1,0 +1,2029 @@
+{
+ "format": "partiel-pret/pack@1",
+ "titre": "Seconde — automatismes et fonctions : 112 questions corrigées",
+ "sous_titre": "Calculs, pourcentages, équations, fonctions, vecteurs, statistiques, probabilités et Python du nouveau programme de Seconde : 9 fiches méthode et 112 questions, chaque erreur expliquée.",
+ "matiere": "Maths",
+ "niveau_etudes": "2nde générale et technologique",
+ "niveau_scolaire": "2nde",
+ "etiquette": "Maths 2nde · Automatismes et fonctions",
+ "type_source": "programme",
+ "resume": {
+  "sections": [
+   {
+    "id": "r-num",
+    "nav": "1. Calcul numérique",
+    "titre": "1. Calcul numérique : fractions, puissances, racines",
+    "format": "markdown",
+    "contenu": "> Sans calculatrice : priorités d'abord (puissances, puis × et ÷, puis + et −), et un contrôle d'ordre de grandeur à la fin.\n\n- **Fractions** : même dénominateur pour additionner ; $\\frac{a}{b} \\times \\frac{c}{d} = \\frac{ac}{bd}$ ; diviser, c'est multiplier par l'inverse.\n- **Forme irréductible** : on divise le haut et le bas par le **même** nombre, jusqu'à ce qu'ils n'aient plus de diviseur commun. $\\frac{42}{56} = \\frac{3}{4}$.\n- **Puissances** : $a^m \\times a^n = a^{m+n}$ ; $\\frac{a^m}{a^n} = a^{m-n}$ ; $(a^m)^n = a^{mn}$ ; $a^{-n} = \\frac{1}{a^n}$.\n- **Écriture scientifique** : $a \\times 10^n$ avec $1 \\leq a < 10$. $0{,}5 \\times 10^{6} = 5 \\times 10^{5}$.\n- **Racines carrées** ($a, b \\geq 0$) : $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$, donc $\\sqrt{12} = 2\\sqrt{3}$. Mais $\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}$ : $\\sqrt{9 + 16} = 5$, pas 7.\n- **Multiples et diviseurs** : $a$ est multiple de $b$ s'il existe un entier $k$ avec $a = kb$. Pair : $2k$ ; impair : $2k + 1$.\n- **Conversions** : km/h → m/s : $\\div 3{,}6$ ; 1 h = 3 600 s."
+   },
+   {
+    "id": "r-lit",
+    "nav": "2. Calcul littéral",
+    "titre": "2. Calcul littéral : développer, factoriser",
+    "format": "markdown",
+    "contenu": "- **Signe moins devant une parenthèse** : $-(a + b) = -a - b$ et $-(a - b) = -a + b$.\n- **Identités remarquables** : $(a + b)^2 = a^2 + 2ab + b^2$ ; $(a - b)^2 = a^2 - 2ab + b^2$ ; $(a - b)(a + b) = a^2 - b^2$.\n- **Factoriser** : chercher un facteur commun ($4x^2 + 12x = 4x(x + 3)$), ou reconnaître $a^2 - b^2$ ($(x + 2)^2 - 9 = (x - 1)(x + 5)$).\n- **Toujours contrôler** : redévelopper la forme factorisée, ou tester avec $x = 1$.\n- **Isoler une variable** : défaire les opérations dans l'ordre inverse. $v = \\frac{d}{t} \\iff t = \\frac{d}{v}$ ; $3x + 2y = 12 \\iff y = -\\frac{3}{2}x + 6$.\n\n| Piège | Correct |\n|---|---|\n| $(x + 3)^2 = x^2 + 9$ | $x^2 + 6x + 9$ |\n| $(2x)^2 = 2x^2$ | $4x^2$ |\n| $-(x^2 - 1) = -x^2 - 1$ | $-x^2 + 1$ |"
+   },
+   {
+    "id": "r-equ",
+    "nav": "3. Équations, intervalles",
+    "titre": "3. Équations, inéquations, intervalles, valeur absolue",
+    "format": "markdown",
+    "contenu": "- **Équation du 1er degré** : on regroupe les $x$ d'un côté, les nombres de l'autre. Puis on **teste** la solution.\n- **Inéquation** : multiplier ou diviser par un nombre **négatif** change le sens. $-2x > -6 \\iff x < 3$.\n- **Produit nul** : $AB = 0 \\iff A = 0$ ou $B = 0$. **Quotient** $\\frac{A}{B} = k$ : d'abord les valeurs interdites ($B = 0$).\n- **Intervalles** : dans ce pack, on écrit $[a ; b]$ (le programme écrit aussi $[a, b]$). Crochet tourné vers le nombre : il est compris ; tourné vers l'extérieur : il est exclu. Toujours ouvert en $\\pm\\infty$.\n- $A \\cap B$ : dans $A$ **et** dans $B$. $A \\cup B$ : dans $A$ **ou** dans $B$.\n- **Valeur absolue** : $|a|$ est la distance de $a$ à 0 ; $|a - b|$ est la distance entre $a$ et $b$.\n- $|x - a| \\leq r \\iff x \\in [a - r ; a + r]$. Exemple : $|x - 4| \\leq 1 \\iff x \\in [3 ; 5]$."
+   },
+   {
+    "id": "r-evo",
+    "nav": "4. Pourcentages",
+    "titre": "4. Proportions et évolutions",
+    "format": "markdown",
+    "contenu": "> Tout passe par le **coefficient multiplicateur** : hausse de $t\\,\\%$ → $\\times\\left(1 + \\frac{t}{100}\\right)$ ; baisse de $t\\,\\%$ → $\\times\\left(1 - \\frac{t}{100}\\right)$.\n\n- **Proportion** = partie ÷ tout. **Partie** = proportion × tout. **Tout** = partie ÷ proportion.\n- **Pourcentage de pourcentage** : 25 % de 40 % = $0{,}25 \\times 0{,}4 = 10\\,\\%$.\n- **Taux d'évolution** $= \\frac{V_2 - V_1}{V_1}$ : on divise par la valeur de **départ**.\n- **Valeur de départ** : on **divise** par le coefficient. Après −30 %, 42 € : $42 \\div 0{,}7 = 60$ €.\n- **Évolutions successives** : on **multiplie** les coefficients. +10 % puis +20 % : $1{,}1 \\times 1{,}2 = 1{,}32$, soit +32 %.\n- **Évolution réciproque** : coefficient inverse. Après −20 % ($\\times 0{,}8$), il faut $\\times \\frac{1}{0{,}8} = 1{,}25$, soit +25 %.\n\n| Piège | Correct |\n|---|---|\n| +20 % puis −20 % = 0 % | $1{,}2 \\times 0{,}8 = 0{,}96$ : −4 % |\n| Pour annuler −20 %, faire +20 % | +25 % |"
+   },
+   {
+    "id": "r-fon",
+    "nav": "5. Fonctions",
+    "titre": "5. Fonctions : vocabulaire, variations, signe",
+    "format": "markdown",
+    "contenu": "- $f(a) = b$ : $b$ est **l'image** de $a$ ; $a$ est **un antécédent** de $b$ ; le point $(a ; b)$ est sur la courbe.\n- **Un point** $(a ; b)$ est sur la courbe de $f$ si et seulement si $f(a) = b$.\n- **Ensemble de définition** : pas de division par 0, pas de racine d'un nombre négatif.\n- **Tableau de variations** : ↗ croissante, ↘ décroissante. Le **maximum** est une valeur de $f(x)$, atteinte en une valeur de $x$ : ne pas les confondre.\n- **Lecture graphique** : $f(x) = k$ → abscisses des points d'ordonnée $k$ ; $f(x) < k$ → abscisses des points **sous** la droite $y = k$.\n- **Fonction affine** $f(x) = mx + p$ : $m$ = pente (taux d'accroissement), $p$ = ordonnée à l'origine. $m > 0$ : croissante ; $m < 0$ : décroissante.\n- **Signe d'un produit ou d'un quotient** : tableau de signes, une ligne par facteur. Dans un quotient, la valeur interdite est toujours **exclue** (double barre).\n- **$f(x) = g(x)$** : abscisses des points d'intersection des deux courbes."
+   },
+   {
+    "id": "r-ref",
+    "nav": "6. Fonctions de référence",
+    "titre": "6. Fonctions de référence",
+    "format": "markdown",
+    "contenu": "- **Carré** $x \\mapsto x^2$ : définie sur $\\mathbb{R}$ ; décroissante sur $]-\\infty ; 0]$, croissante sur $[0 ; +\\infty[$ ; toujours positive. $x^2 = a$ a deux solutions $\\pm\\sqrt{a}$ si $a > 0$, aucune si $a < 0$.\n- **Inverse** $x \\mapsto \\frac{1}{x}$ : définie sur $\\mathbb{R}$ privé de 0 ; décroissante sur $]-\\infty ; 0[$ et sur $]0 ; +\\infty[$ ; du signe de $x$.\n- **Racine carrée** $x \\mapsto \\sqrt{x}$ : définie sur $[0 ; +\\infty[$ ; croissante. $\\sqrt{x} < 3 \\iff 0 \\leq x < 9$.\n- **Cube** $x \\mapsto x^3$ : définie sur $\\mathbb{R}$ ; croissante ; du signe de $x$. $x^3 = -8 \\iff x = -2$.\n- **Valeur absolue** $x \\mapsto |x|$ : définie sur $\\mathbb{R}$ ; décroissante sur $]-\\infty ; 0]$, croissante sur $[0 ; +\\infty[$. $|x| = 5 \\iff x = 5$ ou $x = -5$.\n\n- **Fonction croissante** : elle garde l'ordre ; **décroissante** : elle le renverse. $2 \\leq x \\leq 5 \\Rightarrow \\frac{1}{5} \\leq \\frac{1}{x} \\leq \\frac{1}{2}$.\n- **Entre 0 et 1** : $x^2 < x < \\sqrt{x}$ ($0{,}49 < 0{,}7 < 0{,}84$). **Au-delà de 1** : $\\sqrt{x} < x < x^2$.\n- Pour comparer $f(-3)$ et $f(2)$ avec la fonction carré, on **calcule** : 9 > 4."
+   },
+   {
+    "id": "r-vec",
+    "nav": "7. Vecteurs, droites",
+    "titre": "7. Vecteurs, repérage et droites",
+    "format": "markdown",
+    "contenu": "- $\\overrightarrow{AB}(x_B - x_A ; y_B - y_A)$ : arrivée moins départ.\n- **Milieu** de $[AB]$ : $\\left(\\frac{x_A + x_B}{2} ; \\frac{y_A + y_B}{2}\\right)$. **Distance** (repère orthonormé) : $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.\n- **Somme, produit par un réel** : coordonnée par coordonnée. $\\vec{u}(2 ; -1) + 2\\vec{v}(-3 ; 4) = (-4 ; 7)$.\n- **Norme** : $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.\n- **Déterminant** : $\\det(\\vec{u}, \\vec{v}) = xy' - yx'$. Colinéaires $\\iff \\det = 0$ $\\iff$ coordonnées proportionnelles.\n- **Alignement** : $A$, $B$, $C$ alignés $\\iff \\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires.\n- **Droite** $y = mx + p$ : pente $m = \\frac{y_B - y_A}{x_B - x_A}$, puis $p$ avec un point, puis contrôle avec l'autre.\n- **Parallèles** : même pente. **Intersection** : on résout $m_1 x + p_1 = m_2 x + p_2$, puis on calcule $y$."
+   },
+   {
+    "id": "r-sta",
+    "nav": "8. Stats et probas",
+    "titre": "8. Statistiques et probabilités",
+    "format": "markdown",
+    "contenu": "- **Moyenne pondérée** : $\\frac{\\sum n_i x_i}{\\sum n_i}$. Classes : on prend le **centre** de chaque classe.\n- **Linéarité** : si chaque valeur devient $ax + b$, la moyenne devient $a\\bar{x} + b$.\n- **Ajouter une valeur** : recalculer la somme (moyenne × effectif), puis rediviser.\n- **Médiane** : série **rangée** ; effectif pair → moyenne des deux valeurs du milieu.\n- **Écart type** : mesure la dispersion autour de la moyenne. Petit écart type = valeurs régulières.\n- **Probabilités** : entre 0 et 1 ; $P(\\overline{A}) = 1 - P(A)$ ; équiprobabilité : $P(A) = \\frac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$.\n- **Tableau croisé** : $P(A \\cap B)$ → on divise par le **total** ; $P_A(B)$ → on divise par l'effectif de $A$ ; $P_B(A)$ → par l'effectif de $B$.\n- **Arbre** : on multiplie le long d'un chemin, $P(A \\cap B) = P(A) \\times P_A(B)$.\n- **Faux positifs** : $P_M(T)$ et $P_T(M)$ sont très différents. Toujours se demander « parmi qui ? »."
+   },
+   {
+    "id": "r-log",
+    "nav": "9. Logique, Python",
+    "titre": "9. Logique, ensembles et Python",
+    "format": "markdown",
+    "contenu": "- **Négation** : non (P et Q) = (non P) **ou** (non Q) ; non (P ou Q) = (non P) **et** (non Q).\n- **Contre-exemple** : un seul cas où la phrase est fausse suffit à la réfuter. $x^2 \\geq x$ est faux pour $x = \\frac{1}{2}$.\n- « Si P, alors Q » : **réciproque** « si Q, alors P » (pas toujours vraie) ; **contraposée** « si non Q, alors non P » (vraie en même temps que la phrase).\n- **Python** : `a = a + 3` remplace la valeur de `a` ; types `int` (entier), `float` (flottant), `str` (texte), `bool` (vrai ou faux).\n- `range(4)` donne 0, 1, 2, 3 (4 valeurs, sans le 4). `while` répète **tant que** la condition est vraie.\n- Priorités : `a + b + c / 3` ne divise que `c`. Écrire `(a + b + c) / 3`.\n- Pour suivre un programme : un tableau avec une colonne par variable, une ligne par tour de boucle."
+   }
+  ]
+ },
+ "niveaux": [
+  "Je reconnais",
+  "Je comprends",
+  "Je calcule",
+  "Je résous des problèmes"
+ ],
+ "questions": [
+  {
+   "id": "n0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "$3^{2} \\times 3^{5}$ est égal à :",
+   "options": [
+    "$9^{7}$",
+    "$3^{10}$",
+    "$3^{3}$",
+    "$3^{7}$"
+   ],
+   "reponses": [
+    "$3^{7}$"
+   ],
+   "explication": "Même base : on <b>ajoute</b> les exposants, $3^{2+5} = 3^{7}$. « $3^{10}$ » multiplie les exposants (c'est la règle de $(3^2)^5$). « $9^{7}$ » multiplie aussi les bases : la base reste 3. « $3^{3}$ » soustrait les exposants (c'est la règle d'un quotient).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "n0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Un scooter roule à 72 km/h. Quelle est sa vitesse en m/s ?",
+   "options": [
+    "1,2 m/s",
+    "20 m/s",
+    "72 000 m/s",
+    "259,2 m/s"
+   ],
+   "reponses": [
+    "20 m/s"
+   ],
+   "explication": "72 km/h, c'est 72 000 m en 3 600 s : $72\\,000 \\div 3\\,600 = 20$ m/s. Raccourci : de km/h vers m/s, on divise par 3,6. « 259,2 » multiplie par 3,6 au lieu de diviser. « 1,2 » divise par 60 : une heure compte 3 600 secondes, pas 60. « 72 000 » convertit les kilomètres en mètres mais oublie les heures.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "n0-03",
+   "niveau": 0,
+   "multi": true,
+   "enonce": "Lesquels de ces nombres sont égaux à $\\frac{1}{4}$ ?",
+   "options": [
+    "4 %",
+    "0,4",
+    "$\\dfrac{3}{12}$",
+    "1,4",
+    "0,25",
+    "25 %"
+   ],
+   "reponses": [
+    "0,25",
+    "25 %",
+    "$\\dfrac{3}{12}$"
+   ],
+   "explication": "$\\frac{1}{4} = 1 \\div 4 = 0{,}25 = \\frac{25}{100} = 25\\,\\%$, et $\\frac{3}{12} = \\frac{3 \\times 1}{3 \\times 4} = \\frac{1}{4}$. « 0,4 » et « 4 % » recopient le 4 du dénominateur ; « 1,4 » colle le numérateur et le dénominateur.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "$-(x - 4)$ est égal à :",
+   "options": [
+    "$-x + 4$",
+    "$x - 4$",
+    "$x + 4$",
+    "$-x - 4$"
+   ],
+   "reponses": [
+    "$-x + 4$"
+   ],
+   "explication": "Un signe moins devant une parenthèse change le signe de <b>chaque</b> terme : $-(x - 4) = -x + 4$. « $-x - 4$ » change le signe de $x$ mais pas celui du 4. « $x - 4$ » enlève la parenthèse sans rien changer. « $x + 4$ » change seulement le signe du 4.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Développe $(x + 3)^2$.",
+   "options": [
+    "$2x + 6$",
+    "$x^2 + 3x + 9$",
+    "$x^2 + 6x + 9$",
+    "$x^2 + 9$"
+   ],
+   "reponses": [
+    "$x^2 + 6x + 9$"
+   ],
+   "explication": "Identité $(a + b)^2 = a^2 + 2ab + b^2$ : $x^2 + 2 \\times x \\times 3 + 3^2 = x^2 + 6x + 9$. « $x^2 + 9$ » oublie le double produit $2ab$. « $x^2 + 3x + 9$ » oublie le 2 du double produit. « $2x + 6$ » confond « au carré » et « fois 2 ».",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Une forme factorisée de $4x^2 + 12x$ est :",
+   "options": [
+    "$x(4x + 3)$",
+    "$4x(x + 3)$",
+    "$2x(2x + 3)$",
+    "$4x(x + 12)$"
+   ],
+   "reponses": [
+    "$4x(x + 3)$"
+   ],
+   "explication": "Le facteur commun est $4x$ : $4x^2 = 4x \\times x$ et $12x = 4x \\times 3$, donc $4x(x + 3)$. Contrôle en redéveloppant. « $4x(x + 12)$ » oublie de diviser 12 par 4 ; il redonne $4x^2 + 48x$. « $x(4x + 3)$ » redonne $4x^2 + 3x$. « $2x(2x + 3)$ » redonne $4x^2 + 6x$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "e0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est la solution de $4x + 7 = 19$ ?",
+   "options": [
+    "3",
+    "12",
+    "48",
+    "6,5"
+   ],
+   "reponses": [
+    "3"
+   ],
+   "explication": "On enlève 7 des deux côtés : $4x = 12$. Puis on divise par 4 : $x = 3$. Contrôle : $4 \\times 3 + 7 = 19$. « 6,5 » ajoute 7 au lieu de l'enlever ($4x = 26$). « 12 » oublie de diviser par 4. « 48 » multiplie par 4 au lieu de diviser.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e0-02",
+   "niveau": 0,
+   "multi": true,
+   "enonce": "On note $[-2 ; 3[$ l'ensemble des réels $x$ tels que $-2 \\leq x < 3$. Lesquels de ces nombres appartiennent à $[-2 ; 3[$ ?",
+   "options": [
+    "$0$",
+    "$3$",
+    "$-2$",
+    "$3{,}1$",
+    "$-2{,}5$",
+    "$2{,}9$"
+   ],
+   "reponses": [
+    "$-2$",
+    "$0$",
+    "$2{,}9$"
+   ],
+   "explication": "Le crochet tourné vers l'intérieur en $-2$ dit que $-2$ est compris ; le crochet tourné vers l'extérieur en 3 dit que 3 est exclu. 0 et 2,9 sont entre les deux. « 3 » est la borne exclue. « $-2{,}5$ » est plus petit que $-2$ (sur la droite graduée, il est à gauche). « 3,1 » dépasse 3.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : nombres réels (intervalles, valeur absolue)"
+  },
+  {
+   "id": "e0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Sur une droite graduée, quelle est la distance entre les points d'abscisses $3$ et $-5$ ?",
+   "options": [
+    "2",
+    "−8",
+    "8",
+    "15"
+   ],
+   "reponses": [
+    "8"
+   ],
+   "explication": "La distance entre $a$ et $b$ est $|a - b|$ : $|3 - (-5)| = |8| = 8$. On compte aussi les graduations : 5 de $-5$ à 0, puis 3 de 0 à 3. « 2 » calcule $3 + (-5)$ et donne la valeur absolue du résultat. « −8 » est négatif : une distance ne l'est jamais. « 15 » multiplie au lieu de soustraire.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : nombres réels (intervalles, valeur absolue)"
+  },
+  {
+   "id": "p0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Diminuer un prix de 15 %, c'est le multiplier par :",
+   "options": [
+    "1,15",
+    "0,15",
+    "0,985",
+    "0,85"
+   ],
+   "reponses": [
+    "0,85"
+   ],
+   "explication": "Baisse de 15 % : il reste 85 %, soit $1 - \\frac{15}{100} = 0{,}85$. « 1,15 » correspond à une hausse de 15 %. « 0,15 » donne seulement la part enlevée. « 0,985 » correspond à une baisse de 1,5 %.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : évolutions et variations"
+  },
+  {
+   "id": "p0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Combien font 30 % de 80 ?",
+   "options": [
+    "26,67",
+    "24",
+    "2,4",
+    "50"
+   ],
+   "reponses": [
+    "24"
+   ],
+   "explication": "$80 \\times \\frac{30}{100} = 80 \\times 0{,}3 = 24$. Astuce : 10 % de 80 font 8, donc 30 % font $3 \\times 8 = 24$. « 50 » retire 30 au lieu de prendre 30 %. « 2,4 » se trompe de rang (c'est 3 %). « 26,67 » confond 30 % avec un tiers ($80 \\div 3$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : proportions et pourcentages"
+  },
+  {
+   "id": "p0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Le prix d'un jeu vidéo est multiplié par 0,9. Ce prix :",
+   "options": [
+    "baisse de 9 %",
+    "augmente de 90 %",
+    "baisse de 10 %",
+    "baisse de 90 %"
+   ],
+   "reponses": [
+    "baisse de 10 %"
+   ],
+   "explication": "$0{,}9 = 1 - 0{,}1 = 1 - \\frac{10}{100}$ : il reste 90 % du prix, il baisse donc de 10 %. « baisse de 90 % » lit 0,9 comme la part enlevée : il ne resterait que 10 %. « baisse de 9 % » correspondrait à $\\times 0{,}91$. « augmente de 90 % » correspondrait à $\\times 1{,}9$ ; or multiplier par un nombre plus petit que 1 fait baisser.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : évolutions et variations"
+  },
+  {
+   "id": "f0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On a $f(x) = 2x^2 - 1$. Quelle est l'image de 3 par $f$ ?",
+   "options": [
+    "17",
+    "5",
+    "35",
+    "11"
+   ],
+   "reponses": [
+    "17"
+   ],
+   "explication": "$f(3) = 2 \\times 3^2 - 1 = 2 \\times 9 - 1 = 17$. Le carré se calcule <b>avant</b> la multiplication par 2. « 35 » calcule $(2 \\times 3)^2 - 1$. « 11 » prend $3^2$ pour $3 \\times 2$. « 5 » oublie le carré : $2 \\times 3 - 1$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : fonctions et représentations"
+  },
+  {
+   "id": "f0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On sait que $f(4) = 9$. Quelle phrase est juste ?",
+   "options": [
+    "9 est un antécédent de 4 par $f$",
+    "le point de coordonnées $(9 ; 4)$ est sur la courbe de $f$",
+    "4 est l'image de 9 par $f$",
+    "9 est l'image de 4 par $f$"
+   ],
+   "reponses": [
+    "9 est l'image de 4 par $f$"
+   ],
+   "explication": "Dans $f(4) = 9$, on part de 4 (l'antécédent) et on arrive à 9 (l'image). Le point $(4 ; 9)$ est sur la courbe. « 4 est l'image de 9 » et « 9 est un antécédent de 4 » inversent les deux rôles. « $(9 ; 4)$ » inverse les coordonnées : l'abscisse est l'antécédent, l'ordonnée est l'image.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "f0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Une fonction $f$ est définie sur $[0 ; 8]$. Elle est croissante de 0 à 3, puis décroissante de 3 à 8. Son tableau de variations :<table><tr><th>x</th><td>0</td><td></td><td>3</td><td></td><td>8</td></tr><tr><th>f(x)</th><td>1</td><td>↗</td><td>5</td><td>↘</td><td>−2</td></tr></table>Quel est le maximum de $f$ sur $[0 ; 8]$ ?",
+   "options": [
+    "5",
+    "8",
+    "1",
+    "3"
+   ],
+   "reponses": [
+    "5"
+   ],
+   "explication": "Le maximum est la plus grande <b>valeur</b> de $f(x)$ : 5, atteinte pour $x = 3$. « 3 » est l'endroit où le maximum est atteint, pas le maximum. « 8 » est la borne droite de l'intervalle. « 1 » est la valeur de départ $f(0)$ : $f$ monte ensuite jusqu'à 5.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "r0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Laquelle de ces fonctions de référence n'est pas définie en 0 ?",
+   "options": [
+    "la fonction racine carrée $x \\mapsto \\sqrt{x}$",
+    "la fonction inverse $x \\mapsto \\dfrac{1}{x}$",
+    "la fonction carré $x \\mapsto x^2$",
+    "la fonction cube $x \\mapsto x^3$"
+   ],
+   "reponses": [
+    "la fonction inverse $x \\mapsto \\dfrac{1}{x}$"
+   ],
+   "explication": "On ne divise jamais par 0 : $\\frac{1}{0}$ n'existe pas. La fonction inverse est définie sur $\\mathbb{R}$ privé de 0. La fonction carré est définie en 0 : $0^2 = 0$. La racine carrée aussi : $\\sqrt{0} = 0$ (elle n'existe pas pour les nombres <b>négatifs</b>). La fonction cube aussi : $0^3 = 0$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quel est le sens de variation de la fonction carré ?",
+   "options": [
+    "décroissante sur $]-\\infty ; 0]$, puis décroissante sur $[0 ; +\\infty[$",
+    "croissante sur $]-\\infty ; 0]$, puis décroissante sur $[0 ; +\\infty[$",
+    "décroissante sur $]-\\infty ; 0]$, puis croissante sur $[0 ; +\\infty[$",
+    "croissante sur $]-\\infty ; 0]$, puis croissante sur $[0 ; +\\infty[$"
+   ],
+   "reponses": [
+    "décroissante sur $]-\\infty ; 0]$, puis croissante sur $[0 ; +\\infty[$"
+   ],
+   "explication": "La courbe de $x \\mapsto x^2$ est une parabole « en U » : elle descend jusqu'au point $(0 ; 0)$, puis remonte. Par exemple $(-3)^2 = 9 > (-1)^2 = 1$ : sur les négatifs, quand $x$ augmente, $x^2$ diminue. « croissante, puis croissante » (donc croissante partout) oublie les négatifs. « décroissante, puis décroissante » oublie les positifs : $1^2 < 3^2$. « croissante puis décroissante » décrit un « U » à l'envers, comme la courbe de $x \\mapsto -x^2$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "r0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Pour quels réels $x$ le nombre $\\sqrt{x}$ existe-t-il ?",
+   "options": [
+    "$x > 0$",
+    "$x \\leq 0$",
+    "tous les réels $x$",
+    "$x \\geq 0$"
+   ],
+   "reponses": [
+    "$x \\geq 0$"
+   ],
+   "explication": "La racine carrée d'un nombre négatif n'existe pas (aucun carré n'est négatif), et $\\sqrt{0} = 0$. « $x > 0$ » oublie 0. « tous les réels » oublie que $\\sqrt{-4}$ n'existe pas. « $x \\leq 0$ » garde justement les nombres interdits.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "v0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On donne $A(1 ; 2)$ et $B(4 ; 6)$. Quelles sont les coordonnées du vecteur $\\overrightarrow{AB}$ ?",
+   "options": [
+    "$(3 ; 4)$",
+    "$(-3 ; -4)$",
+    "$(5 ; 8)$",
+    "$(2{,}5 ; 4)$"
+   ],
+   "reponses": [
+    "$(3 ; 4)$"
+   ],
+   "explication": "$\\overrightarrow{AB}$ va de $A$ vers $B$ : on fait arrivée moins départ, $(x_B - x_A ; y_B - y_A) = (4 - 1 ; 6 - 2) = (3 ; 4)$. « $(-3 ; -4)$ » fait départ moins arrivée : c'est $\\overrightarrow{BA}$. « $(5 ; 8)$ » ajoute les coordonnées. « $(2{,}5 ; 4)$ » donne le milieu de $[AB]$, qui est un point, pas un vecteur.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On donne $A(-2 ; 5)$ et $B(4 ; 1)$. Quelles sont les coordonnées du milieu $I$ de $[AB]$ ?",
+   "options": [
+    "$(6 ; -4)$",
+    "$(1 ; 3)$",
+    "$(3 ; -2)$",
+    "$(2 ; 6)$"
+   ],
+   "reponses": [
+    "$(1 ; 3)$"
+   ],
+   "explication": "Le milieu a pour coordonnées les moyennes : $\\left(\\frac{-2 + 4}{2} ; \\frac{5 + 1}{2}\\right) = (1 ; 3)$. « $(3 ; -2)$ » divise par 2 la <b>différence</b> des coordonnées : c'est la moitié du vecteur $\\overrightarrow{AB}$. « $(2 ; 6)$ » oublie de diviser par 2. « $(6 ; -4)$ » donne les coordonnées de $\\overrightarrow{AB}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v0-03",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle droite est parallèle à la droite d'équation $y = 2x + 5$ ?",
+   "options": [
+    "$y = 5x + 2$",
+    "$y = -2x + 5$",
+    "$y = -\\dfrac{1}{2}x + 5$",
+    "$y = 2x - 1$"
+   ],
+   "reponses": [
+    "$y = 2x - 1$"
+   ],
+   "explication": "Deux droites (non verticales) sont parallèles quand elles ont la même pente. Ici la pente est 2 : seule $y = 2x - 1$ a la pente 2. « $y = 5x + 2$ » échange pente et ordonnée à l'origine : sa pente est 5. « $y = -2x + 5$ » a la pente $-2$ : elle descend. « $y = -\\frac{1}{2}x + 5$ » a la pente $-\\frac{1}{2}$ : elle coupe la première.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : droites du plan"
+  },
+  {
+   "id": "s0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Voici les temps (en minutes) de 6 élèves sur un parcours : 7 ; 16 ; 10 ; 9 ; 13 ; 12. Quelle est la médiane ?",
+   "options": [
+    "10",
+    "9",
+    "11",
+    "9,5"
+   ],
+   "reponses": [
+    "11"
+   ],
+   "explication": "On range d'abord : 7 ; 9 ; 10 ; 12 ; 13 ; 16. Avec 6 valeurs (nombre pair), la médiane est la moyenne des deux valeurs du milieu : $\\frac{10 + 12}{2} = 11$. « 9,5 » prend le milieu sans ranger la série ($\\frac{10 + 9}{2}$). « 10 » garde une seule des deux valeurs du milieu. « 9 » est l'étendue : $16 - 7$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : statistiques"
+  },
+  {
+   "id": "s0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Un club de 40 membres compte 14 membres de moins de 16 ans. Quelle proportion cela représente-t-il ?",
+   "options": [
+    "26 %",
+    "35 %",
+    "14 %",
+    "2,86 %"
+   ],
+   "reponses": [
+    "35 %"
+   ],
+   "explication": "Proportion = partie ÷ tout $= \\frac{14}{40} = 0{,}35 = 35\\,\\%$. « 14 % » prend l'effectif pour un pourcentage. « 26 % » écrit $40 - 14 = 26$. « 2,86 % » divise à l'envers ($40 \\div 14 \\approx 2{,}86$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : proportions et pourcentages"
+  },
+  {
+   "id": "b0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "On lance un dé équilibré à 6 faces numérotées de 1 à 6. Quelle est la probabilité d'obtenir un multiple de 3 ?",
+   "options": [
+    "$\\dfrac{1}{3}$",
+    "$\\dfrac{1}{6}$",
+    "2",
+    "$\\dfrac{2}{3}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{3}$"
+   ],
+   "explication": "Les multiples de 3 sur le dé sont 3 et 6 : 2 issues favorables sur 6 issues de même probabilité. $P = \\frac{2}{6} = \\frac{1}{3}$. « $\\frac{1}{6}$ » ne compte qu'une issue (3 ou 6). « $\\frac{2}{3}$ » est la probabilité de l'événement contraire. « 2 » est le nombre d'issues favorables : une probabilité est toujours entre 0 et 1.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : probabilités"
+  },
+  {
+   "id": "b0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "La probabilité qu'il pleuve demain est estimée à 0,3. Quelle est la probabilité qu'il ne pleuve pas ?",
+   "options": [
+    "−0,3",
+    "0,3",
+    "1,3",
+    "0,7"
+   ],
+   "reponses": [
+    "0,7"
+   ],
+   "explication": "« Il ne pleut pas » est l'événement contraire : $P(\\overline{A}) = 1 - P(A) = 1 - 0{,}3 = 0{,}7$. « 0,3 » donne la même probabilité aux deux : la somme ferait 0,6, pas 1. « −0,3 » est négatif et « 1,3 » dépasse 1 : une probabilité est toujours entre 0 et 1.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : probabilités"
+  },
+  {
+   "id": "a0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est la valeur de <code>a</code> à la fin de ce programme Python ?<br><code>a = 5</code><br><code>a = a + 3</code><br><code>a = 2 * a</code>",
+   "options": [
+    "10",
+    "8",
+    "16",
+    "13"
+   ],
+   "reponses": [
+    "16"
+   ],
+   "explication": "Les lignes s'exécutent dans l'ordre. <code>a</code> vaut 5, puis $5 + 3 = 8$, puis $2 \\times 8 = 16$. « 13 » fait les calculs dans le désordre ($2 \\times 5 + 3$). « 10 » oublie la ligne <code>a = a + 3</code>. « 8 » s'arrête avant la dernière ligne.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : variables et instructions élémentaires"
+  },
+  {
+   "id": "a0-02",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "En Python, on écrit <code>x = 3.5</code>. De quel type est la variable <code>x</code> ?",
+   "options": [
+    "un booléen",
+    "un entier",
+    "une chaîne de caractères",
+    "un flottant"
+   ],
+   "reponses": [
+    "un flottant"
+   ],
+   "explication": "En Python, le point sert de virgule : <code>3.5</code> est le nombre 3,5, un flottant, c'est-à-dire un nombre à virgule (type <code>float</code>). Un entier (<code>int</code>) n'a pas de partie décimale, comme <code>3</code>. Une chaîne de caractères s'écrit entre guillemets, comme <code>'3.5'</code>. Un booléen vaut <code>True</code> ou <code>False</code>.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : variables et instructions élémentaires"
+  },
+  {
+   "id": "k0-01",
+   "niveau": 0,
+   "multi": false,
+   "enonce": "Quelle est la négation de la phrase « Léa a 15 ans et Léa joue au foot » ?",
+   "options": [
+    "Léa a 15 ans et Léa ne joue pas au foot",
+    "Léa n'a pas 15 ans ou Léa ne joue pas au foot",
+    "Léa n'a pas 15 ans et Léa ne joue pas au foot",
+    "Léa n'a pas 15 ans"
+   ],
+   "reponses": [
+    "Léa n'a pas 15 ans ou Léa ne joue pas au foot"
+   ],
+   "explication": "La phrase « P et Q » est fausse dès qu'<b>une</b> des deux parties est fausse : sa négation est « non P <b>ou</b> non Q ». « … et Léa ne joue pas au foot » (les deux négations avec « et ») oublie le cas d'une Léa de 15 ans qui ne joue pas au foot. « Léa n'a pas 15 ans » oublie le cas d'une Léa de 15 ans qui ne joue pas au foot. « Léa a 15 ans et ne joue pas au foot » oublie le cas d'une Léa de 14 ans qui joue au foot.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Vocabulaire ensembliste et logique"
+  },
+  {
+   "id": "n1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Combien vaut $\\sqrt{9 + 16}$ ?",
+   "options": [
+    "5",
+    "7",
+    "25",
+    "12,5"
+   ],
+   "reponses": [
+    "5"
+   ],
+   "explication": "On calcule d'abord sous la racine : $9 + 16 = 25$, puis $\\sqrt{25} = 5$. « 7 » coupe la racine en deux : $\\sqrt{9} + \\sqrt{16} = 3 + 4$. Or la racine d'une somme n'est pas la somme des racines. « 25 » oublie la racine. « 12,5 » prend la moitié : la racine carrée n'est pas la moitié.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "n1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "$\\sqrt{12}$ est égal à :",
+   "options": [
+    "$4\\sqrt{3}$",
+    "$3\\sqrt{2}$",
+    "$2\\sqrt{3}$",
+    "$6$"
+   ],
+   "reponses": [
+    "$2\\sqrt{3}$"
+   ],
+   "explication": "$12 = 4 \\times 3$ et $\\sqrt{4 \\times 3} = \\sqrt{4} \\times \\sqrt{3} = 2\\sqrt{3}$. « $4\\sqrt{3}$ » sort 4 au lieu de $\\sqrt{4} = 2$ : $4\\sqrt{3} = \\sqrt{48}$. « $3\\sqrt{2}$ » vaut $\\sqrt{18}$. « 6 » prend la moitié de 12.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "n1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quelle est la forme irréductible de $\\frac{42}{56}$ ?",
+   "options": [
+    "$\\dfrac{7}{8}$",
+    "$\\dfrac{6}{8}$",
+    "$\\dfrac{4}{3}$",
+    "$\\dfrac{3}{4}$"
+   ],
+   "reponses": [
+    "$\\dfrac{3}{4}$"
+   ],
+   "explication": "42 et 56 sont tous les deux multiples de 14 : $\\frac{42}{56} = \\frac{14 \\times 3}{14 \\times 4} = \\frac{3}{4}$. 3 et 4 n'ont plus de diviseur commun (autre que 1). « $\\frac{6}{8}$ » est égal mais pas irréductible : on peut encore diviser par 2. « $\\frac{4}{3}$ » est l'inverse. « $\\frac{7}{8}$ » divise 42 par 6 mais 56 par 7 : il faut diviser le haut et le bas par le <b>même</b> nombre.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : arithmétique"
+  },
+  {
+   "id": "l1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Développe $(2x - 5)(2x + 5)$.",
+   "options": [
+    "$4x^2 + 25$",
+    "$2x^2 - 25$",
+    "$4x^2 - 25$",
+    "$4x^2 - 20x + 25$"
+   ],
+   "reponses": [
+    "$4x^2 - 25$"
+   ],
+   "explication": "Identité $(a - b)(a + b) = a^2 - b^2$ avec $a = 2x$ et $b = 5$ : $(2x)^2 - 5^2 = 4x^2 - 25$. « $2x^2 - 25$ » oublie d'élever le 2 au carré : $(2x)^2 = 4x^2$. « $4x^2 + 25$ » se trompe de signe : $-5 \\times 5 = -25$. « $4x^2 - 20x + 25$ » est le développement de $(2x - 5)^2$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Une forme factorisée de $x^2 - 36$ est :",
+   "options": [
+    "$(x - 6)(x + 6)$",
+    "$(x - 18)(x + 18)$",
+    "$(x - 6)^2$",
+    "$x(x - 36)$"
+   ],
+   "reponses": [
+    "$(x - 6)(x + 6)$"
+   ],
+   "explication": "$x^2 - 36 = x^2 - 6^2$, de la forme $a^2 - b^2 = (a - b)(a + b)$. « $(x - 6)^2$ » redonne $x^2 - 12x + 36$. « $(x - 18)(x + 18)$ » prend la moitié de 36 au lieu de sa racine : il redonne $x^2 - 324$. « $x(x - 36)$ » redonne $x^2 - 36x$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "La vitesse moyenne est $v = \\frac{d}{t}$ ($d$ : distance, $t$ : durée). Exprime $t$ en fonction de $d$ et $v$.",
+   "options": [
+    "$t = d - v$",
+    "$t = \\dfrac{d}{v}$",
+    "$t = \\dfrac{v}{d}$",
+    "$t = d \\times v$"
+   ],
+   "reponses": [
+    "$t = \\dfrac{d}{v}$"
+   ],
+   "explication": "On multiplie les deux côtés par $t$ : $vt = d$, puis on divise par $v$ : $t = \\frac{d}{v}$. Contrôle : 120 km à 60 km/h donnent 2 h. « $t = d \\times v$ » donnerait 7 200 h. « $t = \\frac{v}{d}$ » met la fraction à l'envers ($\\frac{60}{120}$ h). « $t = d - v$ » soustrait des grandeurs d'unités différentes.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Résous l'inéquation $-2x + 6 > 0$.",
+   "options": [
+    "$x < 3$",
+    "$x > -3$",
+    "$x < -3$",
+    "$x > 3$"
+   ],
+   "reponses": [
+    "$x < 3$"
+   ],
+   "explication": "$-2x > -6$, puis on divise par $-2$, un nombre <b>négatif</b> : le sens de l'inégalité change, $x < 3$. Contrôle avec $x = 0$ : $6 > 0$, vrai. « $x > 3$ » oublie de changer le sens. « $x < -3$ » se trompe de signe en passant le 6. « $x > -3$ » cumule les deux erreurs.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Quel est l'ensemble des réels $x$ tels que $|x - 4| \\leq 1$ ?",
+   "options": [
+    "$]-\\infty ; 5]$",
+    "$[2 ; 6]$",
+    "$[-5 ; -3]$",
+    "$[3 ; 5]$"
+   ],
+   "reponses": [
+    "$[3 ; 5]$"
+   ],
+   "explication": "$|x - 4|$ est la distance entre $x$ et 4. On veut les nombres à distance au plus 1 de 4 : de $4 - 1 = 3$ à $4 + 1 = 5$, bornes comprises. « $[-5 ; -3]$ » prend le centre $-4$ : ce serait $|x + 4| \\leq 1$. « $]-\\infty ; 5]$ » oublie qu'on ne peut pas aller trop à gauche ($x = 0$ est à distance 4). « $[2 ; 6]$ » prend 2 comme rayon au lieu de 1.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : nombres réels (intervalles, valeur absolue)"
+  },
+  {
+   "id": "e1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "L'ensemble des réels $x$ tels que $-1 < x \\leq 4$ s'écrit :",
+   "options": [
+    "$]-1 ; 4[$",
+    "$[-1 ; 4[$",
+    "$]-1 ; 4]$",
+    "$[-1 ; 4]$"
+   ],
+   "reponses": [
+    "$]-1 ; 4]$"
+   ],
+   "explication": "$-1$ est exclu (inégalité stricte) : crochet tourné vers l'extérieur, $]-1$. 4 est compris : crochet tourné vers l'intérieur, $4]$. « $[-1 ; 4[$ » inverse les deux crochets. « $]-1 ; 4[$ » exclut 4 à tort. « $[-1 ; 4]$ » inclut $-1$ à tort.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : nombres réels (intervalles, valeur absolue)"
+  },
+  {
+   "id": "p1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Un abonnement passe de 20 € à 23 € par mois. Quel est le taux d'évolution ?",
+   "options": [
+    "+1,15 %",
+    "+15 %",
+    "+13 %",
+    "+3 %"
+   ],
+   "reponses": [
+    "+15 %"
+   ],
+   "explication": "Taux = $\\frac{\\text{arrivée} - \\text{départ}}{\\text{départ}} = \\frac{23 - 20}{20} = \\frac{3}{20} = 0{,}15 = +15\\,\\%$. « +3 % » prend la hausse en euros pour un pourcentage. « +13 % » divise par la valeur d'arrivée ($\\frac{3}{23} \\approx 0{,}13$). « +1,15 % » confond le coefficient multiplicateur 1,15 avec le taux.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "p1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Pendant les soldes, un jean coûte 42 € après une baisse de 30 %. Quel était son prix avant les soldes ?",
+   "options": [
+    "72 €",
+    "60 €",
+    "29,40 €",
+    "54,60 €"
+   ],
+   "reponses": [
+    "60 €"
+   ],
+   "explication": "Prix soldé = prix initial $\\times 0{,}7$. Donc prix initial $= 42 \\div 0{,}7 = 60$ €. Contrôle : 30 % de 60 font 18, et $60 - 18 = 42$. « 54,60 € » ajoute 30 % de 42 : mais les 30 % portaient sur le prix de départ, pas sur 42. « 72 € » ajoute 30 euros. « 29,40 € » applique encore la baisse ($42 \\times 0{,}7$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : évolutions et variations"
+  },
+  {
+   "id": "p1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Dans une classe, 18 élèves sont demi-pensionnaires. Ils représentent 60 % de la classe. Combien d'élèves la classe compte-t-elle ?",
+   "options": [
+    "36",
+    "10,8",
+    "30",
+    "12"
+   ],
+   "reponses": [
+    "30"
+   ],
+   "explication": "60 % du total font 18 : total $\\times 0{,}6 = 18$, donc total $= 18 \\div 0{,}6 = 30$. Contrôle : 60 % de 30 font 18. « 10,8 » calcule 60 % de 18 : mais 18 est la partie, pas le tout. « 12 » donne les 40 % restants. « 36 » fait comme si 18 était la moitié de la classe.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : proportions et pourcentages"
+  },
+  {
+   "id": "f1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "On a $f(x) = x^2 - 3x$. Lequel de ces points est sur la courbe de $f$ ?",
+   "options": [
+    "$(4 ; 4)$",
+    "$(2 ; 2)$",
+    "$(-1 ; -2)$",
+    "$(3 ; 9)$"
+   ],
+   "reponses": [
+    "$(4 ; 4)$"
+   ],
+   "explication": "Un point $(a ; b)$ est sur la courbe quand $f(a) = b$. $f(4) = 16 - 12 = 4$ : $(4 ; 4)$ convient. Pour $(2 ; 2)$ : $f(2) = 4 - 6 = -2$, pas 2. Pour $(-1 ; -2)$ : $f(-1) = 1 + 3 = 4$, car $(-1)^2 = 1$ et $-3 \\times (-1) = 3$. Pour $(3 ; 9)$ : $f(3) = 9 - 9 = 0$ ; 9 n'est que $3^2$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : fonctions et représentations"
+  },
+  {
+   "id": "f1-02",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "Voici un tableau de valeurs d'une fonction $f$ :<table><tr><th>x</th><td>−4</td><td>−2</td><td>0</td><td>2</td><td>4</td></tr><tr><th>f(x)</th><td>3</td><td>0</td><td>−1</td><td>0</td><td>5</td></tr></table>Parmi ces nombres, lesquels sont des antécédents de 0 par $f$ ?",
+   "options": [
+    "$-2$",
+    "$0$",
+    "$-1$",
+    "$5$",
+    "$2$"
+   ],
+   "reponses": [
+    "$-2$",
+    "$2$"
+   ],
+   "explication": "Un antécédent de 0 est un $x$ dont l'image est 0. On cherche 0 dans la ligne $f(x)$ : il apparaît sous $-2$ et sous 2. « 0 » est un nombre de départ, mais son image est $-1$, pas 0. « $-1$ » est l'image de 0 : on a lu le tableau à l'envers. « 5 » est l'image de 4.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : fonctions et représentations"
+  },
+  {
+   "id": "f1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "On a $f(x) = 2x - 2$ pour $x$ dans $[-3 ; 5]$. Pour quels $x$ a-t-on $f(x) \\geq 0$ ?",
+   "options": [
+    "$[2 ; 5]$",
+    "$]1 ; 5]$",
+    "$[-3 ; 1]$",
+    "$[1 ; 5]$"
+   ],
+   "reponses": [
+    "$[1 ; 5]$"
+   ],
+   "explication": "$2x - 2 \\geq 0 \\iff 2x \\geq 2 \\iff x \\geq 1$. On garde les $x$ de $[-3 ; 5]$ : $[1 ; 5]$. La pente 2 est positive : la droite monte, $f$ est négative avant 1, positive après. « $]1 ; 5]$ » exclut 1, alors que $f(1) = 0$ et que l'inégalité est large. « $[-3 ; 1]$ » donne la partie où $f$ est négative. « $[2 ; 5]$ » prend la pente 2 pour l'endroit où $f$ s'annule.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "$f$ est la fonction carré. Compare $f(-3)$ et $f(2)$.",
+   "options": [
+    "$f(-3) = f(2)$",
+    "$f(-3) > f(2)$",
+    "on ne peut pas les comparer",
+    "$f(-3) < f(2)$"
+   ],
+   "reponses": [
+    "$f(-3) > f(2)$"
+   ],
+   "explication": "$f(-3) = (-3)^2 = 9$ et $f(2) = 2^2 = 4$, donc $f(-3) > f(2)$. « $f(-3) < f(2)$ » croit que la fonction carré garde l'ordre ($-3 < 2$) : c'est faux quand on passe des négatifs aux positifs. « $f(-3) = f(2)$ » confond avec $f(-2) = f(2)$. « on ne peut pas » : si, il suffit de calculer.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "r1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Résous $\\frac{1}{x} = 4$.",
+   "options": [
+    "$x = -4$",
+    "$x = 0{,}4$",
+    "$x = 4$",
+    "$x = \\dfrac{1}{4}$"
+   ],
+   "reponses": [
+    "$x = \\dfrac{1}{4}$"
+   ],
+   "explication": "L'inverse de $x$ vaut 4, donc $x$ est l'inverse de 4 : $x = \\frac{1}{4} = 0{,}25$. Contrôle : $1 \\div 0{,}25 = 4$. « $x = 4$ » donne $\\frac{1}{4}$, pas 4. « $x = -4$ » confond inverse et opposé. « $x = 0{,}4$ » écrit 0, puis 4 : or $\\frac{1}{0{,}4} = 2{,}5$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Résous $x^3 = -8$.",
+   "options": [
+    "$x = -2$",
+    "$x = 2$",
+    "aucune solution",
+    "$x = -\\dfrac{8}{3}$"
+   ],
+   "reponses": [
+    "$x = -2$"
+   ],
+   "explication": "$(-2)^3 = (-2) \\times (-2) \\times (-2) = -8$. La fonction cube prend des valeurs négatives : chaque réel a un seul antécédent. « $x = 2$ » donne $2^3 = 8$, pas $-8$. « aucune solution » confond avec $x^2 = -8$ : un carré n'est jamais négatif, un cube peut l'être. « $x = -\\frac{8}{3}$ » divise par 3 au lieu de chercher le nombre dont le cube vaut $-8$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "v1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "On donne $\\vec{u}(2 ; -1)$ et $\\vec{v}(-3 ; 4)$. Quelles sont les coordonnées de $\\vec{u} + 2\\vec{v}$ ?",
+   "options": [
+    "$(1 ; 2)$",
+    "$(-1 ; 3)$",
+    "$(-4 ; 7)$",
+    "$(-2 ; 6)$"
+   ],
+   "reponses": [
+    "$(-4 ; 7)$"
+   ],
+   "explication": "$2\\vec{v}(-6 ; 8)$, puis $\\vec{u} + 2\\vec{v} = (2 - 6 ; -1 + 8) = (-4 ; 7)$. « $(-1 ; 3)$ » oublie le 2 : c'est $\\vec{u} + \\vec{v}$. « $(-2 ; 6)$ » multiplie aussi $\\vec{u}$ par 2 : c'est $2(\\vec{u} + \\vec{v})$. « $(1 ; 2)$ » met le 2 devant $\\vec{u}$ : c'est $2\\vec{u} + \\vec{v}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Dans un repère orthonormé, $\\vec{u}$ a pour coordonnées $(3 ; -4)$. Quelle est sa norme $\\|\\vec{u}\\|$ ?",
+   "options": [
+    "25",
+    "7",
+    "5",
+    "−1"
+   ],
+   "reponses": [
+    "5"
+   ],
+   "explication": "$\\|\\vec{u}\\| = \\sqrt{x^2 + y^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$ (Pythagore). « 7 » ajoute les longueurs 3 et 4 sans passer par les carrés. « −1 » ajoute 3 et $-4$ : une norme est une longueur, jamais négative. « 25 » oublie la racine carrée.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v1-03",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Une droite passe par $A(1 ; 3)$ et $B(3 ; 11)$. Quelle est sa pente ?",
+   "options": [
+    "$\\dfrac{1}{4}$",
+    "8",
+    "3,5",
+    "4"
+   ],
+   "reponses": [
+    "4"
+   ],
+   "explication": "Pente $= \\frac{y_B - y_A}{x_B - x_A} = \\frac{11 - 3}{3 - 1} = \\frac{8}{2} = 4$. « $\\frac{1}{4}$ » met la fraction à l'envers ($\\frac{2}{8}$). « 8 » oublie de diviser par l'écart des abscisses. « 3,5 » ajoute au lieu de soustraire : $\\frac{11 + 3}{3 + 1}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : droites du plan"
+  },
+  {
+   "id": "s1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Lina a eu 12 (coefficient 2), 15 (coefficient 1) et 9 (coefficient 3). Quelle est sa moyenne ?",
+   "options": [
+    "11",
+    "22",
+    "12",
+    "66"
+   ],
+   "reponses": [
+    "11"
+   ],
+   "explication": "Moyenne pondérée : $\\frac{2 \\times 12 + 1 \\times 15 + 3 \\times 9}{2 + 1 + 3} = \\frac{24 + 15 + 27}{6} = \\frac{66}{6} = 11$. « 12 » ignore les coefficients : $\\frac{12 + 15 + 9}{3}$. « 22 » divise par 3 (le nombre de notes) au lieu de 6 (la somme des coefficients). « 66 » oublie de diviser.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : statistiques"
+  },
+  {
+   "id": "s1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "On a interrogé 120 élèves sur leur façon de venir au lycée :<table><tr><th></th><th>Bus</th><th>Vélo</th><th>Total</th></tr><tr><th>Seconde</th><td>45</td><td>15</td><td>60</td></tr><tr><th>Première</th><td>30</td><td>30</td><td>60</td></tr><tr><th>Total</th><td>75</td><td>45</td><td>120</td></tr></table>Parmi les élèves de Seconde, quelle est la fréquence de ceux qui viennent à vélo ?",
+   "options": [
+    "37,5 %",
+    "25 %",
+    "12,5 %",
+    "33,3 %"
+   ],
+   "reponses": [
+    "25 %"
+   ],
+   "explication": "« Parmi les élèves de Seconde » : on se limite à la ligne Seconde, 60 élèves. $\\frac{15}{60} = 0{,}25 = 25\\,\\%$ (fréquence conditionnelle). « 12,5 % » divise par l'effectif total : $\\frac{15}{120}$. « 33,3 % » divise par le total des cyclistes : $\\frac{15}{45}$, la part des Secondes parmi les cyclistes. « 37,5 % » est la part des cyclistes dans tout le lycée : $\\frac{45}{120}$ (fréquence marginale).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : croisement de deux variables qualitatives"
+  },
+  {
+   "id": "b1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Dans un arbre de probabilités, $P(A) = 0{,}4$ et, sur la branche qui suit $A$, $P_A(B) = 0{,}5$. Que vaut $P(A \\cap B)$ ?",
+   "options": [
+    "1,25",
+    "0,5",
+    "0,9",
+    "0,2"
+   ],
+   "reponses": [
+    "0,2"
+   ],
+   "explication": "On <b>multiplie</b> le long du chemin : $P(A \\cap B) = P(A) \\times P_A(B) = 0{,}4 \\times 0{,}5 = 0{,}2$. « 0,9 » ajoute les probabilités du chemin. « 0,5 » recopie $P_A(B)$ : c'est la probabilité de $B$ quand $A$ est réalisé, pas celle de « $A$ et $B$ ». « 1,25 » divise $0{,}5$ par $0{,}4$ : une probabilité ne dépasse jamais 1.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : probabilités"
+  },
+  {
+   "id": "b1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Une roue de loterie a 4 secteurs numérotés 1, 2, 3 et 4. On sait que P(1) = 0,1 ; P(2) = 0,3 ; P(3) = 0,4. Que vaut P(4) ?",
+   "options": [
+    "0,2",
+    "0,8",
+    "0,25",
+    "0,6"
+   ],
+   "reponses": [
+    "0,2"
+   ],
+   "explication": "La somme des probabilités de toutes les issues vaut 1 : $P(4) = 1 - (0{,}1 + 0{,}3 + 0{,}4) = 1 - 0{,}8 = 0{,}2$. « 0,8 » est la somme des trois probabilités données, pas ce qui manque. « 0,25 » suppose que les 4 secteurs ont la même chance : l'énoncé dit le contraire. « 0,6 » ne retire que $P(3)$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : probabilités"
+  },
+  {
+   "id": "a1-01",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Qu'affiche ce programme Python ?<br><code>s = 0</code><br><code>for i in range(4):</code><br><code>    s = s + i</code><br><code>print(s)</code>",
+   "options": [
+    "4",
+    "6",
+    "10",
+    "3"
+   ],
+   "reponses": [
+    "6"
+   ],
+   "explication": "<code>range(4)</code> donne $i$ = 0, 1, 2, 3 (4 tours, et 4 n'est pas compris). Donc <code>s</code> $= 0 + 1 + 2 + 3 = 6$. « 10 » fait aller $i$ jusqu'à 4 ($1 + 2 + 3 + 4$). « 4 » compte les tours au lieu d'ajouter les valeurs de $i$. « 3 » donne la dernière valeur de $i$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : variables et instructions élémentaires"
+  },
+  {
+   "id": "a1-02",
+   "niveau": 1,
+   "multi": false,
+   "enonce": "Un cinéma utilise cette fonction Python pour le prix d'une place :<br><code>def prix(age):</code><br><code>    if age < 12:</code><br><code>        return 5</code><br><code>    else:</code><br><code>        return 8</code><br>Que renvoie <code>prix(12)</code> ?",
+   "options": [
+    "12",
+    "13",
+    "8",
+    "5"
+   ],
+   "reponses": [
+    "8"
+   ],
+   "explication": "Le test <code>age &lt; 12</code> demande « strictement plus petit que 12 ». Pour 12, il est faux : on passe dans <code>else</code>, qui renvoie 8. « 5 » lit <code>&lt;</code> comme « plus petit ou égal » (ce serait <code>&lt;=</code>). « 12 » renvoie l'argument au lieu du prix. « 13 » ajoute les deux prix : une seule des deux branches est exécutée.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : notion de fonction"
+  },
+  {
+   "id": "k1-01",
+   "niveau": 1,
+   "multi": true,
+   "enonce": "La phrase « Pour tout réel $x$, $x^2 \\geq x$ » est fausse. Lesquels de ces nombres sont des contre-exemples ?",
+   "options": [
+    "$2$",
+    "$\\dfrac{1}{2}$",
+    "$-1$",
+    "$0$",
+    "$0{,}1$",
+    "$1$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{2}$",
+    "$0{,}1$"
+   ],
+   "explication": "Un contre-exemple est un $x$ pour lequel $x^2 \\geq x$ est <b>faux</b>. Pour $\\frac{1}{2}$ : $\\frac{1}{4} < \\frac{1}{2}$. Pour 0,1 : $0{,}01 < 0{,}1$. Entre 0 et 1, le carré est plus petit que le nombre. Pour 2 : $4 \\geq 2$, vrai. Pour $-1$ : $1 \\geq -1$, vrai. Pour 0 et pour 1 : $x^2 = x$, et l'inégalité large $\\geq$ est vraie.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Vocabulaire ensembliste et logique"
+  },
+  {
+   "id": "n2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Calcule $\\frac{2}{3} - \\frac{3}{4} \\times \\frac{2}{9}$.",
+   "options": [
+    "$\\dfrac{1}{6}$",
+    "$-\\dfrac{1}{54}$",
+    "$\\dfrac{2}{9}$",
+    "$\\dfrac{1}{2}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{2}$"
+   ],
+   "explication": "La multiplication passe d'abord : $\\frac{3}{4} \\times \\frac{2}{9} = \\frac{6}{36} = \\frac{1}{6}$. Puis $\\frac{2}{3} - \\frac{1}{6} = \\frac{4}{6} - \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$. « $-\\frac{1}{54}$ » fait la soustraction en premier : $\\left(\\frac{2}{3} - \\frac{3}{4}\\right) \\times \\frac{2}{9}$. « $\\frac{1}{6}$ » s'arrête au produit. « $\\frac{2}{9}$ » soustrait les numérateurs et les dénominateurs ($\\frac{2 - 3}{3 - 4} = 1$), puis multiplie par $\\frac{2}{9}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "n2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "$\\sqrt{50} - \\sqrt{18}$ est égal à :",
+   "options": [
+    "$8\\sqrt{2}$",
+    "$\\sqrt{32}$",
+    "$2\\sqrt{2}$",
+    "$2$"
+   ],
+   "reponses": [
+    "$2\\sqrt{2}$"
+   ],
+   "explication": "$\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$ et $\\sqrt{18} = \\sqrt{9 \\times 2} = 3\\sqrt{2}$. Donc $5\\sqrt{2} - 3\\sqrt{2} = 2\\sqrt{2}$. « $\\sqrt{32}$ » soustrait sous la racine ; or $\\sqrt{32} = 4\\sqrt{2}$. « $8\\sqrt{2}$ » ajoute au lieu de soustraire. « 2 » oublie le $\\sqrt{2}$ commun : $5\\sqrt{2} - 3\\sqrt{2}$ fait 2 fois $\\sqrt{2}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "n2-03",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "Lesquels de ces nombres sont des diviseurs de 18 ?",
+   "options": [
+    "12",
+    "4",
+    "36",
+    "9",
+    "6",
+    "18"
+   ],
+   "reponses": [
+    "6",
+    "9",
+    "18"
+   ],
+   "explication": "$b$ est un diviseur de 18 si 18 est un multiple de $b$ : $18 = 6 \\times 3 = 9 \\times 2 = 18 \\times 1$. « 4 » : $18 \\div 4 = 4{,}5$, pas un entier. « 12 » : $18 \\div 12 = 1{,}5$. « 36 » est un multiple de 18 ($2 \\times 18$), pas un diviseur.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : arithmétique"
+  },
+  {
+   "id": "l2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Développe et réduis $(x - 3)^2 - (x + 1)(x - 1)$.",
+   "options": [
+    "$-6x + 10$",
+    "$2x^2 - 6x + 8$",
+    "$-6x + 8$",
+    "$10$"
+   ],
+   "reponses": [
+    "$-6x + 10$"
+   ],
+   "explication": "$(x - 3)^2 = x^2 - 6x + 9$ et $(x + 1)(x - 1) = x^2 - 1$. Puis $x^2 - 6x + 9 - (x^2 - 1) = x^2 - 6x + 9 - x^2 + 1 = -6x + 10$. « $-6x + 8$ » oublie que le moins change le signe de $-1$ : $-(x^2 - 1) = -x^2 + 1$. « $2x^2 - 6x + 8$ » ajoute $x^2 - 1$ au lieu de le soustraire. « 10 » écrit $(x - 3)^2 = x^2 + 9$ et perd le double produit $-6x$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Factorise $(x + 2)^2 - 9$.",
+   "options": [
+    "$(x - 1)^2$",
+    "$(x - 1)(x + 5)$",
+    "$(x + 1)(x - 5)$",
+    "$(x - 7)(x + 11)$"
+   ],
+   "reponses": [
+    "$(x - 1)(x + 5)$"
+   ],
+   "explication": "$9 = 3^2$ : c'est $a^2 - b^2$ avec $a = x + 2$ et $b = 3$. $(x + 2 - 3)(x + 2 + 3) = (x - 1)(x + 5)$. « $(x - 7)(x + 11)$ » prend $b = 9$ au lieu de $\\sqrt{9} = 3$. « $(x + 1)(x - 5)$ » inverse les signes : il redonne $x^2 - 4x - 5$. « $(x - 1)^2$ » garde seulement la première parenthèse, deux fois.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Pour $x$ différent de 0 et de $-1$, $\\frac{1}{x} + \\frac{1}{x + 1}$ est égal à :",
+   "options": [
+    "$\\dfrac{2}{2x + 1}$",
+    "$\\dfrac{2}{x(x + 1)}$",
+    "$\\dfrac{2x + 1}{x(x + 1)}$",
+    "$\\dfrac{1}{x(x + 1)}$"
+   ],
+   "reponses": [
+    "$\\dfrac{2x + 1}{x(x + 1)}$"
+   ],
+   "explication": "Dénominateur commun $x(x + 1)$ : $\\frac{x + 1}{x(x + 1)} + \\frac{x}{x(x + 1)} = \\frac{2x + 1}{x(x + 1)}$. Contrôle avec $x = 1$ : $1 + \\frac{1}{2} = \\frac{3}{2}$. « $\\frac{2}{2x + 1}$ » ajoute les numérateurs entre eux et les dénominateurs entre eux (pour $x = 1$ : $\\frac{2}{3}$). « $\\frac{2}{x(x + 1)}$ » oublie de multiplier chaque numérateur (pour $x = 1$ : 1). « $\\frac{1}{x(x + 1)}$ » soustrait les fractions au lieu de les ajouter (pour $x = 1$ : $\\frac{1}{2}$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Résous $3(x - 2) = 5x + 4$.",
+   "options": [
+    "$x = \\dfrac{5}{4}$",
+    "$x = -3$",
+    "$x = 5$",
+    "$x = -5$"
+   ],
+   "reponses": [
+    "$x = -5$"
+   ],
+   "explication": "$3x - 6 = 5x + 4$, donc $3x - 5x = 4 + 6$, soit $-2x = 10$ et $x = -5$. Contrôle : $3 \\times (-7) = -21$ et $5 \\times (-5) + 4 = -21$. « $x = 5$ » perd le signe en divisant par $-2$. « $x = -3$ » oublie de multiplier le 2 par 3 ($3x - 2$). « $x = \\frac{5}{4}$ » passe $5x$ à gauche sans changer son signe ($8x = 10$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Résous $5 - 2x \\leq 3x + 20$.",
+   "options": [
+    "$[-3 ; +\\infty[$",
+    "$]-\\infty ; -3]$",
+    "$]-3 ; +\\infty[$",
+    "$[3 ; +\\infty[$"
+   ],
+   "reponses": [
+    "$[-3 ; +\\infty[$"
+   ],
+   "explication": "$-2x - 3x \\leq 20 - 5$, soit $-5x \\leq 15$. On divise par $-5$ (négatif) : le sens change, $x \\geq -3$, c'est-à-dire $[-3 ; +\\infty[$. Contrôle avec $x = 0$ : $5 \\leq 20$, vrai. « $]-\\infty ; -3]$ » oublie de changer le sens. « $[3 ; +\\infty[$ » se trompe de signe ($15 \\div (-5) = -3$). « $]-3 ; +\\infty[$ » exclut $-3$, alors que l'inégalité est large : pour $x = -3$, on a $11 \\leq 11$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quelles sont les solutions de $(2x + 6)(5 - x) = 0$ ?",
+   "options": [
+    "$-3$ et $-5$",
+    "$-3$ et $5$",
+    "$-6$ et $5$",
+    "$3$ et $-5$"
+   ],
+   "reponses": [
+    "$-3$ et $5$"
+   ],
+   "explication": "Un produit est nul si l'un des facteurs est nul : $2x + 6 = 0$ donne $x = -3$ ; $5 - x = 0$ donne $x = 5$. « $3$ et $-5$ » se trompe de signe dans les deux équations. « $-6$ et $5$ » oublie de diviser par 2. « $-3$ et $-5$ » lit $5 - x = 0$ comme $x + 5 = 0$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "p2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Le prix d'une paire de baskets augmente de 20 %, puis baisse de 20 %. Au total, le prix :",
+   "options": [
+    "baisse de 0,4 %",
+    "ne change pas",
+    "baisse de 4 %",
+    "augmente de 4 %"
+   ],
+   "reponses": [
+    "baisse de 4 %"
+   ],
+   "explication": "Évolutions successives : on multiplie les coefficients, $1{,}2 \\times 0{,}8 = 0{,}96 = 1 - 0{,}04$. Le prix baisse de 4 %. Exemple : 100 € → 120 € → 96 €. « ne change pas » ajoute $+20$ et $-20$ ; or la baisse porte sur un prix plus grand. « augmente de 4 % » se trompe de sens : $0{,}96 < 1$. « baisse de 0,4 % » lit mal 0,96 : $1 - 0{,}96 = 0{,}04 = 4\\,\\%$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "p2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Le prix d'un forfait mobile baisse de 20 %. De quel pourcentage faut-il l'augmenter pour revenir au prix de départ ?",
+   "options": [
+    "120 %",
+    "20 %",
+    "80 %",
+    "25 %"
+   ],
+   "reponses": [
+    "25 %"
+   ],
+   "explication": "Coefficient de la baisse : 0,8. Pour revenir, il faut le coefficient inverse : $\\frac{1}{0{,}8} = 1{,}25$, soit +25 %. Exemple : 20 € → 16 € → 20 €. « 20 % » : $16 \\times 1{,}2 = 19{,}20$ €, pas assez, car les 20 % portent sur 16 €. « 80 % » est ce qui reste après la baisse. « 120 % » confond taux et coefficient : une hausse de 120 % multiplierait le prix par 2,2 (20 € → 44 €).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "p2-03",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "Lesquelles de ces opérations augmentent un prix de 50 % ?",
+   "options": [
+    "ajouter au prix la moitié du prix",
+    "ajouter 50 € au prix",
+    "multiplier le prix par 1,5",
+    "multiplier le prix par 50",
+    "multiplier le prix par 3, puis diviser par 2",
+    "multiplier le prix par 0,5"
+   ],
+   "reponses": [
+    "multiplier le prix par 1,5",
+    "ajouter au prix la moitié du prix",
+    "multiplier le prix par 3, puis diviser par 2"
+   ],
+   "explication": "+50 % donne le coefficient $1 + 0{,}5 = 1{,}5$. Ajouter la moitié revient au même ($p + 0{,}5p$), et $\\frac{3}{2} = 1{,}5$. « multiplier par 0,5 » divise le prix par 2 (baisse de 50 %). « ajouter 50 € » ne fait +50 % que pour un prix de 100 €. « multiplier par 50 » ferait +4 900 %.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : évolutions et variations"
+  },
+  {
+   "id": "f2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Une fonction $f$ est définie sur $[-2 ; 6]$. Sa courbe est tracée sans lever le crayon. Son tableau de variations :<table><tr><th>x</th><td>−2</td><td></td><td>1</td><td></td><td>6</td></tr><tr><th>f(x)</th><td>3</td><td>↘</td><td>−4</td><td>↗</td><td>2</td></tr></table>($f$ décroît de 3 à $-4$, puis croît de $-4$ à 2.) Combien de solutions l'équation $f(x) = 0$ a-t-elle sur $[-2 ; 6]$ ?",
+   "options": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "reponses": [
+    "2"
+   ],
+   "explication": "Sur $[-2 ; 1]$, $f$ descend de 3 à $-4$ : elle passe une fois par 0. Sur $[1 ; 6]$, elle monte de $-4$ à 2 : elle repasse une fois par 0. Total : 2. « 1 » ne regarde qu'une des deux parties. « 0 » cherche 0 parmi les nombres du tableau : il n'y est pas, mais $f$ le traverse. « 3 » compte les nombres de la ligne $x$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "f2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Pour quels réels $x$ a-t-on $(x - 2)(x + 3) < 0$ ?",
+   "options": [
+    "$]-3 ; 2[$",
+    "$[-3 ; 2]$",
+    "$]-\\infty ; -3[ \\cup ]2 ; +\\infty[$",
+    "$]-2 ; 3[$"
+   ],
+   "reponses": [
+    "$]-3 ; 2[$"
+   ],
+   "explication": "Tableau de signes : $x - 2$ change de signe en 2, $x + 3$ en $-3$. Le produit est négatif quand les deux facteurs ont des signes contraires, c'est-à-dire entre $-3$ et 2. Contrôle avec 0 : $(-2) \\times 3 = -6 < 0$. « $]-\\infty ; -3[ \\cup ]2 ; +\\infty[$ » donne là où le produit est positif. « $]-2 ; 3[$ » se trompe de signe sur les valeurs qui annulent. « $[-3 ; 2]$ » inclut $-3$ et 2, où le produit vaut 0, qui n'est pas strictement négatif.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "f2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "On pose $g(x) = \\frac{3}{x - 5}$. Quel est l'ensemble de définition de $g$ ?",
+   "options": [
+    "$\\mathbb{R}$ privé de $-5$",
+    "$\\mathbb{R}$ privé de $5$",
+    "$\\mathbb{R}$ privé de $0$",
+    "$]5 ; +\\infty[$"
+   ],
+   "reponses": [
+    "$\\mathbb{R}$ privé de $5$"
+   ],
+   "explication": "On ne peut pas diviser par 0. $x - 5 = 0$ pour $x = 5$ : seul 5 est interdit. « privé de $-5$ » se trompe de signe : pour $x = -5$, on divise par $-10$, c'est permis. « privé de 0 » pense à la fonction inverse : $g(0) = -\\frac{3}{5}$ existe. « $]5 ; +\\infty[$ » confond avec une racine carrée : $g(0)$ existe pourtant.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Pour quels réels $x$ a-t-on $x^2 \\leq 9$ ?",
+   "options": [
+    "$[-3 ; 3]$",
+    "$[0 ; 3]$",
+    "$]-\\infty ; -3] \\cup [3 ; +\\infty[$",
+    "$]-\\infty ; 3]$"
+   ],
+   "reponses": [
+    "$[-3 ; 3]$"
+   ],
+   "explication": "Sur la parabole $y = x^2$, les points situés sous la droite $y = 9$, ou sur elle, ont une abscisse entre $-3$ et 3. Contrôle : $(-2)^2 = 4 \\leq 9$, mais $(-4)^2 = 16 > 9$. « $]-\\infty ; 3]$ » oublie que $(-4)^2 = 16$. « $[0 ; 3]$ » oublie les négatifs comme $-2$. « $]-\\infty ; -3] \\cup [3 ; +\\infty[$ » donne les solutions de $x^2 \\geq 9$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quand $x$ va de 2 à 5, quelle est la plus grande valeur prise par $\\frac{1}{x}$ ?",
+   "options": [
+    "$\\dfrac{1}{5}$",
+    "$2$",
+    "$5$",
+    "$\\dfrac{1}{2}$"
+   ],
+   "reponses": [
+    "$\\dfrac{1}{2}$"
+   ],
+   "explication": "La fonction inverse est décroissante sur $]0 ; +\\infty[$ : plus $x$ est grand, plus $\\frac{1}{x}$ est petit. La plus grande valeur est donc pour $x = 2$ : $\\frac{1}{2}$. « $\\frac{1}{5}$ » est la plus petite valeur (pour $x = 5$). « 5 » et « 2 » donnent des valeurs de $x$, pas de $\\frac{1}{x}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "r2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quelles sont les solutions de $|x| = 5$ ?",
+   "options": [
+    "$-5$ seulement",
+    "aucune solution",
+    "$-5$ et $5$",
+    "$5$ seulement"
+   ],
+   "reponses": [
+    "$-5$ et $5$"
+   ],
+   "explication": "$|x|$ est la distance de $x$ à 0. Deux nombres sont à distance 5 de 0 : $5$ et $-5$. « 5 seulement » oublie que $|-5| = 5$. « $-5$ seulement » oublie que $|5| = 5$. « aucune solution » serait vrai pour $|x| = -5$ (une distance n'est jamais négative), pas ici.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "v2-01",
+   "niveau": 2,
+   "multi": true,
+   "enonce": "Lesquels de ces vecteurs sont colinéaires à $\\vec{u}(2 ; -3)$ ?",
+   "options": [
+    "$(3 ; 2)$",
+    "$(4 ; -1)$",
+    "$(6 ; -9)$",
+    "$(-4 ; 6)$",
+    "$(1 ; -1{,}5)$",
+    "$(-2 ; -3)$"
+   ],
+   "reponses": [
+    "$(-4 ; 6)$",
+    "$(1 ; -1{,}5)$",
+    "$(6 ; -9)$"
+   ],
+   "explication": "Colinéaires : coordonnées proportionnelles, ou déterminant nul. $(-4 ; 6) = -2\\vec{u}$, $(1 ; -1{,}5) = \\frac{1}{2}\\vec{u}$, $(6 ; -9) = 3\\vec{u}$. « $(3 ; 2)$ » échange les coordonnées et un signe : $\\det = 2 \\times 2 - (-3) \\times 3 = 13 \\neq 0$. « $(-2 ; -3)$ » ne change le signe que de la première : $\\det = 2 \\times (-3) - (-3) \\times (-2) = -12$. « $(4 ; -1)$ » ajoute 2 à chaque coordonnée : on doit multiplier, pas ajouter.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Dans un repère orthonormé, on donne $A(-1 ; 2)$ et $B(5 ; -6)$. Combien vaut la distance $AB$ ?",
+   "options": [
+    "100",
+    "$\\sqrt{32}$",
+    "10",
+    "14"
+   ],
+   "reponses": [
+    "10"
+   ],
+   "explication": "$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$. « 14 » ajoute les écarts 6 et 8 sans passer par les carrés. « 100 » oublie la racine carrée. « $\\sqrt{32}$ » ajoute les coordonnées au lieu de les soustraire : $(5 - 1)^2 + (-6 + 2)^2 = 32$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v2-03",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Quelle est l'équation réduite de la droite passant par $A(2 ; 1)$ et $B(4 ; 7)$ ?",
+   "options": [
+    "$y = 3x - 2$",
+    "$y = 3x - 5$",
+    "$y = 3x + 1$",
+    "$y = \\dfrac{1}{3}x + \\dfrac{1}{3}$"
+   ],
+   "reponses": [
+    "$y = 3x - 5$"
+   ],
+   "explication": "Pente : $m = \\frac{7 - 1}{4 - 2} = 3$. Puis $A$ est sur la droite : $1 = 3 \\times 2 + p$, donc $p = -5$. Contrôle avec $B$ : $3 \\times 4 - 5 = 7$. « $y = 3x + 1$ » prend l'ordonnée de $A$ pour l'ordonnée à l'origine. « $y = \\frac{1}{3}x + \\frac{1}{3}$ » met la pente à l'envers. « $y = 3x - 2$ » oublie de multiplier la pente par $x_A$ : $p = 1 - 3$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : droites du plan"
+  },
+  {
+   "id": "s2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "La température moyenne d'une semaine est 20 °C. Pour passer en degrés Fahrenheit, on calcule $1{,}8 \\times C + 32$ pour chaque valeur $C$. Quelle est la moyenne en °F ?",
+   "options": [
+    "68 °F",
+    "93,6 °F",
+    "36 °F",
+    "52 °F"
+   ],
+   "reponses": [
+    "68 °F"
+   ],
+   "explication": "Linéarité de la moyenne : si chaque valeur devient $1{,}8 \\times C + 32$, la moyenne devient $1{,}8 \\times 20 + 32 = 36 + 32 = 68$. « 36 » oublie d'ajouter 32. « 52 » oublie de multiplier par 1,8. « 93,6 » ajoute 32 avant de multiplier : $(20 + 32) \\times 1{,}8$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "s2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Sur 4 contrôles, Noé a 12 de moyenne. Il a 17 au 5e contrôle (même coefficient). Quelle est sa nouvelle moyenne ?",
+   "options": [
+    "29",
+    "14,5",
+    "16,25",
+    "13"
+   ],
+   "reponses": [
+    "13"
+   ],
+   "explication": "Somme des 4 notes : $4 \\times 12 = 48$. Nouvelle somme : $48 + 17 = 65$, pour 5 notes : $\\frac{65}{5} = 13$. « 14,5 » fait la moyenne de 12 et 17, comme si l'ancienne moyenne ne comptait que pour une note. « 16,25 » divise 65 par 4 au lieu de 5. « 29 » ajoute 12 et 17 sans diviser.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "b2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Voici les 200 élèves d'un lycée. L : « porte des lunettes » ; I : « joue d'un instrument ».<table><tr><th></th><th>L</th><th>Sans L</th><th>Total</th></tr><tr><th>I</th><td>18</td><td>42</td><td>60</td></tr><tr><th>Sans I</th><td>32</td><td>108</td><td>140</td></tr><tr><th>Total</th><td>50</td><td>150</td><td>200</td></tr></table>On choisit au hasard un élève parmi ceux qui portent des lunettes. Quelle est la probabilité qu'il joue d'un instrument ?",
+   "options": [
+    "0,25",
+    "0,3",
+    "0,36",
+    "0,09"
+   ],
+   "reponses": [
+    "0,36"
+   ],
+   "explication": "On se limite aux 50 élèves à lunettes, dont 18 jouent d'un instrument : $P_L(I) = \\frac{18}{50} = 0{,}36$. « 0,3 » divise par les 60 musiciens : $\\frac{18}{60} = P_I(L)$, la probabilité inverse. « 0,09 » divise par les 200 élèves : $P(I \\cap L)$. « 0,25 » est $P(L) = \\frac{50}{200}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : croisement de deux variables qualitatives"
+  },
+  {
+   "id": "b2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Dans un arbre : $P(A) = 0{,}6$ ; $P_A(B) = 0{,}3$ ; $P_{\\overline{A}}(B) = 0{,}5$. Que vaut $P(\\overline{A} \\cap B)$ ?",
+   "options": [
+    "0,3",
+    "0,2",
+    "0,38",
+    "0,5"
+   ],
+   "reponses": [
+    "0,2"
+   ],
+   "explication": "$P(\\overline{A}) = 1 - 0{,}6 = 0{,}4$. Sur le chemin $\\overline{A}$ puis $B$ : $0{,}4 \\times 0{,}5 = 0{,}2$. « 0,3 » multiplie $P(A)$ par $0{,}5$ : mauvais chemin. « 0,5 » recopie $P_{\\overline{A}}(B)$ sans multiplier. « 0,38 » ajoute les deux chemins qui mènent à $B$ ($0{,}18 + 0{,}2$) : c'est $P(B)$, pas $P(\\overline{A} \\cap B)$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : probabilités"
+  },
+  {
+   "id": "a2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Qu'affiche ce programme Python ?<br><code>n = 1</code><br><code>k = 0</code><br><code>while n < 100:</code><br><code>    n = n * 3</code><br><code>    k = k + 1</code><br><code>print(k)</code>",
+   "options": [
+    "81",
+    "243",
+    "4",
+    "5"
+   ],
+   "reponses": [
+    "5"
+   ],
+   "explication": "<code>n</code> prend les valeurs 1, 3, 9, 27, 81, 243. La boucle s'arrête quand <code>n</code> atteint 243 (plus de 100), après 5 tours : <code>k</code> vaut 5. « 4 » arrête la boucle à 81, mais $81 < 100$ : il faut encore un tour. « 243 » est la valeur de <code>n</code>, pas de <code>k</code>. « 81 » est la dernière valeur de <code>n</code> plus petite que 100.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : variables et instructions élémentaires"
+  },
+  {
+   "id": "a2-02",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "Ce programme Python devait calculer une moyenne :<br><code>def moyenne(a, b, c):</code><br><code>    return a + b + c / 3</code><br>Que renvoie <code>moyenne(3, 6, 9)</code> ?",
+   "options": [
+    "12",
+    "3",
+    "6",
+    "18"
+   ],
+   "reponses": [
+    "12"
+   ],
+   "explication": "Python respecte les priorités : seule <code>c</code> est divisée par 3. On obtient $3 + 6 + \\frac{9}{3} = 12$. Il fallait écrire <code>(a + b + c) / 3</code>. « 6 » est la vraie moyenne, que la fonction ne calcule pas. « 18 » oublie la division. « 3 » donne seulement $\\frac{9}{3}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : notion de fonction"
+  },
+  {
+   "id": "k2-01",
+   "niveau": 2,
+   "multi": false,
+   "enonce": "On donne la phrase vraie : « Si un entier est multiple de 6, alors il est pair. » Quelle est sa réciproque, et est-elle vraie ?",
+   "options": [
+    "« Si un entier n'est pas multiple de 6, alors il n'est pas pair » : elle est fausse",
+    "« Si un entier est pair, alors il est multiple de 6 » : elle est vraie",
+    "« Si un entier est pair, alors il est multiple de 6 » : elle est fausse",
+    "« Si un entier n'est pas pair, alors il n'est pas multiple de 6 » : elle est vraie"
+   ],
+   "reponses": [
+    "« Si un entier est pair, alors il est multiple de 6 » : elle est fausse"
+   ],
+   "explication": "La réciproque de « si P, alors Q » est « si Q, alors P ». Elle est fausse : 4 est pair mais pas multiple de 6 (contre-exemple). « … : elle est vraie » se trompe sur le contre-exemple 4. « Si un entier n'est pas pair… » est la <b>contraposée</b> : elle est vraie, mais ce n'est pas la réciproque. « Si un entier n'est pas multiple de 6… » ajoute deux négations sans échanger : ce n'est pas la réciproque (et 4 la rend fausse).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Vocabulaire ensembliste et logique"
+  },
+  {
+   "id": "n3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "$\\frac{5^{3} \\times 5^{-5}}{5^{-4}}$ est égal à :",
+   "options": [
+    "$5^{-6}$",
+    "$5^{12}$",
+    "$5^{-2}$",
+    "$5^{2}$"
+   ],
+   "reponses": [
+    "$5^{2}$"
+   ],
+   "explication": "Au numérateur, $5^{3 + (-5)} = 5^{-2}$. Puis on divise : $5^{-2 - (-4)} = 5^{-2 + 4} = 5^{2} = 25$. « $5^{-6}$ » soustrait $-4$ en oubliant que « moins moins » donne « plus » ($-2 - 4$). « $5^{-2}$ » oublie le dénominateur. « $5^{12}$ » ajoute 3, 5 et 4 en oubliant tous les signes.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "n3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une carte mémoire contient $2 \\times 10^{12}$ octets. Une photo occupe $4 \\times 10^{6}$ octets. Combien de photos peut-on y mettre ?",
+   "options": [
+    "$5 \\times 10^{5}$",
+    "$5 \\times 10^{2}$",
+    "$5 \\times 10^{6}$",
+    "$8 \\times 10^{18}$"
+   ],
+   "reponses": [
+    "$5 \\times 10^{5}$"
+   ],
+   "explication": "On divise : $\\frac{2}{4} \\times 10^{12 - 6} = 0{,}5 \\times 10^{6} = 5 \\times 10^{5}$, soit 500 000 photos. « $8 \\times 10^{18}$ » multiplie au lieu de diviser. « $5 \\times 10^{6}$ » écrit $0{,}5$ comme 5 sans corriger la puissance : $0{,}5 = 5 \\times 10^{-1}$. « $5 \\times 10^{2}$ » divise les exposants ($12 \\div 6$) au lieu de les soustraire.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "n3-03",
+   "niveau": 3,
+   "multi": true,
+   "enonce": "$n$ est un entier impair. Lesquels de ces nombres sont <b>toujours</b> impairs ?",
+   "options": [
+    "$3n$",
+    "$5n + 1$",
+    "$n + 2$",
+    "$n^2$",
+    "$n^2 + 1$",
+    "$n + 1$"
+   ],
+   "reponses": [
+    "$n^2$",
+    "$3n$",
+    "$n + 2$"
+   ],
+   "explication": "On écrit $n = 2k + 1$. $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$ : impair. $3n = 6k + 3 = 2(3k + 1) + 1$ : impair. $n + 2 = 2(k + 1) + 1$ : impair. « $n + 1$ » est pair : $2k + 2$. « $n^2 + 1$ » est pair, car $n^2$ est impair. « $5n + 1$ » est pair : $5n$ est impair, et impair + 1 donne pair.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : arithmétique"
+  },
+  {
+   "id": "l3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Factorise $(2x + 1)^2 - (x + 3)^2$.",
+   "options": [
+    "$(x + 4)(3x + 4)$",
+    "$(x - 2)(3x + 4)$",
+    "$(x - 2)(x + 4)$",
+    "$(-x + 2)(3x + 4)$"
+   ],
+   "reponses": [
+    "$(x - 2)(3x + 4)$"
+   ],
+   "explication": "$a^2 - b^2 = (a - b)(a + b)$ avec $a = 2x + 1$ et $b = x + 3$. $a - b = 2x + 1 - x - 3 = x - 2$ et $a + b = 3x + 4$. « $(x + 4)(3x + 4)$ » enlève la parenthèse $-(x + 3)$ sans changer le signe du 3. « $(x - 2)(x + 4)$ » se trompe dans la somme : $2x + x = 3x$. « $(-x + 2)(3x + 4)$ » calcule $b - a$ au lieu de $a - b$ : il redonne l'opposé.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : calcul numérique et algébrique"
+  },
+  {
+   "id": "l3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On a $3x + 2y = 12$. Exprime $y$ en fonction de $x$.",
+   "options": [
+    "$y = -3x + 10$",
+    "$y = \\dfrac{3}{2}x + 6$",
+    "$y = -\\dfrac{3}{2}x + 6$",
+    "$y = -3x + 6$"
+   ],
+   "reponses": [
+    "$y = -\\dfrac{3}{2}x + 6$"
+   ],
+   "explication": "$2y = 12 - 3x$, puis on divise <b>tout</b> par 2 : $y = 6 - \\frac{3}{2}x$. Contrôle avec $x = 2$ : $y = 3$, et $6 + 6 = 12$. « $y = -3x + 6$ » divise 12 par 2 mais pas $3x$. « $y = \\frac{3}{2}x + 6$ » oublie que $3x$ change de signe en passant à droite. « $y = -3x + 10$ » soustrait 2 au lieu de diviser par 2.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "l3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Résous $\\frac{2x - 1}{x + 3} = 1$.",
+   "options": [
+    "$x = 2$",
+    "$x = -3$",
+    "$x = \\dfrac{1}{2}$",
+    "$x = 4$"
+   ],
+   "reponses": [
+    "$x = 4$"
+   ],
+   "explication": "Il faut $x \\neq -3$. On multiplie par $x + 3$ : $2x - 1 = x + 3$, donc $x = 4$. Contrôle : $\\frac{7}{7} = 1$. « $x = -3$ » est justement la valeur interdite (division par 0). « $x = \\frac{1}{2}$ » annule le numérateur : le quotient vaut alors 0, pas 1. « $x = 2$ » oublie de changer le signe du $-1$ en le passant à droite ($x = 3 - 1$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "e3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "La température d'un aquarium doit rester à 25 °C, à 1,5 °C près. Quelle inéquation traduit cette condition pour la température $T$ ?",
+   "options": [
+    "$|T - 1{,}5| \\leq 25$",
+    "$|T - 25| \\leq 1{,}5$",
+    "$|T + 25| \\leq 1{,}5$",
+    "$T - 25 \\leq 1{,}5$"
+   ],
+   "reponses": [
+    "$|T - 25| \\leq 1{,}5$"
+   ],
+   "explication": "« À 1,5 près » : la distance entre $T$ et 25 est au plus 1,5, soit $|T - 25| \\leq 1{,}5$, c'est-à-dire $T$ dans $[23{,}5 ; 26{,}5]$. « $|T + 25|$ » mesure la distance à $-25$. « $|T - 1{,}5| \\leq 25$ » échange le centre et l'écart. « $T - 25 \\leq 1{,}5$ » oublie la limite basse : 10 °C la vérifierait.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : nombres réels (intervalles, valeur absolue)"
+  },
+  {
+   "id": "e3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On donne $A = [-2 ; 5]$ et $B = ]3 ; 8]$. Quel est l'ensemble $A \\cap B$ ?",
+   "options": [
+    "$]3 ; 5]$",
+    "$[-2 ; 8]$",
+    "$[3 ; 5]$",
+    "$]3 ; 5[$"
+   ],
+   "reponses": [
+    "$]3 ; 5]$"
+   ],
+   "explication": "$A \\cap B$ (« A inter B ») contient les nombres qui sont dans $A$ <b>et</b> dans $B$ : plus grands que 3 (strictement) et au plus 5. « $[-2 ; 8]$ » est la réunion $A \\cup B$ (dans $A$ <b>ou</b> dans $B$). « $[3 ; 5]$ » inclut 3, qui n'est pas dans $B$. « $]3 ; 5[$ » exclut 5, qui est dans $A$ et dans $B$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Vocabulaire ensembliste et logique"
+  },
+  {
+   "id": "e3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Forfait A : 15 € par mois. Forfait B : 6 € par mois plus 0,50 € par Go. Pour quelles consommations $g$ (en Go, avec $g \\geq 0$) le forfait B coûte-t-il au plus autant que le A ?",
+   "options": [
+    "$g \\geq 18$",
+    "$0 \\leq g \\leq 42$",
+    "$0 \\leq g \\leq 30$",
+    "$0 \\leq g \\leq 18$"
+   ],
+   "reponses": [
+    "$0 \\leq g \\leq 18$"
+   ],
+   "explication": "B coûte $6 + 0{,}5g$. On veut $6 + 0{,}5g \\leq 15$, donc $0{,}5g \\leq 9$ et $g \\leq 18$. Contrôle : 18 Go coûtent $6 + 9 = 15$ €. « $g \\geq 18$ » renverse le sens : au-delà de 18 Go, B devient plus cher. « $0 \\leq g \\leq 30$ » oublie les 6 € fixes ($15 \\div 0{,}5$). « $0 \\leq g \\leq 42$ » ajoute les 6 € au lieu de les retirer ($(15 + 6) \\div 0{,}5$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Nombres et calculs, algèbre : algèbre"
+  },
+  {
+   "id": "p3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Dans un lycée, 40 % des élèves sont en Seconde. Parmi les élèves de Seconde, 25 % font du théâtre. Quelle part des élèves du lycée est en Seconde et fait du théâtre ?",
+   "options": [
+    "15 %",
+    "62,5 %",
+    "10 %",
+    "65 %"
+   ],
+   "reponses": [
+    "10 %"
+   ],
+   "explication": "Pourcentage de pourcentage : 25 % de 40 %, soit $0{,}25 \\times 0{,}4 = 0{,}1 = 10\\,\\%$. Exemple : sur 1 000 élèves, 400 en Seconde, dont 100 au théâtre. « 65 % » ajoute les pourcentages. « 15 % » les soustrait. « 62,5 % » divise 25 par 40.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "p3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Une chaîne vidéo gagne 10 % d'abonnés en janvier, puis 20 % en février. Quelle est l'évolution sur les deux mois ?",
+   "options": [
+    "hausse de 20 %",
+    "hausse de 32 %",
+    "hausse de 132 %",
+    "hausse de 30 %"
+   ],
+   "reponses": [
+    "hausse de 32 %"
+   ],
+   "explication": "On multiplie les coefficients : $1{,}1 \\times 1{,}2 = 1{,}32$, soit +32 %. Exemple : 1 000 abonnés → 1 100 → 1 320. « 30 % » ajoute les taux ; or les 20 % de février portent sur un nombre déjà augmenté. « 132 % » prend le coefficient 1,32 pour le taux. « 20 % » ne garde que février.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "p3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Un téléphone perd 25 % de sa valeur chaque année. Après 2 ans, il vaut 450 €. Combien valait-il neuf ?",
+   "options": [
+    "800 €",
+    "675 €",
+    "900 €",
+    "703,13 €"
+   ],
+   "reponses": [
+    "800 €"
+   ],
+   "explication": "Chaque année, la valeur est multipliée par 0,75. En 2 ans : $\\times 0{,}75^2 = \\times 0{,}5625$. Valeur neuve $= 450 \\div 0{,}5625 = 800$ €. Contrôle : 800 → 600 → 450. « 675 € » ajoute 50 % à 450. « 703,13 € » multiplie deux fois par 1,25 : remonter de 25 % ne compense pas une baisse de 25 %. « 900 € » divise par 0,5, comme si la perte était de 50 % en tout ; or $0{,}75^2 \\neq 0{,}5$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Automatismes : évolutions et variations"
+  },
+  {
+   "id": "f3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On fabrique un enclos rectangulaire avec 40 m de grillage. Si un côté mesure $x$ m, l'aire est $A(x) = x(20 - x)$, et on admet que $A(x) = 100 - (x - 10)^2$. Quelle est l'aire maximale ?",
+   "options": [
+    "400 m²",
+    "100 m²",
+    "75 m²",
+    "10 m²"
+   ],
+   "reponses": [
+    "100 m²"
+   ],
+   "explication": "$(x - 10)^2 \\geq 0$, donc $A(x) \\leq 100$, et $A(10) = 100$. L'aire maximale est 100 m², pour un carré de 10 m de côté. « 10 m² » donne la valeur de $x$ où le maximum est atteint, pas l'aire. « 400 m² » calcule $20^2$ : avec $x = 20$, l'autre côté vaut 0. « 75 m² » est l'aire pour $x = 5$ ($5 \\times 15$), pas la plus grande.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "f3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Pour quels réels $x$ a-t-on $\\frac{x - 4}{x + 1} \\geq 0$ ?",
+   "options": [
+    "$]-1 ; 4]$",
+    "$[4 ; +\\infty[$",
+    "$]-\\infty ; -1[ \\cup [4 ; +\\infty[$",
+    "$]-\\infty ; -1] \\cup [4 ; +\\infty[$"
+   ],
+   "reponses": [
+    "$]-\\infty ; -1[ \\cup [4 ; +\\infty[$"
+   ],
+   "explication": "Tableau de signes : $x - 4$ s'annule en 4, $x + 1$ en $-1$. Le quotient est positif quand les deux ont le même signe : avant $-1$ ou après 4. 4 est compris (le quotient vaut 0) ; $-1$ est exclu (on ne divise pas par 0). « $]-\\infty ; -1] \\cup [4 ; +\\infty[$ » garde la valeur interdite $-1$. « $]-1 ; 4]$ » donne là où le quotient est négatif. « $[4 ; +\\infty[$ » oublie les $x$ plus petits que $-1$ : pour $x = -2$, $\\frac{-6}{-1} = 6 \\geq 0$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "f3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On a $f(x) = x^2$ et $g(x) = 2x + 3$. On admet que $x^2 - 2x - 3 = (x - 3)(x + 1)$. En quels $x$ les courbes de $f$ et $g$ se coupent-elles ?",
+   "options": [
+    "$-1$ et $3$",
+    "$1$ et $-3$",
+    "$-1$ seulement",
+    "$3$ seulement"
+   ],
+   "reponses": [
+    "$-1$ et $3$"
+   ],
+   "explication": "Les courbes se coupent quand $f(x) = g(x)$ : $x^2 = 2x + 3 \\iff x^2 - 2x - 3 = 0 \\iff (x - 3)(x + 1) = 0$, soit $x = 3$ ou $x = -1$. Contrôle : $f(3) = 9 = g(3)$ et $f(-1) = 1 = g(-1)$. « $1$ et $-3$ » se trompe de signes : $f(1) = 1$ mais $g(1) = 5$. « 3 seulement » et « $-1$ seulement » oublient une des deux solutions de l'équation produit nul.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On pose $a = 0{,}7$. Range $a$, $a^2$ et $\\sqrt{a}$ dans l'ordre croissant.",
+   "options": [
+    "$a^2 < \\sqrt{a} < a$",
+    "$a < a^2 < \\sqrt{a}$",
+    "$\\sqrt{a} < a < a^2$",
+    "$a^2 < a < \\sqrt{a}$"
+   ],
+   "reponses": [
+    "$a^2 < a < \\sqrt{a}$"
+   ],
+   "explication": "Entre 0 et 1, élever au carré fait diminuer ($0{,}7^2 = 0{,}49$), et prendre la racine fait augmenter ($\\sqrt{0{,}7} \\approx 0{,}84$). « $\\sqrt{a} < a < a^2$ » applique la règle des nombres plus grands que 1 (comme $\\sqrt{4} < 4 < 16$). « $a < a^2 < \\sqrt{a}$ » croit qu'un carré est toujours plus grand. « $a^2 < \\sqrt{a} < a$ » croit qu'une racine est toujours plus petite.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : variations et extrémums d'une fonction"
+  },
+  {
+   "id": "r3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Pour quels réels $x$ a-t-on $\\sqrt{x} < 3$ ?",
+   "options": [
+    "$[0 ; 9]$",
+    "$]-\\infty ; 9[$",
+    "$[0 ; 9[$",
+    "$[0 ; 3[$"
+   ],
+   "reponses": [
+    "$[0 ; 9[$"
+   ],
+   "explication": "$\\sqrt{x}$ existe pour $x \\geq 0$. La fonction racine est croissante : $\\sqrt{x} < 3 \\iff x < 9$. Donc $[0 ; 9[$. « $]-\\infty ; 9[$ » oublie que $\\sqrt{-1}$ n'existe pas. « $[0 ; 3[$ » oublie d'élever 3 au carré : $\\sqrt{5} \\approx 2{,}24 < 3$. « $[0 ; 9]$ » inclut 9 : $\\sqrt{9} = 3$, qui n'est pas strictement plus petit que 3.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "r3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Pour quels réels $x$ non nuls a-t-on $\\frac{1}{x} > 2$ ?",
+   "options": [
+    "$]0 ; \\dfrac{1}{2}[$",
+    "$]\\dfrac{1}{2} ; +\\infty[$",
+    "$]-\\infty ; \\dfrac{1}{2}[$",
+    "$]2 ; +\\infty[$"
+   ],
+   "reponses": [
+    "$]0 ; \\dfrac{1}{2}[$"
+   ],
+   "explication": "Si $x < 0$, $\\frac{1}{x}$ est négatif : impossible. Si $x > 0$, la fonction inverse est décroissante : $\\frac{1}{x} > 2 \\iff x < \\frac{1}{2}$. Donc $]0 ; \\frac{1}{2}[$. Contrôle : $\\frac{1}{0{,}25} = 4 > 2$. « $]\\frac{1}{2} ; +\\infty[$ » oublie que l'inverse renverse l'ordre ($\\frac{1}{1} = 1 < 2$). « $]-\\infty ; \\frac{1}{2}[$ » oublie les négatifs ($\\frac{1}{-1} = -1$). « $]2 ; +\\infty[$ » ne passe pas à l'inverse ($\\frac{1}{3} < 2$).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Fonctions : représentation algébrique et graphique des fonctions"
+  },
+  {
+   "id": "v3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Pour quelle valeur de $k$ les vecteurs $\\vec{u}(2 ; -6)$ et $\\vec{v}(-3 ; k)$ sont-ils colinéaires ?",
+   "options": [
+    "$k = 1$",
+    "$k = 18$",
+    "$k = -9$",
+    "$k = 9$"
+   ],
+   "reponses": [
+    "$k = 9$"
+   ],
+   "explication": "Déterminant nul : $2 \\times k - (-6) \\times (-3) = 2k - 18 = 0$, donc $k = 9$. Contrôle : $\\vec{v} = -1{,}5\\,\\vec{u}$ donne $-1{,}5 \\times (-6) = 9$. « $k = -9$ » se trompe de signe : $(-6) \\times (-3) = +18$. « $k = 18$ » oublie de diviser par 2. « $k = 1$ » mélange les coordonnées dans le déterminant ($2 \\times (-3) - (-6) \\times k$) ; la formule est $xy' - yx'$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "v3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Quel est le point d'intersection des droites d'équations $y = 2x - 1$ et $y = -x + 5$ ?",
+   "options": [
+    "$(\\dfrac{4}{3} ; \\dfrac{5}{3})$",
+    "$(2 ; 3)$",
+    "$(3 ; 2)$",
+    "$(2 ; 7)$"
+   ],
+   "reponses": [
+    "$(2 ; 3)$"
+   ],
+   "explication": "On égalise : $2x - 1 = -x + 5 \\iff 3x = 6 \\iff x = 2$. Puis $y = 2 \\times 2 - 1 = 3$. Contrôle sur l'autre droite : $-2 + 5 = 3$. « $(3 ; 2)$ » échange $x$ et $y$ : pour $x = 3$, la première droite donne $y = 5$. « $(\\frac{4}{3} ; \\frac{5}{3})$ » passe le $-1$ à droite sans changer son signe ($3x = 4$). « $(2 ; 7)$ » calcule $y$ avec $x + 5$ au lieu de $-x + 5$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : droites du plan"
+  },
+  {
+   "id": "v3-03",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On donne $A(1 ; 2)$, $B(3 ; 5)$ et $C(7 ; k)$. Pour quelle valeur de $k$ ces trois points sont-ils alignés ?",
+   "options": [
+    "$k = 10{,}5$",
+    "$k = 11$",
+    "$k = 6$",
+    "$k = 9$"
+   ],
+   "reponses": [
+    "$k = 11$"
+   ],
+   "explication": "$\\overrightarrow{AB}(2 ; 3)$ et $\\overrightarrow{AC}(6 ; k - 2)$ doivent être colinéaires : $2(k - 2) - 3 \\times 6 = 0$, donc $k - 2 = 9$ et $k = 11$. On peut aussi voir que $\\overrightarrow{AC} = 3\\overrightarrow{AB}$. « $k = 9$ » oublie de retirer $y_A$ : c'est $k - 2$ qui vaut 9. « $k = 6$ » écrit la proportion à l'envers ($\\frac{k - 2}{6} = \\frac{2}{3}$). « $k = 10{,}5$ » multiplie $x_C$ par la pente $\\frac{3}{2}$, comme si la droite passait par l'origine ; or elle passe par $A(1 ; 2)$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Géométrie : vecteurs et problèmes de géométrie"
+  },
+  {
+   "id": "s3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Durée du trajet de 20 élèves, regroupée en classes :<table><tr><th>Durée (en minutes)</th><th>Effectif</th></tr><tr><td>[0 ; 10[</td><td>6</td></tr><tr><td>[10 ; 20[</td><td>10</td></tr><tr><td>[20 ; 30[</td><td>4</td></tr></table>On suppose que dans chaque classe, les durées sont réparties de façon uniforme. Quelle est la durée moyenne estimée ?",
+   "options": [
+    "14 min",
+    "9 min",
+    "19 min",
+    "15 min"
+   ],
+   "reponses": [
+    "14 min"
+   ],
+   "explication": "On remplace chaque classe par son centre (5, 15 et 25) : $\\frac{6 \\times 5 + 10 \\times 15 + 4 \\times 25}{20} = \\frac{30 + 150 + 100}{20} = \\frac{280}{20} = 14$. « 9 min » prend la borne de gauche de chaque classe (0, 10, 20). « 19 min » prend la borne de droite (10, 20, 30). « 15 min » fait la moyenne des trois centres sans tenir compte des effectifs.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "s3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Deux basketteurs ont joué 10 matchs. Ambre a marqué 15 points en moyenne, avec un écart type de 2 points. Bilal a marqué 15 points en moyenne, avec un écart type de 6 points. Quelle phrase est juste ?",
+   "options": [
+    "Bilal marque plus que Ambre en moyenne",
+    "Les scores des deux joueurs sont aussi réguliers",
+    "Les scores de Bilal sont plus réguliers, car son écart type est plus grand",
+    "Les scores d'Ambre sont plus réguliers que ceux de Bilal"
+   ],
+   "reponses": [
+    "Les scores d'Ambre sont plus réguliers que ceux de Bilal"
+   ],
+   "explication": "L'écart type mesure la dispersion autour de la moyenne : plus il est petit, plus les valeurs sont regroupées. 2 < 6 : Ambre est plus régulière. « Bilal marque plus » : les moyennes sont égales (15 et 15). « aussi réguliers » regarde seulement les moyennes. « Bilal plus régulier » lit l'écart type à l'envers : un grand écart type veut dire des scores très variables.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : information chiffrée et statistique descriptive"
+  },
+  {
+   "id": "b3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Dans une ville, 50 personnes sur 1 000 ont une maladie. Un test est positif pour 45 des 50 malades et pour 95 personnes non malades. On choisit au hasard une personne dont le test est positif. Quelle est la probabilité qu'elle soit malade ?",
+   "options": [
+    "$\\dfrac{9}{200}$",
+    "$\\dfrac{9}{10}$",
+    "$\\dfrac{9}{28}$",
+    "$\\dfrac{7}{50}$"
+   ],
+   "reponses": [
+    "$\\dfrac{9}{28}$"
+   ],
+   "explication": "Il y a $45 + 95 = 140$ tests positifs, dont 45 malades : $P_T(M) = \\frac{45}{140} = \\frac{9}{28} \\approx 0{,}32$. Les « faux positifs » sont nombreux, car les non-malades sont nombreux. « $\\frac{9}{10}$ » calcule $\\frac{45}{50} = P_M(T)$ : la probabilité d'un test positif <b>sachant</b> qu'on est malade (inversion du conditionnement). « $\\frac{9}{200}$ » divise par toute la ville : $\\frac{45}{1\\,000} = P(M \\cap T)$. « $\\frac{7}{50}$ » est la part des tests positifs, $\\frac{140}{1\\,000}$.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : probabilités"
+  },
+  {
+   "id": "b3-02",
+   "niveau": 3,
+   "multi": true,
+   "enonce": "Voici les 200 élèves d'un lycée. On note $S$ « l'élève est en Seconde » et $C$ « l'élève fait du sport en club ».<table><tr><th></th><th>C</th><th>Sans C</th><th>Total</th></tr><tr><th>S</th><td>30</td><td>90</td><td>120</td></tr><tr><th>Sans S</th><td>50</td><td>30</td><td>80</td></tr><tr><th>Total</th><td>80</td><td>120</td><td>200</td></tr></table>On choisit un élève au hasard. Quelles égalités sont justes ?",
+   "options": [
+    "$P_S(C) = 0{,}25$",
+    "$P(S) = 0{,}4$",
+    "$P(S \\cap C) = 0{,}25$",
+    "$P(C) = 0{,}4$",
+    "$P_C(S) = 0{,}25$",
+    "$P(S \\cap C) = 0{,}15$"
+   ],
+   "reponses": [
+    "$P(C) = 0{,}4$",
+    "$P_S(C) = 0{,}25$",
+    "$P(S \\cap C) = 0{,}15$"
+   ],
+   "explication": "$P(C) = \\frac{80}{200} = 0{,}4$. $P_S(C) = \\frac{30}{120} = 0{,}25$ (on se limite aux Secondes). $P(S \\cap C) = \\frac{30}{200} = 0{,}15$. « $P_C(S) = 0{,}25$ » inverse le conditionnement : $P_C(S) = \\frac{30}{80} = 0{,}375$. « $P(S) = 0{,}4$ » confond $S$ et $C$ : $P(S) = \\frac{120}{200} = 0{,}6$. « $P(S \\cap C) = 0{,}25$ » divise par 120 au lieu de 200.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Statistiques et probabilités : probabilités"
+  },
+  {
+   "id": "a3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "On lance un dé équilibré avec ce programme Python :<br><code>from random import randint</code><br><code>def experience():</code><br><code>    n = 0</code><br><code>    for i in range(100):</code><br><code>        if randint(1, 6) == 6:</code><br><code>            n = n + 1</code><br><code>    return n / 100</code><br>Que renvoie <code>experience()</code> ?",
+   "options": [
+    "la probabilité exacte d'obtenir 6",
+    "le nombre de 6 obtenus sur 100 lancers",
+    "la fréquence des 6 sur 100 lancers",
+    "le nombre de lancers faits avant le premier 6"
+   ],
+   "reponses": [
+    "la fréquence des 6 sur 100 lancers"
+   ],
+   "explication": "La boucle fait 100 lancers ; <code>n</code> compte les 6 ; on renvoie <code>n / 100</code>, la fréquence. Elle change à chaque appel et se rapproche de $\\frac{1}{6}$ quand on lance beaucoup (loi des grands nombres). « la probabilité exacte » vaut $\\frac{1}{6}$ et ne change pas : le programme, lui, simule. « le nombre de 6 » est <code>n</code>, mais on le divise par 100. « avant le premier 6 » : la boucle ne s'arrête pas au premier 6, elle fait toujours 100 lancers.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : notion de fonction"
+  },
+  {
+   "id": "a3-02",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Que renvoie <code>plus_grand_multiple(50)</code> ?<br><code>def plus_grand_multiple(b):</code><br><code>    m = 0</code><br><code>    while m + 7 <= b:</code><br><code>        m = m + 7</code><br><code>    return m</code>",
+   "options": [
+    "7",
+    "49",
+    "42",
+    "56"
+   ],
+   "reponses": [
+    "49"
+   ],
+   "explication": "<code>m</code> avance de 7 en 7 tant que le multiple suivant ne dépasse pas 50 : 0, 7, 14, …, 42, 49. À 49, $49 + 7 = 56 > 50$ : la boucle s'arrête. On obtient le plus grand multiple de 7 inférieur ou égal à 50. « 56 » fait un tour de trop ; or 56 dépasse 50. « 42 » s'arrête un tour trop tôt, alors que $42 + 7 = 49 \\leq 50$. « 7 » est le nombre de tours de boucle, pas la valeur de <code>m</code>.",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Algorithmique et programmation : notion de fonction"
+  },
+  {
+   "id": "k3-01",
+   "niveau": 3,
+   "multi": false,
+   "enonce": "Laquelle de ces implications est vraie pour tous les réels $x$ ?",
+   "options": [
+    "Si $x > 3$, alors $x^2 > 9$",
+    "Si $x^2 > 9$, alors $x > 3$",
+    "Si $x > -3$, alors $x^2 > 9$",
+    "Si $x^2 = 9$, alors $x = 3$"
+   ],
+   "reponses": [
+    "Si $x > 3$, alors $x^2 > 9$"
+   ],
+   "explication": "Si $x > 3$, $x$ est positif et la fonction carré est croissante sur $[0 ; +\\infty[$ : $x^2 > 9$. « Si $x^2 > 9$, alors $x > 3$ » est la réciproque, fausse : contre-exemple $x = -4$ ($16 > 9$). « Si $x^2 = 9$, alors $x = 3$ » oublie $x = -3$. « Si $x > -3$… » est fausse pour $x = 0$ ($0 > 9$ est faux).",
+   "source": "BO n° 14 du 02/04/2026, programme de 2nde, Vocabulaire ensembliste et logique"
+  }
+ ],
+ "meta": {
+  "client": "",
+  "date": "2026-12-23",
+  "version": "1",
+  "document_source": "programme de mathématiques de la classe de seconde générale et technologique (arrêté du 26/02/2026, BO n° 14 du 02/04/2026), appliqué à la rentrée 2026",
+  "licence": "Usage personnel et familial. Reproduction et revente interdites."
+ }
+}

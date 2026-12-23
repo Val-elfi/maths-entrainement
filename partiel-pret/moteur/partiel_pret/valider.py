@@ -78,6 +78,8 @@ class Rapport:
         if s:
             par = ", ".join(f"{k} : {v}" for k, v in s.get("par_niveau", {}).items())
             lignes.append(f"Pack : {s.get('nb_questions', 0)} questions ({par}).")
+            if s.get("par_groupe"):
+                lignes.append("Groupes : " + ", ".join(f"{k} : {v}" for k, v in s["par_groupe"].items()) + ".")
         for titre, liste in (("ERREURS (bloquantes)", self.erreurs), ("À VÉRIFIER", self.avertissements)):
             if liste:
                 lignes.append(f"\n{titre} — {len(liste)}")
@@ -380,8 +382,8 @@ def controle_html(ctx: Contexte) -> Iterator[Probleme]:
         if nature == P.LIBELLE:
             if message := probleme_libelle(valeur):
                 yield Probleme("LIBELLE_HTML", ERREUR, f"{nom} : {message}", ou)
-        elif nature == P.HTML:
-            for code, message in analyser(valeur).problemes:
+        elif nature in (P.HTML, P.HTML_LIENS):
+            for code, message in analyser(valeur, liens=nature == P.HTML_LIENS).problemes:
                 yield Probleme(code, ERREUR, f"{nom} : {message}", ou)
 
 
@@ -646,10 +648,48 @@ def controle_enonce_autonome(ctx: Contexte) -> Iterator[Probleme]:
                            "transitions, code).", _q_ou(i, q))
 
 
+def controle_groupes(ctx: Contexte) -> Iterator[Probleme]:
+    """Champ facultatif « groupe » (ex. chapitre) et libellé de l'épreuve chronométrée : textes courts."""
+    lib = ctx.pack["meta"].get("libelle_examen")
+    if isinstance(lib, str) and len(" ".join(lib.split())) > P.LIBELLE_EXAMEN_MAX:
+        yield Probleme("LIBELLE_EXAMEN_LONG", ERREUR, f"« meta.libelle_examen » dépasse {P.LIBELLE_EXAMEN_MAX} "
+                       "caractères (il nomme un onglet).", "meta")
+    avec, sans = 0, 0
+    for i, q in _questions(ctx):
+        if "groupe" not in q:
+            sans += 1
+            continue
+        g = P.groupe(q)
+        if g is None:
+            yield Probleme("GROUPE_VIDE", ERREUR, "« groupe » vide (retirer le champ ou le remplir).", _q_ou(i, q))
+            sans += 1
+            continue
+        avec += 1
+        if len(g) > P.GROUPE_MAX:
+            yield Probleme("GROUPE_LONG", ERREUR, f"groupe de {len(g)} caractères (max {P.GROUPE_MAX}) : "
+                           f"un nom court, ex. « Chapitre 3 · Suites ».", _q_ou(i, q))
+    if not avec:
+        return
+    if sans:
+        yield Probleme("GROUPE_MANQUANT", ATTENTION, f"{sans} question(s) sans « groupe » alors que {avec} en ont un : "
+                       f"elles formeront le groupe « {P.GROUPE_SANS} » au partiel blanc.")
+    noms = P.groupes(ctx.pack)
+    for forme, nb in Counter(normaliser(g) for g in noms).items():
+        if nb > 1:
+            proches = [g for g in noms if normaliser(g) == forme]
+            yield Probleme("GROUPES_PROCHES", ATTENTION, "groupes presque identiques (faute de frappe ?) : "
+                           + ", ".join(f"« {g} »" for g in proches) + ".")
+    compte = Counter(P.groupe(q) or P.GROUPE_SANS for q in ctx.pack["questions"])
+    for g in noms:
+        if compte[g] == 1:
+            yield Probleme("GROUPE_UNE_QUESTION", ATTENTION, f"le groupe « {g} » n'a qu'une question "
+                           "(elle sera posée à chaque partiel blanc).")
+
+
 CONTROLES: list[Callable[[Contexte], Iterable[Probleme]]] = [
     controle_entete, controle_resume, controle_niveaux, controle_questions,
     controle_latex, controle_html, controle_longueurs, controle_positions, controle_doublons,
-    controle_niveau_scolaire, controle_renvoi_de_place, controle_enonce_autonome,
+    controle_niveau_scolaire, controle_renvoi_de_place, controle_enonce_autonome, controle_groupes,
 ]
 
 
@@ -661,6 +701,8 @@ def statistiques(pack: dict[str, Any]) -> dict[str, Any]:
         "nb_questions": len(qs),
         "par_niveau": {str(n): compte.get(k, 0) for k, n in enumerate(niveaux)},
         "multi": sum(1 for q in qs if isinstance(q, dict) and q.get("multi") is True),
+        **({"par_groupe": dict(gr)} if (gr := Counter(P.groupe(q) or P.GROUPE_SANS for q in qs if isinstance(q, dict)))
+           and any(isinstance(q, dict) and P.groupe(q) for q in qs) else {}),
     }
 
 

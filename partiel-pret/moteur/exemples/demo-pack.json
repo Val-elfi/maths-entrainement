@@ -35,7 +35,7 @@
     "nav": "4. Lire une ACP",
     "titre": "4. Lire une ACP",
     "format": "html",
-    "contenu": "<ul>\n<li><b>Part d'inertie</b> de l'axe $k$ : $\\dfrac{\\lambda_k}{\\lambda_1+\\dots+\\lambda_p}$. Celle du premier plan : $\\dfrac{\\lambda_1+\\lambda_2}{\\lambda_1+\\dots+\\lambda_p}$.</li>\n<li>Combien d'axes garder ? Règle de <b>Kaiser</b> (ACP normée) : les axes dont la valeur propre est $>1$, car ils résument plus qu'une variable de départ. On peut aussi chercher le « coude » du diagramme des valeurs propres.</li>\n<li><b>Premier plan principal</b> : les axes 1 et 2. On y projette les individus pour repérer groupes et tendances.</li>\n<li><b>Cercle des corrélations</b> : la variable $x^j$ y est le point $\\big(r(x^j,c_1)\\,;\\,r(x^j,c_2)\\big)$. Le carré de sa distance au centre vaut $r(x^j,c_1)^2+r(x^j,c_2)^2\\le1$.</li>\n<li>Près du cercle de rayon 1 : variable <b>bien représentée</b>. Près du centre : mal représentée, on ne l'interprète pas.</li>\n<li>Deux variables bien représentées et proches sur le cercle sont corrélées positivement ; opposées, négativement ; à angle droit, peu corrélées.</li>\n<li>Piège : un individu projeté près du centre du plan n'est pas forcément « moyen » ; il peut être loin du plan et donc mal représenté.</li>\n</ul>\n<h3>Formules à retenir</h3>\n<div class=\"formulas\">\n<div><b>Pente</b>$b=\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$</div>\n<div><b>Ordonnée à l'origine</b>$a=\\bar y-b\\,\\bar x$</div>\n<div><b>Corrélation</b>$r=\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$</div>\n<div><b>Détermination</b>$R^2=1-\\dfrac{SCR}{SCT}=r^2$</div>\n<div><b>Centrer-réduire</b>$z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$</div>\n<div><b>Inertie totale (normée)</b>$\\lambda_1+\\dots+\\lambda_p=p$</div>\n<div><b>Part du 1er plan</b>$\\dfrac{\\lambda_1+\\lambda_2}{\\sum_k\\lambda_k}$</div>\n<div><b>Règle de Kaiser</b><span>garder les axes où $\\lambda_k>1$</span></div>\n</div>"
+    "contenu": "<p>Valeurs propres et variables centrées-réduites : voir <a href=\"#r-acp\">3. ACP : principe et calcul</a>.</p>\n<ul>\n<li><b>Part d'inertie</b> de l'axe $k$ : $\\dfrac{\\lambda_k}{\\lambda_1+\\dots+\\lambda_p}$. Celle du premier plan : $\\dfrac{\\lambda_1+\\lambda_2}{\\lambda_1+\\dots+\\lambda_p}$.</li>\n<li>Combien d'axes garder ? Règle de <b>Kaiser</b> (ACP normée) : les axes dont la valeur propre est $>1$, car ils résument plus qu'une variable de départ. On peut aussi chercher le « coude » du diagramme des valeurs propres.</li>\n<li><b>Premier plan principal</b> : les axes 1 et 2. On y projette les individus pour repérer groupes et tendances.</li>\n<li><b>Cercle des corrélations</b> : la variable $x^j$ y est le point $\\big(r(x^j,c_1)\\,;\\,r(x^j,c_2)\\big)$. Le carré de sa distance au centre vaut $r(x^j,c_1)^2+r(x^j,c_2)^2\\le1$.</li>\n<li>Près du cercle de rayon 1 : variable <b>bien représentée</b>. Près du centre : mal représentée, on ne l'interprète pas.</li>\n<li>Deux variables bien représentées et proches sur le cercle sont corrélées positivement ; opposées, négativement ; à angle droit, peu corrélées.</li>\n<li>Piège : un individu projeté près du centre du plan n'est pas forcément « moyen » ; il peut être loin du plan et donc mal représenté.</li>\n</ul>\n<h3>Formules à retenir</h3>\n<div class=\"formulas\">\n<div><b>Pente</b>$b=\\dfrac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$</div>\n<div><b>Ordonnée à l'origine</b>$a=\\bar y-b\\,\\bar x$</div>\n<div><b>Corrélation</b>$r=\\dfrac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$</div>\n<div><b>Détermination</b>$R^2=1-\\dfrac{SCR}{SCT}=r^2$</div>\n<div><b>Centrer-réduire</b>$z_i=\\dfrac{x_i-\\bar x}{\\sigma_x}$</div>\n<div><b>Inertie totale (normée)</b>$\\lambda_1+\\dots+\\lambda_p=p$</div>\n<div><b>Part du 1er plan</b>$\\dfrac{\\lambda_1+\\lambda_2}{\\sum_k\\lambda_k}$</div>\n<div><b>Règle de Kaiser</b><span>garder les axes où $\\lambda_k>1$</span></div>\n</div>"
    }
   ]
  },
@@ -60,7 +60,8 @@
     0
    ],
    "explication": "$y$ est la cible, la variable à expliquer ; $x$ est la variable explicative.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 0,
@@ -76,7 +77,8 @@
     3
    ],
    "explication": "On minimise $\\sum_i e_i^2$. La somme des résidus, elle, vaut toujours 0.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 0,
@@ -92,7 +94,8 @@
     2
    ],
    "explication": "Résidu = valeur observée moins valeur prédite par la droite.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 0,
@@ -108,7 +111,8 @@
     1
    ],
    "explication": "$-1\\le r\\le1$ ; le signe donne le sens de la liaison.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 0,
@@ -124,7 +128,8 @@
     0
    ],
    "explication": "ACP = Analyse en Composantes Principales.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 0,
@@ -140,7 +145,8 @@
     3
    ],
    "explication": "L'ACP réduit la dimension : quelques axes résument la dispersion du nuage.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 0,
@@ -156,7 +162,8 @@
     2
    ],
    "explication": "Lignes = individus, colonnes = variables.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 0,
@@ -172,7 +179,8 @@
     1
    ],
    "explication": "$R^2=1-\\frac{SCR}{SCT}=1$ exige $SCR=0$ : tous les résidus sont nuls.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 0,
@@ -188,7 +196,8 @@
     0
    ],
    "explication": "Chaque variable y devient un point ; les individus vont sur le plan principal.",
-   "source": "4"
+   "source": "4",
+   "groupe": "ACP"
   },
   {
    "niveau": 0,
@@ -207,7 +216,8 @@
     4
    ],
    "explication": "Valeurs propres, composantes et cercle des corrélations viennent de l'ACP ; droite et résidus viennent de la régression.",
-   "source": "3, 4"
+   "source": "3, 4",
+   "groupe": "ACP"
   },
   {
    "niveau": 1,
@@ -223,7 +233,8 @@
     3
    ],
    "explication": "Comme $a=\\bar y-b\\,\\bar x$, on a $\\hat y(\\bar x)=\\bar y$.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -239,7 +250,8 @@
     2
    ],
    "explication": "Les écarts positifs et négatifs se compensent exactement : $\\sum_i e_i=0$.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -255,7 +267,8 @@
     1
    ],
    "explication": "$r$ ne mesure que la liaison linéaire : une liaison courbe reste possible.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -271,7 +284,8 @@
     0
    ],
    "explication": "$b=r\\,\\frac{\\sigma_y}{\\sigma_x}$ et $\\frac{\\sigma_y}{\\sigma_x}>0$.",
-   "source": "1, 2"
+   "source": "1, 2",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -288,7 +302,8 @@
     3
    ],
    "explication": "$x$ est multiplié par 100 : la covariance aussi, la pente est divisée par 100 ; $r$ et $R^2$ n'ont pas d'unité.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -304,7 +319,8 @@
     2
    ],
    "explication": "En régression simple, le coefficient de détermination est le carré de $r$.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -320,7 +336,8 @@
     1
    ],
    "explication": "Sans réduction, une variable en grandes unités (des euros face à des milliers d'euros) domine les axes.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 1,
@@ -336,7 +353,8 @@
     0
    ],
    "explication": "Elles sont non corrélées ; la variance de $c_k$ vaut $\\lambda_k$, qui décroît.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 1,
@@ -352,7 +370,8 @@
     3
    ],
    "explication": "Corrélation n'est pas causalité, et la droite n'est fiable que dans la plage observée.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 1,
@@ -369,7 +388,8 @@
     3
    ],
    "explication": "Distance au centre proche de 1 ⇔ somme des carrés des deux corrélations proche de 1.",
-   "source": "4"
+   "source": "4",
+   "groupe": "ACP"
   },
   {
    "niveau": 2,
@@ -385,7 +405,8 @@
     2
    ],
    "explication": "$b=\\frac{\\operatorname{cov}(x,y)}{\\operatorname{var}(x)}$. Avec $\\sigma_x\\sigma_y$ au dénominateur, c'est $r$.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 2,
@@ -401,7 +422,8 @@
     1
    ],
    "explication": "La droite passe par $(\\bar x,\\bar y)$ : $\\bar y=a+b\\,\\bar x$.",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 2,
@@ -417,7 +439,8 @@
     0
    ],
    "explication": "$r=\\frac{\\operatorname{cov}(x,y)}{\\sigma_x\\sigma_y}$ ; la version $\\frac{\\operatorname{cov}}{\\sigma_x^2}$ est la pente.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 2,
@@ -433,7 +456,8 @@
     3
    ],
    "explication": "$R^2=\\frac{SCE}{SCT}=1-\\frac{SCR}{SCT}$ : part de variation expliquée.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 2,
@@ -449,7 +473,8 @@
     2
    ],
    "explication": "On retire la moyenne (centrer) puis on divise par l'écart-type (réduire).",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 2,
@@ -465,7 +490,8 @@
     1
    ],
    "explication": "$b=\\frac{\\operatorname{cov}}{\\sigma_x^2}=\\frac{r\\,\\sigma_x\\sigma_y}{\\sigma_x^2}=r\\,\\frac{\\sigma_y}{\\sigma_x}$.",
-   "source": "1, 2"
+   "source": "1, 2",
+   "groupe": "Régression"
   },
   {
    "niveau": 2,
@@ -481,7 +507,8 @@
     0
    ],
    "explication": "C'est la trace de $R$ : $p$ fois le 1 de la diagonale.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 2,
@@ -497,7 +524,8 @@
     3
    ],
    "explication": "Inertie de l'axe divisée par l'inertie totale.",
-   "source": "4"
+   "source": "4",
+   "groupe": "ACP"
   },
   {
    "niveau": 2,
@@ -513,7 +541,8 @@
     2
    ],
    "explication": "Abscisse : corrélation avec $c_1$ ; ordonnée : corrélation avec $c_2$.",
-   "source": "4"
+   "source": "4",
+   "groupe": "ACP"
   },
   {
    "niveau": 2,
@@ -530,7 +559,8 @@
     2
    ],
    "explication": "$SCT=SCE+SCR$, et $\\operatorname{var}(y)=\\frac1n SCT$ avec la convention en $\\frac1n$.",
-   "source": "1, 2"
+   "source": "1, 2",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -546,7 +576,8 @@
     1
    ],
    "explication": "$\\bar x=3$, $\\bar y=4$, $\\operatorname{var}(x)=2$, $\\operatorname{cov}(x,y)=1{,}2$, donc $b=\\frac{1{,}2}{2}=0{,}6$. ($1{,}2$ est la covariance.)",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -562,7 +593,8 @@
     0
    ],
    "explication": "$a=\\bar y-b\\,\\bar x=4-0{,}6\\times3=2{,}2$. ($1{,}8=b\\,\\bar x$, à retrancher.)",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -578,7 +610,8 @@
     3
    ],
    "explication": "$\\hat y=2{,}2+0{,}6\\times6=5{,}8$. ($9{,}4$ vient de la covariance prise pour pente.) Attention : $x=6$ sort de la plage observée.",
-   "source": "1, 2"
+   "source": "1, 2",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -594,7 +627,8 @@
     2
    ],
    "explication": "$\\hat y=2{,}2+0{,}6\\times2=3{,}4$ et $e=4-3{,}4=0{,}6$ (observé moins prédit).",
-   "source": "1"
+   "source": "1",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -610,7 +644,8 @@
     1
    ],
    "explication": "$SCT=6$ et $SCR=2{,}4$, donc $R^2=1-\\frac{2{,}4}{6}=0{,}6$ ; on retrouve $r^2$ avec $r\\approx0{,}77$.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -626,7 +661,8 @@
     0
    ],
    "explication": "$r=\\frac{-4}{2\\times4}=-0{,}5$. ($-1=\\frac{-4}{2^2}$ est la pente.)",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   },
   {
    "niveau": 3,
@@ -642,7 +678,8 @@
     "70 %"
    ],
    "explication": "$\\frac{2{,}1+1{,}4}{5}=0{,}7$. ($42$ % ne compte que l'axe 1.)",
-   "source": "3, 4"
+   "source": "3, 4",
+   "groupe": "ACP"
   },
   {
    "niveau": 3,
@@ -658,7 +695,8 @@
     "2"
    ],
    "explication": "Kaiser garde $\\lambda>1$ : seuls $2{,}1$ et $1{,}4$ dépassent 1.",
-   "source": "4"
+   "source": "4",
+   "groupe": "ACP"
   },
   {
    "niveau": 3,
@@ -674,7 +712,8 @@
     1
    ],
    "explication": "Valeurs propres $1+r$ et $1-r$ ; leur somme vaut bien $p=2$.",
-   "source": "3"
+   "source": "3",
+   "groupe": "ACP"
   },
   {
    "niveau": 3,
@@ -691,7 +730,8 @@
     1
    ],
    "explication": "$\\operatorname{cov}(x,y)=\\frac15\\sum_i x_i^3=0$ donc $r=0$ et la pente est nulle, alors que $y=x^2$ : liaison courbe, pas linéaire.",
-   "source": "2"
+   "source": "2",
+   "groupe": "Régression"
   }
  ],
  "meta": {

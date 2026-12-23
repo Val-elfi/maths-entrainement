@@ -23,6 +23,7 @@ RACINE = ICI.parent
 PAGES = [
     (ICI / "sixieme-fractions-decimaux" / "pack.json", "sixieme-fractions-decimaux/sixieme-fractions-decimaux.html", False),
     (ICI / "brevet-automatismes" / "pack.json", "brevet-automatismes/brevet-automatismes.html", False),
+    (ICI / "seconde-automatismes-fonctions" / "pack.json", "seconde-automatismes-fonctions/seconde-automatismes-fonctions.html", False),
     (ICI / "premiere-automatismes" / "pack.json", "premiere-automatismes/premiere-automatismes.html", False),
     (ICI / "terminale-spe" / "pack.json", "terminale-spe/terminale-spe.html", False),
     (ICI / "algebre-lineaire-info" / "pack.json", "algebre-lineaire-info/algebre-lineaire-info.html", False),
@@ -79,7 +80,7 @@ def carte(p: dict) -> str:
 <ul class="contenu">
 <li><b>Résumé</b>\u00a0: {len(p['fiches'])} fiche{pluriel} méthode <span class="fiches">({fiches})</span></li>
 <li><b>QCM en {len(p['niveaux'])} niveaux</b>\u00a0: {niveaux}\u202f; chaque erreur expliquée</li>
-<li><b>Partiel blanc</b> chronométré, noté à la fin</li>
+<li><b>Épreuve chronométrée</b> (« Entraînement chronométré » au collège et au lycée, « Partiel blanc » dans le supérieur), notée /20 à la fin</li>
 <li><b>À revoir aujourd’hui</b>\u00a0: les questions ratées reviennent les jours suivants</li>
 <li><b>Impression</b>\u00a0: questions et corrigé en PDF ou sur papier</li>
 </ul>

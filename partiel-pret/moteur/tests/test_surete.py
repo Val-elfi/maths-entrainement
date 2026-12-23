@@ -72,14 +72,20 @@ def _empoisonner(objet, attaque):
 
 
 def _html_des_donnees(d: dict) -> list[str]:
-    return [*d["levels"], *(x for q in d["qs"] for x in (q["q"], *q["o"], q["e"], q["s"]))]
+    return [*d["levels"], *(x for q in d["qs"] for x in (q["q"], *q["o"], q["e"], q["s"])),
+            *d.get("gr", []), *d.get("ex", {}).values()]
 
 
 @pytest.mark.parametrize("attaque", ATTAQUES)
 def test_aucun_champ_ne_peut_injecter(pack_valide, attaque):
     propre = generer_html(pack_valide)
     ref = inventaire(propre)
+    # 1.5 : groupes et nom de l'épreuve, empoisonnés aussi
+    for q in pack_valide["questions"]:
+        q["groupe"] = "Chapitre"
+    pack_valide["meta"]["libelle_examen"] = "Brevet blanc"
     sale = generer_html(_empoisonner(pack_valide, attaque), forcer=True, pour=attaque, retour=(attaque, "#haut"))
+    assert donnees(sale)["gr"] and donnees(sale)["ex"]["nom"]
     inv = inventaire(sale)
     nouvelles = inv.paires - ref.paires - {(b, None) for b in BALISES} - {(b, "class") for b in BALISES}
     assert not nouvelles, f"balises/attributs injectés : {nouvelles}"
